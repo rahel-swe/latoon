@@ -6,7 +6,7 @@
   "scripts": {
     "start": "bun run index.ts",
     "dev": "bun run --watch index.ts",
-    "build": "tsc"
+    "build": "bun build ./index.tsx --outdir ./build"
   },
   "dependencies": {
     "shared": "workspace:*"
