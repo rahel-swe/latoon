@@ -9,10 +9,13 @@
     "build": "bun build ./index.tsx --outdir ./build"
   },
   "dependencies": {
+    "better-auth": "^1.4.6",
+    "express": "^5.2.1",
     "shared": "workspace:*"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/express": "^5.0.6"
   },
   "peerDependencies": {
     "typescript": "^5"
