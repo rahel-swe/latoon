@@ -7,29 +7,18 @@ const userRouter = Router()
  * GET /api/users/me
  */
 userRouter.get('/me', async (req: Request, res: Response) => {
-  // Example: get user info using req.user.id (after auth middleware)
-  res.send({
-    success: true,
-    message: 'User profile fetched successfully!',
-    user: {
-      id: '123',
-      name: 'John Doe',
-      email: 'john@example.com',
-      phone: '+123456789'
-    }
-  })
+  // Replace with DB logic to fetch user profile
+  res.send({ success: true, message: 'User profile fetched successfully!' })
 })
 
 /**
  * Update own profile
+ * PUT /api/users/me
  * Body: { name?, phone?, avatar? }
  */
 userRouter.put('/me', async (req: Request, res: Response) => {
-  // Example: update user profile logic
-  res.send({
-    success: true,
-    message: 'Profile updated successfully!'
-  })
+  // Replace with DB logic to update user profile
+  res.send({ success: true, message: 'Profile updated successfully!' })
 })
 
 export default userRouter
