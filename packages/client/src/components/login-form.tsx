@@ -17,21 +17,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 // import { authClient } from '@/lib/better-auth';
-import z from 'zod';
 import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
-
-const formSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .nonempty('Please enter your email')
-    .email('Invalid email address.'),
-  password: z
-    .string()
-    .min(1, 'Please enter your password')
-    .max(20, 'Password must be at most 20 characters.'),
-});
+import { loginFormSchema, type loginFormType } from 'shared';
 
 export function LoginForm({
   className,
@@ -41,13 +29,13 @@ export function LoginForm({
     handleSubmit,
     register,
     formState: { errors: formErrors, isSubmitting },
-  } = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  } = useForm<loginFormType>({
+    resolver: zodResolver(loginFormSchema),
   });
 
   const [isShowPassword, setIsShowPassword] = useState(false);
 
-  const onSubmit = async (formData: z.infer<typeof formSchema>) => {
+  const onSubmit = async (formData: loginFormType) => {
     // await authClient.signIn
     //   .email(formData, {
     //     redirect: 'follow',

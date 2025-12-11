@@ -1,3 +1,2 @@
-console.log('Hello via Bun!');
-
-export const sharedMessage = 'Hello from the shared package!';
+export * from './schemas/auth-schemas';
+export * from './types/auth-types.ts';

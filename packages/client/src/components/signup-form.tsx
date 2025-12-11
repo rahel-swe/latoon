@@ -2,7 +2,6 @@
 import { Eye, GalleryVerticalEnd } from 'lucide-react';
 import { BsFacebook, BsGoogle } from 'react-icons/bs';
 
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
   Field,
@@ -13,38 +12,14 @@ import {
   FieldSeparator,
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { useForm } from 'react-hook-form';
+import { cn } from '@/lib/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 // import { authClient } from '@/lib/better-auth';
-import z from 'zod';
-import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
-
-const formSchema = z
-  .object({
-    name: z
-      .string()
-      .trim()
-      .nonempty('Please enter your full name')
-      .min(2, ' Full Name must be at least 2 charecters.')
-      .max(27, 'full name must be at most 27 charecters.'),
-    email: z
-      .string()
-      .trim()
-      .nonempty('Please enter your email')
-      .email('Invalid email address.'),
-    password: z
-      .string()
-      .nonempty('Please enter your password')
-      .min(8, 'Password must be at least 8 charecters.')
-      .max(20, 'Password must be at most 20 characters.'),
-    confirmPassword: z.string(),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword'],
-  });
+import { signupFormSchema, type signupFormType } from 'shared';
+import { toast } from 'sonner';
 
 export function SignupForm({
   className,
@@ -54,13 +29,13 @@ export function SignupForm({
     handleSubmit,
     register,
     formState: { errors: formErrors, isSubmitting },
-  } = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  } = useForm<signupFormType>({
+    resolver: zodResolver(signupFormSchema),
   });
 
   const [isShowPassword, setIsShowPassword] = useState(false);
 
-  const onSubmit = async (formData: z.infer<typeof formSchema>) => {
+  const onSubmit = async (formData: signupFormType) => {
     // await authClient.signIn
     //   .email(formData, {
     //     redirect: 'follow',
