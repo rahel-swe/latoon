@@ -1,6 +1,12 @@
 import { betterAuth } from 'better-auth'
 
 export const auth = betterAuth({
-  secret: process.env.BETTER_AUTH_SECRET!,
-  url: process.env.BETTER_AUTH_URL!
+  socialProviders: {
+    google: {
+      clientId: process.env.CLIENT_ID as string,
+      clientSecret: process.env.CLIENT_SECRET as string,
+      accessType: 'offline',
+      prompt: 'select_account consent'
+    }
+  }
 })
