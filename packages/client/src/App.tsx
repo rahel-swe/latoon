@@ -1,11 +1,9 @@
-import { ModeToggle } from './components/mode-toggle';
-import { Button } from './components/ui/button';
+import AuthPage from './pages/auth';
 
 function App() {
   return (
     <div className="p-4 flex items-center justify-between">
-      <Button variant={'default'}>Click me</Button>
-      <ModeToggle />
+      <AuthPage />
     </div>
   );
 }
