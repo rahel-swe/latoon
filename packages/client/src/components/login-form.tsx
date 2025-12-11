@@ -19,6 +19,7 @@ import { useState } from 'react';
 // import { authClient } from '@/lib/better-auth';
 import z from 'zod';
 import { toast } from 'sonner';
+import { Link } from 'react-router-dom';
 
 const formSchema = z.object({
   email: z
@@ -81,7 +82,7 @@ export function LoginForm({
             <Button
               variant="outline"
               type="button"
-              className="rounded-2xl py-5 cursor-pointer"
+              className="rounded-full py-5 cursor-pointer"
               onClick={() => {
                 toast.info('Failsfj ldjfakl', {
                   closeButton: true,
@@ -94,7 +95,7 @@ export function LoginForm({
             <Button
               variant="outline"
               type="button"
-              className="rounded-2xl py-5 cursor-pointer"
+              className="rounded-full py-5 cursor-pointer"
             >
               <BsGoogle size={18} />
               Continue with Google
@@ -108,7 +109,7 @@ export function LoginForm({
               {...register('email')}
               type="email"
               placeholder="m@example.com"
-              className="rounded-2xl py-5.5 "
+              className="rounded-full py-5.5 "
               required
             />
             {formErrors && <FieldError errors={[formErrors.email]} />}
@@ -121,7 +122,7 @@ export function LoginForm({
                 type="password"
                 {...register('password')}
                 placeholder="**********"
-                className="rounded-2xl py-5.5 text-xl"
+                className="rounded-full py-5.5 text-xl"
                 required
               />
               <Button
@@ -136,13 +137,16 @@ export function LoginForm({
             {formErrors && <FieldError errors={[formErrors.password]} />}
           </Field>
           <Field>
-            <Button type="submit" className="rounded-2xl py-5 cursor-pointer">
+            <Button
+              type="submit"
+              className="rounded-full py-5.5 cursor-pointer"
+            >
               Login
             </Button>
           </Field>
 
           <FieldDescription className="text-center">
-            Don&apos;t have an account? <a href="#">Sign up</a>
+            Don&apos;t have an account? <Link to={'/auth/signup'}>Sign up</Link>
           </FieldDescription>
         </FieldGroup>
       </form>

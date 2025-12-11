@@ -19,6 +19,7 @@ import { useState } from 'react';
 // import { authClient } from '@/lib/better-auth';
 import z from 'zod';
 import { toast } from 'sonner';
+import { Link } from 'react-router-dom';
 
 const formSchema = z
   .object({
@@ -175,7 +176,7 @@ export function SignupForm({
           </Field>
 
           <FieldDescription className="text-center">
-            Already have an account? <a href="#">Login</a>
+            Already have an account? <Link to={'/auth/login'}>Login</Link>
           </FieldDescription>
         </FieldGroup>
       </form>
