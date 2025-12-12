@@ -12,7 +12,7 @@ import {
   FieldLabel,
   FieldSeparator,
 } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+import Input from '@/components/form/input';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
@@ -20,6 +20,8 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
 import { loginFormSchema, type loginFormType } from 'shared';
+import OAuthButton from './form/oauth-button';
+import InputField from './form/input-field';
 
 export function LoginForm({
   className,
@@ -67,71 +69,34 @@ export function LoginForm({
           </Field>
 
           <Field className="grid gap-4 sm:grid-cols-2">
-            <Button
-              variant="outline"
-              type="button"
-              className="rounded-full py-5 cursor-pointer"
-              onClick={() => {
-                toast.info('Failsfj ldjfakl', {
-                  closeButton: true,
-                });
-              }}
-            >
-              <BsFacebook size={18} />
-              Continue with Facebook
-            </Button>
-            <Button
-              variant="outline"
-              type="button"
-              className="rounded-full py-5 cursor-pointer"
-            >
-              <BsGoogle size={18} />
-              Continue with Google
-            </Button>
+            <OAuthButton provider="Facebook" Icon={BsFacebook} />
+            <OAuthButton provider="Google" Icon={BsGoogle} />
           </Field>
+
           <FieldSeparator>Or</FieldSeparator>
-          <Field>
-            <FieldLabel htmlFor="email">Email</FieldLabel>
-            <Input
-              id="email"
-              {...register('email')}
-              type="email"
-              placeholder="m@example.com"
-              className="rounded-full py-5.5 "
-              required
-            />
-            {formErrors && <FieldError errors={[formErrors.email]} />}
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="password">Password</FieldLabel>
-            <div className="relative">
-              <Input
-                id="password"
-                type="password"
-                {...register('password')}
-                placeholder="**********"
-                className="rounded-full py-5.5 text-xl"
-                required
-              />
-              <Button
-                className="absolute top-1.5 right-2 hover:bg-transparent cursor-pointer"
-                variant="ghost"
-                size="icon"
-                type="button"
-              >
-                <Eye className="size-5" />
-              </Button>
-            </div>
-            {formErrors && <FieldError errors={[formErrors.password]} />}
-          </Field>
-          <Field>
-            <Button
-              type="submit"
-              className="rounded-full py-5.5 cursor-pointer"
-            >
-              Login
-            </Button>
-          </Field>
+
+          <InputField
+            fieldName={'email'}
+            fieldLabel={'Email'}
+            {...register('email')}
+            type={'email'}
+            placeholder={'m@example.com'}
+            fiedError={formErrors.email}
+          />
+
+          <InputField
+            fieldName={'password'}
+            fieldLabel={'Password'}
+            {...register('password')}
+            type={isShowPassword ? 'password' : 'text'}
+            placeholder={'**********'}
+            fiedError={formErrors.password}
+            showPasswordIcon={true}
+            onShowPassword={() => setIsShowPassword(!isShowPassword)}
+          />
+          <Button type="submit" className="rounded-full py-5.5 cursor-pointer">
+            Login
+          </Button>
 
           <FieldDescription className="text-center">
             Don&apos;t have an account? <Link to={'/auth/signup'}>Sign up</Link>
