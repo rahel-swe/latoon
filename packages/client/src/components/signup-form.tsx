@@ -22,6 +22,7 @@ import { signupFormSchema, type signupFormType } from 'shared';
 import { toast } from 'sonner';
 import InputField from './form/input-field';
 import OAuthButton from './form/oauth-button';
+import { useFormStore } from '@/store/formStore';
 
 export function SignupForm({
   className,
@@ -35,7 +36,7 @@ export function SignupForm({
     resolver: zodResolver(signupFormSchema),
   });
 
-  const [isShowPassword, setIsShowPassword] = useState(false);
+  const isShowPassword = useFormStore((s) => s.isShowPassword);
 
   const onSubmit = async (formData: signupFormType) => {
     // await authClient.signIn
@@ -102,7 +103,6 @@ export function SignupForm({
               placeholder={'**********'}
               fiedError={formErrors.password}
               showPasswordIcon={true}
-              onShowPassword={() => setIsShowPassword(!isShowPassword)}
             />
             <InputField
               fieldName={'confirmPassword'}
@@ -112,7 +112,6 @@ export function SignupForm({
               placeholder={'**********'}
               showPasswordIcon={true}
               fiedError={formErrors.confirmPassword}
-              onShowPassword={() => setIsShowPassword(!isShowPassword)}
             />
           </div>
 

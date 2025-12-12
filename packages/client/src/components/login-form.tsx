@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Eye, GalleryVerticalEnd } from 'lucide-react';
+import { GalleryVerticalEnd } from 'lucide-react';
 import { BsFacebook, BsGoogle } from 'react-icons/bs';
 
 import { cn } from '@/lib/utils';
@@ -7,21 +7,17 @@ import { Button } from '@/components/ui/button';
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldGroup,
-  FieldLabel,
   FieldSeparator,
 } from '@/components/ui/field';
-import Input from '@/components/form/input';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
 // import { authClient } from '@/lib/better-auth';
-import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
 import { loginFormSchema, type loginFormType } from 'shared';
 import OAuthButton from './form/oauth-button';
 import InputField from './form/input-field';
+import { useFormStore } from '@/store/formStore';
 
 export function LoginForm({
   className,
@@ -35,7 +31,7 @@ export function LoginForm({
     resolver: zodResolver(loginFormSchema),
   });
 
-  const [isShowPassword, setIsShowPassword] = useState(false);
+  const isShowPassword = useFormStore((s) => s.isShowPassword);
 
   const onSubmit = async (formData: loginFormType) => {
     // await authClient.signIn
@@ -92,8 +88,8 @@ export function LoginForm({
             placeholder={'**********'}
             fiedError={formErrors.password}
             showPasswordIcon={true}
-            onShowPassword={() => setIsShowPassword(!isShowPassword)}
           />
+
           <Button type="submit" className="rounded-full py-5.5 cursor-pointer">
             Login
           </Button>
