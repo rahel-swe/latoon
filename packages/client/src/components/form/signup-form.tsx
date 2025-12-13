@@ -1,28 +1,23 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Eye, GalleryVerticalEnd } from 'lucide-react';
+import { GalleryVerticalEnd } from 'lucide-react';
 import { BsFacebook, BsGoogle } from 'react-icons/bs';
 
 import { Button } from '@/components/ui/button';
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldGroup,
-  FieldLabel,
   FieldSeparator,
 } from '@/components/ui/field';
-import Input from '@/components/form/input';
 import { cn } from '@/lib/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 // import { authClient } from '@/lib/better-auth';
+import { useFormStore } from '@/store/formStore';
 import { Link } from 'react-router-dom';
 import { signupFormSchema, type signupFormType } from 'shared';
-import { toast } from 'sonner';
-import InputField from './form/input-field';
-import OAuthButton from './form/oauth-button';
-import { useFormStore } from '@/store/formStore';
+import InputField from './input-field';
+import OAuthButton from './oauth-button';
 
 export function SignupForm({
   className,
@@ -82,13 +77,13 @@ export function SignupForm({
             type={'text'}
             placeholder={'John Doe'}
             fiedError={formErrors.name}
-            {...register('name')}
+            registerProp={register('name')}
           />
 
           <InputField
             fieldName={'email'}
             fieldLabel={'Email'}
-            {...register('email')}
+            registerProp={register('email')}
             type={'email'}
             placeholder={'m@example.com'}
             fiedError={formErrors.email}
@@ -98,7 +93,7 @@ export function SignupForm({
             <InputField
               fieldName={'password'}
               fieldLabel={'Password'}
-              {...register('password')}
+              registerProp={register('password')}
               type={isShowPassword ? 'password' : 'text'}
               placeholder={'**********'}
               fiedError={formErrors.password}
@@ -107,7 +102,7 @@ export function SignupForm({
             <InputField
               fieldName={'confirmPassword'}
               fieldLabel={'Confirm'}
-              {...register('confirmPassword')}
+              registerProp={register('confirmPassword')}
               type={isShowPassword ? 'password' : 'text'}
               placeholder={'**********'}
               showPasswordIcon={true}

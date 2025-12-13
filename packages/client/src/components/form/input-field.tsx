@@ -17,9 +17,8 @@ const InputField = ({
   fiedError,
   placeholder,
   type,
-
+  registerProp,
   showPasswordIcon,
-  ...props
 }: FieldProps) => {
   return (
     <ShadcnField>
@@ -29,7 +28,7 @@ const InputField = ({
           type={type}
           placeholder={placeholder}
           aria-invalid={fiedError && true}
-          {...props}
+          registerProp={registerProp}
         />
         {showPasswordIcon && <ShowPasswordButton />}
       </div>
