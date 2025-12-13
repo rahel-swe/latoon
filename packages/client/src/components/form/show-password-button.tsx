@@ -1,6 +1,6 @@
 import { Button } from '../ui/button';
 import { Eye, EyeClosed } from 'lucide-react';
-import { useFormStore } from '@/store/formStore';
+import { useFormStore } from '@/store/form-store';
 
 const ShowPasswordButton = () => {
   const isShowPassword = useFormStore((s) => s.isShowPassword);

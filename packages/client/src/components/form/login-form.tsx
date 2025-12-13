@@ -16,7 +16,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { loginFormSchema, type loginFormType } from 'shared';
 import OAuthButton from './oauth-button';
 import InputField from './input-field';
-import { useFormStore } from '@/store/formStore';
+import { useFormStore } from '@/store/form-store';
 import { toast } from 'sonner';
 
 export function LoginForm({

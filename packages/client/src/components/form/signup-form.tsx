@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { authClient } from '@/lib/auth-client';
-import { useFormStore } from '@/store/formStore';
+import { useFormStore } from '@/store/form-store';
 import { Link, useNavigate } from 'react-router-dom';
 import { signupFormSchema, type signupFormType } from 'shared';
 import InputField from './input-field';

@@ -11,7 +11,7 @@ createRoot(document.getElementById('root')!).render(
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <>
         <RouterProvider router={router} />
-        <Toaster theme="system" />
+        <Toaster />
       </>
     </ThemeProvider>
   </StrictMode>
