@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { GalleryVerticalEnd } from 'lucide-react';
 import { BsFacebook, BsGoogle } from 'react-icons/bs';
 
@@ -12,12 +11,13 @@ import {
 } from '@/components/ui/field';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-// import { authClient } from '@/lib/better-auth';
-import { Link } from 'react-router-dom';
+import { authClient } from '@/lib/auth-client';
+import { Link, useNavigate } from 'react-router-dom';
 import { loginFormSchema, type loginFormType } from 'shared';
-import OAuthButton from './form/oauth-button';
-import InputField from './form/input-field';
+import OAuthButton from './oauth-button';
+import InputField from './input-field';
 import { useFormStore } from '@/store/formStore';
+import { toast } from 'sonner';
 
 export function LoginForm({
   className,
@@ -30,22 +30,21 @@ export function LoginForm({
   } = useForm<loginFormType>({
     resolver: zodResolver(loginFormSchema),
   });
-
+  const navigate = useNavigate();
   const isShowPassword = useFormStore((s) => s.isShowPassword);
 
   const onSubmit = async (formData: loginFormType) => {
-    // await authClient.signIn
-    //   .email(formData, {
-    //     redirect: 'follow',
-    //     onSuccess: () => navigate('/app/dashboard'),
-    //     onError: (ctx) => {
-    //       toast('error', ctx.error.message);
-    //     },
-    //   })
-    //   .catch((error) => {
-    //     console.error(error);
-    //     toast('error', error.message);
-    //   });
+    await authClient.signIn
+      .email(formData, {
+        redirect: 'follow',
+        onSuccess: () => navigate('/app/dashboard'),
+        onError: (ctx) => {
+          toast.error(ctx.error.message);
+        },
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      });
   };
 
   return (
@@ -84,13 +83,17 @@ export function LoginForm({
             fieldName={'password'}
             fieldLabel={'Password'}
             registerProp={register('password')}
-            type={isShowPassword ? 'password' : 'text'}
+            type={!isShowPassword ? 'password' : 'text'}
             placeholder={'**********'}
             fiedError={formErrors.password}
             showPasswordIcon={true}
           />
 
-          <Button type="submit" className="rounded-full py-5.5 cursor-pointer">
+          <Button
+            type="submit"
+            className="rounded-full py-5.5 cursor-pointer"
+            disabled={isSubmitting}
+          >
             Login
           </Button>
 

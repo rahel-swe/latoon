@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
-import { ThemeProvider } from './lib/theme-provider.tsx';
+import { ThemeProvider } from './context/theme-provider.tsx';
 import { Toaster } from 'sonner';
 import { RouterProvider } from 'react-router-dom';
 import router from './router.tsx';

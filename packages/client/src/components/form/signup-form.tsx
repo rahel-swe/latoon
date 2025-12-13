@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { GalleryVerticalEnd } from 'lucide-react';
 import { BsFacebook, BsGoogle } from 'react-icons/bs';
 
@@ -12,12 +11,15 @@ import {
 import { cn } from '@/lib/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-// import { authClient } from '@/lib/better-auth';
+import { authClient } from '@/lib/auth-client';
 import { useFormStore } from '@/store/formStore';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { signupFormSchema, type signupFormType } from 'shared';
 import InputField from './input-field';
 import OAuthButton from './oauth-button';
+import { toast } from 'sonner';
+
+import { type ErrorContext } from 'better-auth/react';
 
 export function SignupForm({
   className,
@@ -30,22 +32,23 @@ export function SignupForm({
   } = useForm<signupFormType>({
     resolver: zodResolver(signupFormSchema),
   });
-
+  const navigate = useNavigate();
   const isShowPassword = useFormStore((s) => s.isShowPassword);
 
   const onSubmit = async (formData: signupFormType) => {
-    // await authClient.signIn
-    //   .email(formData, {
-    //     redirect: 'follow',
-    //     onSuccess: () => navigate('/app/dashboard'),
-    //     onError: (ctx) => {
-    //       toast('error', ctx.error.message);
-    //     },
-    //   })
-    //   .catch((error) => {
-    //     console.error(error);
-    //     toast('error', error.message);
-    //   });
+    await authClient.signIn
+      .email(formData, {
+        redirect: 'follow',
+        onSuccess: () => navigate('/app/dashboard'),
+        onError: (ctx: ErrorContext) => {
+          toast.error(`${ctx.error.message}`);
+          console.log(ctx);
+        },
+      })
+      .catch((error) => {
+        console.error(error);
+        toast('error', error.message);
+      });
   };
 
   return (
@@ -94,7 +97,7 @@ export function SignupForm({
               fieldName={'password'}
               fieldLabel={'Password'}
               registerProp={register('password')}
-              type={isShowPassword ? 'password' : 'text'}
+              type={!isShowPassword ? 'password' : 'text'}
               placeholder={'**********'}
               fiedError={formErrors.password}
               showPasswordIcon={true}
@@ -103,14 +106,18 @@ export function SignupForm({
               fieldName={'confirmPassword'}
               fieldLabel={'Confirm'}
               registerProp={register('confirmPassword')}
-              type={isShowPassword ? 'password' : 'text'}
+              type={!isShowPassword ? 'password' : 'text'}
               placeholder={'**********'}
               showPasswordIcon={true}
               fiedError={formErrors.confirmPassword}
             />
           </div>
 
-          <Button type="submit" className="rounded-full py-5.5 cursor-pointer">
+          <Button
+            type="submit"
+            className="rounded-full py-5.5 cursor-pointer"
+            disabled={isSubmitting}
+          >
             Signup
           </Button>
 

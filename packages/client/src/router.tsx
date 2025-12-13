@@ -3,11 +3,11 @@ import {
   Navigate,
   type RouteObject,
 } from 'react-router-dom';
-import RootLayout from './layouts/RootLayout';
-import AuthLayout from './layouts/AuthLayout';
-import AppLayout from './layouts/AppLayout';
-import LoginPage from './pages/LoginPage';
-import SignupPage from './pages/SignupPage';
+import RootLayout from './layouts/root-layout';
+import AuthLayout from './layouts/auth-layout';
+import AppLayout from './layouts/app-layout';
+import LoginPage from './pages/login-page';
+import SignupPage from './pages/signup-page';
 
 const routes: RouteObject[] = [
   {

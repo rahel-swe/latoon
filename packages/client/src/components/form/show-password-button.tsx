@@ -14,7 +14,7 @@ const ShowPasswordButton = () => {
       type="button"
       onClick={onShowPassword}
     >
-      {isShowPassword ? <Eye className="size-5" /> : <EyeClosed />}
+      {!isShowPassword ? <Eye className="size-5" /> : <EyeClosed />}
     </Button>
   );
 };
