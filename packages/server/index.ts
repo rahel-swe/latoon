@@ -13,6 +13,7 @@ import lostFoundRouter from './src/routes/lost&found.route'
 import directoryRouter from './src/routes/directory.route'
 import postsRouter from './src/routes/posts.route'
 import verificationRouter from './src/routes/verification.route'
+import profileRouter from './src/routes/profile.route'
 
 const app = express()
 const port = 3000
@@ -42,6 +43,7 @@ app.use('/api/lostAndFound', lostFoundRouter)
 app.use('/api/direction', directoryRouter)
 app.use('/api/posts', postsRouter)
 app.use('/api/verification', verificationRouter)
+app.use('/api/profile', profileRouter)
 
 // Simple GET route
 app.get('/', (req: Request, res: Response) => {
