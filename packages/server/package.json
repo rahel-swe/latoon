@@ -11,15 +11,20 @@
   "dependencies": {
     "@arcjet/bun": "^1.0.0-beta.15",
     "@arcjet/inspect": "^1.0.0-beta.15",
+    "bcryptjs": "^3.0.3",
     "better-auth": "^1.4.6",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.0.1",
-    "shared": "workspace:*"
+    "shared": "workspace:*",
+    "zod": "^4.1.13"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^3.0.0",
     "@types/bun": "latest",
-    "@types/express": "^5.0.6"
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10"
   },
   "peerDependencies": {
     "typescript": "^5"
