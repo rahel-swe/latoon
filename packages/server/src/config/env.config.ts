@@ -1,8 +1,8 @@
-import { config } from 'dotenv'
+import { config } from 'dotenv';
 
-config()
+config();
 
 // Centralized environment variables
-const ENV = process.env
+const ENV = process.env;
 
-export default ENV
+export default ENV;

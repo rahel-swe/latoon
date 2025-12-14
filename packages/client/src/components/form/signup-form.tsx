@@ -19,8 +19,6 @@ import InputField from './input-field';
 import OAuthButton from './oauth-button';
 import { toast } from 'sonner';
 
-import { type ErrorContext } from 'better-auth/react';
-
 export function SignupForm({
   className,
   ...props
@@ -40,7 +38,7 @@ export function SignupForm({
       .email(formData, {
         redirect: 'follow',
         onSuccess: () => navigate('/app/dashboard'),
-        onError: (ctx: ErrorContext) => {
+        onError: (ctx) => {
           toast.error(`${ctx.error.message}`);
           console.log(ctx);
         },
@@ -115,7 +113,7 @@ export function SignupForm({
 
           <Button
             type="submit"
-            className="rounded-full py-5.5 cursor-pointer"
+            className=" py-5.5 cursor-pointer"
             disabled={isSubmitting}
           >
             Signup

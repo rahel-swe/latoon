@@ -91,7 +91,7 @@ export function LoginForm({
 
           <Button
             type="submit"
-            className="rounded-full py-5.5 cursor-pointer"
+            className=" py-5.5 cursor-pointer"
             disabled={isSubmitting}
           >
             Login

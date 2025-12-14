@@ -9,10 +9,8 @@ import router from './router.tsx';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-      <>
-        <RouterProvider router={router} />
-        <Toaster />
-      </>
+      <RouterProvider router={router} />
+      <Toaster />
     </ThemeProvider>
   </StrictMode>
 );

@@ -9,12 +9,16 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useTheme } from '@/context/theme-provider';
 
-export function ModeToggle() {
+export function ModeToggle({
+  align = 'start',
+}: {
+  align?: 'start' | 'end' | 'center';
+}) {
   const { setTheme } = useTheme();
 
   return (
     <DropdownMenu>
-      <div className="flex items-end justify-end w-full">
+      <div className="flex items-end justify-end ml-auto">
         <DropdownMenuTrigger asChild>
           <Button variant="outline" size="icon">
             <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
@@ -23,7 +27,7 @@ export function ModeToggle() {
           </Button>
         </DropdownMenuTrigger>
       </div>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align={align}>
         <DropdownMenuItem onClick={() => setTheme('light')}>
           Light
         </DropdownMenuItem>

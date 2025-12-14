@@ -10,7 +10,6 @@
     "@types/bun": "latest"
   },
   "scripts": {
-    "dev": "bun run index.ts",
     "build": "bun build ./index.tsx --outdir ./build"
   },
   "peerDependencies": {

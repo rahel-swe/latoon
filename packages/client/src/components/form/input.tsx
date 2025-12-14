@@ -21,7 +21,7 @@ const Input = ({
     <ShadcnInput
       type={type}
       placeholder={placeholder}
-      className={`rounded-full py-5.5 ${classNames}`}
+      className={`py-5.5 ${classNames}`}
       {...registerProp}
       {...props}
     />
