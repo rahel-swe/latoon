@@ -1,46 +1,43 @@
-import { Router, type Request, type Response } from 'express'
+import { Router } from 'express'
+import { protect } from '../middleware/auth.middleware'
+import { uploadLostFoundImages } from '../middleware/upload.middleware'
+import {
+  createLostFound,
+  getLostFoundList,
+  getLostFoundById,
+  updateLostFound
+} from '../controllers/lostFound.controller'
 
 const lostFoundRouter = Router()
 
 /**
  * Get filtered list of lost/found items
- * GET /api/lost-found
+ * GET /api/lost-found?type=&category=&status=
  */
-lostFoundRouter.get('/', async (req: Request, res: Response) => {
-  // Replace with DB logic to fetch items
-  res.send({
-    success: true,
-    message: 'Lost & Found items fetched successfully!'
-  })
-})
+lostFoundRouter.get('/', getLostFoundList)
 
 /**
  * Create a new lost/found post
  * POST /api/lost-found
- * Body: { title, description, type: 'lost'|'found', category?, date? }
+ * Body: multipart/form-data
  */
-lostFoundRouter.post('/', async (req: Request, res: Response) => {
-  // Replace with DB logic to create new post
-  res.send({ success: true, message: 'Lost/Found post created successfully!' })
-})
+lostFoundRouter.post(
+  '/',
+  protect,
+  uploadLostFoundImages.array('images', 5),
+  createLostFound
+)
 
 /**
  * Get specific item details
  * GET /api/lost-found/:id
  */
-lostFoundRouter.get('/:id', async (req: Request, res: Response) => {
-  // Replace with DB logic to fetch item by ID
-  res.send({ success: true, message: 'Item details fetched successfully!' })
-})
+lostFoundRouter.get('/:id', getLostFoundById)
 
 /**
- * Update own post (e.g., mark as found)
+ * Update own post (mark as found / close)
  * PUT /api/lost-found/:id
- * Body: { title?, description?, status?, date? }
  */
-lostFoundRouter.put('/:id', async (req: Request, res: Response) => {
-  //  Replace with DB logic to update post by ID
-  res.send({ success: true, message: 'Lost/Found post updated successfully!' })
-})
+lostFoundRouter.put('/:id', protect, updateLostFound)
 
 export default lostFoundRouter
