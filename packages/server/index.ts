@@ -1,26 +1,30 @@
-// src/server.ts
-import express, { type Request, type Response } from 'express'
-import { connectDB } from './src/database/db'
-import errorMiddleware from './src/middleware/error.middleware'
-import arcjetMiddleware from './src/middleware/arcjet.middleware'
+import cors from 'cors';
+import express, { type Request, type Response } from 'express';
+import errorMiddleware from './src/middleware/error.middleware';
+import arcjetMiddleware from './src/middleware/arcjet.middleware';
+import { toNodeHandler } from 'better-auth/node';
+import { auth } from './src/utils/auth';
 
-const app = express()
-const port = 3000
+const app = express();
 
-// Connect to the database
+app.use(
+  cors({
+    origin: Bun.env.CLIENT_URL,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    credentials: true,
+  })
+);
+app.all('/api/auth/*splat', toNodeHandler(auth));
 
-// Middleware to parse JSON
-app.use(express.json())
-app.use(arcjetMiddleware as unknown as import('express').RequestHandler)
+app.use(express.json());
+app.use(arcjetMiddleware);
 
-connectDB()
-// Simple GET route
 app.get('/', (req: Request, res: Response) => {
-  res.send('Hello, this is my server !')
-})
-app.use(errorMiddleware)
+  res.send('Hello, this is my server !');
+});
 
-// Start server
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`)
-})
+app.use(errorMiddleware);
+
+app.listen(Bun.env.PORT | 3000, async () => {
+  console.log(`Server is running on http://localhost:${Bun.env.PORT}`);
+});

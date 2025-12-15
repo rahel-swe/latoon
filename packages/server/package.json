@@ -12,14 +12,16 @@
     "@arcjet/bun": "^1.0.0-beta.15",
     "@arcjet/inspect": "^1.0.0-beta.15",
     "better-auth": "^1.4.6",
-    "dotenv": "^17.2.3",
+    "cors": "^2.8.5",
     "express": "^5.2.1",
     "mongoose": "^9.0.1",
     "shared": "workspace:*"
   },
   "devDependencies": {
     "@types/bun": "latest",
-    "@types/express": "^5.0.6"
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.2"
   },
   "peerDependencies": {
     "typescript": "^5"

@@ -1,49 +1,42 @@
-import arcjet, { detectBot, shield, tokenBucket } from '@arcjet/bun'
-import { isSpoofedBot } from '@arcjet/inspect'
-import { env } from 'bun'
+import aj from '../config/arcjet-config';
+import { isSpoofedBot } from '@arcjet/inspect';
+import type { NextFunction, Request, Response } from 'express';
 
-const aj = arcjet({
-  key: env.ARCJET_KEY!, // Get your site key from https://app.arcjet.com
-  rules: [
-    // Shield protects your app from common attacks e.g. SQL injection
-    shield({ mode: 'LIVE' }),
-    // Create a bot detection rule
-    detectBot({
-      mode: 'LIVE',
-      allow: ['CATEGORY:SEARCH_ENGINE']
-    }),
-    // Create a token bucket rate limit. Other algorithms are supported.
-    tokenBucket({
-      mode: 'LIVE',
-      refillRate: 5, // Refill 5 tokens per interval
-      interval: 10, // Refill every 10 seconds
-      capacity: 10 // Bucket capacity of 10 tokens
-    })
-  ]
-})
+const arcjetMiddleware = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const url = `http://${req.headers.host}${req.originalUrl}`;
 
-export default {
-  port: 3000,
-  fetch: aj.handler(async req => {
-    const decision = await aj.protect(req, { requested: 5 }) // Deduct 5 tokens from the bucket
-    console.log('Arcjet decision', decision)
+    const webReq = new Request(url, {
+      method: req.method,
+      headers: req.headers as HeadersInit,
+    });
+
+    const decision = await aj.protect(webReq, { requested: 5 });
+    console.log('Arcjet decision', decision);
 
     if (decision.isDenied()) {
       if (decision.reason.isRateLimit()) {
-        return new Response('Too Many Requests', { status: 429 })
-      } else if (decision.reason.isBot()) {
-        return new Response('No Bots Allowed', { status: 403 })
-      } else {
-        return new Response('Access Denied', { status: 403 })
+        return res.status(429).json({ error: 'Too Many Requests' });
       }
-    }
-    if (decision.ip.isHosting()) {
-      return new Response('Forbidden', { status: 403 })
-    }
-    if (decision.results.some(isSpoofedBot)) {
-      return new Response('Spoofed Bots are not allowed', { status: 403 })
+      if (decision.reason.isBot()) {
+        return res.status(403).json({ error: 'NO Bot Allowed' });
+      }
+      return res.status(403).json({ error: 'Access Denied' });
     }
 
-    return new Response('Hello world')
-  })
-}
+    if (decision.results.some(isSpoofedBot)) {
+      return res.status(403).json({ error: 'Spoofed Bots are not allowed' });
+    }
+
+    next();
+  } catch (error) {
+    console.error('Arcjet middleware error:', error);
+    next(error);
+  }
+};
+
+export default arcjetMiddleware;
