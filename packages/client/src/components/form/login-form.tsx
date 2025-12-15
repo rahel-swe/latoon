@@ -37,7 +37,7 @@ export function LoginForm({
     await authClient.signIn
       .email(formData, {
         redirect: 'follow',
-        onSuccess: () => navigate('/app/dashboard'),
+        onSuccess: () => navigate('/home'),
         onError: (ctx) => {
           toast.error(ctx.error.message);
         },

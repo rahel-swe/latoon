@@ -9,7 +9,7 @@ function AppLayout() {
 
   return (
     <SidebarProvider>
-      {!data?.session && <AppSidebar />}
+      {data?.session && <AppSidebar />}
       <SidebarInset>
         <AppHeader />
         <div className="@container/main p-2 grid place-items-center">

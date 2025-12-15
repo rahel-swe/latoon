@@ -34,10 +34,10 @@ export function SignupForm({
   const isShowPassword = useFormStore((s) => s.isShowPassword);
 
   const onSubmit = async (formData: signupFormType) => {
-    await authClient.signIn
+    await authClient.signUp
       .email(formData, {
         redirect: 'follow',
-        onSuccess: () => navigate('/app/dashboard'),
+        onSuccess: () => navigate('/home'),
         onError: (ctx) => {
           toast.error(`${ctx.error.message}`);
           console.log(ctx);

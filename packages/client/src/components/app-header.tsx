@@ -14,7 +14,11 @@ export function AppHeader() {
   return (
     <header className="flex flex-col gap-3 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height) pt-4">
       <div className="flex w-full items-center gap-1 px-4">
-        {!data?.session ? <SidebarTrigger className="-ml-2" /> : <AppLogo />}
+        {data?.session ? (
+          <SidebarTrigger className="-ml-2 relative z-10" />
+        ) : (
+          <AppLogo />
+        )}
         <Separator
           orientation="vertical"
           className="mx-2 data-[orientation=vertical]:h-4"
