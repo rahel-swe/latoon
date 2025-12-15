@@ -1,7 +1,7 @@
 import cors from 'cors';
 import express, { type Request, type Response } from 'express';
-import errorMiddleware from './src/middleware/error.middleware';
-import arcjetMiddleware from './src/middleware/arcjet.middleware';
+import errorMiddleware from './src/middleware/error-middleware';
+import arcjetMiddleware from './src/middleware/arcjet-middleware';
 import { toNodeHandler } from 'better-auth/node';
 import { auth } from './src/utils/auth';
 

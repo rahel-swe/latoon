@@ -1,11 +1,11 @@
-import mongoose, { Schema, Document } from 'mongoose'
+import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IOrganization extends Document {
-  name: string
-  category: string
-  address?: string
-  contact?: string
-  description?: string
+  name: string;
+  category: string;
+  address?: string;
+  contact?: string;
+  description?: string;
 }
 
 const OrganizationSchema = new Schema<IOrganization>(
@@ -14,12 +14,12 @@ const OrganizationSchema = new Schema<IOrganization>(
     category: { type: String, required: true },
     address: { type: String },
     contact: { type: String },
-    description: { type: String }
+    description: { type: String },
   },
   { timestamps: true }
-)
+);
 
 export const Organization = mongoose.model<IOrganization>(
   'Organization',
   OrganizationSchema
-)
+);
