@@ -1,0 +1,46 @@
+import type {
+  FieldError as Error,
+  UseFormRegisterReturn,
+} from 'react-hook-form';
+import { FieldError, FieldLabel, Field as ShadcnField } from '../ui/field';
+import Input from './input';
+import ShowPasswordButton from './show-password-button';
+
+type FieldProps = {
+  fieldName: string;
+  fieldLabel: string;
+  fiedError?: Error;
+  placeholder: string;
+  type: 'text' | 'email' | 'password' | 'number';
+  register?: UseFormRegisterReturn;
+  showPasswordIcon?: boolean;
+};
+
+const InputField = ({
+  fieldName,
+  fieldLabel,
+  fiedError,
+  placeholder,
+  type,
+  register,
+  showPasswordIcon,
+}: FieldProps) => {
+  return (
+    <ShadcnField>
+      <FieldLabel htmlFor={fieldName}>{fieldLabel}</FieldLabel>
+      <div className="relative">
+        <Input
+          type={type}
+          placeholder={placeholder}
+          aria-invalid={fiedError && true}
+          {...register}
+          className="py-5.5"
+        />
+        {showPasswordIcon && <ShowPasswordButton />}
+      </div>
+      {fiedError && <FieldError errors={[fiedError]} />}
+    </ShadcnField>
+  );
+};
+
+export default InputField;

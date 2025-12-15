@@ -1,11 +1,12 @@
 {
   "compilerOptions": {
     // Environment setup & latest features
-    "lib": ["ESNext"],
+    "lib": ["ESNext", "DOM"],
     "target": "ESNext",
     "module": "preserve",
     "moduleDetection": "force",
     "jsx": "react-jsx",
+    "types": ["bun-types", "node"],
     "allowJs": true,
 
     // Bundler mode

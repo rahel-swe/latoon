@@ -1,12 +1,24 @@
 import mongoose from 'mongoose'
-import ENV from '../config/env.config'
 
-export const connectDB = async () => {
+if (!Bun.env.MONGO_URI) {
+  throw new Error('DATABASE_URL is not defined in environment variables.')
+}
+
+async function connectDB (): Promise<typeof mongoose> {
   try {
-    await mongoose.connect(ENV.MONGO_URI as string)
-    console.log('MongoDB connected')
-  } catch (error) {
-    console.error('MongoDB connection failed', error)
-    process.exit(1)
+    const mongooseInstance = await mongoose.connect(Bun.env.MONGO_URI, {
+      dbName: Bun.env.DB_NAME
+    })
+
+    console.log('Database connected')
+    return mongooseInstance
+  } catch (err) {
+    console.error('Database failed to connect', err)
+    throw err
   }
+}
+
+export async function getClient () {
+  const instance = await connectDB()
+  return instance.connection.getClient().db(Bun.env.DB_NAME)
 }

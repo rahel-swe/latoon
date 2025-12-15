@@ -1,44 +1,43 @@
-import type { ErrorRequestHandler } from 'express'
-import ENV from '../config/env.config'
+import type { ErrorRequestHandler } from 'express';
 
 const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
   // If a response already started, defer to Express
-  if (res.headersSent) return next(err)
+  if (res.headersSent) return next(err);
 
-  const original = err as any
+  const original = err as any;
 
-  let status = 500
-  let message = 'Server Error'
-  let details: unknown = undefined
+  let status = 500;
+  let message = 'Server Error';
+  let details: unknown = undefined;
 
   // ------------------------------
   // Mongoose: CastError (invalid ObjectId)
   // ------------------------------
   if (original?.name === 'CastError') {
-    status = 404
-    message = 'Resource not found'
+    status = 404;
+    message = 'Resource not found';
   }
 
   // ------------------------------
   // Mongoose: Duplicate Key
   // ------------------------------
   else if (original?.code === 11000) {
-    status = 400
-    message = 'Duplicate field value entered'
-    details = { duplicate: original.keyValue ?? original }
+    status = 400;
+    message = 'Duplicate field value entered';
+    details = { duplicate: original.keyValue ?? original };
   }
 
   // ------------------------------
   // Mongoose: Validation Error
   // ------------------------------
   else if (original?.name === 'ValidationError') {
-    status = 400
+    status = 400;
     const messages = Object.values(original.errors ?? {})
       .map((e: any) => e?.message)
-      .filter(Boolean)
+      .filter(Boolean);
 
-    message = messages.length ? messages.join(', ') : 'Validation failed'
-    details = original.errors
+    message = messages.length ? messages.join(', ') : 'Validation failed';
+    details = original.errors;
   }
 
   // ------------------------------
@@ -48,16 +47,16 @@ const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
     typeof original?.status === 'number' ||
     typeof original?.statusCode === 'number'
   ) {
-    status = original.status ?? original.statusCode
-    message = original.message ?? message
-    details = original.details ?? details
+    status = original.status ?? original.statusCode;
+    message = original.message ?? message;
+    details = original.details ?? details;
   }
 
   // ------------------------------
   // Generic JS Error
   // ------------------------------
   else if (original instanceof Error && original.message) {
-    message = original.message
+    message = original.message;
   }
 
   // ------------------------------
@@ -70,41 +69,41 @@ const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
     code: original?.code,
     url: req.originalUrl,
     method: req.method,
-    requestId: (req as any).requestId
-  })
+    requestId: (req as any).requestId,
+  });
 
   // ------------------------------
   // Response Building
   // ------------------------------
-  const requestId = (req as any).requestId
+  const requestId = (req as any).requestId;
 
-  const safeMessage = status >= 500 ? 'Internal server error' : message
+  const safeMessage = status >= 500 ? 'Internal server error' : message;
 
   const payload: any = {
     success: false,
     error: {
       message: safeMessage,
       status,
-      requestId
-    }
-  }
+      requestId,
+    },
+  };
 
   // DEVELOPMENT → include full error details
-  if (ENV.NODE_ENV !== 'production') {
-    payload.error._rawMessage = message
-    payload.error.stack = original?.stack
-    if (details) payload.error.details = details
+  if (Bun.env.NODE_ENV !== 'production') {
+    payload.error._rawMessage = message;
+    payload.error.stack = original?.stack;
+    if (details) payload.error.details = details;
   }
 
   // PRODUCTION → only show details for client errors (4xx)
   else if (details && status < 500) {
-    payload.error.details = details
+    payload.error.details = details;
   }
 
   // Set Request ID header
-  if (requestId) res.setHeader('X-Request-Id', requestId)
+  if (requestId) res.setHeader('X-Request-Id', requestId);
 
-  return res.status(status).json(payload)
-}
+  return res.status(status).json(payload);
+};
 
-export default errorMiddleware
+export default errorMiddleware;
