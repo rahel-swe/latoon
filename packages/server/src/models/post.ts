@@ -32,7 +32,7 @@ const PostSchema = new Schema<IPost>(
     title: {
       type: String,
       trim: true,
-      maxlength: 150
+      maxlength: 100
     },
 
     content: {
@@ -72,7 +72,6 @@ const PostSchema = new Schema<IPost>(
   { timestamps: true }
 )
 
-// 🔍 Text search index
 PostSchema.index({ title: 'text', content: 'text' })
 
 export const Post = mongoose.model<IPost>('Post', PostSchema)
