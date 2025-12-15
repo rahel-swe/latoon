@@ -1,15 +1,20 @@
-import type { FieldError as Error } from 'react-hook-form';
+import type {
+  FieldError as Error,
+  UseFormRegisterReturn,
+} from 'react-hook-form';
 import { FieldError, FieldLabel, Field as ShadcnField } from '../ui/field';
-import Input, { type InputProps } from './input';
+import Input from './input';
 import ShowPasswordButton from './show-password-button';
 
 type FieldProps = {
   fieldName: string;
   fieldLabel: string;
   fiedError?: Error;
-
+  placeholder: string;
+  type: 'text' | 'email' | 'password' | 'number';
+  register?: UseFormRegisterReturn;
   showPasswordIcon?: boolean;
-} & InputProps;
+};
 
 const InputField = ({
   fieldName,
@@ -17,7 +22,7 @@ const InputField = ({
   fiedError,
   placeholder,
   type,
-  registerProp,
+  register,
   showPasswordIcon,
 }: FieldProps) => {
   return (
@@ -28,7 +33,8 @@ const InputField = ({
           type={type}
           placeholder={placeholder}
           aria-invalid={fiedError && true}
-          registerProp={registerProp}
+          {...register}
+          className="py-5.5"
         />
         {showPasswordIcon && <ShowPasswordButton />}
       </div>

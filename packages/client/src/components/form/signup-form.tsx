@@ -78,13 +78,13 @@ export function SignupForm({
             type={'text'}
             placeholder={'John Doe'}
             fiedError={formErrors.name}
-            registerProp={register('name')}
+            register={register('name')}
           />
 
           <InputField
             fieldName={'email'}
             fieldLabel={'Email'}
-            registerProp={register('email')}
+            register={register('email')}
             type={'email'}
             placeholder={'m@example.com'}
             fiedError={formErrors.email}
@@ -94,7 +94,7 @@ export function SignupForm({
             <InputField
               fieldName={'password'}
               fieldLabel={'Password'}
-              registerProp={register('password')}
+              register={register('password')}
               type={!isShowPassword ? 'password' : 'text'}
               placeholder={'**********'}
               fiedError={formErrors.password}
@@ -103,7 +103,7 @@ export function SignupForm({
             <InputField
               fieldName={'confirmPassword'}
               fieldLabel={'Confirm'}
-              registerProp={register('confirmPassword')}
+              register={register('confirmPassword')}
               type={!isShowPassword ? 'password' : 'text'}
               placeholder={'**********'}
               showPasswordIcon={true}

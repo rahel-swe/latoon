@@ -35,7 +35,29 @@ const routes: RouteObject[] = [
       },
       {
         index: true,
+        element: <Navigate to={'home'} replace />,
+      },
+      {
+        path: '',
         element: <AppLayout />,
+        children: [
+          {
+            path: 'home',
+            element: <h1 className="text-2xl">App Home Content</h1>,
+          },
+          {
+            path: 'directory',
+            element: <h1 className="text-2xl">App Directory Content</h1>,
+          },
+          {
+            path: 'notice-board',
+            element: <h1 className="text-2xl">App Notice Board Content</h1>,
+          },
+          {
+            path: 'educational-hub',
+            element: <h1 className="text-2xl">App Educational Hub Content</h1>,
+          },
+        ],
       },
     ],
   },

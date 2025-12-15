@@ -42,7 +42,7 @@
 }
 
 :root {
-  --radius: 1.5rem;
+  --radius: 1rem;
   --background: oklab(98.007% -0.00695 0.01563);
   --foreground: rgb(10, 10, 10);
   --card: oklch(1 0 0);

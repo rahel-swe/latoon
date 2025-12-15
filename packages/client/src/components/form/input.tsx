@@ -1,30 +1,35 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Input as ShadcnInput } from '@/components/ui/input';
-import { type HTMLInputTypeAttribute, type InputHTMLAttributes } from 'react';
-import type { UseFormRegisterReturn } from 'react-hook-form';
+import { type Icon } from '@tabler/icons-react';
+import * as React from 'react';
+import { cn } from '@/lib/utils';
+
+type InputIcons = {
+  leftIcon?: Icon;
+  rightIcon?: Icon;
+};
 
 export type InputProps = {
-  type: HTMLInputTypeAttribute;
-  placeholder: string;
-  classNames?: string;
-  registerProp: UseFormRegisterReturn;
-} & InputHTMLAttributes<HTMLInputElement>;
+  className?: string;
+  icons?: InputIcons;
+  newIcon?: Icon;
+} & React.ComponentProps<'input'>;
 
-const Input = ({
-  type,
-  placeholder,
-  classNames,
-  registerProp,
-  ...props
-}: InputProps) => {
+const Input = ({ className, icons, ...props }: InputProps) => {
+  const iconClass = 'absolute top-2 opacity-85';
   return (
-    <ShadcnInput
-      type={type}
-      placeholder={placeholder}
-      className={`py-5.5 ${classNames}`}
-      {...registerProp}
-      {...props}
-    />
+    <div className="relative">
+      {icons?.leftIcon && <icons.leftIcon className={`${iconClass} left-2`} />}
+      <ShadcnInput
+        className={cn(
+          `${icons?.leftIcon && 'pl-10'} ${icons?.rightIcon && 'pr-10'}`,
+          className
+        )}
+        {...props}
+      />
+      {icons?.rightIcon && (
+        <icons.rightIcon className={`${iconClass} + right-2`} />
+      )}
+    </div>
   );
 };
 
