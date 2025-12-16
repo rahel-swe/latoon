@@ -20,7 +20,7 @@ export interface ILostFound extends Document {
     type: 'Point'
     coordinates: [number, number]
   }
-  owner: Types.ObjectId
+  owner?: Types.ObjectId
   status: 'open' | 'matched' | 'closed'
   isVerified: boolean
 }
@@ -84,8 +84,7 @@ const LostFoundSchema = new Schema<ILostFound>(
     owner: {
       type: Schema.Types.ObjectId,
       ref: 'User',
-      required: true,
-      index: true
+      required: false
     },
 
     status: {
@@ -97,18 +96,13 @@ const LostFoundSchema = new Schema<ILostFound>(
 
     isVerified: {
       type: Boolean,
-      default: false,
-      index: true
+      default: false
     }
   },
   { timestamps: true }
 )
 
-// 🔍 Text search for matching
-LostFoundSchema.index({
-  title: 'text',
-  description: 'text'
-})
+LostFoundSchema.index({ title: 'text', description: 'text' })
 
 export const LostFound = mongoose.model<ILostFound>(
   'LostFound',

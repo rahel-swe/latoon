@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express'
-import { User } from '../models/user'
+import { User } from '../models/user-model'
 
 // GET /api/profile/me
 export const getMyProfile = async (

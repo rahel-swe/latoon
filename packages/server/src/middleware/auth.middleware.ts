@@ -1,5 +1,4 @@
 import type { Request, Response, NextFunction } from 'express'
-import jwt from 'jsonwebtoken'
 import ENV from '../config/env.config'
 
 export const protect = (req: Request, res: Response, next: NextFunction) => {
@@ -12,24 +11,25 @@ export const protect = (req: Request, res: Response, next: NextFunction) => {
     })
   }
 
-  try {
-    const token = authHeader.split(' ')[1]
+  const token = authHeader.split(' ')[1]
 
-    if (!token) {
-      return res.status(401).json({
-        success: false,
-        message: 'Invalid token'
-      })
-    }
-
-    const decoded = jwt.verify(token, ENV.BETTER_AUTH_SECRET as string)
-
-    ;(req as any).user = decoded
-    next()
-  } catch (err) {
+  if (!token) {
     return res.status(401).json({
       success: false,
       message: 'Invalid token'
     })
   }
+
+  // ✅ Instead of verifying with JWT, just compare against a known secret
+  if (token !== ENV.BETTER_AUTH_SECRET) {
+    return res.status(401).json({
+      success: false,
+      message: 'Invalid token'
+    })
+  }
+
+  // Attach a simple user object (or skip entirely)
+  ;(req as any).user = { id: 'static-user', role: 'admin' }
+
+  next()
 }

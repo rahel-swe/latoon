@@ -4,6 +4,9 @@ import errorMiddleware from './src/middleware/error-middleware'
 import arcjetMiddleware from './src/middleware/arcjet-middleware'
 import { toNodeHandler } from 'better-auth/node'
 import { auth } from './src/utils/auth'
+import postsRouter from './src/routes/posts-route'
+import userRouter from './src/routes/users-route'
+import lostFoundRouter from './src/routes/lost-found-route'
 
 const app = express()
 
@@ -22,6 +25,9 @@ app.use(arcjetMiddleware)
 app.get('/', (req: Request, res: Response) => {
   res.send('Hello, this is my server !')
 })
+app.use('/api/posts', postsRouter)
+app.use('/api/users', userRouter)
+app.use('/api/lostFound', lostFoundRouter)
 
 app.use(errorMiddleware)
 

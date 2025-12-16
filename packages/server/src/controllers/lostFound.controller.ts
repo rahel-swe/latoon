@@ -17,9 +17,9 @@ export const getLostFoundList = async (
     if (category) filter.category = category
     if (status) filter.status = status
 
-    const items = await LostFound.find(filter)
-      .sort({ createdAt: -1 })
-      .populate('owner', 'name photo')
+    const items = await LostFound.find(filter).sort({
+      createdAt: -1
+    })
 
     res.json({ success: true, data: items })
   } catch (error) {
@@ -39,10 +39,17 @@ export const createLostFound = async (
     const { type, category, title, description, reward, latitude, longitude } =
       req.body
 
-    const photos =
-      (req.files as Express.Multer.File[])?.map(
-        file => `/uploads/lost-found/${file.filename}`
-      ) || []
+    if (!type || !category || !title || !description) {
+      return res.status(400).json({
+        success: false,
+        message: 'Missing required fields'
+      })
+    }
+
+    // const photos =
+    //   (req.files as Express.Multer.File[])?.map(
+    //     (file) => `/uploads/lost-found/${file.filename}`
+    //   ) || [];
 
     const item = await LostFound.create({
       type,
@@ -50,8 +57,7 @@ export const createLostFound = async (
       title,
       description,
       reward,
-      photos,
-      owner: (req as any).user.id,
+      // photos,
       location:
         latitude && longitude
           ? {
@@ -80,10 +86,7 @@ export const getLostFoundById = async (
   next: NextFunction
 ) => {
   try {
-    const item = await LostFound.findById(req.params.id).populate(
-      'owner',
-      'name photo'
-    )
+    const item = await LostFound.findById(req.params.id)
 
     if (!item) {
       return res.status(404).json({
@@ -107,16 +110,15 @@ export const updateLostFound = async (
   next: NextFunction
 ) => {
   try {
-    const item = await LostFound.findOneAndUpdate(
-      { _id: req.params.id, owner: (req as any).user.id },
-      req.body,
-      { new: true, runValidators: true }
-    )
+    const item = await LostFound.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true
+    })
 
     if (!item) {
-      return res.status(403).json({
+      return res.status(404).json({
         success: false,
-        message: 'Not allowed or item not found'
+        message: 'Item not found'
       })
     }
 
