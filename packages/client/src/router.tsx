@@ -8,6 +8,7 @@ import AuthLayout from './layouts/auth-layout';
 import AppLayout from './layouts/app-layout';
 import LoginPage from './pages/login-page';
 import SignupPage from './pages/signup-page';
+import ProfilePage from './pages/profile-page';
 
 const routes: RouteObject[] = [
   {
@@ -56,6 +57,10 @@ const routes: RouteObject[] = [
           {
             path: 'educational-hub',
             element: <h1 className="text-2xl">App Educational Hub Content</h1>,
+          },
+          {
+            path: 'profile',
+            element: <ProfilePage />,
           },
         ],
       },

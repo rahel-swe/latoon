@@ -11,22 +11,22 @@ export const sidebarData = {
   navMain: [
     {
       title: 'Dashboard',
-      url: '#',
+      url: 'home',
       icon: IconDashboard,
     },
     {
       title: 'My Posts',
-      url: '#',
+      url: 'profile',
       icon: IconListDetails,
     },
     {
       title: 'Saved Items',
-      url: '#',
+      url: 'directory',
       icon: IconChartBar,
     },
     {
       title: 'Quick Action',
-      url: '#',
+      url: 'notice-board',
       icon: IconMailFast,
     },
   ],

@@ -1,11 +1,17 @@
 import { Link } from 'react-router-dom';
 import { TabsList, Tabs, TabsTrigger } from './ui/tabs';
 
-const AppTabs = () => {
+const TABS_VALUES = ['home', 'directory', 'notice-board', 'educational-hub'];
+
+const AppTabs = ({ pathname }: { pathname: string }) => {
+  const isTabActive = TABS_VALUES.find(
+    (tab) => pathname.split('/').pop() === tab
+  );
+
   return (
     <Tabs
-      className="lg:absolute lg:inset-x-0 lg:top-5 lg:max-w-120  overflow-scroll scroll-smooth mt-2 px-4 scrollbar-hide lg:mx-auto lg:mt-0"
-      defaultValue="home"
+      className="xl:absolute xl:inset-x-0 xl:top-5 xl:max-w-120  overflow-scroll scroll-smooth mt-2 px-4 scrollbar-hide xl:mx-auto xl:mt-0"
+      value={isTabActive || ''}
     >
       <TabsList className="mx-auto px-1 bg-transparent flex gap-4">
         <TabsTrigger value="home">

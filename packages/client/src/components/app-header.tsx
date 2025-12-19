@@ -2,13 +2,15 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { IconSearch } from '@tabler/icons-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import AppLogo from './app-logo';
 import AppTabs from './app-tabs';
 import Input from './form/input';
 import { authClient } from '@/lib/auth-client';
+import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 
 export function AppHeader() {
+  const { pathname } = useLocation();
   const { data } = authClient.useSession();
 
   return (
@@ -16,7 +18,10 @@ export function AppHeader() {
       <div className="flex w-full items-center gap-1 justify-between px-4">
         <div className="flex items-center">
           {data?.session ? (
-            <SidebarTrigger className="-ml-2 relative " />
+            <SidebarTrigger
+              variant={'outline'}
+              className="-ml-2 relative size-9 rounded-sm cursor-pointer"
+            />
           ) : (
             <AppLogo />
           )}
@@ -47,11 +52,18 @@ export function AppHeader() {
             </Button>
           </div>
         ) : (
-          <h1>User Profile</h1>
+          <Link to={'/profile'}>
+            <Avatar className="size-10">
+              <AvatarImage src={`${data.user.image}`} alt="User avatar" />
+              <AvatarFallback>
+                {data.user.name.slice(0, 2).toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
+          </Link>
         )}
       </div>
 
-      <AppTabs />
+      <AppTabs pathname={pathname} />
     </header>
   );
 }
