@@ -16,21 +16,27 @@ import {
 import { Separator } from '@/components/ui/separator';
 
 import {
+  Archive,
   BadgeCheck,
   BadgeHelp,
   Bookmark,
+  Check,
+  Flag,
   Heart,
   Map,
+  MapPin,
   MessageCircle,
   MessageCircleMore,
   MoreVertical,
+  Pencil,
   Share2,
+  Trash,
 } from 'lucide-react';
 
 type PostType = 'Lost' | 'Found';
 type PostState = 'Resolved' | 'Open';
 
-interface LostFoundCardProps {
+export type PostCardType = {
   id?: string;
   type: PostType;
   state: PostState;
@@ -42,7 +48,7 @@ interface LostFoundCardProps {
     image?: string;
     video?: string;
   };
-}
+};
 
 export function LostFoundCard({
   type,
@@ -51,12 +57,12 @@ export function LostFoundCard({
   userAvatar,
   timestamp,
   content,
-}: LostFoundCardProps) {
+}: PostCardType) {
   const isFound = type === 'Found' ? true : false;
   const isResolved = state === 'Resolved' ? true : false;
 
   return (
-    <Card className="w-full max-w-md shadow-sm relative">
+    <Card className="w-full max-w-sm shadow-sm relative">
       {/* Header */}
       <CardHeader className="flex flex-row items-center justify-between">
         <div className="flex items-center gap-2">
@@ -72,7 +78,6 @@ export function LostFoundCard({
 
         <div className="flex items-center gap-2">
           <Badge
-            // variant={isFound ? 'default' : 'destructive'}
             className={`${
               isFound ? 'bg-blue-300' : 'bg-yellow-200 text-yellow-800'
             }`}
@@ -87,9 +92,25 @@ export function LostFoundCard({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
-              <DropdownMenuItem>Report</DropdownMenuItem>
-              <DropdownMenuItem>Edit</DropdownMenuItem>
-              <DropdownMenuItem>Delete</DropdownMenuItem>
+              <DropdownMenuItem>
+                <Flag /> Report
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <MapPin /> Location
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Check /> Mark Resolved
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Pencil />
+                Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Trash /> Delete
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Archive /> Archive
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
