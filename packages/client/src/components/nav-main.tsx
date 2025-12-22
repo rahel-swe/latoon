@@ -8,7 +8,6 @@ import {
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { NavLink, useLocation } from 'react-router-dom';
-import { ModeToggle } from './mode-toggle';
 
 export function NavMain({
   items,
@@ -47,7 +46,6 @@ export function NavMain({
               </SidebarMenuItem>
             </NavLink>
           ))}
-          <ModeToggle />
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>

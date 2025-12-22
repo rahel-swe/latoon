@@ -19,10 +19,9 @@ const ProfilePage = () => {
       <div className="flex items-center justify-between mx-4">
         <div className="flex items-center gap-4 mt-4 self-center">
           <UserAvatar user={data!.user} className="size-14" />
-          <div>
-            <h3 className="font-semibold text-lg">{data?.user.name}</h3>
-            <h4>{data?.user.email}</h4>
-          </div>
+          <Badge variant={'outline'} className="cursor-pointer">
+            Chage Profile Picture
+          </Badge>
         </div>
 
         <Badge
@@ -42,7 +41,7 @@ const ProfilePage = () => {
           <Input
             type="text"
             placeholder="write edited name"
-            value={data?.user.name}
+            defaultValue={data?.user.name}
             className="dark:border-none"
           />
         </Field>
@@ -51,8 +50,8 @@ const ProfilePage = () => {
           <Input
             className="dark:border-none"
             type="email"
+            defaultValue={data!.user.email}
             placeholder="write edited email"
-            value={data!.user.email}
           />
         </Field>
         <Field>
@@ -61,7 +60,7 @@ const ProfilePage = () => {
             className="dark:border-none"
             type="text"
             placeholder="write edited email"
-            value={'+9334343878'}
+            defaultValue={'+9334343878'}
           />
         </Field>
         <Field>
@@ -70,7 +69,7 @@ const ProfilePage = () => {
             className="dark:border-none"
             type="text"
             placeholder="write edited email"
-            value={'Afghanistan'}
+            defaultValue={'Afghanistan'}
           />
         </Field>
       </FieldSet>

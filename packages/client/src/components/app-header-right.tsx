@@ -1,57 +1,84 @@
 import {
   Menubar,
-  MenubarMenu,
-  MenubarTrigger,
   MenubarContent,
   MenubarItem,
+  MenubarMenu,
   MenubarSeparator,
+  MenubarTrigger,
 } from '@/components/ui/menubar';
-import { User, Settings2, Share2, LogOut } from 'lucide-react';
+import { authClient } from '@/lib/auth-client';
+import type { User as UserType } from 'better-auth';
+import {
+  Bell,
+  LogOut,
+  MessageCircleMore,
+  PlusCircle,
+  Settings2,
+  Share2,
+  User,
+} from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ModeToggle } from './mode-toggle';
+import { Button } from './ui/button';
 import { MenubarShortcut } from './ui/menubar';
 import UserAvatar from './user-avatar';
-import type { User as UserType } from 'better-auth';
-import { authClient } from '@/lib/auth-client';
 
 const AppHeaderRight = ({ user }: { user: UserType }) => {
   const navigate = useNavigate();
 
   return (
-    <Menubar className="border-none">
-      <MenubarMenu>
-        <MenubarTrigger className="rounded-full border-none focus:bg-transparent data-[state=open]:bg-transparent cursor-pointer">
-          <UserAvatar user={user} />
-        </MenubarTrigger>
-        <MenubarContent className="mr-4">
-          <div className="ml-2 p-2 text-sm">
-            <h3 className="font-semibold">{user.name}</h3>
-            <h4 className="">{user.email}</h4>
-          </div>
-          <MenubarSeparator />
-          <Link to={'/profile'}>
+    <div className="flex items-center">
+      <div className="flex gap-2 items-center">
+        <Button className="rounded-full cursor-pointer">
+          <PlusCircle /> Create
+        </Button>
+        <Button variant={'outline'} size={'icon-sm'} className="">
+          <MessageCircleMore />
+        </Button>
+        <Button variant={'outline'} size={'icon-sm'} className="">
+          <Bell />
+        </Button>
+      </div>
+      <Menubar className="border-none">
+        <MenubarMenu>
+          <MenubarTrigger className="rounded-full border-none focus:bg-transparent data-[state=open]:bg-transparent cursor-pointer">
+            <UserAvatar user={user} className="size-12" />
+          </MenubarTrigger>
+          <MenubarContent className="mr-4">
+            <div className=" text-sm flex gap-4 items-center pr-2">
+              <div className="p-2">
+                <h3 className="font-semibold">{user.name}</h3>
+                <h4 className="">{user.email}</h4>
+              </div>
+              <ModeToggle />
+            </div>
+            <MenubarSeparator />
+            <Link to={'/profile'}>
+              <MenubarItem>
+                <User /> My Profile <MenubarShortcut>⌘T</MenubarShortcut>
+              </MenubarItem>
+            </Link>
             <MenubarItem>
-              <User /> My Profile <MenubarShortcut>⌘T</MenubarShortcut>
+              <Settings2 /> Settings
             </MenubarItem>
-          </Link>
-          <MenubarItem>
-            <Settings2 /> Settings
-          </MenubarItem>
-          <MenubarSeparator />
-          <MenubarItem>
-            <Share2 /> Share
-          </MenubarItem>
-          <MenubarSeparator />
-          <MenubarItem
-            onClick={() => {
-              authClient.signOut();
-              navigate('/auth/login');
-            }}
-          >
-            <LogOut /> Log Out
-          </MenubarItem>
-        </MenubarContent>
-      </MenubarMenu>
-    </Menubar>
+
+            <MenubarSeparator />
+            <MenubarItem>
+              <Share2 /> Share
+            </MenubarItem>
+            <MenubarSeparator />
+            <MenubarItem
+              onClick={() => {
+                authClient.signOut();
+                navigate('/auth/login');
+              }}
+            >
+              <LogOut /> Log Out
+            </MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+      </Menubar>
+    </div>
   );
 };
 
