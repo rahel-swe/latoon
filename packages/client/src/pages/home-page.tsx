@@ -1,8 +1,8 @@
-import { LostFoundCard } from '@/components/post-card';
+import { PostCard, type Post } from '@/components/post/post-card';
 import { RecentPosts } from '@/components/recent-posts';
 
 const HomePage = () => {
-  const samplePosts = [
+  const samplePosts: Post[] = [
     {
       id: '1',
       type: 'Lost',
@@ -45,7 +45,7 @@ const HomePage = () => {
     <div className="flex pt-4 items-start">
       <div className=" flex flex-wrap gap-4 justify-evenly">
         {samplePosts.map((post) => (
-          <LostFoundCard
+          <PostCard
             id={post.id}
             type={post.type}
             state={post.state}

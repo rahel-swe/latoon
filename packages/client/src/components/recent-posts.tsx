@@ -3,26 +3,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { MoreVertical } from 'lucide-react';
-
-type PostType = 'Lost' | 'Found';
-type PostState = 'Resolved' | 'Open';
-
-interface RecentPost {
-  id: string;
-  type: PostType;
-  state: PostState;
-  userName: string;
-  userAvatar?: string;
-  timestamp: string;
-  content: {
-    text?: string;
-    image?: string;
-    video?: string;
-  };
-}
+import type { Post } from './post/post-card';
 
 interface RecentPostsProps {
-  posts: RecentPost[];
+  posts: Post[];
 }
 
 export function RecentPosts({ posts }: RecentPostsProps) {
