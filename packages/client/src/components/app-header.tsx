@@ -4,10 +4,10 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { authClient } from '@/lib/auth-client';
 import { IconSearch } from '@tabler/icons-react';
 import { Link, useLocation } from 'react-router-dom';
+import AppHeaderRight from './app-header-right';
 import AppLogo from './app-logo';
 import AppTabs from './app-tabs';
 import Input from './form/input';
-import UserAvatar from './user-avatar';
 
 export function AppHeader() {
   const { pathname } = useLocation();
@@ -52,9 +52,7 @@ export function AppHeader() {
             </Button>
           </div>
         ) : (
-          <Link to={'/profile'}>
-            <UserAvatar user={data.user} />
-          </Link>
+          <AppHeaderRight user={data.user} />
         )}
       </div>
 

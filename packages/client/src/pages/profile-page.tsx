@@ -43,12 +43,13 @@ const ProfilePage = () => {
             type="text"
             placeholder="write edited name"
             value={data?.user.name}
+            className="dark:border-none"
           />
         </Field>
         <Field>
           <FieldLabel>Email</FieldLabel>
           <Input
-            className=""
+            className="dark:border-none"
             type="email"
             placeholder="write edited email"
             value={data!.user.email}
@@ -57,8 +58,8 @@ const ProfilePage = () => {
         <Field>
           <FieldLabel>Mobile</FieldLabel>
           <Input
-            className=""
-            type="email"
+            className="dark:border-none"
+            type="text"
             placeholder="write edited email"
             value={'+9334343878'}
           />
@@ -66,8 +67,8 @@ const ProfilePage = () => {
         <Field>
           <FieldLabel>Location</FieldLabel>
           <Input
-            className=""
-            type="email"
+            className="dark:border-none"
+            type="text"
             placeholder="write edited email"
             value={'Afghanistan'}
           />
