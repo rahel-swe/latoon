@@ -12,8 +12,16 @@ import { authClient } from '@/lib/auth-client';
 import { BadgeAlert, BadgeCheck } from 'lucide-react';
 
 const ProfilePage = () => {
-  const { data } = authClient.useSession();
+  const { data, isPending, error } = authClient.useSession();
   const isVerified = data?.user.emailVerified;
+
+  if (isPending) return <p>User Data Loading...</p>;
+
+  if (error)
+    return (
+      <p className="text-red-300">{error.message}, Please reload the page.</p>
+    );
+
   return (
     <div className="w-full gap-4 flex flex-col">
       <div className="flex items-center justify-between mx-4">

@@ -9,6 +9,7 @@ import AppLayout from './layouts/app-layout';
 import LoginPage from './pages/login-page';
 import SignupPage from './pages/signup-page';
 import ProfilePage from './pages/profile-page';
+import HomePage from './pages/home-page';
 
 const routes: RouteObject[] = [
   {
@@ -44,7 +45,7 @@ const routes: RouteObject[] = [
         children: [
           {
             path: 'home',
-            element: <h1 className="text-2xl">App Home Content</h1>,
+            element: <HomePage />,
           },
           {
             path: 'directory',

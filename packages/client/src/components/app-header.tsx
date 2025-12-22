@@ -2,12 +2,12 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { authClient } from '@/lib/auth-client';
-import { IconSearch } from '@tabler/icons-react';
 import { Link, useLocation } from 'react-router-dom';
 import AppHeaderRight from './app-header-right';
 import AppLogo from './app-logo';
 import AppTabs from './app-tabs';
 import Input from './form/input';
+import { Search } from 'lucide-react';
 
 export function AppHeader() {
   const { pathname } = useLocation();
@@ -33,9 +33,9 @@ export function AppHeader() {
           <Input
             type={'text'}
             placeholder={'Search'}
-            className="py-2  w-full text-sm"
-            icons={{ leftIcon: IconSearch }}
+            className=" w-full text-sm  hidden min-[450px]:block"
           />
+          <Search className="min-[450px]:hidden" />
         </div>
         {!data?.session ? (
           <div className="flex items-center gap-2">
