@@ -17,14 +17,15 @@ app.use(
 app.all('/api/auth/*splat', toNodeHandler(auth));
 
 app.use(express.json());
-app.use(arcjetMiddleware);
+
+if (Bun.env.NODE_ENV !== 'development') app.use(arcjetMiddleware);
 
 app.get('/', (req: Request, res: Response) => {
-  res.send('Hello, this is my server !');
+  res.send({ message: 'Hello, From Latoon Server!' });
 });
 
 app.use(errorMiddleware);
 
-app.listen(Bun.env.PORT | 3000, async () => {
+app.listen(Bun.env.PORT, '0.0.0.0', async () => {
   console.log(`Server is running on http://localhost:${Bun.env.PORT}`);
 });

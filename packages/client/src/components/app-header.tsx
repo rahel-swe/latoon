@@ -1,13 +1,13 @@
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger } from '@/components/ui/sidebar';
+import { authClient } from '@/lib/auth-client';
 import { IconSearch } from '@tabler/icons-react';
 import { Link, useLocation } from 'react-router-dom';
 import AppLogo from './app-logo';
 import AppTabs from './app-tabs';
 import Input from './form/input';
-import { authClient } from '@/lib/auth-client';
-import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import UserAvatar from './user-avatar';
 
 export function AppHeader() {
   const { pathname } = useLocation();
@@ -53,12 +53,7 @@ export function AppHeader() {
           </div>
         ) : (
           <Link to={'/profile'}>
-            <Avatar className="size-10">
-              <AvatarImage src={`${data.user.image}`} alt="User avatar" />
-              <AvatarFallback>
-                {data.user.name.slice(0, 2).toUpperCase()}
-              </AvatarFallback>
-            </Avatar>
+            <UserAvatar user={data.user} />
           </Link>
         )}
       </div>

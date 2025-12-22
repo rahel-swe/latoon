@@ -6,7 +6,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarSeparator,
 } from '@/components/ui/sidebar';
 import { NavLink, useLocation } from 'react-router-dom';
 import { ModeToggle } from './mode-toggle';
@@ -27,7 +26,6 @@ export function NavMain({
   return (
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
-        <SidebarSeparator />
         <SidebarMenu>
           {items.map((item) => (
             <NavLink to={item.url}>
