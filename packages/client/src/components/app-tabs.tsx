@@ -10,7 +10,7 @@ const AppTabs = ({ pathname }: { pathname: string }) => {
 
   return (
     <Tabs
-      className="lg:absolute lg:inset-x-0 lg:top-5 lg:max-w-120  overflow-auto scroll-smooth mt-2 px-4 lg:mx-auto lg:mt-0"
+      className="xl:absolute xl:inset-x-0 xl:top-5 xl:max-w-120  overflow-auto scroll-smooth mt-2 px-4 xl:mx-auto xl:mt-0"
       value={isTabActive || ''}
     >
       <TabsList className="mx-auto px-1 bg-transparent flex gap-4">

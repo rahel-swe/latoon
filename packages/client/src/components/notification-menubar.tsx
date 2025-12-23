@@ -19,7 +19,7 @@ const NotificationMenubar = () => {
             <Bell />
           </Button>
         </MenubarTrigger>
-        <MenubarContent className="mx-3 max-w-[20rem] md:max-w-120">
+        <MenubarContent className="mx-3 max-w-[20rem] md:max-w-96">
           <Tabs className="p-3 pt-2" defaultValue="recent">
             <TabsList className="mx-auto bg-transparent flex gap-4">
               <TabsTrigger value="recent">Recent</TabsTrigger>
