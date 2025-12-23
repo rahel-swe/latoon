@@ -14,7 +14,7 @@ export function AppHeader() {
   const { data } = authClient.useSession();
 
   return (
-    <header className="flex flex-col gap-3 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height) pt-4 border-b py-4 overflow-hidden">
+    <header className="flex flex-col gap-3 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height) pt-4 border-b py-2 lg:pb-5 overflow-hidden">
       <div className="flex w-full items-center gap-1 justify-between px-4">
         <div className="flex items-center">
           {data?.session ? (

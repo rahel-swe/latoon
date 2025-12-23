@@ -30,7 +30,7 @@ export function PostCard({
   const isResolved = state === 'Resolved' ? true : false;
 
   return (
-    <Card className="w-full max-w-sm shadow-sm relative">
+    <Card className="basis-xs grow max-w-lg shadow-sm relative">
       <PostHeader
         userName={userName}
         userAvatar={userAvatar}

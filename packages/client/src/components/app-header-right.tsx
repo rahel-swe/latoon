@@ -9,7 +9,6 @@ import {
 import { authClient } from '@/lib/auth-client';
 import type { User as UserType } from 'better-auth';
 import {
-  Bell,
   LogOut,
   MessageCircleMore,
   PlusCircle,
@@ -22,22 +21,26 @@ import { ModeToggle } from './mode-toggle';
 import { Button } from './ui/button';
 import { MenubarShortcut } from './ui/menubar';
 import UserAvatar from './user-avatar';
+import NotificationMenubar from './notification-menubar';
 
 const AppHeaderRight = ({ user }: { user: UserType }) => {
   const navigate = useNavigate();
 
   return (
     <div className="flex items-center">
-      <div className="flex gap-2 items-center">
-        <Button size={'sm'} className="rounded-full cursor-pointer">
-          <PlusCircle /> Create
+      <div className="flex items-center">
+        <Button
+          size={'icon-sm'}
+          variant={'outline'}
+          className=" cursor-pointer"
+        >
+          <PlusCircle />
         </Button>
-        <Button variant={'outline'} size={'icon-sm'} className="">
+        <Button variant={'outline'} size={'icon-sm'} className="ml-2">
           <MessageCircleMore />
         </Button>
-        <Button variant={'outline'} size={'icon-sm'} className="">
-          <Bell />
-        </Button>
+
+        <NotificationMenubar />
       </div>
       <Menubar className="border-none shadow-none">
         <MenubarMenu>

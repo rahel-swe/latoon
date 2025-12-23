@@ -20,11 +20,13 @@ const PostContent = ({ content, isResolved, state }: PostContentProps) => {
     <CardContent className="space-y-3 relative">
       {content.text && <p className="text-sm">{content.text}</p>}
       {content.image && (
-        <img
-          src={content.image}
-          alt="post"
-          className="rounded-md w-full object-cover"
-        />
+        <div className="grid auto-rows-min gap-2 overflow-hidden rounded-md ">
+          <img
+            src={content.image}
+            alt="post"
+            className="rounded-md w-full object-cover"
+          />
+        </div>
       )}
       {content.video && (
         <video
