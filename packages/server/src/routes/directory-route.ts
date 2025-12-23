@@ -1,27 +1,18 @@
-import { Router, type Request, type Response } from 'express'
+import { Router } from 'express'
+import {
+  getDirectories,
+  getDirectoryById,
+  createDirectory,
+  updateDirectory,
+  deleteDirectory
+} from '../controllers/directory-controller'
 
 const directoryRouter = Router()
 
-/**
- * GET /api/directory
- * Query params (optional): name, category, location
- */
-directoryRouter.get('/', async (req: Request, res: Response) => {
-  // Replace with DB logic to fetch or search listings
-  res.send({
-    success: true,
-    message: 'Directory listings fetched successfully!'
-  })
-})
-
-/**
- * Admin: Add new organization
- * POST /api/directory
- * Body: { name, category, contact, address, website? }
- */
-directoryRouter.post('/', async (req: Request, res: Response) => {
-  //Replace with DB logic to add new organization
-  res.send({ success: true, message: 'Organization added successfully!' })
-})
+directoryRouter.get('/', getDirectories)
+directoryRouter.get('/:id', getDirectoryById)
+directoryRouter.post('/', createDirectory)
+directoryRouter.put('/:id', updateDirectory)
+directoryRouter.delete('/:id', deleteDirectory)
 
 export default directoryRouter

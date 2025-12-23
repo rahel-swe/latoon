@@ -1,24 +1,29 @@
 import { Router, type Request, type Response } from 'express'
 
-const userRouter = Router()
+const postsRouter = Router()
 
 /**
- * Get logged-in user's extended profile
- * GET /api/users/me
+ * Create a help request or public notice
+ * POST /api/posts
  */
-userRouter.get('/me', async (req: Request, res: Response) => {
-  // Replace with DB logic to fetch user profile
-  res.send({ success: true, message: 'User profile fetched successfully!' })
+postsRouter.post('/', async (req: Request, res: Response) => {
+  // Replace with DB logic to create a new post
+  res.send({
+    success: true,
+    message: 'Post created successfully!'
+  })
 })
 
 /**
- * Update own profile
- * PUT /api/users/me
- * Body: { name?, phone?, avatar? }
+ * Get feed of help/notice posts
+ * GET /api/posts
  */
-userRouter.put('/me', async (req: Request, res: Response) => {
-  // Replace with DB logic to update user profile
-  res.send({ success: true, message: 'Profile updated successfully!' })
+postsRouter.get('/', async (req: Request, res: Response) => {
+  // Replace with DB logic to fetch posts feed
+  res.send({
+    success: true,
+    message: 'Posts feed fetched successfully!'
+  })
 })
 
-export default userRouter
+export default postsRouter

@@ -1,46 +1,24 @@
-import { Router, type Request, type Response } from 'express'
+import { Router } from 'express'
+import {
+  createLostFound,
+  getLostFoundList,
+  getLostFoundById,
+  updateLostFound
+} from '../controllers/lostFound.controller'
+import { uploadLostFoundImages } from '../middleware/upload.middleware'
 
 const lostFoundRouter = Router()
 
-/**
- * Get filtered list of lost/found items
- * GET /api/lost-found
- */
-lostFoundRouter.get('/', async (req: Request, res: Response) => {
-  // Replace with DB logic to fetch items
-  res.send({
-    success: true,
-    message: 'Lost & Found items fetched successfully!'
-  })
-})
+lostFoundRouter.get('/', getLostFoundList)
 
-/**
- * Create a new lost/found post
- * POST /api/lost-found
- * Body: { title, description, type: 'lost'|'found', category?, date? }
- */
-lostFoundRouter.post('/', async (req: Request, res: Response) => {
-  // Replace with DB logic to create new post
-  res.send({ success: true, message: 'Lost/Found post created successfully!' })
-})
+lostFoundRouter.post(
+  '/',
+  uploadLostFoundImages.array('images', 5),
+  createLostFound
+)
 
-/**
- * Get specific item details
- * GET /api/lost-found/:id
- */
-lostFoundRouter.get('/:id', async (req: Request, res: Response) => {
-  // Replace with DB logic to fetch item by ID
-  res.send({ success: true, message: 'Item details fetched successfully!' })
-})
+lostFoundRouter.get('/:id', getLostFoundById)
 
-/**
- * Update own post (e.g., mark as found)
- * PUT /api/lost-found/:id
- * Body: { title?, description?, status?, date? }
- */
-lostFoundRouter.put('/:id', async (req: Request, res: Response) => {
-  //  Replace with DB logic to update post by ID
-  res.send({ success: true, message: 'Lost/Found post updated successfully!' })
-})
+lostFoundRouter.put('/:id', updateLostFound)
 
 export default lostFoundRouter
