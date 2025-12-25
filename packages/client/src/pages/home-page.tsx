@@ -1,10 +1,12 @@
+import LostFoundPostForm from '@/components/post-form';
 import { PostCard } from '@/components/post/post-card';
 import { samplePosts } from '@/constants/posts';
 
 const HomePage = () => {
   return (
-    <div className="flex p-2 items-start gap-4">
-      <div className="flex flex-wrap gap-4">
+    <div className="grid p-2 items-start gap-4">
+      <LostFoundPostForm />
+      <div className="flex flex-wrap items-start gap-4">
         {samplePosts.map((post) => (
           <PostCard
             id={post.id}

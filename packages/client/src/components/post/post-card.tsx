@@ -1,5 +1,4 @@
 import { Card } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 
 import PostContent, { type PostContentType } from './post-content';
 import PostFooter from './post-footer';
@@ -38,7 +37,6 @@ export function PostCard({
         isFound={isFound}
         type={type}
       />
-      <Separator />
       <PostContent content={content} state={state} isResolved={isResolved} />
       <PostFooter />
     </Card>

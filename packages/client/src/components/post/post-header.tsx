@@ -35,7 +35,9 @@ const PostHeader = ({
       <div className="flex items-center gap-2">
         <Badge
           className={`${
-            isFound ? 'bg-blue-300' : 'bg-yellow-200 text-yellow-800'
+            isFound
+              ? 'bg-found text-found-foreground'
+              : 'bg-lost text-lost-foreground'
           }`}
         >
           {type}

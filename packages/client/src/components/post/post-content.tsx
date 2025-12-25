@@ -18,7 +18,7 @@ interface PostContentProps {
 const PostContent = ({ content, isResolved, state }: PostContentProps) => {
   return (
     <CardContent className="space-y-3 relative">
-      {content.text && <p className="text-sm">{content.text}</p>}
+      {content.text && <p className="text-sm line-clamp-2">{content.text}</p>}
       {content.image && (
         <div className="grid auto-rows-min gap-2 overflow-hidden rounded-md ">
           <img

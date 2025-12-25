@@ -21,7 +21,7 @@ export const samplePosts: Post[] = [
     userAvatar: 'https://i.pravatar.cc/100?img=12',
     timestamp: 'Dec 21, 2025 · 4:30 PM',
     content: {
-      text: 'Found a smartphone near City Mall.',
+      text: 'Found a smartphone near City Mall. Found a smartphone near City Mall.Found a smartphone near City Mall. Found a smartphone near City Mall.',
       image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f',
     },
   },

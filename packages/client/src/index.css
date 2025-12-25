@@ -39,6 +39,10 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-found: var(--found);
+  --color-found-foreground: var(--found-foreground);
+  --color-lost: var(--lost);
+  --color-lost-foreground: var(--lost-foreground);
 }
 
 :root {
@@ -74,6 +78,10 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --found: oklch(80.9% 0.105 251.813);
+  --found-foreground: hsla(188, 69%, 10%, 1);
+  --lost: oklch(94.5% 0.129 101.54);
+  --lost-foreground: oklch(42.1% 0.095 57.708);
 }
 
 .dark {
@@ -108,6 +116,10 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --found: oklch(80.9% 0.105 251.813);
+  --found-foreground: hsla(188, 69%, 10%, 1);
+  --lost: oklch(94.5% 0.129 101.54);
+  --lost-foreground: oklch(42.1% 0.095 57.708);
 }
 
 @layer base {
