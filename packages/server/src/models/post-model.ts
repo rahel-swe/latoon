@@ -1,4 +1,4 @@
-import mongoose, { Schema, Document, Types } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 import { type Post } from 'shared';
 
 const PostSchema = new Schema<Post>(

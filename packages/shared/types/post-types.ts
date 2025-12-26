@@ -1,5 +1,3 @@
-import { Types } from 'mongoose';
-
 export type PostType =
   | 'lost'
   | 'found'
@@ -24,7 +22,7 @@ export interface Post {
   images?: string[];
   videos?: string[];
   compensation?: number;
-  createdBy: string | Types.ObjectId;
+  createdBy: string;
   locationUrl?: string;
   itemCategory: string;
   postStatus: PostStatus;
