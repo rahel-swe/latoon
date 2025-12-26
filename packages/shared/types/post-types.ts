@@ -17,8 +17,7 @@ export type PostStatus =
 export interface Post {
   _id: string;
   postType: PostType;
-  headline?: string;
-  content: string;
+  content: string | any;
   images?: string[];
   videos?: string[];
   compensation?: number;

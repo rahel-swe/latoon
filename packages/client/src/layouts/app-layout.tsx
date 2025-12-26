@@ -6,7 +6,9 @@ import { authClient } from '@/lib/auth-client';
 import '@/app.css';
 
 function AppLayout() {
-  const { data } = authClient.useSession();
+  const { data, isPending } = authClient.useSession();
+
+if (isPending) return <p>Loading...</p>
 
   return (
     <SidebarProvider>

@@ -11,6 +11,7 @@ import SignupPage from './pages/signup-page';
 import ProfilePage from './pages/profile-page';
 import HomePage from './pages/home-page';
 import CreatePostPage from './pages/create-post-page';
+import DirectoryPage from './pages/directory-page';
 
 const routes: RouteObject[] = [
   {
@@ -50,7 +51,7 @@ const routes: RouteObject[] = [
           },
           {
             path: 'directory',
-            element: <h1 className="text-2xl">App Directory Content</h1>,
+            element: <DirectoryPage />,
           },
           {
             path: 'notice-board',

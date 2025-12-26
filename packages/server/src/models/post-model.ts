@@ -1,4 +1,4 @@
-import mongoose, { Schema } from 'mongoose';
+import mongoose, { Schema, Types } from 'mongoose';
 import { type Post } from 'shared';
 
 const PostSchema = new Schema<Post>(
@@ -54,7 +54,7 @@ const PostSchema = new Schema<Post>(
     },
 
     createdBy: {
-      type: Schema.Types.ObjectId,
+      type: Types.ObjectId,
       ref: 'User',
       required: true,
       index: true,
