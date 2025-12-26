@@ -1,19 +1,17 @@
 import { Router } from 'express';
 import { protect } from '../middleware/auth.middleware';
-import { createPost, getPostsFeed } from '../controllers/post-controller';
+import { postController } from '../controllers/post-controller';
 
 const postsRouter = Router();
 
-/**
- * Create a help request or public notice
- * POST /api/posts
- */
-postsRouter.post('/', protect, createPost);
+postsRouter.post('/', protect, postController.createPost);
 
-/**
- * Get feed of help/notice posts
- * GET /api/posts
- */
-postsRouter.get('/', getPostsFeed);
+postsRouter.get('/', postController.getPostsFeed);
+
+postsRouter.get('/:id', postController.getPostById);
+
+postsRouter.put('/:id', protect, postController.updatePost);
+
+postsRouter.delete('/:id', protect, postController.deletePost);
 
 export default postsRouter;

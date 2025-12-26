@@ -1,72 +1,150 @@
-import type { Request, Response, NextFunction } from 'express'
-import { Post } from '../models/post'
+import type { Request, Response, NextFunction } from 'express';
+import { Post } from '../models/post-model';
 
-/**
- * Create a new post
- * POST /api/posts
- */
-export const createPost = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  try {
-    const { title, content, type, media, latitude, longitude } = req.body
+export const postController = {
+  // Create a new post
+  async createPost(req: Request, res: Response, next: NextFunction) {
+    try {
+      const {
+        postType,
+        headline,
+        content,
+        images,
+        mediaVideos,
+        compensation,
+        locationUrl,
+        itemCategory,
+      } = req.body;
 
-    if (!type || !content) {
-      return res.status(400).json({
-        success: false,
-        message: 'Type and content are required'
-      })
+      if (!postType || !content || !itemCategory) {
+        return res.status(400).json({
+          success: false,
+          message: 'postType, content, and itemCategory are required',
+        });
+      }
+
+      const post = await Post.create({
+        postType,
+        headline,
+        content,
+        images,
+        mediaVideos,
+        compensation,
+        locationUrl,
+        itemCategory,
+        createdBy: (req as any).user?.id,
+      });
+
+      res.status(201).json({
+        success: true,
+        message: 'Post created successfully',
+        data: post,
+      });
+    } catch (error) {
+      next(error);
     }
+  },
 
-    const post = await Post.create({
-      type,
-      title,
-      content,
-      media,
-      author: (req as any).user.id,
-      location:
-        latitude && longitude
-          ? {
-              type: 'Point',
-              coordinates: [Number(longitude), Number(latitude)]
-            }
-          : undefined
-    })
+  // Get feed of posts with filtering, searching, and pagination
+  async getPostsFeed(req: Request, res: Response, next: NextFunction) {
+    try {
+      const {
+        postType,
+        createdBy,
+        itemCategory,
+        postStatus,
+        search,
+        page = '1',
+        limit = '10',
+      } = req.query;
 
-    res.status(201).json({
-      success: true,
-      message: 'Post created successfully',
-      data: post
-    })
-  } catch (error) {
-    next(error)
-  }
-}
+      const filter: Record<string, any> = {
+        ...(postType && { postType }),
+        ...(createdBy && { createdBy }),
+        ...(itemCategory && { itemCategory }),
+        ...(postStatus && { postStatus }),
+        ...(search && { $text: { $search: String(search) } }),
+      };
 
-/**
- * Get feed of posts
- * GET /api/posts
- */
-export const getPostsFeed = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  try {
-    const { type, authorId } = req.query
-    const filter: any = {}
+      const pageNum = Number(page);
+      const limitNum = Number(limit);
 
-    if (type) filter.type = type
-    if (authorId) filter.author = authorId
+      const [posts, total] = await Promise.all([
+        Post.find(filter)
+          .sort({ createdAt: -1 })
+          .skip((pageNum - 1) * limitNum)
+          .limit(limitNum)
+          .populate('createdBy', 'name photo'),
+        Post.countDocuments(filter),
+      ]);
 
-    const posts = await Post.find(filter)
-      .sort({ createdAt: -1 })
-      .populate('author', 'name photo')
+      res.json({
+        success: true,
+        data: posts,
+        pagination: {
+          total,
+          page: pageNum,
+          limit: limitNum,
+          pages: Math.ceil(total / limitNum),
+        },
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
 
-    res.json({ success: true, data: posts })
-  } catch (error) {
-    next(error)
-  }
-}
+  // Get a single post by ID
+  async getPostById(req: Request, res: Response, next: NextFunction) {
+    try {
+      const post = await Post.findById(req.params.id).populate(
+        'createdBy',
+        'name photo'
+      );
+      if (!post) {
+        return res
+          .status(404)
+          .json({ success: false, message: 'Post not found' });
+      }
+      res.json({ success: true, data: post });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  // Update a post
+  async updatePost(req: Request, res: Response, next: NextFunction) {
+    try {
+      const post = await Post.findByIdAndUpdate(req.params.id, req.body, {
+        new: true,
+        runValidators: true,
+      });
+      if (!post) {
+        return res
+          .status(404)
+          .json({ success: false, message: 'Post not found' });
+      }
+      res.json({
+        success: true,
+        message: 'Post updated successfully',
+        data: post,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  // Delete a post
+  async deletePost(req: Request, res: Response, next: NextFunction) {
+    try {
+      const post = await Post.findByIdAndDelete(req.params.id);
+      if (!post) {
+        return res
+          .status(404)
+          .json({ success: false, message: 'Post not found' });
+      }
+      res.json({ success: true, message: 'Post deleted successfully' });
+    } catch (error) {
+      next(error);
+    }
+  },
+};
