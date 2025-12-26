@@ -6,18 +6,18 @@ import { toNodeHandler } from 'better-auth/node';
 import { auth } from './src/utils/auth';
 import postsRouter from './src/routes/posts-route';
 import userRouter from './src/routes/users-route';
-import lostFoundRouter from './src/routes/lost-found-route';
 import directoryRouter from './src/routes/directory-route';
 
 const app = express();
 
 app.use(
   cors({
-    origin: Bun.env.CLIENT_URL,
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    origin: Bun.env.CLIENT_URL || '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     credentials: true,
   })
 );
+
 app.all('/api/auth/*splat', toNodeHandler(auth));
 
 app.use(express.json());
@@ -25,19 +25,17 @@ app.use(express.json());
 if (Bun.env.NODE_ENV !== 'development') app.use(arcjetMiddleware);
 
 app.get('/', (req: Request, res: Response) => {
-  res.send({ message: 'Hello, From Latoon Server!' });
+  res.json({ message: 'Hello from Latoon Server!' });
 });
 
-app.get('/', (req: Request, res: Response) => {
-  res.send('Hello, this is my server !');
-});
 app.use('/api/posts', postsRouter);
 app.use('/api/users', userRouter);
-app.use('/api/lostFound', lostFoundRouter);
 app.use('/api/directories', directoryRouter);
 
 app.use(errorMiddleware);
 
-app.listen(Bun.env.PORT, '0.0.0.0', async () => {
-  console.log(`Server is running on http://localhost:${Bun.env.PORT}`);
+const PORT = Bun.env.PORT || 3000;
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });

@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import { Post } from '../models/post-model';
+import { PostModel } from '../models/post-model';
 
 export const postController = {
   // Create a new post
@@ -23,12 +23,12 @@ export const postController = {
         });
       }
 
-      const post = await Post.create({
+      const post = await PostModel.create({
         postType,
         headline,
         content,
         images,
-        mediaVideos,
+        videos: mediaVideos,
         compensation,
         locationUrl,
         itemCategory,
@@ -70,12 +70,12 @@ export const postController = {
       const limitNum = Number(limit);
 
       const [posts, total] = await Promise.all([
-        Post.find(filter)
+        PostModel.find(filter)
           .sort({ createdAt: -1 })
           .skip((pageNum - 1) * limitNum)
           .limit(limitNum)
           .populate('createdBy', 'name photo'),
-        Post.countDocuments(filter),
+        PostModel.countDocuments(filter),
       ]);
 
       res.json({
@@ -96,7 +96,7 @@ export const postController = {
   // Get a single post by ID
   async getPostById(req: Request, res: Response, next: NextFunction) {
     try {
-      const post = await Post.findById(req.params.id).populate(
+      const post = await PostModel.findById(req.params.id).populate(
         'createdBy',
         'name photo'
       );
@@ -114,7 +114,7 @@ export const postController = {
   // Update a post
   async updatePost(req: Request, res: Response, next: NextFunction) {
     try {
-      const post = await Post.findByIdAndUpdate(req.params.id, req.body, {
+      const post = await PostModel.findByIdAndUpdate(req.params.id, req.body, {
         new: true,
         runValidators: true,
       });
@@ -136,7 +136,7 @@ export const postController = {
   // Delete a post
   async deletePost(req: Request, res: Response, next: NextFunction) {
     try {
-      const post = await Post.findByIdAndDelete(req.params.id);
+      const post = await PostModel.findByIdAndDelete(req.params.id);
       if (!post) {
         return res
           .status(404)

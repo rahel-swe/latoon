@@ -1,33 +1,5 @@
 import mongoose, { Schema, Document, Types } from 'mongoose';
-
-export type PostType =
-  | 'lost'
-  | 'found'
-  | 'notice'
-  | 'help_request'
-  | 'help_offer'
-  | 'emergency'
-  | 'news';
-
-export type PostStatus =
-  | 'open'
-  | 'resolved'
-  | 'active'
-  | 'reported'
-  | 'removed';
-
-export interface Post extends Document {
-  postType: PostType;
-  headline?: string;
-  content: string;
-  images?: string[];
-  mediaVideos?: string[];
-  compensation?: number;
-  createdBy: Types.ObjectId;
-  locationUrl?: string;
-  itemCategory: string;
-  postStatus: PostStatus;
-}
+import { type Post } from 'shared';
 
 const PostSchema = new Schema<Post>(
   {
@@ -74,7 +46,7 @@ const PostSchema = new Schema<Post>(
     },
 
     images: { type: [String] },
-    mediaVideos: { type: [String] },
+    videos: { type: [String] },
 
     compensation: {
       type: Number,
@@ -105,4 +77,4 @@ const PostSchema = new Schema<Post>(
 // Text index for search functionality
 PostSchema.index({ headline: 'text', content: 'text' });
 
-export const Post = mongoose.model<Post>('Post', PostSchema);
+export const PostModel = mongoose.model<Post>('Post', PostSchema);
