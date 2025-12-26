@@ -7,6 +7,7 @@ import {
 } from '@/components/ui/menubar';
 import { PlusCircle, SearchSlash, SearchAlert } from 'lucide-react';
 import { Button } from './ui/button';
+import { Link } from 'react-router-dom';
 
 const CreatePostMenubar = () => {
   return (
@@ -22,14 +23,18 @@ const CreatePostMenubar = () => {
           </Button>
         </MenubarTrigger>
         <MenubarContent className="">
-          <MenubarItem className="">
-            <SearchSlash className="size-5 text-lost" />
-            <p className="">Post Lost Item</p>
-          </MenubarItem>
-          <MenubarItem className="">
-            <SearchAlert className="size-5 text-found" />
-            <p className="">Post Found Item</p>
-          </MenubarItem>
+          <Link to={'post-composer/lost'}>
+            <MenubarItem className="">
+              <SearchSlash className="size-5 text-lost" />
+              <p className="">Post Lost Item</p>
+            </MenubarItem>
+          </Link>
+          <Link to={'post-composer/found'}>
+            <MenubarItem className="">
+              <SearchAlert className="size-5 text-found" />
+              <p className="">Post Found Item</p>
+            </MenubarItem>
+          </Link>
         </MenubarContent>
       </MenubarMenu>
     </Menubar>

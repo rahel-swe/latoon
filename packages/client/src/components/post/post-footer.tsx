@@ -21,7 +21,7 @@ const PostFooter = () => {
         </Button>
       </div>
 
-      <div className="flex justify-between border w-[70%] rounded-2xl">
+      <div className="flex justify-between border rounded-2xl">
         <Button variant="ghost" size="default">
           <Hand /> <span>1.2k</span>
         </Button>
@@ -32,7 +32,7 @@ const PostFooter = () => {
           <Share2 /> <span>70</span>
         </Button>
         <Button variant="ghost" size="default">
-          <Bookmark /> <span></span>
+          <Bookmark /> <span>30</span>
         </Button>
       </div>
     </CardFooter>

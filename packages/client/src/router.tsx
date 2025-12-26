@@ -10,6 +10,7 @@ import LoginPage from './pages/login-page';
 import SignupPage from './pages/signup-page';
 import ProfilePage from './pages/profile-page';
 import HomePage from './pages/home-page';
+import CreatePostPage from './pages/create-post-page';
 
 const routes: RouteObject[] = [
   {
@@ -58,6 +59,10 @@ const routes: RouteObject[] = [
           {
             path: 'educational-hub',
             element: <h1 className="text-2xl">App Educational Hub Content</h1>,
+          },
+          {
+            path: 'post-composer/:type',
+            element: <CreatePostPage />,
           },
           {
             path: 'profile',
