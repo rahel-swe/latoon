@@ -1,13 +1,12 @@
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
 import { CardHeader } from '../ui/card';
 import PostDropdown from './post-dropdown';
-import type { PostType } from './post-card';
+import PostTypeBadge from './post-type-badge';
+import type { PostType } from 'shared';
 
 interface PostHeaderProps {
   userName: string;
   timestamp: string;
-  isFound: boolean;
   userAvatar?: string;
   type: PostType;
 }
@@ -15,7 +14,6 @@ interface PostHeaderProps {
 const PostHeader = ({
   userName,
   timestamp,
-  isFound,
   userAvatar,
   type,
 }: PostHeaderProps) => {
@@ -33,15 +31,7 @@ const PostHeader = ({
       </div>
 
       <div className="flex items-center gap-2">
-        <Badge
-          className={`${
-            isFound
-              ? 'bg-found text-found-foreground'
-              : 'bg-lost text-lost-foreground'
-          }`}
-        >
-          {type}
-        </Badge>
+        <PostTypeBadge postType={type} />
 
         <PostDropdown />
       </div>

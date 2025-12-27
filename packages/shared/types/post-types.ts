@@ -14,6 +14,12 @@ export type PostStatus =
   | 'reported'
   | 'removed';
 
+export type PostMedia = {
+  file: File;
+  url: string;
+  type: 'image' | 'video';
+};
+
 export interface Post {
   _id: string;
   postType: PostType;

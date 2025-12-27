@@ -9,9 +9,9 @@ const HomePage = () => {
           <PostCard
             id={post.id}
             type={post.type}
-            state={post.state}
-            userName="Khatibullah Rahel"
-            userAvatar="https://i.pravatar.cc/100?img=5"
+            status={post.status}
+            userName={post.userName}
+            userAvatar={post.userAvatar}
             timestamp={post.timestamp}
             content={{
               text: post.content.text,

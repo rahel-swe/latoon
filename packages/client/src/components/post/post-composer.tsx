@@ -28,21 +28,16 @@ import {
   Video,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Badge } from './ui/badge';
-import UserAvatar from './user-avatar';
-
-type MediaItem = {
-  file: File;
-  url: string;
-  type: 'image' | 'video';
-};
+import UserAvatar from '@/components/user-avatar';
+import type { PostMedia, PostType } from 'shared';
+import PostTypeBadge from './post-type-badge';
 
 export default function PostComposer() {
-  const [postType, setPostType] = useState<'lost' | 'found'>('lost');
+  const [postType, setPostType] = useState<PostType>('lost');
   const [description, setDescription] = useState('');
   const [locationUrl, setLocationUrl] = useState('');
-  const [images, setImages] = useState<MediaItem[]>([]);
-  const [videos, setVideos] = useState<MediaItem[]>([]);
+  const [images, setImages] = useState<PostMedia[]>([]);
+  const [videos, setVideos] = useState<PostMedia[]>([]);
 
   useEffect(() => {
     return () => {
@@ -139,28 +134,25 @@ export default function PostComposer() {
             <p className="text-sm font-semibold">
               Khatibullah {data?.user.name}
             </p>
-            <Badge
-              className={cn(
-                postType === 'lost'
-                  ? 'bg-lost text-lost-foreground'
-                  : 'bg-found text-found-foreground'
-              )}
-            >
-              #{postType}
-            </Badge>
+            <PostTypeBadge postType={postType} />
           </div>
         </div>
 
         <Select
-          value={postType}
-          onValueChange={(v) => setPostType(v as 'lost' | 'found')}
+          // value={postType}
+          onValueChange={(v: PostType) => setPostType(v)}
         >
-          <SelectTrigger className="h-8 rounded-lg">
+          <SelectTrigger className="">
             <SelectValue placeholder="Type" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="lost">Lost</SelectItem>
             <SelectItem value="found">Found</SelectItem>
+            <SelectItem value="notice">Notice</SelectItem>
+            <SelectItem value="help_request">Help Request</SelectItem>
+            <SelectItem value="help_offer">Help Offer</SelectItem>
+            <SelectItem value="emergency">Emergency</SelectItem>
+            <SelectItem value="news">News</SelectItem>
           </SelectContent>
         </Select>
       </CardHeader>
@@ -170,7 +162,7 @@ export default function PostComposer() {
           placeholder="Describe the item, when and where..."
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="min-h-32 text-wrap wrap-break-word max-w-[88dvw] overflow-auto"
+          className="min-h-32 text-wrap wrap-break-word max-w-[88dvw] overflow-auto resize-none scroll-smooth scrollbar-hide"
         />
 
         <div>

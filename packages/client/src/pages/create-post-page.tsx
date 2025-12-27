@@ -1,4 +1,4 @@
-import PostComposer from '@/components/post-composer';
+import PostComposer from '@/components/post/post-composer';
 
 const CreatePostPage = () => {
   return <PostComposer />;

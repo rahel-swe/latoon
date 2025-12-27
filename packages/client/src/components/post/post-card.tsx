@@ -3,14 +3,12 @@ import { Card } from '@/components/ui/card';
 import PostContent, { type PostContentType } from './post-content';
 import PostFooter from './post-footer';
 import PostHeader from './post-header';
+import type { PostStatus, PostType } from 'shared';
 
-export type PostType = 'Lost' | 'Found';
-export type PostState = 'Resolved' | 'Open';
-
-export type Post = {
+export type PostCardProps = {
   id?: string;
   type: PostType;
-  state: PostState;
+  status: PostStatus;
   userName: string;
   userAvatar?: string;
   timestamp: string;
@@ -19,25 +17,21 @@ export type Post = {
 
 export function PostCard({
   type,
-  state,
+  status,
   userName,
   userAvatar,
   timestamp,
   content,
-}: Post) {
-  const isFound = type === 'Found' ? true : false;
-  const isResolved = state === 'Resolved' ? true : false;
-
+}: PostCardProps) {
   return (
     <Card className="basis-xs grow max-w-lg shadow-sm relative">
       <PostHeader
         userName={userName}
         userAvatar={userAvatar}
         timestamp={timestamp}
-        isFound={isFound}
         type={type}
       />
-      <PostContent content={content} state={state} isResolved={isResolved} />
+      <PostContent content={content} status={status} />
       <PostFooter />
     </Card>
   );

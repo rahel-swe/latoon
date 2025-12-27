@@ -26,8 +26,8 @@ export function NavMain({
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
         <SidebarMenu>
-          {items.map((item) => (
-            <NavLink to={item.url}>
+          {items.map((item, idx) => (
+            <NavLink to={item.url} key={idx}>
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton
                   isActive={isNavLinkActive(item.url)}

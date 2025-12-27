@@ -18,11 +18,7 @@ const PostSchema = new Schema<Post>(
       index: true,
     },
 
-    headline: {
-      type: String,
-      trim: true,
-      maxlength: 100,
-    },
+   
 
     content: {
       type: String,

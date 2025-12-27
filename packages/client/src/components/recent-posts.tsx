@@ -1,9 +1,9 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import type { Post } from './post/post-card';
+import type { PostCardProps } from './post/post-card';
 
 interface RecentPostsProps {
-  posts: Post[];
+  posts: PostCardProps[];
 }
 
 export function RecentPosts({ posts }: RecentPostsProps) {
