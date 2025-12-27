@@ -3,11 +3,13 @@ import { CardContent } from '../ui/card';
 import PostStatusBadge from './post-status-badge';
 import { Button } from '../ui/button';
 import { Map, MessageCircleMore } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 export type PostContentType = {
   text?: string;
   image?: string;
   video?: string;
+  locationUrl?: string;
 };
 
 interface PostContentProps {
@@ -38,14 +40,25 @@ const PostContent = ({ content, status }: PostContentProps) => {
       )}
       <div className={`flex items-center ${!isMedia && 'my-2'}`}>
         <div
-          className={`${
-            isMedia ? 'absolute bottom-10 ml-6' : ' self-start'
-          } flex items-center gap-4`}
+          className={cn(
+            'flex items-center gap-4',
+            isMedia ? 'absolute bottom-8 ml-6' : 'self-start'
+          )}
         >
-          <Button variant="secondary" size="sm" className="cursor-pointer">
+          <Button
+            variant="secondary"
+            size="sm"
+            className="cursor-pointer bg-secondary/50 backdrop-blur-sm"
+            aria-label="Open Message"
+          >
             <MessageCircleMore className=" " />{' '}
           </Button>
-          <Button variant="secondary" size="sm" className="cursor-pointer">
+          <Button
+            variant="secondary"
+            size="sm"
+            aria-label="View location"
+            className="cursor-pointer bg-secondary/50 backdrop-blur-sm"
+          >
             <Map className="" />{' '}
           </Button>
         </div>

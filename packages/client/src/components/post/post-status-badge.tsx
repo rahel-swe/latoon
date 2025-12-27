@@ -1,6 +1,7 @@
 import { BadgeCheck, BadgeHelp, BadgeAlert } from 'lucide-react';
 import { Badge } from '../ui/badge';
 import { cn } from '@/lib/utils';
+import type { PostStatus } from 'shared';
 
 const STATUS_BADGE_CONFIG = {
   resolved: {
@@ -15,9 +16,7 @@ const STATUS_BADGE_CONFIG = {
     icon: BadgeAlert,
     className: 'bg-open/70 text-open-foreground',
   },
-} as const;
-
-type PostStatus = 'open' | 'resolved' | 'active' | 'reported' | 'removed';
+};
 
 const PostStatusBadge = ({
   status,
@@ -34,8 +33,8 @@ const PostStatusBadge = ({
   return (
     <Badge
       className={cn(
-        className + ' -rotate-45 backdrop-blur-xs',
-        isImage ? 'absolute bottom-6 right-2' : 'static mt-4 ml-auto'
+        className + ' -rotate-45 ',
+        isImage ? 'absolute bottom-6 right-2 backdrop-blur-xs' : ' mt-2 ml-auto'
       )}
     >
       <Icon className="h-4 w-4 mr-1" />

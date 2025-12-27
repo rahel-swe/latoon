@@ -12,7 +12,7 @@ export const postTypeColors: Record<PostType, string> = {
   news: 'bg-news text-news-foreground',
 };
 
-const PostTypeBadge = ({ postType }: { postType: PostType }) => {
+const PostTypeBadge = ({ postType }: { postType?: PostType }) => {
   return <Badge className={postTypeColors[postType]}>#{postType}</Badge>;
 };
 

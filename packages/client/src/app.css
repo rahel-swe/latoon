@@ -5,3 +5,15 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* For Chrome, Safari, Edge, Opera */
+.hide-number-icon::-webkit-inner-spin-button,
+.hide-number-icon::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* For Firefox */
+.hide-number-icon {
+  -moz-appearance: textfield;
+}

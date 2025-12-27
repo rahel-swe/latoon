@@ -18,8 +18,6 @@ const PostSchema = new Schema<Post>(
       index: true,
     },
 
-   
-
     content: {
       type: String,
       required: true,

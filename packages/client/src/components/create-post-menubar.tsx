@@ -1,13 +1,22 @@
 import {
   Menubar,
-  MenubarMenu,
-  MenubarTrigger,
   MenubarContent,
   MenubarItem,
+  MenubarMenu,
+  MenubarTrigger,
 } from '@/components/ui/menubar';
-import { PlusCircle, SearchSlash, SearchAlert } from 'lucide-react';
-import { Button } from './ui/button';
+import {
+  AlertTriangle,
+  CircleQuestionMark,
+  Handshake,
+  LifeBuoy,
+  Megaphone,
+  Newspaper,
+  PackageCheck,
+  PlusCircle,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Button } from './ui/button';
 
 const CreatePostMenubar = () => {
   return (
@@ -24,15 +33,49 @@ const CreatePostMenubar = () => {
         </MenubarTrigger>
         <MenubarContent className="">
           <Link to={'post-composer/lost'}>
-            <MenubarItem className="">
-              <SearchSlash className="size-5 text-lost" />
-              <p className="">Post Lost Item</p>
+            <MenubarItem>
+              <CircleQuestionMark className="size-5 text-lost" />
+              <p className="text-[0.9rem]">Report Lost Item</p>
             </MenubarItem>
           </Link>
           <Link to={'post-composer/found'}>
+            <MenubarItem>
+              <PackageCheck className="size-5 text-found" />
+              <p className="text-[0.9rem]">Report Found Item</p>
+            </MenubarItem>
+          </Link>
+          <Link to={'post-composer/notice'}>
             <MenubarItem className="">
-              <SearchAlert className="size-5 text-found" />
-              <p className="">Post Found Item</p>
+              <Megaphone className="size-5 text-notice" />
+              <p className="text-[0.9rem]">Post Notice</p>
+            </MenubarItem>
+          </Link>
+
+          <Link to={'post-composer/help_request'}>
+            <MenubarItem className="">
+              <LifeBuoy className="size-5 text-help_request" />
+              <p className="text-[0.9rem]">Request Help</p>
+            </MenubarItem>
+          </Link>
+
+          <Link to={'post-composer/help_offer'}>
+            <MenubarItem className="">
+              <Handshake className="size-5 text-help_offer" />
+              <p className="text-[0.9rem]">Offer Help</p>
+            </MenubarItem>
+          </Link>
+
+          <Link to={'post-composer/emergency'}>
+            <MenubarItem className="">
+              <AlertTriangle className="size-5 text-emergency" />
+              <p className="text-[0.9rem]">Report Emergency</p>
+            </MenubarItem>
+          </Link>
+
+          <Link to={'post-composer/news'}>
+            <MenubarItem className="">
+              <Newspaper className="size-5 text-news" />
+              <p className="text-[0.9rem]">Share News</p>
             </MenubarItem>
           </Link>
         </MenubarContent>
