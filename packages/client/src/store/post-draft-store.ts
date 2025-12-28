@@ -3,7 +3,7 @@ import { create } from 'zustand';
 
 type PostDraftState = {
   content: string;
-  locationUrl?: string;
+  locationUrl: string;
   compensation?: number;
   media: PostMedia[];
   category: PostCategory;

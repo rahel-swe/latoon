@@ -1,25 +1,27 @@
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import UserAvatar from '@/components/user-avatar';
 import { authClient } from '@/lib/auth-client';
-import { ArrowBigRightDash, DollarSign, MapPin } from 'lucide-react';
+import { usePostDraftStore } from '@/store/post-draft-store';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { ArrowBigRightDash, Coins } from 'lucide-react';
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { postSchema, type PostFormValues, type PostType } from 'shared';
+import {
+  postSchema,
+  type PostCategory,
+  type PostFormValues,
+  type PostType,
+} from 'shared';
+import IconInput from '../form/icon-input';
 import AddPostMedia from './add-post-media';
+import PostCategoriesSelect from './post-categories-select';
+import PostLocationInputDiv from './post-location-input-div';
 import PostMediaPreview from './post-media-preview';
 import PostTypeBadge from './post-type-badge';
-import IconInput from '../form/icon-input';
-import PostLocationInput from '../form/post-location-input';
-import { usePostDraftStore } from '@/store/post-draft-store';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect } from 'react';
+import { POST_TYPE_CONFIG } from '@/lib/post-type-config';
 
 export default function PostCreator() {
   const { type } = useParams<{ type: PostType }>();
@@ -48,6 +50,8 @@ export default function PostCreator() {
   };
 
   if (isPending) return <p>Loading...</p>;
+
+  const postConfig = POST_TYPE_CONFIG[type as PostType];
 
   return (
     <Card className="w-full transition border-border/30">
@@ -79,49 +83,38 @@ export default function PostCreator() {
           className="text-wrap wrap-break-word max-w-[88dvw] overflow-auto resize-none scroll-smooth scrollbar-hide max-h-56 border-border/30 focus-visible:border-border/90 rounded-sm dark:bg-transparent focus-visible:ring-ring/0"
         />
 
-        {form.formState.errors.content && (
-          <p className="text-red-400 text-sm">
-            {form.formState.errors.content.message}
-            {form.formState.errors.root?.message}
-          </p>
-        )}
-
         <AddPostMedia />
 
         <PostMediaPreview />
 
+        <PostCategoriesSelect
+          onValueChange={(val: PostCategory) =>
+            form.setValue('category', val, {
+              shouldValidate: true,
+            })
+          }
+          defaultValue={postConfig.defaultCategory}
+        />
+
         <div className="flex items-start gap-2">
-          <IconInput
-            placeholder="Reward"
-            type="number"
-            {...form.register('compensation')}
-            className={
-              'hide-number-icon max-w-24 focus:w-24 transition-all transition-discrete'
-            }
-            icon={DollarSign}
-            iconClassName="text-yellow-500"
-          />
+          {postConfig.reward && (
+            <IconInput
+              placeholder="Reward"
+              type="number"
+              {...form.register('compensation')}
+              className={
+                'hide-number-icon w-24 transition-all transition-discrete'
+              }
+              icon={Coins}
+              iconClassName="text-green-400"
+            />
+          )}
 
-          <PostLocationInput />
-
-          <Button
-            variant="ghost"
-            size={'sm'}
-            className="font-light underline ml-auto"
-            asChild
-          >
-            <a
-              href={locationUrl || 'https://maps.google.com'}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MapPin className="text-blue-500 dark:text-blue-200 " /> Go To Map
-            </a>
-          </Button>
+          {postConfig.location && (
+            <PostLocationInputDiv locationUrl={locationUrl} />
+          )}
         </div>
       </CardContent>
-
-      <CardFooter className="flex justify-between items-center"></CardFooter>
     </Card>
   );
 }
