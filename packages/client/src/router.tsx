@@ -10,7 +10,7 @@ import LoginPage from './pages/login-page';
 import SignupPage from './pages/signup-page';
 import ProfilePage from './pages/profile-page';
 import HomePage from './pages/home-page';
-import CreatePostPage from './pages/create-post-page';
+import PostCreatorPage from './pages/post-creator-page';
 import DirectoryPage from './pages/directory-page';
 
 const routes: RouteObject[] = [
@@ -63,7 +63,7 @@ const routes: RouteObject[] = [
           },
           {
             path: 'post-composer/:type',
-            element: <CreatePostPage />,
+            element: <PostCreatorPage />,
           },
           {
             path: 'profile',

@@ -1,36 +1,35 @@
-import React, { useRef, useState } from 'react';
+import { usePostDraftStore } from '@/store/post-draft-store';
+import { Image, Video } from 'lucide-react';
+import React, { useRef } from 'react';
 import { Button } from '../ui/button';
-import { DollarSign, Image, Video } from 'lucide-react';
 import type { PostMedia } from 'shared';
-import { Input } from '../ui/input';
-import { cn } from '@/lib/utils';
 
 const AddPostMedia = () => {
-  const [images, setImages] = useState<PostMedia[]>([]);
-  const [videos, setVideos] = useState<PostMedia[]>([]);
-
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const videoInputRef = useRef<HTMLInputElement | null>(null);
 
+  const addMedia = usePostDraftStore((s) => s.addMedia);
+
   const onAddImages = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
-    const next = Array.from(e.target.files).map((file) => ({
-      file,
-      url: URL.createObjectURL(file),
-      type: 'image' as const,
+
+    const next: PostMedia[] = Array.from(e.target.files).map((file) => ({
+      url: URL.createObjectURL(file), // replade with cloudfron url
+      key: crypto.randomUUID(), // replace with s3 key
+      type: 'image',
     }));
-    setImages((prev) => [...prev, ...next]);
+    addMedia(next);
     e.target.value = '';
   };
 
   const onAddVideos = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
-    const next = Array.from(e.target.files).map((file) => ({
-      file,
+    const next: PostMedia[] = Array.from(e.target.files).map((file) => ({
       url: URL.createObjectURL(file),
-      type: 'video' as const,
+      key: crypto.randomUUID(),
+      type: 'video',
     }));
-    setVideos((prev) => [...prev, ...next]);
+    addMedia(next);
     e.target.value = '';
   };
 

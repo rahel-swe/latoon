@@ -16,7 +16,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { loginFormSchema, type loginFormType } from 'shared';
 import OAuthButton from './oauth-button';
 import InputField from './input-field';
-import { useFormStore } from '@/store/form-store';
+import { useAuthFormStore } from '@/store/auth-form-store';
 import { toast } from 'sonner';
 
 export function LoginForm({
@@ -31,7 +31,7 @@ export function LoginForm({
     resolver: zodResolver(loginFormSchema),
   });
   const navigate = useNavigate();
-  const isShowPassword = useFormStore((s) => s.isShowPassword);
+  const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
 
   const onSubmit = async (formData: loginFormType) => {
     await authClient.signIn

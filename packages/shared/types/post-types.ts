@@ -14,23 +14,59 @@ export type PostStatus =
   | 'reported'
   | 'removed';
 
+export type PostCategory =
+  | 'documents'
+  | 'electronics'
+  | 'money'
+  | 'people'
+  | 'animals'
+  | 'vehicles'
+  | 'other';
+
+export type MediaType = 'image' | 'video';
+
 export type PostMedia = {
-  file: File;
   url: string;
-  type: 'image' | 'video';
+  key: string; // s3 or another resource
+  type: MediaType;
 };
 
-export interface Post {
+export type Post = {
   _id: string;
   postType: PostType;
   content: string | any;
-  images?: string[];
-  videos?: string[];
+  media: PostMedia[];
   compensation?: number;
   createdBy: string;
+  likesCount: number;
+  commentsCount: number;
+  sharesCount: number;
+  savesCount: number;
   locationUrl?: string;
-  itemCategory: string;
+  postCategory: PostCategory;
   postStatus: PostStatus;
   createdAt?: Date;
   updatedAt?: Date;
-}
+};
+
+export type Like = {
+  postId: string;
+  userId: string;
+};
+
+export type Comment = {
+  postId: string;
+  userId: string;
+  text: string;
+  createdAt: Date;
+};
+
+export type Share = {
+  postId: string;
+  userId: string;
+};
+
+export type Save = {
+  postId: string;
+  userId: string;
+};

@@ -1,3 +1,4 @@
 export * from './schemas/auth-schemas';
+export * from './schemas/post-schemas.ts';
 export * from './types/auth-types.ts';
 export * from './types/post-types.ts';

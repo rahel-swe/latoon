@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { authClient } from '@/lib/auth-client';
-import { useFormStore } from '@/store/form-store';
+import { useAuthFormStore } from '@/store/auth-form-store';
 import { Link, useNavigate } from 'react-router-dom';
 import { signupFormSchema, type signupFormType } from 'shared';
 import InputField from './input-field';
@@ -31,7 +31,7 @@ export function SignupForm({
     resolver: zodResolver(signupFormSchema),
   });
   const navigate = useNavigate();
-  const isShowPassword = useFormStore((s) => s.isShowPassword);
+  const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
 
   const onSubmit = async (formData: signupFormType) => {
     await authClient.signUp

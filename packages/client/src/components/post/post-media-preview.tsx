@@ -1,76 +1,83 @@
 import { cn } from '@/lib/utils';
-import { Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import type { PostMedia } from 'shared';
+import { X } from 'lucide-react';
 import { Button } from '../ui/button';
+import { usePostDraftStore } from '@/store/post-draft-store';
 
 const PostMediaPreview = () => {
-  const [images, setImages] = useState<PostMedia[]>([]);
-  const [videos, setVideos] = useState<PostMedia[]>([]);
+  const media = usePostDraftStore((s) => s.media);
+  const removeMedia = usePostDraftStore((s) => s.removeMedia);
 
-  useEffect(() => {
-    return () => {
-      [...images, ...videos].forEach((m) => URL.revokeObjectURL(m.url));
-    };
-  }, [images, videos]);
+  if (!media.length) return null;
 
-  const removeImage = (idx: number) => {
-    setImages((prev) => {
-      URL.revokeObjectURL(prev[idx].url);
-      return prev.filter((_, i) => i !== idx);
-    });
-  };
-
-  const removeVideo = (idx: number) => {
-    setVideos((prev) => {
-      URL.revokeObjectURL(prev[idx].url);
-      return prev.filter((_, i) => i !== idx);
-    });
-  };
+  const images = media.filter((m) => m.type === 'image');
+  const videos = media.filter((m) => m.type === 'video');
 
   return (
-    <div className="grid gap-2">
-      {/* Image grid */}
+    <div className="grid gap-4">
+      {/* Responsive Images */}
       {images.length > 0 && (
         <div
           className={cn(
             'grid gap-2',
-            images.length > 1 ? 'grid-cols-2' : 'grid-cols-1'
+            'grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
           )}
         >
-          {images.map((m, i) => (
-            <div key={i} className="relative group rounded-lg overflow-hidden">
-              <img src={m.url} className="w-full h-48 object-cover" />
+          {images.map((m) => (
+            <div
+              key={m.key}
+              className="relative group rounded-lg overflow-hidden"
+            >
+              <img
+                src={m.url}
+                alt="uploaded preview"
+                className="w-full h-48 object-cover rounded-lg"
+              />
               <Button
                 size="icon"
-                variant="ghost"
-                onClick={() => removeImage(i)}
-                className="absolute top-1 right-1 rounded-full"
+                variant="secondary"
+                aria-label="Remove image"
+                onClick={() => {
+                  URL.revokeObjectURL(m.url);
+                  removeMedia(m.key);
+                }}
+                className="absolute bg-secondary/70 top-2 right-2"
               >
-                <Trash2 className="w-4 h-4 text-red-500" />
+                <X />
               </Button>
             </div>
           ))}
         </div>
       )}
 
-      {/* Video list (single column like Twitter) */}
+      {/* Responsive Videos */}
       {videos.length > 0 && (
-        <div className="mt-2 space-y-2">
-          {videos.map((m, i) => (
-            <div key={i} className="relative group rounded-lg overflow-hidden">
+        <div
+          className={cn(
+            'grid gap-3',
+            'grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
+          )}
+        >
+          {videos.map((m) => (
+            <div
+              key={m.key}
+              className="relative group rounded-lg overflow-hidden"
+            >
               <video
                 src={m.url}
                 controls
-                className="w-full rounded-lg bg-black max-h-[360px]"
+                className="w-full aspect-video rounded-lg bg-black"
               />
               <Button
                 size="icon"
-                variant="ghost"
-                onClick={() => removeVideo(i)}
-                className="absolute top-1 right-1"
+                variant="secondary"
+                aria-label="Remove video"
+                onClick={() => {
+                  URL.revokeObjectURL(m.url);
+                  removeMedia(m.key);
+                }}
+                className="absolute bg-secondary/70 top-2 right-2"
               >
-                <Trash2 className="w-4 h-4 text-red-500" />
+                <X />
               </Button>
             </div>
           ))}
