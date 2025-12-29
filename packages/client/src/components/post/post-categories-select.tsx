@@ -14,10 +14,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../ui/select';
+import { useFormContext } from 'react-hook-form';
+import type { PostCategory, PostFormValues } from 'shared';
 
-const PostCategoriesSelect = ({ ...props }) => {
+const PostCategoriesSelect = ({ category }: { category: PostCategory }) => {
+  const form = useFormContext<PostFormValues>();
+
   return (
-    <Select {...props}>
+    <Select
+      onValueChange={(val: PostCategory) =>
+        form.setValue('category', val, { shouldValidate: true })
+      }
+      value={category}
+    >
       <SelectTrigger className="w-55">
         <SelectValue placeholder="Select category" />
       </SelectTrigger>

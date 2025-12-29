@@ -18,10 +18,7 @@ export function AppHeader() {
       <div className="flex w-full items-center gap-1 justify-between px-4">
         <div className="flex items-center">
           {data?.session ? (
-            <SidebarTrigger
-              variant={'outline'}
-              className="-ml-2 relative size-9 rounded-sm cursor-pointer"
-            />
+            <SidebarTrigger className="ml-0 relative size-9 rounded-sm cursor-pointer" />
           ) : (
             <AppLogo />
           )}

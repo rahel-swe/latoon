@@ -2,11 +2,9 @@ import type { PostCategory, PostMedia } from 'shared';
 import { create } from 'zustand';
 
 type PostDraftState = {
-  content: string;
   locationUrl: string;
   media: PostMedia[];
   category: PostCategory;
-  setContent: (val: string) => void;
   setLocationUrl: (val: string) => void;
   addMedia: (m: PostMedia[]) => void;
   updateMedia: (key: string, update: Partial<PostMedia>) => void;
@@ -14,12 +12,9 @@ type PostDraftState = {
 };
 
 export const usePostDraftStore = create<PostDraftState>((set) => ({
-  content: '',
   locationUrl: '',
-  compensation: undefined,
   media: [],
   category: 'other',
-  setContent: (val) => set({ content: val }),
   setLocationUrl: (val) => set({ locationUrl: val }),
   addMedia: (m) => set((s) => ({ media: [...s.media, ...m] })),
   updateMedia: (key, update) =>

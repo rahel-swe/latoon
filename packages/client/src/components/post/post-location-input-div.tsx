@@ -20,7 +20,7 @@ const PostLocationInputDiv = ({ locationUrl }: { locationUrl: string }) => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span className="hidden opacity-0  sm:block sm:opacity-100">
+          <span className="hidden min-[23rem]:block">
             {isLocationValid ? 'Open Location' : 'Open Map'}
           </span>
           {isLocationValid ? (
