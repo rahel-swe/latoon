@@ -23,14 +23,14 @@ export type PostCategory =
   | 'vehicles'
   | 'other';
 
-export type MediaType = 'image' | 'video';
+export type MediaType = 'image' | 'video' | 'audio' | 'document' | 'unknown';
 
 export type PostMedia = {
   key: string;
   url: string;
   type: MediaType;
   file?: File;
-  status?: 'preview' | 'uploading' | 'uploaded' | 'error';
+  status?: 'preview' | 'uploading' | 'uploaded' | 'failed';
 };
 
 export type Post = {

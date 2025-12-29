@@ -21,7 +21,7 @@ export const postSchema = z
         z.object({
           url: z.string(),
           key: z.string(),
-          type: z.enum(['image', 'video']),
+          type: z.enum(['image', 'video', 'audio', 'document', 'unknown']),
         })
       )
       .optional(),

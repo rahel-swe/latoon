@@ -1,56 +1,18 @@
-import { usePostDraftStore } from '@/store/post-draft-store';
+import { uploadAndPreviewFiles } from '@/utils/media-upload';
 import { Image, Video } from 'lucide-react';
 import React, { useRef } from 'react';
+import type { MediaType } from 'shared';
 import { Button } from '../ui/button';
-import type { PostMedia } from 'shared';
-import { supabaseClinet } from '@/lib/supabase-client';
 
 const AddPostMedia = () => {
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const videoInputRef = useRef<HTMLInputElement | null>(null);
 
-  const addMedia = usePostDraftStore((s) => s.addMedia);
-
-  const onAddImages = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files) return;
-
-    const next: PostMedia[] = Array.from(e.target.files).map((file) => ({
-      url: URL.createObjectURL(file), // replade with cloudfron url
-      key: crypto.randomUUID(), // replace with s3 key
-      type: 'image',
-    }));
-    addMedia(next);
-    const { data, error } = await supabaseClinet.storage
-      .from('Rahel Bucket')
-      .upload(e.target.files[0].name, e.target.files[0]);
-
-    const { data: publicUrl } = supabaseClinet.storage
-      .from('Rahel Bucket')
-      .getPublicUrl(e.target.files[0].name);
-
-    console.log('data:', data, 'publicUrl:', publicUrl, 'error:', error);
-
-    e.target.value = '';
-  };
-
-  const onAddVideos = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files) return;
-    const next: PostMedia[] = Array.from(e.target.files).map((file) => ({
-      url: URL.createObjectURL(file),
-      key: crypto.randomUUID(),
-      type: 'video',
-    }));
-    addMedia(next);
-
-    const { data, error } = await supabaseClinet.storage
-      .from('Rahel Bucket')
-      .upload(e.target.files[0].name, e.target.files[0]);
-
-    const { data: publicUrl } = supabaseClinet.storage
-      .from('Rahel Bucket')
-      .getPublicUrl(e.target.files[0].name);
-
-    console.log('data:', data, 'publicUrl:', publicUrl, 'error:', error);
+  const handleChange = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    type: MediaType
+  ) => {
+    await uploadAndPreviewFiles(e.target.files, type);
     e.target.value = '';
   };
 
@@ -62,7 +24,7 @@ const AddPostMedia = () => {
         accept="image/*"
         multiple
         hidden
-        onChange={onAddImages}
+        onChange={(e) => handleChange(e, 'image')}
       />
       <input
         ref={videoInputRef}
@@ -70,7 +32,7 @@ const AddPostMedia = () => {
         accept="video/*"
         multiple
         hidden
-        onChange={onAddVideos}
+        onChange={(e) => handleChange(e, 'video')}
       />
       <Button
         variant="outline"
