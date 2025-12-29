@@ -7,10 +7,13 @@ type PostDraftState = {
   compensation?: number;
   media: PostMedia[];
   category: PostCategory;
+
   setContent: (val: string) => void;
   setLocationUrl: (val: string) => void;
-  setCompensation: (val: number) => void;
+  setCompensation: (val: number) => void; // later remove this line if not needed
+
   addMedia: (m: PostMedia[]) => void;
+
   removeMedia: (key: string) => void;
 };
 

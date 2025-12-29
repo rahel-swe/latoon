@@ -7,7 +7,7 @@ import { usePostDraftStore } from '@/store/post-draft-store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowBigRightDash, Coins } from 'lucide-react';
 import { useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import {
   postSchema,
@@ -28,16 +28,24 @@ export default function PostCreator() {
   const { data, isPending } = authClient.useSession();
   const { locationUrl, media } = usePostDraftStore();
 
+  const postConfig = POST_TYPE_CONFIG[type as PostType];
+
   const form = useForm({
     resolver: zodResolver(postSchema),
     defaultValues: {
       type,
       locationUrl,
-      category: 'documents',
       media,
     },
     mode: 'onChange',
   });
+  const category = useWatch({ control: form.control, name: 'category' });
+
+  useEffect(() => {
+    form.setValue('category', postConfig.defaultCategory, {
+      shouldValidate: true,
+    });
+  }, [type, form, postConfig]);
 
   useEffect(() => {
     form.setValue('media', media, { shouldValidate: true });
@@ -50,8 +58,6 @@ export default function PostCreator() {
   };
 
   if (isPending) return <p>Loading...</p>;
-
-  const postConfig = POST_TYPE_CONFIG[type as PostType];
 
   return (
     <Card className="w-full transition border-border/30">
@@ -89,10 +95,9 @@ export default function PostCreator() {
 
         <PostCategoriesSelect
           onValueChange={(val: PostCategory) =>
-            form.setValue('category', val, {
-              shouldValidate: true,
-            })
+            form.setValue('category', val, { shouldValidate: true })
           }
+          value={category}
           defaultValue={postConfig.defaultCategory}
         />
 

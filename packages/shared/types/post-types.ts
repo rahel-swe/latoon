@@ -26,9 +26,11 @@ export type PostCategory =
 export type MediaType = 'image' | 'video';
 
 export type PostMedia = {
+  key: string;
   url: string;
-  key: string; // s3 or another resource
   type: MediaType;
+  file?: File;
+  status?: 'preview' | 'uploading' | 'uploaded' | 'error';
 };
 
 export type Post = {

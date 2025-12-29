@@ -3,6 +3,7 @@ import { Image, Video } from 'lucide-react';
 import React, { useRef } from 'react';
 import { Button } from '../ui/button';
 import type { PostMedia } from 'shared';
+import { supabaseClinet } from '@/lib/supabase-client';
 
 const AddPostMedia = () => {
   const imageInputRef = useRef<HTMLInputElement | null>(null);
@@ -10,7 +11,7 @@ const AddPostMedia = () => {
 
   const addMedia = usePostDraftStore((s) => s.addMedia);
 
-  const onAddImages = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onAddImages = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
 
     const next: PostMedia[] = Array.from(e.target.files).map((file) => ({
@@ -19,10 +20,20 @@ const AddPostMedia = () => {
       type: 'image',
     }));
     addMedia(next);
+    const { data, error } = await supabaseClinet.storage
+      .from('Rahel Bucket')
+      .upload(e.target.files[0].name, e.target.files[0]);
+
+    const { data: publicUrl } = supabaseClinet.storage
+      .from('Rahel Bucket')
+      .getPublicUrl(e.target.files[0].name);
+
+    console.log('data:', data, 'publicUrl:', publicUrl, 'error:', error);
+
     e.target.value = '';
   };
 
-  const onAddVideos = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onAddVideos = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
     const next: PostMedia[] = Array.from(e.target.files).map((file) => ({
       url: URL.createObjectURL(file),
@@ -30,6 +41,16 @@ const AddPostMedia = () => {
       type: 'video',
     }));
     addMedia(next);
+
+    const { data, error } = await supabaseClinet.storage
+      .from('Rahel Bucket')
+      .upload(e.target.files[0].name, e.target.files[0]);
+
+    const { data: publicUrl } = supabaseClinet.storage
+      .from('Rahel Bucket')
+      .getPublicUrl(e.target.files[0].name);
+
+    console.log('data:', data, 'publicUrl:', publicUrl, 'error:', error);
     e.target.value = '';
   };
 
