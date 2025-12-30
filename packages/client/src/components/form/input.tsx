@@ -1,17 +1,17 @@
 import { Input as ShadcnInput } from '@/components/ui/input';
-import { type Icon } from '@tabler/icons-react';
 import * as React from 'react';
 import { cn } from '@/lib/utils';
+import type { LucideIcon } from 'lucide-react';
 
 type InputIcons = {
-  leftIcon?: Icon;
-  rightIcon?: Icon;
+  leftIcon?: LucideIcon;
+  rightIcon?: LucideIcon;
 };
 
 export type InputProps = {
   className?: string;
   icons?: InputIcons;
-  newIcon?: Icon;
+  newIcon?: LucideIcon;
 } & React.ComponentProps<'input'>;
 
 const Input = ({ className, icons, ...props }: InputProps) => {

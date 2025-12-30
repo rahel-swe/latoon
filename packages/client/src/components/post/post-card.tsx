@@ -24,7 +24,7 @@ export function PostCard({
   content,
 }: PostCardProps) {
   return (
-    <Card className="basis-xs grow max-w-lg shadow-sm relative">
+    <Card className="basis-xs grow max-w-lg shadow-none relative">
       <PostHeader
         userName={userName}
         userAvatar={userAvatar}

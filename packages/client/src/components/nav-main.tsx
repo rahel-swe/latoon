@@ -1,4 +1,3 @@
-import { type Icon } from '@tabler/icons-react';
 
 import {
   SidebarGroup,
@@ -7,6 +6,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import type { LucideIcon } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 
 export function NavMain({
@@ -15,7 +15,7 @@ export function NavMain({
   items: {
     title: string;
     url: string;
-    icon?: Icon;
+    icon?: LucideIcon;
   }[];
 }) {
   const { pathname } = useLocation();

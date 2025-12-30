@@ -1,6 +1,6 @@
-import { IconInnerShadowTop } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import { useSidebar } from './ui/sidebar';
+import { PanelTop } from 'lucide-react';
 
 const AppLogo = ({ title }: { title?: string }) => {
   const { open, isMobile } = useSidebar();
@@ -12,7 +12,7 @@ const AppLogo = ({ title }: { title?: string }) => {
         !open && 'pt-0.5'
       }`}
     >
-      <IconInnerShadowTop className="size-6.5 text-primary ml-1" />
+      <PanelTop className="size-6.5 text-primary ml-1" />
       {(open || isMobile) && (
         <span className="font-semibold text-gray-900 dark:text-gray-50">
           {title}

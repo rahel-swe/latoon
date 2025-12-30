@@ -1,11 +1,11 @@
+import type { LucideIcon } from 'lucide-react';
 import { Button } from '../ui/button';
-import type { IconType } from 'react-icons/lib';
 
 const OAuthButton = ({
   Icon,
   provider,
 }: {
-  Icon: IconType;
+  Icon: LucideIcon;
   provider: string;
 }) => {
   return (

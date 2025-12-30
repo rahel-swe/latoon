@@ -56,7 +56,7 @@ export default function PostCreator() {
           <Textarea
             placeholder="Lost, found, urgent, or helpful — drop the details..."
             {...form.register('content')}
-            className="text-wrap wrap-break-word max-w-[88dvw] overflow-auto resize-none scroll-smooth scrollbar-hide max-h-56 border-border/30 focus-visible:border-border/90 rounded-sm dark:bg-transparent focus-visible:ring-ring/0"
+            className="text-wrap wrap-break-word max-w-[88dvw] overflow-auto resize-none scroll-smooth scrollbar-hide max-h-56 border-border/30 focus-visible:border-border/90 rounded-sm dark:bg-transparent focus-visible:ring-ring/0 shadow-none"
           />
           <AddPostMedia />
           <PostMediaPreview />

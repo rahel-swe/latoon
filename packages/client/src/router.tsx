@@ -8,10 +8,12 @@ import AuthLayout from './layouts/auth-layout';
 import AppLayout from './layouts/app-layout';
 import LoginPage from './pages/login-page';
 import SignupPage from './pages/signup-page';
-import ProfilePage from './pages/profile-page';
-import HomePage from './pages/home-page';
-import PostCreatorPage from './pages/post-creator-page';
 import DirectoryPage from './pages/directory-page';
+import { lazy } from 'react';
+
+const HomePage = lazy(() => import('@/pages/home-page'));
+const PostCreatorPage = lazy(() => import('@/pages/post-creator-page'));
+const ProfilePage = lazy(() => import('@/pages/profile-page'));
 
 const routes: RouteObject[] = [
   {
@@ -62,12 +64,35 @@ const routes: RouteObject[] = [
             element: <h1 className="text-2xl">App Educational Hub Content</h1>,
           },
           {
-            path: 'post-composer/:type',
+            path: 'post-creator/:type',
             element: <PostCreatorPage />,
           },
           {
             path: 'profile',
             element: <ProfilePage />,
+          },
+          {
+            path: 'dashboard',
+            element: (
+              <h1 className="text-2xl mx-auto mt-16">My Dashboard Page</h1>
+            ),
+          },
+          {
+            path: 'my-posts',
+            element: <h1 className="text-2xl mx-auto mt-16">My Posts Page</h1>,
+          },
+          {
+            path: 'saved-items',
+            element: (
+              <h1 className="text-2xl mx-auto mt-16">Your Saved Items Page</h1>
+            ),
+          },
+
+          {
+            path: 'quick-action',
+            element: (
+              <h1 className="text-2xl mx-auto mt-16">Quick Action Page</h1>
+            ),
           },
         ],
       },

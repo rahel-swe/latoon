@@ -1,46 +1,34 @@
 import {
-  IconChartBar,
-  IconDashboard,
-  IconHelp,
-  IconListDetails,
-  IconMailFast,
-  IconSettings,
-} from '@tabler/icons-react';
+  Bookmark,
+  ChartNoAxesCombined,
+  CircleQuestionMark,
+  FastForward,
+  FolderOpen,
+  Settings,
+} from 'lucide-react';
 
 export const sidebarData = {
   navMain: [
     {
-      title: 'Dashboard',
-      url: 'home',
-      icon: IconDashboard,
+      title: 'Overview',
+      url: 'dashboard',
+      icon: ChartNoAxesCombined,
     },
-    {
-      title: 'My Posts',
-      url: 'profile',
-      icon: IconListDetails,
-    },
-    {
-      title: 'Saved Items',
-      url: 'directory',
-      icon: IconChartBar,
-    },
-    {
-      title: 'Quick Action',
-      url: 'notice-board',
-      icon: IconMailFast,
-    },
+    { title: 'Posts', url: 'my-posts', icon: FolderOpen },
+    { title: 'Saved', url: 'saved-items', icon: Bookmark },
+    { title: 'Actions', url: 'quick-action', icon: FastForward },
   ],
 
   navSecondary: [
     {
       title: 'Settings',
       url: '#',
-      icon: IconSettings,
+      icon: Settings,
     },
     {
       title: 'Get Help',
       url: '#',
-      icon: IconHelp,
+      icon: CircleQuestionMark,
     },
   ],
 };

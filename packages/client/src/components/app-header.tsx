@@ -1,59 +1,67 @@
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { SidebarTrigger } from '@/components/ui/sidebar';
+import { SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 import { authClient } from '@/lib/auth-client';
+import { Search } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import AppHeaderRight from './app-header-right';
 import AppLogo from './app-logo';
 import AppTabs from './app-tabs';
-import Input from './form/input';
-import { Search } from 'lucide-react';
 
 export function AppHeader() {
   const { pathname } = useLocation();
   const { data } = authClient.useSession();
+  const { open, isMobile } = useSidebar();
+
+  console.log(open, isMobile);
 
   return (
-    <header className="flex flex-col gap-3 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height) pt-4 border-b py-2 lg:pb-5 overflow-hidden">
-      <div className="flex w-full items-center gap-1 justify-between px-4">
-        <div className="flex items-center">
-          {data?.session ? (
-            <SidebarTrigger className="ml-0 relative size-9 rounded-sm cursor-pointer" />
-          ) : (
-            <AppLogo />
-          )}
-          <Separator
-            orientation="vertical"
-            className="mx-2 data-[orientation=vertical]:h-4"
-          />
+    <>
+      <header
+        className={
+          'sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-sm xl:backdrop-blur transition-[width,height] ease-linear pt-4 border-b py-3'
+        }
+      >
+        <div className="flex w-full items-center gap-1 justify-between pl-4">
+          <div className="flex items-center">
+            {data?.session ? (
+              <SidebarTrigger className="cursor-pointer" />
+            ) : (
+              <AppLogo />
+            )}
+            <Separator
+              orientation="vertical"
+              className="mx-2 data-[orientation=vertical]:h-4"
+            />
 
-          <Input
-            type={'text'}
-            placeholder={'Search'}
-            className=" w-full text-sm  hidden min-[450px]:block"
-          />
-          <Search className="min-[450px]:hidden" />
-        </div>
-        {!data?.session ? (
-          <div className="flex items-center gap-2">
-            <Button asChild className="px-4.5">
-              <Link to={'/auth/login'} className="">
-                Login
-              </Link>
-            </Button>
-
-            <Button asChild variant={'outline'} className=" px-4.5">
-              <Link to={'/auth/signup'} className="">
-                Sign Up
-              </Link>
+            <Button variant={'outline'} className="rounded-full">
+              <span className="text-muted-foreground text-xs hidden lg:block">
+                Search
+              </span>
+              <Search className="" />
             </Button>
           </div>
-        ) : (
-          <AppHeaderRight user={data.user} />
-        )}
-      </div>
+          {!data?.session ? (
+            <div className="flex items-center gap-2">
+              <Button asChild className="px-4.5">
+                <Link to={'/auth/login'} className="">
+                  Login
+                </Link>
+              </Button>
 
-      <AppTabs pathname={pathname} />
-    </header>
+              <Button asChild variant={'outline'} className=" px-4.5">
+                <Link to={'/auth/signup'} className="">
+                  Sign Up
+                </Link>
+              </Button>
+            </div>
+          ) : (
+            <AppHeaderRight user={data.user} />
+          )}
+        </div>
+        {!isMobile && <AppTabs pathname={pathname} />}
+      </header>
+      {isMobile && <AppTabs pathname={pathname} />}
+    </>
   );
 }

@@ -1,5 +1,4 @@
-import { GalleryVerticalEnd } from 'lucide-react';
-import { BsFacebook, BsGoogle } from 'react-icons/bs';
+import { Chrome, Facebook, GalleryVerticalEnd } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -66,8 +65,8 @@ export function SignupForm({
           </Field>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <OAuthButton provider="Facebook" Icon={BsFacebook} />
-            <OAuthButton provider="Google" Icon={BsGoogle} />
+            <OAuthButton provider="Facebook" Icon={Facebook} />
+            <OAuthButton provider="Google" Icon={Chrome} />
           </div>
 
           <FieldSeparator>Or</FieldSeparator>
