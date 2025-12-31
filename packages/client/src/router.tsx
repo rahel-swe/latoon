@@ -94,6 +94,14 @@ const routes: RouteObject[] = [
               <h1 className="text-2xl mx-auto mt-16">Quick Action Page</h1>
             ),
           },
+          {
+            path: 'settings',
+            element: <h1 className="text-2xl mx-auto mt-16">Settings Page</h1>,
+          },
+          {
+            path: 'get-help',
+            element: <h1 className="text-2xl mx-auto mt-16">Get Help Page</h1>,
+          },
         ],
       },
     ],

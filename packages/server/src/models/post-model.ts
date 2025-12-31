@@ -24,7 +24,7 @@ const PostSchema = new Schema<Post>(
       trim: true,
     },
 
-    itemCategory: {
+    postCategory: {
       type: String,
       enum: [
         'documents',
@@ -39,13 +39,16 @@ const PostSchema = new Schema<Post>(
       index: true,
     },
 
-    images: { type: [String] },
-    videos: { type: [String] },
+    media: { type: [String] },
 
     compensation: {
       type: Number,
       min: 0,
     },
+    commentsCount: { type: Number, default: 0 },
+    likesCount: { type: Number, default: 0 },
+    savesCount: { type: Number, default: 0 },
+    sharesCount: { type: Number, default: 0 },
 
     createdBy: {
       type: Types.ObjectId,

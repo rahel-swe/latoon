@@ -33,7 +33,7 @@ const PostHeader = ({
       <div className="flex items-center gap-2">
         <PostTypeBadge postType={type} />
 
-        <PostDropdown />
+        <PostDropdown type={type} />
       </div>
     </CardHeader>
   );

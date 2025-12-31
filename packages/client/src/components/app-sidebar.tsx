@@ -25,12 +25,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               asChild
               className="data-[slot=sidebar-menu-button]:p-1.5! "
             >
-              <AppLogo title="Latton" />
+              <AppLogo title="Latoon" />
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarSeparator className="xl:mt-4 mt-2 ml-0" />
+      <SidebarSeparator className="mt-2 ml-0" />
       <SidebarContent>
         <NavMain items={sidebarData.navMain} />
         <NavSecondary items={sidebarData.navSecondary} className="mt-auto" />

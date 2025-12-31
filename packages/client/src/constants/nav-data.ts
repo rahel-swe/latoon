@@ -1,33 +1,33 @@
 import {
-  Bookmark,
-  ChartNoAxesCombined,
+  BookMarked,
   CircleQuestionMark,
-  FastForward,
-  FolderOpen,
+  Grid2X2,
+  ListTree,
+  RefreshCcwDot,
   Settings,
 } from 'lucide-react';
 
 export const sidebarData = {
   navMain: [
     {
-      title: 'Overview',
+      title: 'Dashboard',
       url: 'dashboard',
-      icon: ChartNoAxesCombined,
+      icon: Grid2X2,
     },
-    { title: 'Posts', url: 'my-posts', icon: FolderOpen },
-    { title: 'Saved', url: 'saved-items', icon: Bookmark },
-    { title: 'Actions', url: 'quick-action', icon: FastForward },
+    { title: 'My Posts', url: 'my-posts', icon: ListTree },
+    { title: 'Saved', url: 'saved-items', icon: BookMarked },
+    { title: 'Quick Actions', url: 'quick-action', icon: RefreshCcwDot },
   ],
 
   navSecondary: [
     {
       title: 'Settings',
-      url: '#',
+      url: 'settings',
       icon: Settings,
     },
     {
       title: 'Get Help',
-      url: '#',
+      url: 'get-help',
       icon: CircleQuestionMark,
     },
   ],

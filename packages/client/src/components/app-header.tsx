@@ -11,9 +11,7 @@ import AppTabs from './app-tabs';
 export function AppHeader() {
   const { pathname } = useLocation();
   const { data } = authClient.useSession();
-  const { open, isMobile } = useSidebar();
-
-  console.log(open, isMobile);
+  const { isMobile } = useSidebar();
 
   return (
     <>
@@ -35,10 +33,10 @@ export function AppHeader() {
             />
 
             <Button variant={'outline'} className="rounded-full">
-              <span className="text-muted-foreground text-xs hidden lg:block">
+              <span className="text-muted-foreground/90 text-xs hidden lg:block">
                 Search
               </span>
-              <Search className="" />
+              <Search className="text-muted-foreground/90" />
             </Button>
           </div>
           {!data?.session ? (

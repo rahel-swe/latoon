@@ -7,31 +7,29 @@ export const postController = {
     try {
       const {
         postType,
-        headline,
         content,
-        images,
-        mediaVideos,
+        media,
         compensation,
         locationUrl,
-        itemCategory,
+        postCategory,
+        postStatus,
       } = req.body;
 
-      if (!postType || !content || !itemCategory) {
+      if (!postType || !content || !postCategory) {
         return res.status(400).json({
           success: false,
-          message: 'postType, content, and itemCategory are required',
+          message: 'postType, content, and postCategory are required',
         });
       }
 
       const post = await PostModel.create({
         postType,
-        headline,
         content,
-        images,
-        videos: mediaVideos,
+        media,
         compensation,
         locationUrl,
-        itemCategory,
+        postCategory,
+        postStatus,
         createdBy: (req as any).user?.id,
       });
 
@@ -51,7 +49,7 @@ export const postController = {
       const {
         postType,
         createdBy,
-        itemCategory,
+        postCategory,
         postStatus,
         search,
         page = '1',
@@ -61,7 +59,7 @@ export const postController = {
       const filter: Record<string, any> = {
         ...(postType && { postType }),
         ...(createdBy && { createdBy }),
-        ...(itemCategory && { itemCategory }),
+        ...(postCategory && { postCategory: postCategory }),
         ...(postStatus && { postStatus }),
         ...(search && { $text: { $search: String(search) } }),
       };

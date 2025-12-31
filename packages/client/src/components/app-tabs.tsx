@@ -1,4 +1,4 @@
-import { BookOpen, Home, ListTree, Megaphone } from 'lucide-react';
+import { GraduationCap, Home, Library, Megaphone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
 
@@ -14,28 +14,28 @@ const AppTabs = ({ pathname }: { pathname: string }) => {
       className="fixed bottom-4 w-full z-30 md:absolute md:top-2.5 md:left-30 lg:left-44 md:w-auto"
       value={isTabActive || ''}
     >
-      <TabsList className="mx-auto flex border-x border-border py-6 px-4 rounded-full md:border-none md:px-0  bg-background/10 backdrop-blur-sm xl:backdrop-blur md:bg-transparent">
+      <TabsList className="mx-auto flex border-x border-border py-6 px-4 rounded-full md:border-none md:px-0 backdrop-blur-sm xl:backdrop-blur md:bg-transparent bg-secondary/30">
         <TabsTrigger
           value="home"
-          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-background/55 dark:data-[state=active]:border-border/50"
+          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-background/75 dark:text-foreground dark:data-[state=active]:border-border/50"
         >
           <Link to="/home" className="flex items-center gap-1">
             <Home />
-            <span className="hidden  group-data-[state=active]:block text-xs">
+            <span className="hidden lg:block group-data-[state=active]:block text-xs">
               Home
             </span>
           </Link>
         </TabsTrigger>
         <TabsTrigger
           value="directory"
-          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-background/55 dark:data-[state=active]:border-border/50"
+          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-background/75 dark:text-foreground dark:data-[state=active]:border-border/50"
         >
           <Link
             to="/directory"
             className="flex items-center gap-2 bg-transparent"
           >
-            <ListTree />
-            <span className="hidden  group-data-[state=active]:block text-xs">
+            <Library />
+            <span className="hidden lg:block group-data-[state=active]:block text-xs">
               Directory
             </span>
           </Link>
@@ -43,24 +43,24 @@ const AppTabs = ({ pathname }: { pathname: string }) => {
 
         <TabsTrigger
           value="notice-board"
-          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-background/55 dark:data-[state=active]:border-border/50"
+          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-background/75 dark:text-foreground dark:data-[state=active]:border-border/50"
         >
           <Link to="/notice-board" className="flex items-center gap-2">
             <Megaphone />
-            <span className="hidden  group-data-[state=active]:block text-xs">
-              Notice Board
+            <span className="hidden lg:block group-data-[state=active]:block text-xs">
+              Notice
             </span>
           </Link>
         </TabsTrigger>
 
         <TabsTrigger
           value="educational-hub"
-          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-background/55 dark:data-[state=active]:border-border/50"
+          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-background/75 dark:text-foreground dark:data-[state=active]:border-border/50"
         >
           <Link to="/educational-hub" className="flex items-center gap-2">
-            <BookOpen />
-            <span className="hidden  group-data-[state=active]:block text-xs">
-              Educational Hub
+            <GraduationCap />
+            <span className="hidden lg:block group-data-[state=active]:block text-xs">
+              Learn
             </span>
           </Link>
         </TabsTrigger>

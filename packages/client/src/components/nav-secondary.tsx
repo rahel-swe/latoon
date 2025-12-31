@@ -10,6 +10,7 @@ import {
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import type { LucideIcon } from 'lucide-react';
+import { NavLink, useLocation } from 'react-router-dom';
 
 export function NavSecondary({
   items,
@@ -21,17 +22,27 @@ export function NavSecondary({
     icon: LucideIcon;
   }[];
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
+  const { pathname } = useLocation();
+  const isNavLinkActive = (url: string) =>
+    pathname.split('/').pop() === url ? true : false;
+
   return (
     <SidebarGroup {...props}>
       <SidebarGroupContent>
         <SidebarMenu>
           {items.map((item) => (
             <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton asChild>
-                <a href={item.url}>
-                  <item.icon />
+              <SidebarMenuButton
+                isActive={isNavLinkActive(item.url)}
+                tooltip={item.title}
+                asChild
+              >
+                <NavLink to={item.url}>
+                  <item.icon
+                    className={`${isNavLinkActive(item.url) && 'text-primary'}`}
+                  />
                   <span>{item.title}</span>
-                </a>
+                </NavLink>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}

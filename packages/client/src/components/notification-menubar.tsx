@@ -4,9 +4,7 @@ import {
   MenubarMenu,
   MenubarTrigger,
 } from '@/components/ui/menubar';
-import { samplePosts } from '@/constants/posts';
 import { Bell } from 'lucide-react';
-import { RecentPosts } from './recent-posts';
 import { Button } from './ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
@@ -20,20 +18,21 @@ const NotificationMenubar = () => {
           </Button>
         </MenubarTrigger>
         <MenubarContent className="mx-3 max-w-[20rem] md:max-w-96">
-          <Tabs className="p-3 pt-2" defaultValue="recent">
+          <Tabs className="p-3 pt-2" defaultValue="all">
             <TabsList className="mx-auto bg-transparent flex gap-4">
-              <TabsTrigger value="recent">Recent</TabsTrigger>
+              <TabsTrigger value="all">All</TabsTrigger>
               <TabsTrigger value="comments">Comments</TabsTrigger>
               <TabsTrigger value="message">Messages</TabsTrigger>
             </TabsList>
-            <TabsContent value="recent">
-              <RecentPosts posts={samplePosts} />
+            <TabsContent value="all">
+              <p className="text-sm">All notification</p>
+              {/* <RecentPosts posts={samplePosts} /> */}
             </TabsContent>
             <TabsContent value="comments">
-              <h2>Comments Notifications</h2>
+              <p className="text-sm">Comments Notifications</p>
             </TabsContent>
             <TabsContent value="message">
-              <h2>Messages Notifications</h2>
+              <p className="text-sm">Messages Notifications</p>
             </TabsContent>
           </Tabs>
         </MenubarContent>
