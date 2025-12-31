@@ -1,15 +1,15 @@
-import type { PostCategory, PostMedia } from 'shared';
+import type { PostCategory, Media } from 'shared';
 import { create } from 'zustand';
 
 type PostDraftState = {
   locationUrl: string;
-  media: PostMedia[];
+  media: Media[];
   createdBy?: string;
   category: PostCategory;
   setCreatedBy?: (val: string) => void;
   setLocationUrl: (val: string) => void;
-  addMedia: (m: PostMedia[]) => void;
-  updateMedia: (key: string, update: Partial<PostMedia>) => void;
+  addMedia: (m: Media[]) => void;
+  updateMedia: (key: string, update: Partial<Media>) => void;
   removeMedia: (key: string) => void;
 };
 

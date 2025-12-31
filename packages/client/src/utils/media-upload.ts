@@ -1,6 +1,6 @@
 import { supabaseClinet } from '@/lib/supabase-client';
 import { usePostDraftStore } from '@/store/post-draft-store';
-import type { MediaType, PostMedia } from 'shared';
+import type { MediaType, Media } from 'shared';
 
 export const getFileExtension = (filename?: string) => {
   if (!filename) return '';
@@ -17,7 +17,7 @@ export const uploadAndPreviewFiles = async (
   if (!filesList || filesList.length === 0) return;
 
   const files = Array.from(filesList);
-  const previews: PostMedia[] = files.map((file) => ({
+  const previews: Media[] = files.map((file) => ({
     key: crypto.randomUUID(),
     type: mediaType,
     url: URL.createObjectURL(file),
@@ -25,7 +25,7 @@ export const uploadAndPreviewFiles = async (
     status: 'preview',
   }));
 
-  const { addMedia, updateMedia } = usePostDraftStore.getState();
+  const { addMedia, updateMedia, media } = usePostDraftStore.getState();
   addMedia(previews);
 
   // await Promise.all(

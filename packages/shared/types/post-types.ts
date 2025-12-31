@@ -25,7 +25,7 @@ export type PostCategory =
 
 export type MediaType = 'image' | 'video' | 'audio' | 'document' | 'unknown';
 
-export type PostMedia = {
+export type Media = {
   key: string;
   url: string;
   type: MediaType;
@@ -37,7 +37,7 @@ export type Post = {
   _id: string;
   postType: PostType;
   content: string | any;
-  media: PostMedia[];
+  media: Media[];
   compensation?: number;
   createdBy: string;
   likesCount: number;

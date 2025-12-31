@@ -1,4 +1,3 @@
-
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -24,24 +23,21 @@ export function NavMain({
 
   return (
     <SidebarGroup>
-      <SidebarGroupContent className="flex flex-col gap-2">
+      <SidebarGroupContent className="">
         <SidebarMenu>
-          {items.map((item, idx) => (
-            <NavLink to={item.url} key={idx}>
-              <SidebarMenuItem key={item.title}>
+          {items.map(({ icon: Icon, title, url }, idx) => (
+            <NavLink to={url} key={idx}>
+              <SidebarMenuItem key={title}>
                 <SidebarMenuButton
-                  isActive={isNavLinkActive(item.url)}
-                  tooltip={item.title}
-                  className="cursor-pointer"
+                  isActive={isNavLinkActive(url)}
+                  tooltip={title}
                 >
-                  {item.icon && (
-                    <item.icon
-                      className={`${
-                        isNavLinkActive(item.url) && 'text-primary'
-                      }`}
+                  {Icon && (
+                    <Icon
+                      className={`${isNavLinkActive(url) && 'text-primary'}`}
                     />
                   )}
-                  <span>{item.title}</span>
+                  <span>{title}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </NavLink>

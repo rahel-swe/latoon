@@ -12,6 +12,7 @@ import PostCategoriesSelect from './post-categories-select';
 import PostCreatorExtras from './post-creator-extras';
 import PostCreatorHeader from './post-creator-header';
 import PostMediaPreview from './post-media-preview';
+import { authClient } from '@/lib/auth-client';
 
 export default function PostCreator() {
   const { type } = useParams<{ type: PostType }>();
@@ -20,8 +21,6 @@ export default function PostCreator() {
     resolver: zodResolver(postSchema),
     defaultValues: {
       type,
-      locationUrl,
-      media,
     },
     mode: 'onChange',
   });
@@ -32,15 +31,22 @@ export default function PostCreator() {
     form.reset((prev) => ({
       ...prev,
       type,
-      locationUrl,
       media,
       category: postConfig.defaultCategory,
     }));
-  }, [type, locationUrl, media, postConfig, form]);
+  }, [type, postConfig, form, media]);
 
-  const onSubmit = (values: PostFormValues) => {
-    console.log('Submit Post Payload', values);
-    // TODO: send to API
+  const onSubmit = async (values: PostFormValues) => {
+    const { data } = await authClient.getSession();
+
+    const payload: PostFormValues = {
+      ...values,
+      media,
+      locationUrl,
+      createdBy: data?.user?.id || 'anonymous',
+    };
+
+    console.log('Submitting post:', payload);
   };
 
   return (

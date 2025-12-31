@@ -13,6 +13,7 @@ export const postSchema = z
         'news',
       ])
       .optional(),
+    createdBy: z.string().optional(),
     content: z.string().optional(),
     locationUrl: z.string().optional().nullable(),
     compensation: z.coerce.number().optional().nullable(),

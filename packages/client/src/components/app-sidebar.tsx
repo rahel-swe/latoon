@@ -21,10 +21,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader className="mt-3">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              className="data-[slot=sidebar-menu-button]:p-1.5! "
-            >
+            <SidebarMenuButton asChild className=" ">
               <AppLogo title="Latoon" />
             </SidebarMenuButton>
           </SidebarMenuItem>
