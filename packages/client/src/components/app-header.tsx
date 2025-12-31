@@ -17,7 +17,7 @@ export function AppHeader() {
     <>
       <header
         className={
-          'sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-sm xl:backdrop-blur transition-[width,height] ease-linear pt-4 border-b py-3'
+          'sticky top-0 z-40 flex flex-col gap-3 bg-background transition-[width,height] ease-linear pt-4 border-b py-3'
         }
       >
         <div className="flex w-full items-center gap-1 justify-between pl-4">

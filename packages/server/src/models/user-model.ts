@@ -1,58 +1,43 @@
-import mongoose, { Schema, Document } from 'mongoose'
+import mongoose, { Schema } from 'mongoose';
+import type { User } from 'shared';
 
-export interface IUser extends Document {
-  name: string
-  email?: string
-  phone?: string
-  photo?: string
-  language?: 'pashto' | 'dari' | 'english'
-  password_hash: string
-  role: 'user' | 'verified' | 'organization' | 'admin'
-  verification_status: 'pending' | 'approved' | 'rejected'
-}
-
-const UserSchema = new Schema<IUser>(
+const UserSchema = new Schema<User>(
   {
     name: { type: String, required: true },
-
     email: {
       type: String,
       lowercase: true,
       unique: true,
-      sparse: true
+      sparse: true,
     },
-
     phone: {
       type: String,
       unique: true,
-      sparse: true
+      sparse: true,
     },
 
-    photo: {
-      type: String // image URL (S3 / local / Cloudinary later)
-    },
+    image: { type: String },
+
+    emailVerified: { type: Boolean, default: false },
 
     language: {
       type: String,
       enum: ['pashto', 'dari', 'english'],
-      default: 'pashto'
+      default: 'pashto',
     },
-
-    password_hash: { type: String, required: true },
-
     role: {
       type: String,
       enum: ['user', 'verified', 'organization', 'admin'],
-      default: 'user'
+      default: 'user',
     },
 
-    verification_status: {
+    verificationStatus: {
       type: String,
       enum: ['pending', 'approved', 'rejected'],
-      default: 'pending'
-    }
+      default: 'pending',
+    },
   },
   { timestamps: true }
-)
+);
 
-export const User = mongoose.model<IUser>('User', UserSchema)
+export const UserModel = mongoose.model<User>('User', UserSchema);

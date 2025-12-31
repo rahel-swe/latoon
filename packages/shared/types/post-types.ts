@@ -52,23 +52,27 @@ export type Post = {
 };
 
 export type Like = {
+  _id: string;
   postId: string;
   userId: string;
 };
 
-export type Comment = {
+type Comment = {
+  _id: string;
   postId: string;
-  userId: string;
+  authorId: string;
   text: string;
   createdAt: Date;
 };
 
 export type Share = {
+  _id: string;
   postId: string;
   userId: string;
 };
 
 export type Save = {
+  _id: string;
   postId: string;
   userId: string;
 };

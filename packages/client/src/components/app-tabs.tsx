@@ -17,7 +17,7 @@ const AppTabs = ({ pathname }: { pathname: string }) => {
       <TabsList className="mx-auto flex border-x border-border py-6 px-4 rounded-full md:border-none md:px-0 backdrop-blur-sm xl:backdrop-blur md:bg-transparent bg-secondary/30">
         <TabsTrigger
           value="home"
-          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-background/75 dark:text-foreground dark:data-[state=active]:border-border/50"
+          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-secondary/75 data-[state=active]:bg-secondary dark:text-foreground dark:data-[state=active]:border-border/50"
         >
           <Link to="/home" className="flex items-center gap-1">
             <Home />
@@ -28,7 +28,7 @@ const AppTabs = ({ pathname }: { pathname: string }) => {
         </TabsTrigger>
         <TabsTrigger
           value="directory"
-          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-background/75 dark:text-foreground dark:data-[state=active]:border-border/50"
+          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-secondary/75 data-[state=active]:bg-secondary dark:text-foreground dark:data-[state=active]:border-border/50"
         >
           <Link
             to="/directory"
@@ -43,7 +43,7 @@ const AppTabs = ({ pathname }: { pathname: string }) => {
 
         <TabsTrigger
           value="notice-board"
-          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-background/75 dark:text-foreground dark:data-[state=active]:border-border/50"
+          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-secondary/75 data-[state=active]:bg-secondary dark:text-foreground dark:data-[state=active]:border-border/50"
         >
           <Link to="/notice-board" className="flex items-center gap-2">
             <Megaphone />
@@ -55,7 +55,7 @@ const AppTabs = ({ pathname }: { pathname: string }) => {
 
         <TabsTrigger
           value="educational-hub"
-          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-background/75 dark:text-foreground dark:data-[state=active]:border-border/50"
+          className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-secondary/75 data-[state=active]:bg-secondary dark:text-foreground dark:data-[state=active]:border-border/50"
         >
           <Link to="/educational-hub" className="flex items-center gap-2">
             <GraduationCap />

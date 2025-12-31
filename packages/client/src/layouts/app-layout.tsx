@@ -8,7 +8,7 @@ import '@/app.css';
 function AppLayout() {
   const { data, isPending } = authClient.useSession();
 
-if (isPending) return <p>Loading...</p>
+  if (isPending) return <p>Loading...</p>;
 
   return (
     <SidebarProvider>

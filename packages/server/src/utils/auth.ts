@@ -2,12 +2,14 @@ import { betterAuth } from 'better-auth';
 import { mongodbAdapter } from 'better-auth/adapters/mongodb';
 import { getClient } from '../database/db';
 import { expo } from '@better-auth/expo';
+import { phoneNumber } from 'better-auth/plugins';
 
 const client = await getClient();
 
 export const auth = betterAuth({
   database: mongodbAdapter(client),
   plugins: [expo()],
+
   secret: Bun.env.BETTER_AUTH_SECRET,
   trustedOrigins: [
     Bun.env.CLIENT_URL,
@@ -21,8 +23,24 @@ export const auth = betterAuth({
         ]
       : []),
   ],
+
   emailAndPassword: {
     enabled: true,
+  },
+  user: {
+    modelName: 'UserModel',
+    additionalFields: {
+      role: {
+        type: 'string',
+        enum: ['user', 'admin', 'organization'],
+        default: 'user',
+        input: false,
+      },
+      phoneNumber: {
+        type: 'string',
+        input: false,
+      },
+    },
   },
 
   socialProviders: {
@@ -31,6 +49,11 @@ export const auth = betterAuth({
       clientSecret: Bun.env.GOOGLE_CLIENT_SECRET,
       accessType: 'offline',
       prompt: 'select_account consent',
+      mapProfileToUser: (profile) => ({
+        name: profile.name,
+        emailVerified: profile.email_verified,
+        image: profile.picture,
+      }),
     },
   },
 });

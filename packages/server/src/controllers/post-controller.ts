@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import { PostModel } from '../models/post-model';
+import { Post } from 'shared';
 
 export const postController = {
   // Create a new post
