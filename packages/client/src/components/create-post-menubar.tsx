@@ -16,20 +16,13 @@ import {
   PlusCircle,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Button } from './ui/button';
 
 const CreatePostMenubar = () => {
   return (
     <Menubar className="border-none">
       <MenubarMenu>
-        <MenubarTrigger className=" border-none focus:bg-transparent data-[state=open]:bg-transparent cursor-pointer">
-          <Button
-            size={'icon-sm'}
-            variant={'outline'}
-            className=" cursor-pointer"
-          >
-            <PlusCircle />
-          </Button>
+        <MenubarTrigger className="app_header-menubar-trigger rounded-full p-[0.45rem]">
+          <PlusCircle />
         </MenubarTrigger>
         <MenubarContent className="">
           <Link to={'post-creator/lost'}>

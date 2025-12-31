@@ -1,17 +1,17 @@
 import { Router } from 'express';
-import { protect } from '../middleware/auth.middleware';
 import { postController } from '../controllers/post-controller';
+import { Authorize } from '../middleware/auth-middleware';
 
 const postsRouter = Router();
 
-postsRouter.post('/', protect, postController.createPost);
+postsRouter.post('/create', Authorize(), postController.createPost);
 
 postsRouter.get('/', postController.getPostsFeed);
 
-postsRouter.get('/:id', postController.getPostById);
+postsRouter.get('/:id', Authorize(), postController.getPostById);
 
-postsRouter.put('/:id', protect, postController.updatePost);
+postsRouter.put('/:id', Authorize(), postController.updatePost);
 
-postsRouter.delete('/:id', protect, postController.deletePost);
+postsRouter.delete('/:id', Authorize(), postController.deletePost);
 
 export default postsRouter;

@@ -8,9 +8,7 @@ const AppLogo = ({ title }: { title?: string }) => {
   return (
     <Link
       to="#"
-      className={`flex items-center gap-x-1.5 text-lg mt-2 ${
-        !open && 'pt-0.5'
-      }`}
+      className={`flex items-center gap-x-1.5 text-lg ${!open && 'pt-0.5'}`}
     >
       <PanelTop className="size-6.5 text-primary ml-1" />
       {(open || isMobile) && (

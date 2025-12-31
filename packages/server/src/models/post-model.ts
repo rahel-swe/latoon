@@ -20,7 +20,6 @@ const PostSchema = new Schema<Post>(
 
     content: {
       type: String,
-      required: true,
       trim: true,
     },
 
@@ -39,7 +38,21 @@ const PostSchema = new Schema<Post>(
       index: true,
     },
 
-    media: { type: [String] },
+    media: [
+      {
+        key: { type: String, required: true },
+        url: { type: String, required: true },
+        type: {
+          type: String,
+          enum: ['image', 'video', 'audio', 'document', 'unknown'],
+          required: true,
+        },
+        status: {
+          type: String,
+          enum: ['preview', 'uploading', 'uploaded', 'failed'],
+        },
+      },
+    ],
 
     compensation: {
       type: Number,
@@ -72,6 +85,6 @@ const PostSchema = new Schema<Post>(
 );
 
 // Text index for search functionality
-PostSchema.index({ headline: 'text', content: 'text' });
+PostSchema.index({ content: 'text' });
 
 export const PostModel = mongoose.model<Post>('Post', PostSchema);

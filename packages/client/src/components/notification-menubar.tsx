@@ -5,17 +5,14 @@ import {
   MenubarTrigger,
 } from '@/components/ui/menubar';
 import { Bell } from 'lucide-react';
-import { Button } from './ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 const NotificationMenubar = () => {
   return (
     <Menubar className="border-none shadow-none">
       <MenubarMenu>
-        <MenubarTrigger className="rounded-full border-none focus:bg-transparent data-[state=open]:bg-transparent cursor-pointer">
-          <Button variant={'outline'} size={'icon-sm'}>
-            <Bell />
-          </Button>
+        <MenubarTrigger className="app_header-menubar-trigger rounded-full p-[0.45rem]">
+          <Bell />
         </MenubarTrigger>
         <MenubarContent className="mx-3 max-w-[20rem] md:max-w-96">
           <Tabs className="p-3 pt-2" defaultValue="all">

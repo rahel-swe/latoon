@@ -1,11 +1,23 @@
 import type { Request, Response, NextFunction } from 'express';
 import { PostModel } from '../models/post-model';
-import { Post } from 'shared';
+import { type Post, postSchema } from 'shared';
+import type { AuthenticatedRequest } from '../middleware/auth-middleware';
 
 export const postController = {
   // Create a new post
-  async createPost(req: Request, res: Response, next: NextFunction) {
+  async createPost(
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ) {
     try {
+      const result = postSchema.safeParse(req.body);
+
+      if (!result.success) {
+        res.status(400).json({ error: result.error.message });
+        return;
+      }
+
       const {
         postType,
         content,
@@ -14,7 +26,7 @@ export const postController = {
         locationUrl,
         postCategory,
         postStatus,
-      } = req.body;
+      } = result.data as Post;
 
       if (!postType || !content || !postCategory) {
         return res.status(400).json({
@@ -44,7 +56,6 @@ export const postController = {
     }
   },
 
-  // Get feed of posts with filtering, searching, and pagination
   async getPostsFeed(req: Request, res: Response, next: NextFunction) {
     try {
       const {

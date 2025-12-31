@@ -3,14 +3,14 @@ import { auth } from '../utils/auth';
 import type { Request, Response, NextFunction } from 'express';
 import type { UserRole } from 'shared';
 
-interface AuthenticatedRequest extends Request {
+export interface AuthenticatedRequest extends Request {
   user?: {
     id: string;
     role: string;
   };
 }
 
-async function Authenticate(
+export async function Authenticate(
   request: AuthenticatedRequest,
   requiredRole?: string
 ): Promise<{ code: string; message: string } | null> {

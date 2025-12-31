@@ -3,14 +3,12 @@ import { useFormContext } from 'react-hook-form';
 import type { PostFormValues, PostType } from 'shared';
 import IconInput from '../form/icon-input';
 import { Coins } from 'lucide-react';
-import PostLocationInputDiv from './post-location-input-div';
+import PostLocationInput from '../form/post-location-input';
 
 const PostCreatorExtras = ({
   postConfig,
-  locationUrl,
 }: {
   postConfig: (typeof POST_TYPE_CONFIG)[PostType];
-  locationUrl: string;
 }) => {
   const form = useFormContext<PostFormValues>();
 
@@ -27,10 +25,9 @@ const PostCreatorExtras = ({
         />
       )}
 
-      {postConfig.location && (
-        <PostLocationInputDiv locationUrl={locationUrl} />
-      )}
+      {postConfig.location && <PostLocationInput />}
     </div>
   );
 };
+
 export default PostCreatorExtras;

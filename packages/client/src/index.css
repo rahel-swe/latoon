@@ -188,4 +188,18 @@
   body {
     @apply bg-background text-foreground;
   }
+  .app_header-menubar-trigger {
+    @apply focus:bg-transparent
+           data-[state=open]:bg-transparent
+           cursor-pointer
+           border
+           bg-background
+           hover:bg-accent
+           hover:text-accent-foreground
+           dark:bg-input/30
+           dark:border-input
+           dark:hover:bg-input/50
+           size-8.5
+           rounded-full;
+  }
 }

@@ -1,71 +1,90 @@
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import type { PostCategory, PostFormValues } from 'shared';
+import {
   Car,
   Circle,
   Cpu,
   DollarSign,
   FileText,
   PawPrint,
-  User,
+  Users,
 } from 'lucide-react';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../ui/select';
-import { useFormContext } from 'react-hook-form';
-import type { PostCategory, PostFormValues } from 'shared';
+import { useController, useFormContext } from 'react-hook-form';
 
-const PostCategoriesSelect = ({ category }: { category: PostCategory }) => {
-  const form = useFormContext<PostFormValues>();
+const categories: {
+  value: PostCategory;
+  label: string;
+  icon: React.ElementType;
+  className?: string;
+}[] = [
+  {
+    value: 'documents',
+    label: 'Documents',
+    icon: FileText,
+    className: 'text-blue-400',
+  },
+  {
+    value: 'electronics',
+    label: 'Electronics',
+    icon: Cpu,
+    className: 'text-purple-400',
+  },
+  {
+    value: 'money',
+    label: 'Money',
+    icon: DollarSign,
+    className: 'text-green-400',
+  },
+  { value: 'people', label: 'People', icon: Users, className: 'text-pink-400' },
+  {
+    value: 'animals',
+    label: 'Animals',
+    icon: PawPrint,
+    className: 'text-orange-400',
+  },
+  {
+    value: 'vehicles',
+    label: 'Vehicles',
+    icon: Car,
+    className: 'text-red-400',
+  },
+  {
+    value: 'other',
+    label: 'Other',
+    icon: Circle,
+    className: 'text-gray-400',
+  },
+];
+
+const PostCategoriesSelect = () => {
+  const { control } = useFormContext<PostFormValues>();
+  const {
+    field: { value, onChange },
+  } = useController({
+    name: 'category',
+    control,
+  });
 
   return (
-    <Select
-      onValueChange={(val: PostCategory) =>
-        form.setValue('category', val, { shouldValidate: true })
-      }
-      value={category}
-    >
+    <Select value={value || ''} onValueChange={onChange}>
       <SelectTrigger className="w-55">
         <SelectValue placeholder="Select category" />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="documents">
-          <div className="flex items-center gap-2">
-            <FileText className="text-blue-400 size-4" /> Documents
-          </div>
-        </SelectItem>
-        <SelectItem value="electronics">
-          <div className="flex items-center gap-2">
-            <Cpu className="text-purple-400 size-4" /> Electronics
-          </div>
-        </SelectItem>
-        <SelectItem value="money">
-          <div className="flex items-center gap-2">
-            <DollarSign className="text-green-400 size-4" /> Money
-          </div>
-        </SelectItem>
-        <SelectItem value="people">
-          <div className="flex items-center gap-2">
-            <User className="text-pink-400 size-4" /> People
-          </div>
-        </SelectItem>
-        <SelectItem value="animals">
-          <div className="flex items-center gap-2">
-            <PawPrint className="text-orange-400 size-4" /> Animals
-          </div>
-        </SelectItem>
-        <SelectItem value="vehicles">
-          <div className="flex items-center gap-2">
-            <Car className="text-red-400 size-4" /> Vehicles
-          </div>
-        </SelectItem>
-        <SelectItem value="other">
-          <div className="flex items-center gap-2">
-            <Circle className="text-gray-400 size-4" /> Other
-          </div>
-        </SelectItem>
+        {categories.map(({ value, label, icon: Icon, className }) => (
+          <SelectItem key={value} value={value}>
+            <div className="flex items-center gap-2">
+              <Icon className={className} size={16} />
+              <span>{label}</span>
+            </div>
+          </SelectItem>
+        ))}
       </SelectContent>
     </Select>
   );

@@ -3,15 +3,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { POST_TYPE_CONFIG } from '@/lib/post-type-config';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect } from 'react';
-import { FormProvider, useForm, useWatch } from 'react-hook-form';
+import { useEffect, useMemo } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import {
-  postSchema,
-  type PostCategory,
-  type PostFormValues,
-  type PostType,
-} from 'shared';
+import { postSchema, type PostFormValues, type PostType } from 'shared';
 import AddPostMedia from './add-post-media';
 import PostCategoriesSelect from './post-categories-select';
 import PostCreatorExtras from './post-creator-extras';
@@ -30,17 +25,17 @@ export default function PostCreator() {
     },
     mode: 'onChange',
   });
-  const category = useWatch({ control: form.control, name: 'category' });
 
-  const postConfig = POST_TYPE_CONFIG[type as PostType];
+  const postConfig = useMemo(() => POST_TYPE_CONFIG[type as PostType], [type]);
 
   useEffect(() => {
-    form.reset({
+    form.reset((prev) => ({
+      ...prev,
       type,
       locationUrl,
       media,
       category: postConfig.defaultCategory,
-    });
+    }));
   }, [type, locationUrl, media, postConfig, form]);
 
   const onSubmit = (values: PostFormValues) => {
@@ -60,11 +55,8 @@ export default function PostCreator() {
           />
           <AddPostMedia />
           <PostMediaPreview />
-          <PostCategoriesSelect category={category as PostCategory} />
-          <PostCreatorExtras
-            locationUrl={locationUrl}
-            postConfig={postConfig}
-          />
+          <PostCategoriesSelect />
+          <PostCreatorExtras postConfig={postConfig} />
         </CardContent>
       </Card>
     </FormProvider>

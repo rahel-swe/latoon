@@ -8,6 +8,7 @@ const HomePage = () => {
         {samplePosts.map((post) => (
           <PostCard
             id={post.id}
+            key={post.id}
             type={post.type}
             status={post.status}
             userName={post.userName}

@@ -17,7 +17,7 @@ export function AppHeader() {
     <>
       <header
         className={
-          'sticky top-0 z-40 flex flex-col gap-3 bg-background transition-[width,height] ease-linear pt-4 border-b py-3'
+          'sticky top-0 z-40 flex flex-col gap-3  backdrop-blur-2xl transition-[width,height] ease-linear pt-4 border-b py-3'
         }
       >
         <div className="flex w-full items-center gap-1 justify-between pl-4">
@@ -40,7 +40,7 @@ export function AppHeader() {
             </Button>
           </div>
           {!data?.session ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 mr-4">
               <Button asChild className="px-4.5">
                 <Link to={'/auth/login'} className="">
                   Login

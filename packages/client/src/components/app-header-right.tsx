@@ -1,13 +1,13 @@
-import type { User as UserType } from 'better-auth';
+import type { User } from 'better-auth';
 import { MessageCircleMore } from 'lucide-react';
 import CreatePostMenubar from './create-post-menubar';
 import NotificationMenubar from './notification-menubar';
 import ProfileMenubar from './profile-menubar';
 import { Button } from './ui/button';
 
-const AppHeaderRight = ({ user }: { user: UserType }) => {
+const AppHeaderRight = ({ user }: { user: User }) => {
   return (
-    <div className="flex items-center">
+    <div className="flex items-center gap-2">
       <CreatePostMenubar />
 
       <Button variant={'outline'} size={'icon-sm'} className="">
