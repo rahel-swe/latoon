@@ -1,43 +1,25 @@
 import mongoose, { Schema } from 'mongoose';
-import type { User } from 'shared';
 
-const UserSchema = new Schema<User>(
+const UserSchema = new Schema(
   {
     name: { type: String, required: true },
-    email: {
-      type: String,
-      lowercase: true,
-      unique: true,
-      sparse: true,
-    },
-    phone: {
-      type: String,
-      unique: true,
-      sparse: true,
-    },
-
-    image: { type: String },
-
+    email: { type: String },
     emailVerified: { type: Boolean, default: false },
-
-    language: {
-      type: String,
-      enum: ['pashto', 'dari', 'english'],
-      default: 'pashto',
-    },
+    phoneNumber: { type: String },
+    language: { type: String, enum: ['pashto', 'dari', 'english'] },
+    image: { type: String },
     role: {
       type: String,
-      enum: ['user', 'verified', 'organization', 'admin'],
+      enum: ['user', 'admin', 'organization'],
       default: 'user',
     },
-
     verificationStatus: {
       type: String,
-      enum: ['pending', 'approved', 'rejected'],
+      enum: ['pending', 'verified', 'rejected'],
       default: 'pending',
     },
   },
   { timestamps: true }
 );
 
-export const UserModel = mongoose.model<User>('User', UserSchema);
+export const UserModel = mongoose.model('User', UserSchema);

@@ -4,9 +4,9 @@ import { create } from 'zustand';
 type PostDraftState = {
   locationUrl: string;
   media: AppFile[];
-  createdBy?: string;
+  author?: string;
   category: PostCategory;
-  setCreatedBy?: (val: string) => void;
+  setauthor?: (val: string) => void;
   setLocationUrl: (val: string) => void;
   addMedia: (m: AppFile[]) => void;
   updateMedia: (key: string, update: Partial<AppFile>) => void;
@@ -16,9 +16,9 @@ type PostDraftState = {
 export const usePostDraftStore = create<PostDraftState>((set) => ({
   locationUrl: '',
   media: [],
-  createdBy: '',
+  author: '',
   category: 'other',
-  setCreatedBy: (val) => set({ createdBy: val }),
+  setauthor: (val) => set({ author: val }),
   setLocationUrl: (val) => set({ locationUrl: val }),
   addMedia: (m) => set((s) => ({ media: [...s.media, ...m] })),
   updateMedia: (key, update) =>

@@ -34,19 +34,19 @@ export type AppFile = {
 };
 
 export type Post = {
-  _id: string;
+  _id?: string;
   postType: PostType;
-  content: string | any;
-  media: AppFile[];
+  content?: string | any;
+  media?: AppFile[];
   compensation?: number;
-  createdBy: string;
-  likesCount: number;
-  commentsCount: number;
-  sharesCount: number;
-  savesCount: number;
+  author: string;
+  likesCount?: number;
+  commentsCount?: number;
+  sharesCount?: number;
+  savesCount?: number;
   locationUrl?: string;
   postCategory: PostCategory;
-  postStatus: PostStatus;
+  postStatus?: PostStatus;
   createdAt?: Date;
   updatedAt?: Date;
 };

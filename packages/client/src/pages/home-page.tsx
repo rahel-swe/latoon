@@ -1,7 +1,19 @@
 import { PostCard } from '@/components/post/post-card';
 import { samplePosts } from '@/constants/posts';
+import api from '@/lib/api-client';
+import { useQuery } from '@tanstack/react-query';
 
 const HomePage = () => {
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['posts'],
+    queryFn: () => api.get('/api/posts').then((res) => res.data),
+  });
+
+  if (isLoading) return <p>Post Fetching...</p>;
+  if (isError) return <p className="text-red-400">Faild to fetch posts</p>;
+
+  console.log(data);
+
   return (
     <div className="grid p-2 items-start gap-4">
       <div className="flex flex-wrap items-start gap-4">

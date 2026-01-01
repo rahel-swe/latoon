@@ -2,6 +2,8 @@ import type { Request, Response, NextFunction } from 'express';
 import { PostModel } from '../models/post-model';
 import { type Post, postSchema } from 'shared';
 import type { AuthenticatedRequest } from '../middleware/auth-middleware';
+import { Types } from 'mongoose';
+import { UserModel } from '../models/user-model';
 
 export const postController = {
   // Create a new post
@@ -14,6 +16,7 @@ export const postController = {
       const result = postSchema.safeParse(req.body);
 
       if (!result.success) {
+        console.error('Validation failed:', req.body);
         res.status(400).json({ error: result.error.message });
         return;
       }
@@ -28,13 +31,6 @@ export const postController = {
         postStatus,
       } = result.data as Post;
 
-      if (!postType || !content || !postCategory) {
-        return res.status(400).json({
-          success: false,
-          message: 'postType, content, and postCategory are required',
-        });
-      }
-
       const post = await PostModel.create({
         postType,
         content,
@@ -43,7 +39,7 @@ export const postController = {
         locationUrl,
         postCategory,
         postStatus,
-        createdBy: (req as any).user?.id,
+        author: new Types.ObjectId((req as any).user?.id),
       });
 
       res.status(201).json({
@@ -60,17 +56,18 @@ export const postController = {
     try {
       const {
         postType,
-        createdBy,
+        author,
         postCategory,
         postStatus,
         search,
         page = '1',
         limit = '10',
       } = req.query;
+      UserModel;
 
       const filter: Record<string, any> = {
         ...(postType && { postType }),
-        ...(createdBy && { createdBy }),
+        ...(author && { author }),
         ...(postCategory && { postCategory: postCategory }),
         ...(postStatus && { postStatus }),
         ...(search && { $text: { $search: String(search) } }),
@@ -84,7 +81,7 @@ export const postController = {
           .sort({ createdAt: -1 })
           .skip((pageNum - 1) * limitNum)
           .limit(limitNum)
-          .populate('createdBy', 'name photo'),
+          .populate('author'),
         PostModel.countDocuments(filter),
       ]);
 
@@ -107,7 +104,7 @@ export const postController = {
   async getPostById(req: Request, res: Response, next: NextFunction) {
     try {
       const post = await PostModel.findById(req.params.id).populate(
-        'createdBy',
+        'author',
         'name photo'
       );
       if (!post) {

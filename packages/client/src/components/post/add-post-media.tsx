@@ -3,16 +3,20 @@ import React, { useRef } from 'react';
 import type { FileType } from 'shared';
 import { Button } from '../ui/button';
 import { previewFiles } from '@/services/files/file-preview';
+import { usePostDraftStore } from '@/store/post-draft-store';
+import { toast } from 'sonner';
 
 const AddPostMedia = () => {
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const videoInputRef = useRef<HTMLInputElement | null>(null);
 
+  const { addMedia } = usePostDraftStore();
+
   const handleChange = async (
     e: React.ChangeEvent<HTMLInputElement>,
     type: FileType
   ) => {
-    // await previewFiles(e.target.files, type, );
+    previewFiles(e.target.files, type, (files) => addMedia(files));
     e.target.value = '';
   };
 
@@ -44,7 +48,7 @@ const AddPostMedia = () => {
       <Button
         variant="outline"
         size="icon-lg"
-        onClick={() => videoInputRef.current?.click()}
+        onClick={() => toast.info('Video not allowed yet!')}
       >
         <Video className="text-green-400" />
       </Button>

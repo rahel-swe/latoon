@@ -3,13 +3,15 @@ import type { AppFile } from 'shared';
 import { toast } from 'sonner';
 import { generateFileKey, getFileExtension } from './file-utils';
 
-const DEFAULT_BUCKET = 'app_files'; // generalized bucket
+export const APP_BUCKET = 'app_files'; // generalized bucket
 
 export const uploadFiles = async (
   files: AppFile[],
-  bucket: string = DEFAULT_BUCKET,
+  bucket: string = APP_BUCKET,
   onUpdate: (key: string, update: Partial<AppFile>) => void
 ) => {
+  if (!files || files.length === 0) return;
+
   await Promise.all(
     files.map(async (f) => {
       try {

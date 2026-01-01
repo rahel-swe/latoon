@@ -1,7 +1,7 @@
 import mongoose, { Schema, Types } from 'mongoose';
 import { type Post } from 'shared';
 
-const PostSchema = new Schema<Post>(
+const PostSchema = new Schema(
   {
     postType: {
       type: String,
@@ -63,7 +63,7 @@ const PostSchema = new Schema<Post>(
     savesCount: { type: Number, default: 0 },
     sharesCount: { type: Number, default: 0 },
 
-    createdBy: {
+    author: {
       type: Types.ObjectId,
       ref: 'User',
       required: true,
@@ -84,7 +84,6 @@ const PostSchema = new Schema<Post>(
   { timestamps: true }
 );
 
-// Text index for search functionality
 PostSchema.index({ content: 'text' });
 
-export const PostModel = mongoose.model<Post>('Post', PostSchema);
+export const PostModel = mongoose.model('Post', PostSchema);

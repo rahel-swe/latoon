@@ -1,7 +1,11 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
+import { POST_TYPE_CONFIG } from '@/helpers/post-type-config';
+import api from '@/lib/api-client';
+import { authClient } from '@/lib/auth-client';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useMutation } from '@tanstack/react-query';
 import { useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
@@ -11,16 +15,19 @@ import PostCategoriesSelect from './post-categories-select';
 import PostCreatorExtras from './post-creator-extras';
 import PostCreatorHeader from './post-creator-header';
 import PostMediaPreview from './post-media-preview';
-import { authClient } from '@/lib/auth-client';
-import { POST_TYPE_CONFIG } from '@/helpers/post-type-config';
 
 export default function PostCreator() {
   const { type } = useParams<{ type: PostType }>();
   const { locationUrl, media } = usePostDraftStore();
+  const { mutate } = useMutation({
+    mutationKey: ['posts'],
+    mutationFn: (data) => api.post('/api/posts', data).then((res) => res.data),
+  });
+
   const form = useForm({
     resolver: zodResolver(postSchema),
     defaultValues: {
-      type,
+      postType: type,
     },
     mode: 'onChange',
   });
@@ -30,21 +37,23 @@ export default function PostCreator() {
   useEffect(() => {
     form.reset((prev) => ({
       ...prev,
-      type,
+      postType: type as PostType,
       media,
-      category: postConfig.defaultCategory,
+      postCategory: postConfig.defaultCategory,
     }));
   }, [type, postConfig, form, media]);
 
   const onSubmit = async (values: PostFormValues) => {
     const { data } = await authClient.getSession();
 
-    const payload: PostFormValues = {
+    const payload = {
       ...values,
       media,
       locationUrl,
-      createdBy: data?.user?.id || 'anonymous',
+      author: data?.user?.id,
     };
+
+    mutate(payload, {});
 
     console.log('Submitting post:', payload);
   };

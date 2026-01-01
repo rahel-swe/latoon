@@ -1,8 +1,7 @@
+import { expo } from '@better-auth/expo';
 import { betterAuth } from 'better-auth';
 import { mongodbAdapter } from 'better-auth/adapters/mongodb';
 import { getClient } from '../database/db';
-import { expo } from '@better-auth/expo';
-import { phoneNumber } from 'better-auth/plugins';
 
 const client = await getClient();
 
@@ -27,12 +26,12 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+
   user: {
+    modelName: 'users',
     additionalFields: {
       role: {
         type: 'string',
-        enum: ['user', 'admin', 'organization'],
-        default: 'user',
         input: false,
       },
       phoneNumber: {
