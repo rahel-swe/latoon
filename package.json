@@ -5,7 +5,7 @@
   "scripts": {
     "build": "bun --filter '*' build",
     "test": "bun --filter '*' test",
-    "dev": "bun --filter '*' dev",
+    "dev": "bun run index.ts",
     "start": "bun --filter '*' start"
   },
   "devDependencies": {

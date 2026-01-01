@@ -1,8 +1,8 @@
 import {
-  BookMarked,
+  AlignHorizontalSpaceAround,
+  BookDashed,
+  BookmarkCheck,
   CircleQuestionMark,
-  Grid2X2,
-  ListTree,
   RefreshCcwDot,
   Settings,
 } from 'lucide-react';
@@ -12,10 +12,10 @@ export const sidebarData = {
     {
       title: 'Dashboard',
       url: 'dashboard',
-      icon: Grid2X2,
+      icon: BookDashed,
     },
-    { title: 'My Posts', url: 'my-posts', icon: ListTree },
-    { title: 'Saved', url: 'saved-items', icon: BookMarked },
+    { title: 'My Posts', url: 'my-posts', icon: AlignHorizontalSpaceAround },
+    { title: 'Saved', url: 'saved-items', icon: BookmarkCheck },
     { title: 'Quick Actions', url: 'quick-action', icon: RefreshCcwDot },
   ],
 

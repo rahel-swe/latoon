@@ -21,7 +21,7 @@ const CreatePostMenubar = () => {
   return (
     <Menubar className="border-none">
       <MenubarMenu>
-        <MenubarTrigger className="app_header-menubar-trigger rounded-full p-[0.45rem]">
+        <MenubarTrigger className="app_header-menubar-trigger rounded-full p-[0.42rem]">
           <PlusCircle />
         </MenubarTrigger>
         <MenubarContent className="">
