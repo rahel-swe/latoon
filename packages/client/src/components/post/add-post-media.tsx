@@ -1,8 +1,8 @@
-import { uploadAndPreviewFiles } from '@/utils/media-upload';
 import { Image, Video } from 'lucide-react';
 import React, { useRef } from 'react';
-import type { MediaType } from 'shared';
+import type { FileType } from 'shared';
 import { Button } from '../ui/button';
+import { previewFiles } from '@/services/files/file-preview';
 
 const AddPostMedia = () => {
   const imageInputRef = useRef<HTMLInputElement | null>(null);
@@ -10,9 +10,9 @@ const AddPostMedia = () => {
 
   const handleChange = async (
     e: React.ChangeEvent<HTMLInputElement>,
-    type: MediaType
+    type: FileType
   ) => {
-    await uploadAndPreviewFiles(e.target.files, type);
+    // await previewFiles(e.target.files, type, );
     e.target.value = '';
   };
 

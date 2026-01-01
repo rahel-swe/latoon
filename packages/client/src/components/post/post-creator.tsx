@@ -1,6 +1,5 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
-import { POST_TYPE_CONFIG } from '@/lib/post-type-config';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useMemo } from 'react';
@@ -13,6 +12,7 @@ import PostCreatorExtras from './post-creator-extras';
 import PostCreatorHeader from './post-creator-header';
 import PostMediaPreview from './post-media-preview';
 import { authClient } from '@/lib/auth-client';
+import { POST_TYPE_CONFIG } from '@/helpers/post-type-config';
 
 export default function PostCreator() {
   const { type } = useParams<{ type: PostType }>();

@@ -2,8 +2,8 @@ import { LocateFixed, MapPin, MapPinCheck } from 'lucide-react';
 import IconInput from '@/components/form/icon-input';
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
-import { validateGoogleMapsUrl } from '@/lib/validate-maps-url';
 import { usePostDraftStore } from '@/store/post-draft-store';
+import { validateGoogleMapsUrl } from '@/helpers/validate-maps-url';
 
 const PostLocationInput = () => {
   const { locationUrl, setLocationUrl } = usePostDraftStore();

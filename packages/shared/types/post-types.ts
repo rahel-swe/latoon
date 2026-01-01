@@ -23,12 +23,12 @@ export type PostCategory =
   | 'vehicles'
   | 'other';
 
-export type MediaType = 'image' | 'video' | 'audio' | 'document' | 'unknown';
+export type FileType = 'image' | 'video' | 'audio' | 'document' | 'unknown';
 
-export type Media = {
+export type AppFile = {
   key: string;
   url: string;
-  type: MediaType;
+  type: FileType;
   file?: File;
   status?: 'preview' | 'uploading' | 'uploaded' | 'failed';
 };
@@ -37,7 +37,7 @@ export type Post = {
   _id: string;
   postType: PostType;
   content: string | any;
-  media: Media[];
+  media: AppFile[];
   compensation?: number;
   createdBy: string;
   likesCount: number;

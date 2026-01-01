@@ -19,7 +19,7 @@ const PostCreatorHeader = ({ type, onSubmit }: PostHeaderProps) => {
   return (
     <CardHeader className="flex items-center justify-between">
       <div className="flex items-center gap-4">
-        <UserAvatar user={data!.user} className="size-12" />
+        <UserAvatar className="size-12" />
         <div className="grid gap-2">
           <p className="text-sm font-semibold">Khatibullah {data?.user.name}</p>
           <PostTypeBadge postType={type} />

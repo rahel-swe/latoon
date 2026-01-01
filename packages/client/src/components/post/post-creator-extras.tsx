@@ -1,9 +1,9 @@
-import type { POST_TYPE_CONFIG } from '@/lib/post-type-config';
 import { useFormContext } from 'react-hook-form';
 import type { PostFormValues, PostType } from 'shared';
 import IconInput from '../form/icon-input';
 import { Coins } from 'lucide-react';
 import PostLocationInput from '../form/post-location-input';
+import type { POST_TYPE_CONFIG } from '@/helpers/post-type-config';
 
 const PostCreatorExtras = ({
   postConfig,
