@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const postSchema = z
   .object({
-    postType: z
+    type: z
       .enum([
         'lost',
         'found',
@@ -26,7 +26,7 @@ export const postSchema = z
         })
       )
       .optional(),
-    postCategory: z
+    category: z
       .enum([
         'documents',
         'electronics',

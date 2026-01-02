@@ -19,7 +19,7 @@ export const optimizeImage = async (file: File): Promise<File> => {
           if (blob) {
             resolve(new File([blob], file.name, { type: blob.type }));
           } else {
-            resolve(file); // fallback
+            resolve(file);
           }
         },
         'image/jpeg',

@@ -11,10 +11,10 @@ const AppTabs = ({ pathname }: { pathname: string }) => {
 
   return (
     <Tabs
-      className="fixed bottom-4 w-full z-30 md:absolute md:top-2.5 md:left-30 lg:left-44 md:w-auto"
+      className="fixed bottom-4 z-30 md:absolute md:top-2.5 md:left-30 w-full lg:left-44 md:w-auto pointer-events-none"
       value={isTabActive || ''}
     >
-      <TabsList className="mx-auto flex border-x border-border py-6 px-4 rounded-full md:border-none md:px-0 backdrop-blur-sm xl:backdrop-blur md:bg-secondary/0  bg-secondary/30">
+      <TabsList className="mx-auto flex border-x border-border py-6 px-4 rounded-full md:border-none md:px-0 backdrop-blur-sm xl:backdrop-blur md:bg-secondary/0  bg-secondary/30 pointer-events-auto">
         <TabsTrigger
           value="home"
           className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-secondary/75 data-[state=active]:bg-secondary dark:text-foreground dark:data-[state=active]:border-border/50"

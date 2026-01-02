@@ -1,3 +1,6 @@
+import type z from 'zod';
+import type { postSchema } from '../schemas/post-schemas';
+
 export type PostType =
   | 'lost'
   | 'found'
@@ -35,7 +38,7 @@ export type AppFile = {
 
 export type Post = {
   _id?: string;
-  postType: PostType;
+  type: PostType;
   content?: string | any;
   media?: AppFile[];
   compensation?: number;
@@ -45,8 +48,8 @@ export type Post = {
   sharesCount?: number;
   savesCount?: number;
   locationUrl?: string;
-  postCategory: PostCategory;
-  postStatus?: PostStatus;
+  category: PostCategory;
+  status?: PostStatus;
   createdAt?: Date;
   updatedAt?: Date;
 };
@@ -60,7 +63,7 @@ export type Like = {
 type Comment = {
   _id: string;
   postId: string;
-  authorId: string;
+  author: string;
   text: string;
   createdAt: Date;
 };
@@ -76,3 +79,5 @@ export type Save = {
   postId: string;
   userId: string;
 };
+
+export type PostFormType = z.infer<typeof postSchema>;

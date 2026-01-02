@@ -3,7 +3,7 @@ import { type Post } from 'shared';
 
 const PostSchema = new Schema(
   {
-    postType: {
+    type: {
       type: String,
       enum: [
         'lost',
@@ -23,7 +23,7 @@ const PostSchema = new Schema(
       trim: true,
     },
 
-    postCategory: {
+    category: {
       type: String,
       enum: [
         'documents',
@@ -74,7 +74,7 @@ const PostSchema = new Schema(
       type: String,
     },
 
-    postStatus: {
+    status: {
       type: String,
       enum: ['open', 'resolved', 'active', 'reported', 'removed'],
       default: 'active',

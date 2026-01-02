@@ -2,7 +2,6 @@ import type { Request, Response, NextFunction } from 'express';
 import { PostModel } from '../models/post-model';
 import { type Post, postSchema } from 'shared';
 import type { AuthenticatedRequest } from '../middleware/auth-middleware';
-import { Types } from 'mongoose';
 import { UserModel } from '../models/user-model';
 
 export const postController = {
@@ -22,24 +21,24 @@ export const postController = {
       }
 
       const {
-        postType,
+        type,
         content,
         media,
         compensation,
         locationUrl,
-        postCategory,
-        postStatus,
+        category,
+        status,
       } = result.data as Post;
 
       const post = await PostModel.create({
-        postType,
+        type,
         content,
         media,
         compensation,
         locationUrl,
-        postCategory,
-        postStatus,
-        author: new Types.ObjectId((req as any).user?.id),
+        category,
+        status,
+        author: req.user?.id,
       });
 
       res.status(201).json({
@@ -55,10 +54,10 @@ export const postController = {
   async getPostsFeed(req: Request, res: Response, next: NextFunction) {
     try {
       const {
-        postType,
+        type,
         author,
-        postCategory,
-        postStatus,
+        category,
+        status,
         search,
         page = '1',
         limit = '10',
@@ -66,10 +65,10 @@ export const postController = {
       UserModel;
 
       const filter: Record<string, any> = {
-        ...(postType && { postType }),
+        ...(type && { type }),
         ...(author && { author }),
-        ...(postCategory && { postCategory: postCategory }),
-        ...(postStatus && { postStatus }),
+        ...(category && { category: category }),
+        ...(status && { status }),
         ...(search && { $text: { $search: String(search) } }),
       };
 
@@ -81,7 +80,7 @@ export const postController = {
           .sort({ createdAt: -1 })
           .skip((pageNum - 1) * limitNum)
           .limit(limitNum)
-          .populate('author'),
+          .populate('author', 'name image'),
         PostModel.countDocuments(filter),
       ]);
 
@@ -100,7 +99,6 @@ export const postController = {
     }
   },
 
-  // Get a single post by ID
   async getPostById(req: Request, res: Response, next: NextFunction) {
     try {
       const post = await PostModel.findById(req.params.id).populate(
@@ -118,7 +116,6 @@ export const postController = {
     }
   },
 
-  // Update a post
   async updatePost(req: Request, res: Response, next: NextFunction) {
     try {
       const post = await PostModel.findByIdAndUpdate(req.params.id, req.body, {
@@ -140,7 +137,6 @@ export const postController = {
     }
   },
 
-  // Delete a post
   async deletePost(req: Request, res: Response, next: NextFunction) {
     try {
       const post = await PostModel.findByIdAndDelete(req.params.id);

@@ -9,7 +9,12 @@ import { useMutation } from '@tanstack/react-query';
 import { useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { postSchema, type PostFormValues, type PostType } from 'shared';
+import {
+  postSchema,
+  type PostFormType,
+  type PostFormValues,
+  type PostType,
+} from 'shared';
 import AddPostMedia from './add-post-media';
 import PostCategoriesSelect from './post-categories-select';
 import PostCreatorExtras from './post-creator-extras';
@@ -21,13 +26,14 @@ export default function PostCreator() {
   const { locationUrl, media } = usePostDraftStore();
   const { mutate } = useMutation({
     mutationKey: ['posts'],
-    mutationFn: (data) => api.post('/api/posts', data).then((res) => res.data),
+    mutationFn: (data: PostFormType) =>
+      api.post('/api/posts', data).then((res) => res.data),
   });
 
   const form = useForm({
     resolver: zodResolver(postSchema),
     defaultValues: {
-      postType: type,
+      type,
     },
     mode: 'onChange',
   });
@@ -37,9 +43,9 @@ export default function PostCreator() {
   useEffect(() => {
     form.reset((prev) => ({
       ...prev,
-      postType: type as PostType,
+      type,
       media,
-      postCategory: postConfig.defaultCategory,
+      category: postConfig.defaultCategory,
     }));
   }, [type, postConfig, form, media]);
 
@@ -53,7 +59,7 @@ export default function PostCreator() {
       author: data?.user?.id,
     };
 
-    mutate(payload, {});
+    mutate(payload);
 
     console.log('Submitting post:', payload);
   };
@@ -67,6 +73,7 @@ export default function PostCreator() {
             placeholder="Lost, found, urgent, or helpful — drop the details..."
             {...form.register('content')}
             className="text-wrap wrap-break-word max-w-[88dvw] overflow-auto resize-none scroll-smooth scrollbar-hide max-h-56 border-border/30 focus-visible:border-border/90 rounded-sm dark:bg-transparent focus-visible:ring-ring/0 shadow-none"
+            maxLength={500}
           />
           <AddPostMedia />
           <PostMediaPreview />

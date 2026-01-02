@@ -1,18 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useSidebar } from './ui/sidebar';
-import { PanelTop } from 'lucide-react';
 
 const AppLogo = ({ title }: { title?: string }) => {
   const { open, isMobile } = useSidebar();
 
   return (
-    <Link
-      to="#"
-      className={`flex items-center gap-x-1.5 text-lg ${!open && 'pt-0.5'}`}
-    >
-      <PanelTop className="size-6.5 text-primary ml-1" />
+    <Link to="#" className={`flex items-center gap-x-2 text-lg `}>
+      <img src="/assets/latoon_favicon.png" className="size-7" />
       {(open || isMobile) && (
-        <span className="font-semibold text-gray-900 dark:text-gray-50">
+        <span className="font-semibold text-gray-900 dark:text-gray-50 tracking-wide">
           {title}
         </span>
       )}
