@@ -28,7 +28,7 @@ const ProfileMenubar = ({ user }: { user: UserType }) => {
           <div className=" text-sm flex gap-4 items-center pr-2">
             <div className="p-2">
               <h3 className="font-semibold">{user.name}</h3>
-              <h4 className="opacity-80">{user.email}</h4>
+              <h4 className="opacity-80 text-sm">{user.email}</h4>
             </div>
             <ModeToggle />
           </div>

@@ -11,13 +11,14 @@ type PostDraftState = {
   addMedia: (m: AppFile[]) => void;
   updateMedia: (key: string, update: Partial<AppFile>) => void;
   removeMedia: (key: string) => void;
+  resetDraft: () => void;
 };
 
 export const usePostDraftStore = create<PostDraftState>((set) => ({
   locationUrl: '',
   media: [],
   author: '',
-  category: 'other',
+  category: 'other' as PostCategory,
   setauthor: (val) => set({ author: val }),
   setLocationUrl: (val) => set({ locationUrl: val }),
   addMedia: (m) => set((s) => ({ media: [...s.media, ...m] })),
@@ -27,4 +28,10 @@ export const usePostDraftStore = create<PostDraftState>((set) => ({
     })),
   removeMedia: (key) =>
     set((s) => ({ media: s.media.filter((m) => m.key !== key) })),
+  resetDraft: () =>
+    set(() => ({
+      media: [],
+      locationUrl: '',
+      author: '',
+    })),
 }));

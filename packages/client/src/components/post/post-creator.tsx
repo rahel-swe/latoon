@@ -8,7 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   postSchema,
   type PostFormType,
@@ -24,14 +24,19 @@ import { useUploadPostMedia } from '@/hooks/use-upload-post-media';
 
 export default function PostCreator() {
   const { type } = useParams<{ type: PostType }>();
-  const { media, locationUrl } = usePostDraftStore.getState();
+  const { media, locationUrl, resetDraft } = usePostDraftStore();
   const { data } = authClient.useSession();
   const { handleUpload, uploading } = useUploadPostMedia();
+  const navigate = useNavigate();
 
   const { mutate } = useMutation({
     mutationKey: ['posts'],
     mutationFn: (data: PostFormType) =>
       api.post('/api/posts', data).then((res) => res.data),
+    onSuccess: () => {
+      resetDraft();
+      navigate('/home');
+    },
   });
 
   const form = useForm({
@@ -58,12 +63,10 @@ export default function PostCreator() {
 
     const payload = {
       ...values,
-      media: updatedMedia,
+      media: updatedMedia ?? [],
       locationUrl,
       author: data?.user?.id,
     };
-
-    console.log(payload);
 
     mutate(payload);
   };

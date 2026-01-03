@@ -36,13 +36,19 @@ export type AppFile = {
   status?: 'preview' | 'uploading' | 'uploaded' | 'failed';
 };
 
+export type PostAuthor = {
+  _id: string;
+  name: string;
+  image: string;
+};
+
 export type Post = {
   _id?: string;
   type: PostType;
   content?: string | any;
   media?: AppFile[];
   compensation?: number;
-  author: string;
+  author: PostAuthor;
   likesCount?: number;
   commentsCount?: number;
   sharesCount?: number;

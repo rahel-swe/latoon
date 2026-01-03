@@ -25,7 +25,8 @@ export const postSchema = z
           type: z.enum(['image', 'video', 'audio', 'document', 'unknown']),
         })
       )
-      .optional(),
+      .optional()
+      .nullable(),
     category: z
       .enum([
         'documents',
