@@ -8,6 +8,7 @@ const UserSchema = new Schema(
     phoneNumber: { type: String },
     language: { type: String, enum: ['pashto', 'dari', 'english'] },
     image: { type: String },
+    imageKey: { type: String },
     role: {
       type: String,
       enum: ['user', 'admin', 'organization'],

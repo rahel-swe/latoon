@@ -1,7 +1,7 @@
-export const optimizeImage = async (file: File): Promise<File> => {
+export const optimizeImage = async (files: FileList): Promise<File> => {
   return new Promise((resolve) => {
     const img = new Image();
-    img.src = URL.createObjectURL(file);
+    img.src = URL.createObjectURL(files[0]);
 
     img.onload = () => {
       const canvas = document.createElement('canvas');
@@ -17,9 +17,9 @@ export const optimizeImage = async (file: File): Promise<File> => {
       canvas.toBlob(
         (blob) => {
           if (blob) {
-            resolve(new File([blob], file.name, { type: blob.type }));
+            resolve(new File([blob], files[0].name, { type: blob.type }));
           } else {
-            resolve(file);
+            resolve(files[0]);
           }
         },
         'image/jpeg',

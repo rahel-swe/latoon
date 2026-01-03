@@ -13,7 +13,6 @@ import { authClient } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
 import { BadgeAlert, BadgeCheck } from 'lucide-react';
 import React from 'react';
-import type { User } from 'shared';
 
 const ProfilePage = () => {
   const { data, isPending, error } = authClient.useSession();
@@ -24,7 +23,7 @@ const ProfilePage = () => {
   if (isPending) return <p className="text-center">Loading profile...</p>;
   if (error) return <p className="text-red-500">{error.message}</p>;
 
-  const user: User = data!.user;
+  const user = data!.user;
 
   return (
     <div className="w-full flex flex-col gap-y-6 px-6 mb-20">
@@ -42,10 +41,7 @@ const ProfilePage = () => {
               type="file"
               accept="image/*"
               hidden
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) handleUpload(file);
-              }}
+              onChange={(e) => handleUpload(e.target.files)}
             />
             {uploading ? 'Uploading...' : 'Change Picture'}
           </Badge>

@@ -8,6 +8,13 @@ const client = await getClient();
 export const auth = betterAuth({
   database: mongodbAdapter(client),
   plugins: [expo()],
+  session: {
+    cookieCache: {
+      enabled: true,
+      maxAge: 5 * 60,
+      strategy: 'compact',
+    },
+  },
 
   secret: Bun.env.BETTER_AUTH_SECRET,
   trustedOrigins: [
@@ -36,7 +43,9 @@ export const auth = betterAuth({
       },
       phoneNumber: {
         type: 'string',
-        input: false,
+      },
+      imageKey: {
+        type: 'string',
       },
     },
   },
@@ -55,3 +64,5 @@ export const auth = betterAuth({
     },
   },
 });
+
+type Session = typeof auth.$Infer.Session;

@@ -2,7 +2,7 @@ import { Image, Video } from 'lucide-react';
 import React, { useRef } from 'react';
 import type { FileType } from 'shared';
 import { Button } from '../ui/button';
-import { previewFiles } from '@/services/files/file-preview';
+import { previewFiles } from '@/helpers/file-preview';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { toast } from 'sonner';
 
@@ -16,7 +16,9 @@ const AddPostMedia = () => {
     e: React.ChangeEvent<HTMLInputElement>,
     type: FileType
   ) => {
-    previewFiles(e.target.files, type, (files) => addMedia(files));
+    const { previews } = previewFiles(e.target.files, type);
+    addMedia(previews);
+
     e.target.value = '';
   };
 

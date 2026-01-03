@@ -2,19 +2,18 @@ import type { AppFile, FileType } from 'shared';
 
 export const previewFiles = (
   filesList: FileList | null,
-  mediaType: FileType,
-  onAdd: (files: AppFile[]) => void
-) => {
-  if (!filesList || filesList.length === 0) return;
+  type: FileType
+): { previews: AppFile[] } => {
+  if (!filesList || filesList.length === 0) return { previews: [] };
 
   const files = Array.from(filesList);
   const previews: AppFile[] = files.map((file) => ({
     key: crypto.randomUUID(),
-    type: mediaType,
+    type,
     url: URL.createObjectURL(file),
     file,
     status: 'preview',
   }));
 
-  onAdd(previews);
+  return { previews };
 };

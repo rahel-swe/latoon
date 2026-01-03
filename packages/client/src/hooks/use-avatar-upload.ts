@@ -1,6 +1,6 @@
+import { previewFiles } from '@/helpers/file-preview';
+import { uploadFiles } from '@/helpers/file-upload';
 import { authClient } from '@/lib/auth-client';
-import { uploadFiles } from '@/services/files/file-upload';
-import { optimizeImage } from '@/services/files/optimize-image';
 import { useState } from 'react';
 import type { AppFile } from 'shared';
 
@@ -9,34 +9,39 @@ const AVATAR_BUCKET = 'avatars';
 export const useAvatarUpload = () => {
   const [uploading, setUploading] = useState(false);
 
-  const handleUpload = async (file?: File) => {
-    if (!file) return;
+  const handleUpload = async (files: FileList | null) => {
+    if (!files) return;
 
     setUploading(true);
 
     try {
-      const optimized = await optimizeImage(file);
-      const finalFile =
-        optimized instanceof File
-          ? optimized
-          : new File([optimized], file.name, { type: optimized.type });
+      // Create a image-optimizer
+      // const optimizedFile = await optimizeImage(files);
 
-      const appFile: AppFile = {
-        key: `${crypto.randomUUID()}.jpg`,
-        url: URL.createObjectURL(finalFile),
-        file: finalFile,
-        type: 'image',
-        status: 'preview',
-      };
+      const { previews } = previewFiles(files, 'image');
+      const avatarFile = previews[0];
 
-      await uploadFiles([appFile], AVATAR_BUCKET, (key, update) => {
-        if (appFile.key === key) {
-          const updated = { ...appFile, ...update };
+      const handleUpdate = (key: string, update: Partial<AppFile>): void => {
+        if (previews[0].key === key) {
+          const updated = { ...previews[0], ...update };
 
           authClient.updateUser({
             image: updated.url,
+            imageKey: update.key,
           });
         }
+      };
+
+      const { data } = await authClient.getSession();
+
+      const isImageExist = data?.user.imageKey ? true : false;
+
+      await uploadFiles({
+        files: [avatarFile],
+        bucket: AVATAR_BUCKET,
+        overwriteFile: isImageExist,
+        fileKey: data?.user?.imageKey,
+        onUpdate: handleUpdate,
       });
     } catch (err) {
       console.error('Avatar upload failed', err);

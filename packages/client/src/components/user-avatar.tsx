@@ -9,6 +9,7 @@ type UserAvatarProps = {
 
 const UserAvatar = ({ className }: UserAvatarProps) => {
   const { data, isPending, error } = authClient.useSession();
+
   if (isPending) return;
   if (error) console.log(error);
 
