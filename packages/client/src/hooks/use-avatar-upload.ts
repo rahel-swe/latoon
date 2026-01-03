@@ -1,7 +1,6 @@
-import { previewFiles } from '@/helpers/file-preview';
 import { uploadFiles } from '@/helpers/file-upload';
-import { optimizeImage } from '@/helpers/optimize-image';
 import { authClient } from '@/lib/auth-client';
+import { optimizedAndPreview } from '@/lib/optimized-and-preview';
 import { useState } from 'react';
 import type { AppFile } from 'shared';
 
@@ -16,9 +15,7 @@ export const useAvatarUpload = () => {
     setUploading(true);
 
     try {
-      const optimizedFile = await optimizeImage(files[0], 'avatar');
-      const { previews } = previewFiles([optimizedFile], 'image');
-
+      const { previews } = await optimizedAndPreview(files, 'avatar', 'image');
       const avatarFile = previews[0];
 
       const handleUpdate = (key: string, update: Partial<AppFile>): void => {

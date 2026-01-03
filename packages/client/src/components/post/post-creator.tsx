@@ -24,6 +24,8 @@ import PostMediaPreview from './post-media-preview';
 export default function PostCreator() {
   const { type } = useParams<{ type: PostType }>();
   const { locationUrl, media } = usePostDraftStore();
+  const { data } = authClient.useSession();
+
   const { mutate } = useMutation({
     mutationKey: ['posts'],
     mutationFn: (data: PostFormType) =>
@@ -50,8 +52,6 @@ export default function PostCreator() {
   }, [type, postConfig, form, media]);
 
   const onSubmit = async (values: PostFormValues) => {
-    const { data } = await authClient.getSession();
-
     const payload = {
       ...values,
       media,
@@ -60,8 +60,6 @@ export default function PostCreator() {
     };
 
     mutate(payload);
-
-    console.log('Submitting post:', payload);
   };
 
   return (

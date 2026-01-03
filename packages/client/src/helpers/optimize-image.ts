@@ -1,3 +1,4 @@
+import { getFileExtension } from '@/lib/file-utils';
 import imageCompression, { type Options } from 'browser-image-compression';
 
 export type ImageRole = 'avatar' | 'post';
@@ -17,21 +18,23 @@ const roleOptions: Record<ImageRole, Options> = {
   },
 };
 
-export const optimizeImage = async (
-  file: File,
+export const optimizeImage = (
+  filesInput: File[] | FileList | null,
   role: ImageRole
-): Promise<File> => {
-  try {
-    const options = roleOptions[role];
-    const compressedFile = await imageCompression(file, options);
+): Promise<File[]> | [] => {
+  if (!filesInput || filesInput.length === 0) return [];
 
-    const ext = options.fileType?.split('/')[1] ?? 'jpg';
-    return new File([compressedFile], file.name.replace(/\.\w+$/, `.${ext}`), {
+  const options = roleOptions[role];
+  const files = Array.from(filesInput);
+
+  const compressedFiles = files.map(async (f) => {
+    const compressedFile = await imageCompression(f, options);
+    const ext = getFileExtension(f.name);
+    return new File([compressedFile], f.name.replace(/\.\w+$/, `.${ext}`), {
       type: options.fileType,
       lastModified: Date.now(),
     });
-  } catch (err) {
-    console.error(`Image optimization failed for role "${role}":`, err);
-    return file;
-  }
+  });
+
+  return Promise.all(compressedFiles);
 };
