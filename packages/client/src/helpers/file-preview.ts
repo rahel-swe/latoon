@@ -1,12 +1,15 @@
 import type { AppFile, FileType } from 'shared';
 
 export const previewFiles = (
-  filesList: FileList | null,
+  filesInput: FileList | File[] | null,
   type: FileType
 ): { previews: AppFile[] } => {
-  if (!filesList || filesList.length === 0) return { previews: [] };
+  if (!filesInput || filesInput.length === 0) {
+    return { previews: [] };
+  }
 
-  const files = Array.from(filesList);
+  const files = Array.from(filesInput as FileList | File[]);
+
   const previews: AppFile[] = files.map((file) => ({
     key: crypto.randomUUID(),
     type,

@@ -1,30 +1,37 @@
-export const optimizeImage = async (files: FileList): Promise<File> => {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.src = URL.createObjectURL(files[0]);
+import imageCompression, { type Options } from 'browser-image-compression';
 
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d')!;
-      const MAX_SIZE = 512; // avatar size cap
+export type ImageRole = 'avatar' | 'post';
 
-      const scale = Math.min(MAX_SIZE / img.width, MAX_SIZE / img.height, 1);
-      canvas.width = img.width * scale;
-      canvas.height = img.height * scale;
+const roleOptions: Record<ImageRole, Options> = {
+  avatar: {
+    maxSizeMB: 1,
+    maxWidthOrHeight: 512,
+    useWebWorker: true,
+    fileType: 'image/webp',
+  },
+  post: {
+    maxSizeMB: 2,
+    maxWidthOrHeight: 1920,
+    useWebWorker: true,
+    fileType: 'image/jpeg',
+  },
+};
 
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+export const optimizeImage = async (
+  file: File,
+  role: ImageRole
+): Promise<File> => {
+  try {
+    const options = roleOptions[role];
+    const compressedFile = await imageCompression(file, options);
 
-      canvas.toBlob(
-        (blob) => {
-          if (blob) {
-            resolve(new File([blob], files[0].name, { type: blob.type }));
-          } else {
-            resolve(files[0]);
-          }
-        },
-        'image/jpeg',
-        0.8 // compression quality
-      );
-    };
-  });
+    const ext = options.fileType?.split('/')[1] ?? 'jpg';
+    return new File([compressedFile], file.name.replace(/\.\w+$/, `.${ext}`), {
+      type: options.fileType,
+      lastModified: Date.now(),
+    });
+  } catch (err) {
+    console.error(`Image optimization failed for role "${role}":`, err);
+    return file;
+  }
 };
