@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import UserAvatar from '@/components/user-avatar';
-import { useAvatarUpload } from '@/hooks/use-avatar-upload';
+import { useUploadAvatar } from '@/hooks/use-upload-avatar';
 import { authClient } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
 import { BadgeAlert, BadgeCheck } from 'lucide-react';
@@ -17,7 +17,7 @@ import React from 'react';
 const ProfilePage = () => {
   const { data, isPending, error } = authClient.useSession();
   const imageInputRef = React.useRef<HTMLInputElement | null>(null);
-  const { uploading, handleUpload } = useAvatarUpload();
+  const { uploading, handleUpload } = useUploadAvatar();
   const isVerified = data?.user.emailVerified;
 
   if (isPending) return <p className="text-center">Loading profile...</p>;

@@ -1,4 +1,4 @@
-import { uploadFiles } from '@/helpers/file-upload';
+import { uploadFiles } from '@/services/upload-file-service';
 import { authClient } from '@/lib/auth-client';
 import { optimizedAndPreview } from '@/lib/optimized-and-preview';
 import { useState } from 'react';
@@ -6,7 +6,7 @@ import type { AppFile } from 'shared';
 
 const AVATAR_BUCKET = 'avatars';
 
-export const useAvatarUpload = () => {
+export const useUploadAvatar = () => {
   const [uploading, setUploading] = useState(false);
 
   const handleUpload = async (files: FileList | null) => {

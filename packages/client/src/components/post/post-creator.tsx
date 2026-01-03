@@ -1,6 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
-import { POST_TYPE_CONFIG } from '@/helpers/post-type-config';
+import { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import api from '@/lib/api-client';
 import { authClient } from '@/lib/auth-client';
 import { usePostDraftStore } from '@/store/post-draft-store';
@@ -20,11 +20,13 @@ import PostCategoriesSelect from './post-categories-select';
 import PostCreatorExtras from './post-creator-extras';
 import PostCreatorHeader from './post-creator-header';
 import PostMediaPreview from './post-media-preview';
+import { useUploadPostMedia } from '@/hooks/use-upload-post-media';
 
 export default function PostCreator() {
   const { type } = useParams<{ type: PostType }>();
-  const { locationUrl, media } = usePostDraftStore();
+  const { media, locationUrl } = usePostDraftStore.getState();
   const { data } = authClient.useSession();
+  const { handleUpload, uploading } = useUploadPostMedia();
 
   const { mutate } = useMutation({
     mutationKey: ['posts'],
@@ -52,12 +54,16 @@ export default function PostCreator() {
   }, [type, postConfig, form, media]);
 
   const onSubmit = async (values: PostFormValues) => {
+    const updatedMedia = await handleUpload(media);
+
     const payload = {
       ...values,
-      media,
+      media: updatedMedia,
       locationUrl,
       author: data?.user?.id,
     };
+
+    console.log(payload);
 
     mutate(payload);
   };
@@ -65,7 +71,11 @@ export default function PostCreator() {
   return (
     <FormProvider {...form}>
       <Card className="w-full transition border-border/0 shadow-none">
-        <PostCreatorHeader type={type as PostType} onSubmit={onSubmit} />
+        <PostCreatorHeader
+          type={type as PostType}
+          onSubmit={onSubmit}
+          isUploading={uploading}
+        />
         <CardContent className="grid gap-4 flex-1">
           <Textarea
             placeholder="Lost, found, urgent, or helpful — drop the details..."

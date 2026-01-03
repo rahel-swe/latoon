@@ -21,6 +21,7 @@ const AddPostMedia = () => {
       'post',
       type
     );
+
     addMedia(previews);
 
     e.target.value = '';

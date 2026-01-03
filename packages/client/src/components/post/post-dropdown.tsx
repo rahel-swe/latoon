@@ -7,7 +7,7 @@ import {
 import { MoreVertical, Flag, MapPin, Check, Pencil, Trash } from 'lucide-react';
 import { Button } from '../ui/button';
 import type { PostType } from 'shared';
-import { POST_TYPE_CONFIG } from '@/helpers/post-type-config';
+import { POST_TYPE_CONFIG } from '@/config/post-type-config';
 
 const PostDropdown = ({ type }: { type: PostType }) => {
   const postConfig = POST_TYPE_CONFIG[type as PostType];

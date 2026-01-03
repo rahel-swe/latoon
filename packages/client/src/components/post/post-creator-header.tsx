@@ -9,8 +9,13 @@ import { useFormContext } from 'react-hook-form';
 type PostHeaderProps = {
   type: PostType;
   onSubmit: (value: PostFormValues) => void;
+  isUploading: boolean;
 };
-const PostCreatorHeader = ({ type, onSubmit }: PostHeaderProps) => {
+const PostCreatorHeader = ({
+  type,
+  onSubmit,
+  isUploading,
+}: PostHeaderProps) => {
   const { data, isPending } = authClient.useSession();
   const { handleSubmit, formState } = useFormContext<PostFormValues>();
 
@@ -29,7 +34,7 @@ const PostCreatorHeader = ({ type, onSubmit }: PostHeaderProps) => {
       <Button
         className="cursor-pointer"
         onClick={handleSubmit(onSubmit)}
-        disabled={!formState.isValid}
+        disabled={!formState.isValid || isUploading}
         size={'icon-lg'}
       >
         <ArrowBigRightDash />

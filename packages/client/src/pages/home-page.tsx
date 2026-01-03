@@ -15,8 +15,8 @@ const HomePage = () => {
   console.log(data);
 
   return (
-    <div className="grid p-2 items-start gap-4">
-      <div className="flex flex-wrap items-start gap-4">
+    <div className="grid pt-2 md:p-2 items-start gap-4">
+      <div className="flex flex-wrap items-start justify-center gap-4">
         {samplePosts.map((post) => (
           <PostCard
             id={post.id}
