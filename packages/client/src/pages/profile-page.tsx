@@ -98,9 +98,6 @@ const ProfilePage = () => {
       {/* Meta Info */}
       <div className="rounded-lg p-4 bg-muted flex flex-col gap-2 text-sm">
         <p>
-          <span className="font-semibold">Role:</span> {user.role}
-        </p>
-        <p>
           <span className="font-semibold">Language:</span>{' '}
           {user.language ?? '—'}
         </p>

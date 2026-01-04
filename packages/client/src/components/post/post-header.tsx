@@ -14,7 +14,7 @@ const PostHeader = ({ post }: PostHeaderProps) => {
   return (
     <CardHeader className="flex flex-row items-center justify-between">
       <div className="flex items-center gap-2">
-        <Avatar className="ml-2 sm:ml-0 size-10">
+        <Avatar className="ml-4 sm:ml-0 size-10">
           <AvatarImage src={author.image} alt={author._id} />
           <AvatarFallback>{author.name.charAt(0)}</AvatarFallback>
         </Avatar>

@@ -75,7 +75,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: hsla(187, 70%, 62%, 1);
+  --primary: hsla(195, 73%, 48%, 1.00)
   --primary-foreground: #f3ededff;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -139,7 +139,7 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: hsla(187, 61%, 53%, 1);
+  --primary: #21a7d4ff;
   --primary-foreground: oklch(96.723% 0.00426 15.811);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
