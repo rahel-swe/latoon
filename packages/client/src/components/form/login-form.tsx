@@ -1,22 +1,24 @@
-import { Chrome, Facebook, GalleryVerticalEnd } from 'lucide-react';
+import { Chrome, Facebook } from 'lucide-react';
 
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldSeparator,
+  FieldSet,
 } from '@/components/ui/field';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { authClient } from '@/lib/auth-client';
+import { cn } from '@/lib/utils';
+import { useAuthFormStore } from '@/store/auth-form-store';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import { loginFormSchema, type loginFormType } from 'shared';
-import OAuthButton from './oauth-button';
-import InputField from './input-field';
-import { useAuthFormStore } from '@/store/auth-form-store';
 import { toast } from 'sonner';
+import InputField from './input-field';
+import OAuthButton from './oauth-button';
+import { Spinner } from '../ui/spinner';
 
 export function LoginForm({
   className,
@@ -36,7 +38,11 @@ export function LoginForm({
     await authClient.signIn
       .email(formData, {
         redirect: 'follow',
-        onSuccess: () => navigate('/home'),
+        onSuccess: () =>
+          navigate('/home', {
+            replace: true,
+            viewTransition: true,
+          }),
         onError: (ctx) => {
           toast.error(ctx.error.message);
         },
@@ -51,51 +57,47 @@ export function LoginForm({
       <form onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup>
           <Field className="text-center">
-            <a
-              href={'#'}
-              className="flex flex-col items-center gap-2 font-medium"
-            >
-              <div className="flex size-8 items-center justify-center">
-                <GalleryVerticalEnd className="size-6" />
-              </div>
-            </a>
-            <h1 className="text-xl font-bold">Welcome Back to Latoon</h1>
+            <h1 className="text-2xl font-semibold">Welcome Back to Latoon</h1>
           </Field>
 
-          <Field className="grid gap-4 sm:grid-cols-2">
-            <OAuthButton provider="Facebook" Icon={Facebook} />
-            <OAuthButton provider="Google" Icon={Chrome} />
-          </Field>
-
-          <FieldSeparator>Or</FieldSeparator>
-
-          <InputField
-            fieldName={'email'}
-            fieldLabel={'Email'}
-            register={register('email')}
-            type={'email'}
-            placeholder={'m@example.com'}
-            fiedError={formErrors.email}
-          />
-
-          <InputField
-            fieldName={'password'}
-            fieldLabel={'Password'}
-            register={register('password')}
-            type={!isShowPassword ? 'password' : 'text'}
-            placeholder={'**********'}
-            fiedError={formErrors.password}
-            showPasswordIcon={true}
-          />
-
-          <Button
-            type="submit"
-            className="py-5.5 cursor-pointer"
+          <FieldSet
+            className="grid gap-4 sm:grid-cols-2"
             disabled={isSubmitting}
           >
-            Login
-          </Button>
+            <OAuthButton provider="Facebook" Icon={Facebook} />
+            <OAuthButton provider="Google" Icon={Chrome} />
+          </FieldSet>
 
+          <FieldSeparator>Or</FieldSeparator>
+          <FieldSet disabled={isSubmitting}>
+            <InputField
+              fieldName={'email'}
+              fieldLabel={'Email'}
+              register={register('email')}
+              type={'email'}
+              placeholder={'m@example.com'}
+              fiedError={formErrors.email}
+            />
+
+            <InputField
+              fieldName={'password'}
+              fieldLabel={'Password'}
+              register={register('password')}
+              type={!isShowPassword ? 'password' : 'text'}
+              placeholder={'**********'}
+              fiedError={formErrors.password}
+              showPasswordIcon={true}
+            />
+
+            <Button
+              type="submit"
+              className="py-5.5 cursor-pointer tracking-wider"
+              disabled={isSubmitting}
+            >
+              {isSubmitting && <Spinner className="size-4.5" />}
+              Login
+            </Button>
+          </FieldSet>
           <FieldDescription className="text-center">
             Don&apos;t have an account? <Link to={'/auth/signup'}>Sign up</Link>
           </FieldDescription>

@@ -68,15 +68,15 @@
 }
 
 :root {
-  --radius: 1.2rem;
+  --radius: 1.25rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: hsl(187, 61%, 53%);
-  --primary-foreground: #252525ff;
+  --primary: hsla(187, 70%, 62%, 1);
+  --primary-foreground: #f3ededff;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -93,18 +93,18 @@
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-foreground: oklch(46.945% 0.00256 16.101);
   --sidebar-primary: oklch(0.205 0 0);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-  --lost: oklch(93% 0.14 80);
-  --lost-foreground: oklch(24% 0.06 80);
 
   /* Post Types Colors */
 
+  --lost: oklch(93% 0.14 80);
+  --lost-foreground: oklch(24% 0.06 80);
   --found: oklch(82% 0.11 200);
   --found-foreground: oklch(24% 0.06 200);
   --notice: oklch(90% 0.13 140);
@@ -140,7 +140,7 @@
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
   --primary: hsla(187, 61%, 53%, 1);
-  --primary-foreground: oklch(26.033% 0.00003 271.152);
+  --primary-foreground: oklch(96.723% 0.00426 15.811);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);

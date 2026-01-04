@@ -25,7 +25,7 @@ export function AppHeader() {
             {data?.session ? (
               <SidebarTrigger className="cursor-pointer" />
             ) : (
-              <AppLogo />
+              <AppLogo title="Latoon" />
             )}
             <Separator
               orientation="vertical"
@@ -41,23 +41,26 @@ export function AppHeader() {
           </div>
           {!data?.session ? (
             <div className="flex items-center gap-2 mr-4">
-              <Button asChild className="px-4.5">
+              <Button asChild variant={'outline'} className="px-5">
                 <Link to={'/auth/login'} className="">
                   Login
                 </Link>
               </Button>
 
-              <Button asChild variant={'outline'} className=" px-4.5">
-                <Link to={'/auth/signup'} className="">
-                  Sign Up
-                </Link>
+              <Button asChild variant={'outline'} className="px-4">
+                <Link to={'/auth/signup'}>Sign Up</Link>
               </Button>
             </div>
           ) : (
             <AppHeaderRight user={data.user} />
           )}
         </div>
-        {!isMobile && <AppTabs pathname={pathname} />}
+        {!isMobile && (
+          <AppTabs
+            pathname={pathname}
+            className={`${data?.session ?? 'md:left-45 lg:left-56'}`}
+          />
+        )}
       </header>
       {isMobile && <AppTabs pathname={pathname} />}
     </>

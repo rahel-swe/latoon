@@ -16,6 +16,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useController, useFormContext } from 'react-hook-form';
+import { usePostDraftStore } from '@/store/post-draft-store';
 
 const categories: {
   value: PostCategory;
@@ -70,10 +71,11 @@ const PostCategoriesSelect = () => {
     name: 'category',
     control,
   });
+  const { isPostCreating } = usePostDraftStore();
 
   return (
     <Select value={value || ''} onValueChange={onChange}>
-      <SelectTrigger className="w-55">
+      <SelectTrigger className="w-55 shadow-none" disabled={isPostCreating}>
         <SelectValue placeholder="Select category" />
       </SelectTrigger>
       <SelectContent>

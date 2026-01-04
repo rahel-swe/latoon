@@ -9,14 +9,19 @@ const HomePage = () => {
     queryFn: () => api.get('/api/posts').then((res) => res.data),
   });
 
-  if (isLoading) return <p>Post Fetching...</p>;
-  if (isError) return <p className="text-red-400">Failed to fetch posts</p>;
+  if (isLoading) return <p className="text-center py-4">Loading posts…</p>;
+  if (isError)
+    return (
+      <p className="text-center text-red-500 py-4">Failed to fetch posts</p>
+    );
 
   return (
-    <div className="grid pt-2 md:p-2 items-start gap-4">
-      <div className="flex flex-wrap items-start justify-center gap-4 mb-18">
+    <div className="w-full overflow-x-hidden p-1 pt-2">
+      <div className="w-full overflow-x-hidden columns-sm gap-4">
         {data?.data?.map((post: Post) => (
-          <PostCard key={post._id} post={post} />
+          <div key={post._id} className="break-inside-avoid mb-4">
+            <PostCard post={post} />
+          </div>
         ))}
       </div>
     </div>

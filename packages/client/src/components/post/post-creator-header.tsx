@@ -6,18 +6,32 @@ import { authClient } from '@/lib/auth-client';
 import { type PostFormValues, type PostType } from 'shared';
 import { ArrowBigRightDash } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
-type PostHeaderProps = {
+import { Spinner } from '../ui/spinner';
+import { usePostDraftStore } from '@/store/post-draft-store';
+import { useEffect } from 'react';
+
+type PostCreatorHeaderProps = {
   type: PostType;
   onSubmit: (value: PostFormValues) => void;
-  isUploading: boolean;
+  isCreating: boolean;
 };
+
 const PostCreatorHeader = ({
   type,
   onSubmit,
-  isUploading,
-}: PostHeaderProps) => {
+  isCreating,
+}: PostCreatorHeaderProps) => {
   const { data, isPending } = authClient.useSession();
   const { handleSubmit, formState } = useFormContext<PostFormValues>();
+  const { setIsPostCreating, setAuthor } = usePostDraftStore();
+
+  useEffect(() => {
+    setIsPostCreating(isCreating);
+  }, [isCreating, setIsPostCreating]);
+
+  useEffect(() => {
+    setAuthor(data!.user.id);
+  }, [data, setAuthor]);
 
   if (isPending) return <p>Loading...</p>;
 
@@ -34,10 +48,11 @@ const PostCreatorHeader = ({
       <Button
         className="cursor-pointer"
         onClick={handleSubmit(onSubmit)}
-        disabled={!formState.isValid || isUploading}
+        disabled={!formState.isValid || isCreating}
         size={'icon-lg'}
       >
         <ArrowBigRightDash />
+        {isCreating && <Spinner className="absolute size-12" />}
       </Button>
     </CardHeader>
   );

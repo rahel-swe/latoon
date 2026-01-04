@@ -13,7 +13,10 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-        <RouterProvider router={router} />
+        <RouterProvider
+          router={router}
+          onError={() => <p>An error occured!</p>}
+        />
         <Toaster />
       </ThemeProvider>
     </QueryClientProvider>

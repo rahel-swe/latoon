@@ -4,8 +4,7 @@ import { Button } from '../ui/button';
 import { usePostDraftStore } from '@/store/post-draft-store';
 
 const PostMediaPreview = () => {
-  const media = usePostDraftStore((s) => s.media);
-  const removeMedia = usePostDraftStore((s) => s.removeMedia);
+  const { media, removeMedia, isPostCreating } = usePostDraftStore();
 
   if (!media.length) return null;
 
@@ -41,6 +40,7 @@ const PostMediaPreview = () => {
                   removeMedia(m.key);
                 }}
                 className="absolute bg-secondary/70 top-2 right-2"
+                disabled={isPostCreating}
               >
                 <X />
               </Button>

@@ -1,4 +1,4 @@
-import { Chrome, Facebook, GalleryVerticalEnd } from 'lucide-react';
+import { Chrome, Facebook } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -6,17 +6,19 @@ import {
   FieldDescription,
   FieldGroup,
   FieldSeparator,
+  FieldSet,
 } from '@/components/ui/field';
+import { authClient } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
+import { useAuthFormStore } from '@/store/auth-form-store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { authClient } from '@/lib/auth-client';
-import { useAuthFormStore } from '@/store/auth-form-store';
 import { Link, useNavigate } from 'react-router-dom';
 import { signupFormSchema, type signupFormType } from 'shared';
+import { toast } from 'sonner';
+import { Spinner } from '../ui/spinner';
 import InputField from './input-field';
 import OAuthButton from './oauth-button';
-import { toast } from 'sonner';
 
 export function SignupForm({
   className,
@@ -35,8 +37,11 @@ export function SignupForm({
   const onSubmit = async (formData: signupFormType) => {
     await authClient.signUp
       .email(formData, {
-        redirect: 'follow',
-        onSuccess: () => navigate('/home'),
+        onSuccess: () =>
+          navigate('/home', {
+            replace: true,
+            viewTransition: true,
+          }),
         onError: (ctx) => {
           toast.error(`${ctx.error.message}`);
           console.log(ctx);
@@ -53,68 +58,66 @@ export function SignupForm({
       <form onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup>
           <Field className="text-center">
-            <a
-              href={'#'}
-              className="flex flex-col items-center gap-2 font-medium"
-            >
-              <div className="flex size-8 items-center justify-center">
-                <GalleryVerticalEnd className="size-6" />
-              </div>
-            </a>
-            <h1 className="text-xl font-bold">Welcome to Latoon</h1>
+            <h1 className="text-2xl font-semibold">Welcome to Latoon</h1>
           </Field>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <FieldSet
+            className="grid gap-4 sm:grid-cols-2"
+            disabled={isSubmitting}
+          >
             <OAuthButton provider="Facebook" Icon={Facebook} />
             <OAuthButton provider="Google" Icon={Chrome} />
-          </div>
+          </FieldSet>
 
           <FieldSeparator>Or</FieldSeparator>
 
-          <InputField
-            fieldName={'name'}
-            fieldLabel={'Full Name'}
-            type={'text'}
-            placeholder={'John Doe'}
-            fiedError={formErrors.name}
-            register={register('name')}
-          />
-
-          <InputField
-            fieldName={'email'}
-            fieldLabel={'Email'}
-            register={register('email')}
-            type={'email'}
-            placeholder={'m@example.com'}
-            fiedError={formErrors.email}
-          />
-
-          <div className="flex gap-2">
+          <FieldSet disabled={isSubmitting}>
             <InputField
-              fieldName={'password'}
-              fieldLabel={'Password'}
-              register={register('password')}
-              type={!isShowPassword ? 'password' : 'text'}
-              placeholder={'**********'}
-              fiedError={formErrors.password}
-              showPasswordIcon={true}
+              fieldName={'name'}
+              fieldLabel={'Full Name'}
+              type={'text'}
+              placeholder={'John Doe'}
+              fiedError={formErrors.name}
+              register={register('name')}
             />
+
             <InputField
-              fieldName={'confirmPassword'}
-              fieldLabel={'Confirm'}
-              register={register('confirmPassword')}
-              type={!isShowPassword ? 'password' : 'text'}
-              placeholder={'**********'}
-              showPasswordIcon={true}
-              fiedError={formErrors.confirmPassword}
+              fieldName={'email'}
+              fieldLabel={'Email'}
+              register={register('email')}
+              type={'email'}
+              placeholder={'m@example.com'}
+              fiedError={formErrors.email}
             />
-          </div>
+
+            <div className="flex gap-2">
+              <InputField
+                fieldName={'password'}
+                fieldLabel={'Password'}
+                register={register('password')}
+                type={!isShowPassword ? 'password' : 'text'}
+                placeholder={'**********'}
+                fiedError={formErrors.password}
+                showPasswordIcon={true}
+              />
+              <InputField
+                fieldName={'confirmPassword'}
+                fieldLabel={'Confirm'}
+                register={register('confirmPassword')}
+                type={!isShowPassword ? 'password' : 'text'}
+                placeholder={'**********'}
+                showPasswordIcon={true}
+                fiedError={formErrors.confirmPassword}
+              />
+            </div>
+          </FieldSet>
 
           <Button
             type="submit"
             className=" py-5.5 cursor-pointer"
             disabled={isSubmitting}
           >
+            {isSubmitting && <Spinner className="size-4.5" />}
             Signup
           </Button>
 

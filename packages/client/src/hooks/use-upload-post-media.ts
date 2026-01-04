@@ -7,7 +7,7 @@ export const useUploadPostMedia = () => {
   const [uploading, setUploading] = useState(false);
   const { updateMedia } = usePostDraftStore();
 
-  const handleUpload = useCallback(
+  const uploadPostMedia = useCallback(
     async (mediaFiles: AppFile[]): Promise<AppFile[] | null> => {
       console.log('benfor');
 
@@ -37,5 +37,5 @@ export const useUploadPostMedia = () => {
     [updateMedia]
   );
 
-  return { handleUpload, uploading };
+  return { uploadPostMedia, uploading };
 };

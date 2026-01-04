@@ -4,6 +4,7 @@ import IconInput from '../form/icon-input';
 import { Coins } from 'lucide-react';
 import PostLocationInput from '../form/post-location-input';
 import type { POST_TYPE_CONFIG } from '@/config/post-type-config';
+import { usePostDraftStore } from '@/store/post-draft-store';
 
 const PostCreatorExtras = ({
   postConfig,
@@ -11,6 +12,7 @@ const PostCreatorExtras = ({
   postConfig: (typeof POST_TYPE_CONFIG)[PostType];
 }) => {
   const form = useFormContext<PostFormValues>();
+  const { isPostCreating } = usePostDraftStore();
 
   return (
     <div className="flex items-start gap-2">
@@ -22,6 +24,7 @@ const PostCreatorExtras = ({
           className="hide-number-icon w-24 transition-all transition-discrete"
           icon={Coins}
           iconClassName="text-green-400"
+          disabled={isPostCreating}
         />
       )}
 

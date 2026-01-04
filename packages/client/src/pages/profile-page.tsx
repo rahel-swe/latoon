@@ -62,7 +62,7 @@ const ProfilePage = () => {
       <FieldSeparator />
 
       {/* Editable Info */}
-      <FieldSet className="rounded-lg p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <FieldSet className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field>
           <FieldLabel>Name</FieldLabel>
           <Input
@@ -118,7 +118,7 @@ const ProfilePage = () => {
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
         <Button
           className={cn(uploading && 'opacity-50 cursor-not-allowed')}
-          disabled={uploading}
+          disabled={true}
         >
           Save Changes
         </Button>

@@ -6,11 +6,11 @@ import { toast } from 'sonner';
 import { Button } from '../ui/button';
 import { optimizedAndPreview } from '@/lib/optimized-and-preview';
 
-const AddPostMedia = () => {
+const AddPostCreatorMedia = () => {
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const videoInputRef = useRef<HTMLInputElement | null>(null);
 
-  const { addMedia } = usePostDraftStore();
+  const { addMedia, isPostCreating } = usePostDraftStore();
 
   const handleChange = async (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -21,9 +21,7 @@ const AddPostMedia = () => {
       'post',
       type
     );
-
     addMedia(previews);
-
     e.target.value = '';
   };
 
@@ -49,6 +47,7 @@ const AddPostMedia = () => {
         variant="outline"
         size="icon-lg"
         onClick={() => imageInputRef.current?.click()}
+        disabled={isPostCreating}
       >
         <Image className="text-blue-400" />
       </Button>
@@ -56,6 +55,7 @@ const AddPostMedia = () => {
         variant="outline"
         size="icon-lg"
         onClick={() => toast.info('Video not allowed yet!')}
+        disabled={isPostCreating}
       >
         <Video className="text-green-400" />
       </Button>
@@ -63,4 +63,4 @@ const AddPostMedia = () => {
   );
 };
 
-export default AddPostMedia;
+export default AddPostCreatorMedia;

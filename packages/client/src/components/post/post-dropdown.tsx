@@ -1,13 +1,13 @@
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { MoreVertical, Flag, MapPin, Check, Pencil, Trash } from 'lucide-react';
-import { Button } from '../ui/button';
-import type { PostType } from 'shared';
 import { POST_TYPE_CONFIG } from '@/config/post-type-config';
+import { Check, Flag, MoreVertical, Pencil, Trash } from 'lucide-react';
+import type { PostType } from 'shared';
+import { Button } from '../ui/button';
 
 const PostDropdown = ({ type }: { type: PostType }) => {
   const postConfig = POST_TYPE_CONFIG[type as PostType];
@@ -23,11 +23,7 @@ const PostDropdown = ({ type }: { type: PostType }) => {
         <DropdownMenuItem>
           <Flag /> Report
         </DropdownMenuItem>
-        {postConfig.location && (
-          <DropdownMenuItem>
-            <MapPin /> Location
-          </DropdownMenuItem>
-        )}
+
         {postConfig.showStatus && (
           <DropdownMenuItem>
             <Check /> Mark Resolved

@@ -1,17 +1,27 @@
 import { GraduationCap, Home, Library, Megaphone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
+import { cn } from '@/lib/utils';
 
 const TABS_VALUES = ['home', 'directory', 'notice-board', 'educational-hub'];
 
-const AppTabs = ({ pathname }: { pathname: string }) => {
+const AppTabs = ({
+  pathname,
+  className,
+}: {
+  pathname: string;
+  className?: string;
+}) => {
   const isTabActive = TABS_VALUES.find(
     (tab) => pathname.split('/').pop() === tab
   );
 
   return (
     <Tabs
-      className="fixed bottom-4 z-30 md:absolute md:top-2.5 md:left-30 w-full lg:left-44 md:w-auto pointer-events-none"
+      className={cn(
+        'fixed bottom-4 z-30 md:absolute md:top-2.5 md:left-30 w-full lg:left-44 md:w-auto pointer-events-none',
+        className
+      )}
       value={isTabActive || ''}
     >
       <TabsList className="mx-auto flex border-x border-border py-6 px-4 rounded-full md:border-none md:px-0 backdrop-blur-sm xl:backdrop-blur md:bg-secondary/0  bg-secondary/30 pointer-events-auto">
