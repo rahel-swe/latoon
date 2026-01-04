@@ -14,7 +14,7 @@ const PostHeader = ({ post }: PostHeaderProps) => {
   return (
     <CardHeader className="flex flex-row items-center justify-between">
       <div className="flex items-center gap-2">
-        <Avatar>
+        <Avatar className="ml-2 sm:ml-0 size-10">
           <AvatarImage src={author.image} alt={author._id} />
           <AvatarFallback>{author.name.charAt(0)}</AvatarFallback>
         </Avatar>
@@ -26,7 +26,7 @@ const PostHeader = ({ post }: PostHeaderProps) => {
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center">
         <PostTypeBadge postType={type} />
         <PostDropdown type={type} />
       </div>

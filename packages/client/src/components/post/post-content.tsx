@@ -6,7 +6,7 @@ import { MessageCircleMore, Map } from 'lucide-react';
 import PostStatusBadge from './post-status-badge';
 import { toast } from 'sonner';
 import PostRewardBadge from './post-reward-badge';
-import PostMediaCarousel from './post-media-grid';
+import PostMediaCarousel from './post-media-carousel';
 
 interface PostContentProps {
   post: Post;

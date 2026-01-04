@@ -15,7 +15,7 @@ function AppLayout() {
       {data?.session && <AppSidebar />}
       <SidebarInset>
         <AppHeader />
-        <div className="p-2 grid place-items-center">
+        <div className="sm:p-2 grid place-items-center">
           <Outlet />
         </div>
       </SidebarInset>

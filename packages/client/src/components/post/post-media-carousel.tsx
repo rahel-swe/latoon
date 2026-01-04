@@ -32,12 +32,12 @@ const PostMediaCarousel = ({ media }: { media: Post['media'] }) => {
             return (
               <CarouselItem key={file.key} className="basis-full">
                 {media.length === 1 ? (
-                  <div className="relative w-full max-h-[600px]">
+                  <div className="relative w-full overflow-hidden rounded-md max-h-[600px]">
                     {file.type === 'image' ? (
                       <img
                         src={file.url}
                         alt="post media"
-                        className="w-full h-auto object-cover rounded-md"
+                        className="w-full h-auto object-cover"
                       />
                     ) : (
                       <video
