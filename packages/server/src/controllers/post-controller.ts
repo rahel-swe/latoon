@@ -60,7 +60,7 @@ export const postController = {
         status,
         search,
         page = '1',
-        limit = '10',
+        limit = '15',
       } = req.query;
       UserModel;
 

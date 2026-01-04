@@ -5,6 +5,8 @@ import { Button } from '../ui/button';
 import { MessageCircleMore, Map } from 'lucide-react';
 import PostStatusBadge from './post-status-badge';
 import { toast } from 'sonner';
+import PostRewardBadge from './post-reward-badge';
+import PostMediaCarousel from './post-media-grid';
 
 interface PostContentProps {
   post: Post;
@@ -18,35 +20,7 @@ const PostContent = ({ post }: PostContentProps) => {
     <CardContent className="space-y-3 relative grid">
       {content && <p className="text-sm line-clamp-2">{content}</p>}
 
-      {media?.length ? (
-        <div className="grid auto-rows-min gap-2 overflow-hidden rounded-md">
-          {media.map((file) => {
-            switch (file.type) {
-              case 'image':
-                return (
-                  <img
-                    key={file.key}
-                    src={file.url}
-                    alt="post image"
-                    className="rounded-md w-full object-cover"
-                  />
-                );
-              case 'video':
-                return (
-                  <video
-                    key={file.key}
-                    src={file.url}
-                    controls
-                    className="rounded-md w-full object-cover"
-                  />
-                );
-
-              default:
-                return null;
-            }
-          })}
-        </div>
-      ) : null}
+      {hasMedia && <PostMediaCarousel media={media} />}
 
       {/* Actions + Status */}
       <div className={`flex items-center ${!hasMedia && 'my-2'}`}>
@@ -59,9 +33,9 @@ const PostContent = ({ post }: PostContentProps) => {
           <Button
             variant="secondary"
             size="sm"
-            className="cursor-pointer bg-secondary/50 backdrop-blur-sm"
+            className="cursor-pointer"
             aria-label="Open Message"
-            onClick={() => toast.info('Messaging is comming soon!')}
+            onClick={() => toast.info('Messaging is coming soon!')}
           >
             <MessageCircleMore />
           </Button>
@@ -70,7 +44,7 @@ const PostContent = ({ post }: PostContentProps) => {
               variant="secondary"
               size="sm"
               aria-label="View location"
-              className="cursor-pointer bg-secondary/50 backdrop-blur-sm"
+              className="cursor-pointer"
               onClick={() => window.open(locationUrl, '_blank')}
             >
               <Map />
@@ -78,9 +52,9 @@ const PostContent = ({ post }: PostContentProps) => {
           )}
         </div>
 
-        {status && (
-          <PostStatusBadge status={status} isImage={Boolean(media?.length)} />
-        )}
+        <PostRewardBadge reward={post.compensation} isImage={hasMedia} />
+
+        {status && <PostStatusBadge status={status} isImage={hasMedia} />}
       </div>
     </CardContent>
   );

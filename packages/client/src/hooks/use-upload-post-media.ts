@@ -9,10 +9,7 @@ export const useUploadPostMedia = () => {
 
   const uploadPostMedia = useCallback(
     async (mediaFiles: AppFile[]): Promise<AppFile[] | null> => {
-      console.log('benfor');
-
       if (!mediaFiles?.length) return null;
-      console.log('after');
 
       setUploading(true);
       let updatedMedia = [...mediaFiles];

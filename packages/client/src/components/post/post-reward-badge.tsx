@@ -1,0 +1,29 @@
+import { cn } from '@/lib/utils';
+import { Gift } from 'lucide-react';
+import { Badge } from '../ui/badge';
+
+const PostRewardBadge = ({
+  reward,
+  isImage,
+}: {
+  reward?: number;
+  isImage: boolean;
+}) => {
+  if (!reward) return null;
+
+  return (
+    <Badge
+      className={cn(
+        'flex items-center justify-center left-1/2 -translate-x-1/2 text-black/85 absolute',
+        isImage
+          ? ' bottom-6 bg-emerald-500/50 text-white/90 backdrop-blur-xl'
+          : 'bottom-0 bg-emerald-400 '
+      )}
+    >
+      <Gift className="" />
+      Reward
+    </Badge>
+  );
+};
+
+export default PostRewardBadge;
