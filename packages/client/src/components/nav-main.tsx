@@ -35,6 +35,9 @@ export function NavMain({
                   {Icon && (
                     <Icon
                       className={`${isNavLinkActive(url) && 'text-primary'}`}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2.3}
                     />
                   )}
                   <span>{title}</span>

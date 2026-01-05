@@ -2,8 +2,8 @@ import {
   ArrowBigDownDash,
   ArrowBigUpDash,
   Bookmark,
-  MessageCircle,
-  Share2,
+  MessageCircleMore,
+  Share,
 } from 'lucide-react';
 import type { Post } from 'shared';
 import { Button } from '../ui/button';
@@ -28,7 +28,12 @@ const PostFooter = ({ post }: PostFooterProps) => {
                 aria-label="Like post"
                 className="text-primary"
               >
-                <ArrowBigUpDash className="" />
+                <ArrowBigUpDash
+                  className=""
+                  strokeWidth={2.5}
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
               </Button>
               <Button
                 variant="ghost"
@@ -36,7 +41,12 @@ const PostFooter = ({ post }: PostFooterProps) => {
                 aria-label="Like post"
                 className="text-red-400"
               >
-                <ArrowBigDownDash className="" />
+                <ArrowBigDownDash
+                  className=""
+                  strokeWidth={2.5}
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
               </Button>
             </div>
             <span className="text-[0.7rem] font-extralight cursor-pointer">
@@ -46,7 +56,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
 
           <div className="flex flex-col items-center">
             <Button variant="ghost" size="icon-sm" aria-label="Comment on post">
-              <MessageCircle className="" />
+              <MessageCircleMore className="" strokeWidth={2.5} />
             </Button>
             <span className="text-[0.7rem] font-extralight cursor-pointer">
               {commentsCount ?? 0}
@@ -55,7 +65,12 @@ const PostFooter = ({ post }: PostFooterProps) => {
 
           <div className="flex flex-col items-center">
             <Button variant="ghost" size="icon-sm" aria-label="Share post">
-              <Share2 className="" />
+              <Share
+                className=""
+                strokeWidth={2.3}
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
             </Button>
             <span className="text-[0.7rem] font-extralight cursor-pointer">
               {sharesCount ?? 0}
@@ -64,7 +79,11 @@ const PostFooter = ({ post }: PostFooterProps) => {
         </div>
 
         <Button variant="ghost" size="icon-sm" aria-label="Save post">
-          <Bookmark />
+          <Bookmark
+            strokeWidth={2.5}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
         </Button>
       </div>
     </CardFooter>

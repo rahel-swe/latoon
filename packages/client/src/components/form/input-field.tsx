@@ -5,6 +5,7 @@ import type {
 import { FieldError, FieldLabel, Field as ShadcnField } from '../ui/field';
 import Input from './input';
 import ShowPasswordButton from './show-password-button';
+import { cn } from '@/lib/utils';
 
 type FieldProps = {
   fieldName: string;
@@ -14,6 +15,7 @@ type FieldProps = {
   type: 'text' | 'email' | 'password' | 'number';
   register?: UseFormRegisterReturn;
   showPasswordIcon?: boolean;
+  inputClassName?: string;
 };
 
 const InputField = ({
@@ -23,6 +25,7 @@ const InputField = ({
   placeholder,
   type,
   register,
+  inputClassName,
   showPasswordIcon,
 }: FieldProps) => {
   return (
@@ -34,7 +37,7 @@ const InputField = ({
           placeholder={placeholder}
           aria-invalid={fiedError && true}
           {...register}
-          className="py-5.5"
+          className={cn('py-5.5', inputClassName)}
         />
         {showPasswordIcon && <ShowPasswordButton />}
       </div>

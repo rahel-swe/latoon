@@ -1,7 +1,7 @@
 import {
   AlignHorizontalSpaceAround,
-  BookDashed,
   BookmarkCheck,
+  CircleGauge,
   CircleQuestionMark,
   RefreshCcwDot,
   Settings,
@@ -12,7 +12,7 @@ export const sidebarData = {
     {
       title: 'Dashboard',
       url: 'dashboard',
-      icon: BookDashed,
+      icon: CircleGauge,
     },
     { title: 'My Posts', url: 'my-posts', icon: AlignHorizontalSpaceAround },
     { title: 'Saved', url: 'saved-items', icon: BookmarkCheck },

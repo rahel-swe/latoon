@@ -4,18 +4,19 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { Outlet } from 'react-router-dom';
 import { authClient } from '@/lib/auth-client';
 import '@/app.css';
+import { AppSkeleton } from '@/components/app-skeleton';
 
 function AppLayout() {
   const { data, isPending } = authClient.useSession();
 
-  if (isPending) return <p>Loading...</p>;
+  if (isPending) return <AppSkeleton />;
 
   return (
     <SidebarProvider>
-      {data?.session && <AppSidebar />}
+      {data?.user && <AppSidebar />}
       <SidebarInset>
-        <AppHeader />
-        <div className="sm:p-2 grid place-items-center">
+        <AppHeader user={data?.user} />
+        <div className="sm:p-2">
           <Outlet />
         </div>
       </SidebarInset>

@@ -38,7 +38,7 @@ const PostCreatorHeader = ({
   return (
     <CardHeader className="flex items-center justify-between">
       <div className="flex items-center gap-4">
-        <UserAvatar className="size-12" />
+        <UserAvatar className="size-12 ml-4 sm:ml-0" />
         <div className="grid gap-2">
           <p className="text-sm font-semibold">{data?.user.name}</p>
           <PostTypeBadge postType={type} />
@@ -52,7 +52,9 @@ const PostCreatorHeader = ({
         size={'icon-lg'}
       >
         <ArrowBigRightDash />
-        {isCreating && <Spinner className="absolute size-12" />}
+        {isCreating && (
+          <Spinner className="absolute size-12" strokeWidth={2.5} />
+        )}
       </Button>
     </CardHeader>
   );

@@ -117,7 +117,7 @@ export function SignupForm({
             className=" py-5.5 cursor-pointer"
             disabled={isSubmitting}
           >
-            {isSubmitting && <Spinner className="size-4.5" />}
+            {isSubmitting && <Spinner strokeWidth={4} />}
             Signup
           </Button>
 

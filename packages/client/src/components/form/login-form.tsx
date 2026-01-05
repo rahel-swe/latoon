@@ -87,6 +87,7 @@ export function LoginForm({
               placeholder={'**********'}
               fiedError={formErrors.password}
               showPasswordIcon={true}
+              inputClassName="text-lg"
             />
 
             <Button
@@ -94,7 +95,7 @@ export function LoginForm({
               className="py-5.5 cursor-pointer tracking-wider"
               disabled={isSubmitting}
             >
-              {isSubmitting && <Spinner className="size-4.5" />}
+              {isSubmitting && <Spinner strokeWidth={4} />}
               Login
             </Button>
           </FieldSet>

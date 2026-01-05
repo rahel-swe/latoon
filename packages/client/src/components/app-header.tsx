@@ -7,8 +7,9 @@ import { Link, useLocation } from 'react-router-dom';
 import AppHeaderRight from './app-header-right';
 import AppLogo from './app-logo';
 import AppTabs from './app-tabs';
+import type { User } from 'better-auth';
 
-export function AppHeader() {
+export function AppHeader({ user }: { user?: User }) {
   const { pathname } = useLocation();
   const { data } = authClient.useSession();
   const { isMobile } = useSidebar();
@@ -22,7 +23,7 @@ export function AppHeader() {
       >
         <div className="flex w-full items-center gap-1 justify-between pl-4">
           <div className="flex items-center">
-            {data?.session ? (
+            {user ? (
               <SidebarTrigger className="cursor-pointer" />
             ) : (
               <AppLogo title="Latoon" />
@@ -39,7 +40,7 @@ export function AppHeader() {
               <Search className="text-muted-foreground/90" />
             </Button>
           </div>
-          {!data?.session ? (
+          {!user ? (
             <div className="flex items-center gap-2 mr-4">
               <Button asChild variant={'outline'} className="px-5">
                 <Link to={'/auth/login'} className="">
@@ -52,7 +53,7 @@ export function AppHeader() {
               </Button>
             </div>
           ) : (
-            <AppHeaderRight user={data.user} />
+            <AppHeaderRight user={user} />
           )}
         </div>
         {!isMobile && (

@@ -42,12 +42,12 @@ export default function PostCreator() {
       media: (await uploadPostMedia(media)) ?? [],
       locationUrl,
       author,
+      type,
     }),
-    [media, locationUrl, author, uploadPostMedia]
+    [media, locationUrl, author, uploadPostMedia, type]
   );
 
   const handleFormSubmit = async (values: PostFormValues) => {
-    console.log(await buildPostPayload(values));
     createPost(await buildPostPayload(values), {
       onSuccess: () => {
         resetDraft();

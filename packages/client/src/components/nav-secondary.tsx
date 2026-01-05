@@ -40,6 +40,7 @@ export function NavSecondary({
                 <NavLink to={item.url}>
                   <item.icon
                     className={`${isNavLinkActive(item.url) && 'text-primary'}`}
+                    strokeWidth={2.3}
                   />
                   <span>{item.title}</span>
                 </NavLink>
