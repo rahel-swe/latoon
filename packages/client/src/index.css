@@ -75,7 +75,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: hsla(195, 73%, 48%, 1.00)
+  --primary: hsl(195, 73%, 48%);
   --primary-foreground: #f3ededff;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -133,15 +133,15 @@
 }
 
 .dark {
-  --background: #171717;
+  --background: hsla(0, 0%, 9%, 1);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: #21a7d4ff;
+  --primary: hsla(195, 73%, 48%, 1);
   --primary-foreground: oklch(96.723% 0.00426 15.811);
-  --secondary: oklch(0.269 0 0);
+  --secondary: hsla(0, 0%, 15%, 1);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.708 0 0);
@@ -193,8 +193,8 @@
            data-[state=open]:bg-transparent
            cursor-pointer
            border
-           bg-background
-           hover:bg-accent
+           border-border/70 bg-accent/40
+           hover:bg-accent/70
            hover:text-accent-foreground
            dark:bg-input/30
            dark:border-input

@@ -37,7 +37,7 @@ export function AppHeader({ user }: { user?: User }) {
               <span className="text-muted-foreground/90 text-xs hidden lg:block">
                 Search
               </span>
-              <Search className="text-muted-foreground/90" />
+              <Search className="text-foreground/90" />
             </Button>
           </div>
           {!user ? (

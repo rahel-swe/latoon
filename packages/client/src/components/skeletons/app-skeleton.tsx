@@ -1,10 +1,12 @@
+import PostCardSkeleton from './post-card-sckeleton';
+
 export function AppSkeleton() {
   return (
     <div className="flex h-screen">
       <aside className="hidden md:flex w-64 border-r border-border/70  flex-col">
         {/* Logo + App name */}
-        <div className="flex items-center space-x-2 mb-4 px-4 pt-2">
-          <div className="size-10 bg-muted rounded-md animate-pulse" />
+        <div className="flex items-center space-x-2 mb-4 px-4 pt-[0.99rem]">
+          <div className="size-9.5 bg-muted rounded-md animate-pulse" />
           <div className="h-6 w-24 bg-muted rounded-md animate-pulse" />
         </div>
 
@@ -14,7 +16,7 @@ export function AppSkeleton() {
         <div className="space-y-3 p-4">
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="flex items-center space-x-2">
-              <div className="h-6 w-40 bg-muted rounded-md animate-pulse" />
+              <div className={`h-6 w-40 bg-muted rounded-md animate-pulse`} />
             </div>
           ))}
         </div>
@@ -41,23 +43,14 @@ export function AppSkeleton() {
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
-                className="h-8 w-8 bg-muted rounded-md animate-pulse"
+                className="size-8 bg-muted rounded-md animate-pulse"
               />
             ))}
-            <div className="h-8 w-8 bg-muted rounded-md animate-pulse" />
+            <div className="size-9.5 bg-muted rounded-md animate-pulse" />
           </div>
         </header>
 
-        <main className="flex-1 p-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Array.from({ length: 9 }).map((_, i) => (
-              <div
-                key={i}
-                className="h-40 bg-muted rounded animate-pulse rounded-md"
-              />
-            ))}
-          </div>
-        </main>
+        <PostCardSkeleton />
       </div>
     </div>
   );

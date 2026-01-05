@@ -1,8 +1,8 @@
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { CardHeader } from '../ui/card';
-import PostDropdown from './post-dropdown';
-import PostTypeBadge from './post-type-badge';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import type { Post } from 'shared';
+import { CardHeader } from '../ui/card';
+import PostDropdownMenu from './post-dropdown-menu';
+import PostTypeBadge from './post-type-badge';
 
 interface PostHeaderProps {
   post: Post;
@@ -28,7 +28,11 @@ const PostHeader = ({ post }: PostHeaderProps) => {
 
       <div className="flex items-center">
         <PostTypeBadge postType={type} />
-        <PostDropdown type={type} />
+        <PostDropdownMenu
+          type={type}
+          authorId={post.author._id}
+          postId={post._id}
+        />
       </div>
     </CardHeader>
   );

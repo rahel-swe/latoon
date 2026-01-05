@@ -128,11 +128,13 @@ export const postController = {
         new: true,
         runValidators: true,
       });
+
       if (!post) {
         return res
           .status(404)
           .json({ success: false, message: 'Post not found' });
       }
+
       res.json({
         success: true,
         message: 'Post updated successfully',
@@ -146,6 +148,7 @@ export const postController = {
   async deletePost(req: Request, res: Response, next: NextFunction) {
     try {
       const post = await PostModel.findByIdAndDelete(req.params.id);
+
       if (!post) {
         return res
           .status(404)

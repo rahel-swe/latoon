@@ -55,7 +55,7 @@ export const useUpdatePostMutation = () => {
     mutationKey: ['posts', 'update'],
     mutationFn: ({ id, ...data }) =>
       apiClient.put(`/api/posts/${id}`, data).then((res) => res.data),
-    onSuccess: (_, { id }) => {
+    onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ['posts', 'feed'] });
       queryClient.invalidateQueries({ queryKey: ['posts', 'update', id] });
     },

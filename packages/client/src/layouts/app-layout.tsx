@@ -4,7 +4,7 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { Outlet } from 'react-router-dom';
 import { authClient } from '@/lib/auth-client';
 import '@/app.css';
-import { AppSkeleton } from '@/components/app-skeleton';
+import { AppSkeleton } from '@/components/skeletons/app-skeleton';
 
 function AppLayout() {
   const { data, isPending } = authClient.useSession();

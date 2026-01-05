@@ -1,5 +1,8 @@
 import { PostCard } from '@/components/post/post-card';
+import PostCardSkeleton from '@/components/skeletons/post-card-sckeleton';
+import { Spinner } from '@/components/ui/spinner';
 import { useInfinitePostsQuery } from '@/queries/posts';
+import { Smile } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import type { Post } from 'shared';
 
@@ -27,7 +30,7 @@ const HomePage = () => {
     return () => observer.disconnect();
   }, [hasNextPage, fetchNextPage]);
 
-  if (isLoading) return <p className="text-center py-4">Loading posts…</p>;
+  if (isLoading) return <PostCardSkeleton />;
   if (isError)
     return (
       <p className="text-center text-red-500 py-4">Failed to fetch posts</p>
@@ -44,10 +47,17 @@ const HomePage = () => {
           </div>
         ))}
       </div>
-      {/* Loader trigger */}
-      <div ref={loadMoreRef} className="py-4 text-center">
-        {isFetchingNextPage && <p>Loading more…</p>}
-        {!hasNextPage && <p className="text-gray-500">No more posts</p>}
+      <div
+        ref={loadMoreRef}
+        className="py-4 text-center flex items-cetner justify-center text-secondary-foreground/80"
+      >
+        {isFetchingNextPage && <Spinner className="size-14" strokeWidth={2} />}
+        {!hasNextPage && (
+          <div className="grid place-items-center gap-2">
+            <Smile size={60} className="text-secondary-foreground/80" />
+            <p className="font-medium">End of posts!</p>
+          </div>
+        )}
       </div>
     </div>
   );
