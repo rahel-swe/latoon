@@ -20,6 +20,8 @@ export const postController = {
         return;
       }
 
+      new UserModel();
+
       const {
         type,
         content,
@@ -59,39 +61,43 @@ export const postController = {
         category,
         status,
         search,
-        page = '1',
-        limit = '15',
+        cursor,
+        limit = '9',
       } = req.query;
-      UserModel;
 
       const filter: Record<string, any> = {
         ...(type && { type }),
         ...(author && { author }),
-        ...(category && { category: category }),
+        ...(category && { category }),
         ...(status && { status }),
         ...(search && { $text: { $search: String(search) } }),
       };
 
-      const pageNum = Number(page);
       const limitNum = Number(limit);
 
-      const [posts, total] = await Promise.all([
-        PostModel.find(filter)
-          .sort({ createdAt: -1 })
-          .skip((pageNum - 1) * limitNum)
-          .limit(limitNum)
-          .populate('author', 'name image'),
-        PostModel.countDocuments(filter),
-      ]);
+      // If cursor exists, only fetch posts older than that timestamp
+      if (cursor) {
+        filter.createdAt = { $lt: new Date(cursor as string) };
+      }
+
+      const posts = await PostModel.find(filter)
+        .sort({ createdAt: -1 })
+        .limit(limitNum)
+        .populate('author', 'name image');
+
+      // Next cursor is the createdAt of the last post in this batch
+      const nextCursor =
+        posts.length > 0
+          ? posts[posts.length - 1]?.createdAt.toISOString()
+          : null;
 
       res.json({
         success: true,
         data: posts,
         pagination: {
-          total,
-          page: pageNum,
           limit: limitNum,
-          pages: Math.ceil(total / limitNum),
+          nextCursor,
+          hasNextPage: !!nextCursor,
         },
       });
     } catch (error) {

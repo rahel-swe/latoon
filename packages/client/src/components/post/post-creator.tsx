@@ -2,7 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { useUploadPostMedia } from '@/hooks/use-upload-post-media';
-import { useCreatePost } from '@/queries/use-create-post';
+import { useCreatePostMutation } from '@/queries/posts';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback, useMemo } from 'react';
@@ -20,7 +20,7 @@ export default function PostCreator() {
   const { media, locationUrl, resetDraft, author } = usePostDraftStore();
   const { uploadPostMedia, uploading } = useUploadPostMedia();
   const navigate = useNavigate();
-  const { mutate: createPost, isPending } = useCreatePost();
+  const { mutate: createPost, isPending } = useCreatePostMutation();
   const form = useForm({
     resolver: zodResolver(postSchema),
     defaultValues: {

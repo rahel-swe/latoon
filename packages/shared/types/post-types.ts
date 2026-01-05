@@ -48,7 +48,7 @@ export type Post = {
   content?: string | any;
   media?: AppFile[];
   compensation?: number;
-  author: PostAuthor;
+  author: PostAuthor | string;
   likesCount?: number;
   commentsCount?: number;
   sharesCount?: number;

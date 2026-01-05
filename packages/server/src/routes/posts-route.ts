@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { postController } from '../controllers/post-controller';
+import { postController } from '../controllers/posts-controller';
 import { Authorize } from '../middleware/auth-middleware';
 
 const postsRouter = Router();
