@@ -37,7 +37,7 @@ export function NavSecondary({
                 tooltip={item.title}
                 asChild
               >
-                <NavLink to={item.url}>
+                <NavLink to={item.url} viewTransition>
                   <item.icon
                     className={`${isNavLinkActive(item.url) && 'text-primary'}`}
                     strokeWidth={2.3}

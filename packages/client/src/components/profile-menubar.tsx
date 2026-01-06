@@ -33,7 +33,7 @@ const ProfileMenubar = ({ user }: { user: UserType }) => {
             <ModeToggle />
           </div>
           <MenubarSeparator />
-          <Link to={'/profile'}>
+          <Link to={'/profile'} viewTransition>
             <MenubarItem>
               <User /> My Profile <MenubarShortcut>⌘T</MenubarShortcut>
             </MenubarItem>

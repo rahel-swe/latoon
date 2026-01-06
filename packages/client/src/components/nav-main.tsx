@@ -26,7 +26,7 @@ export function NavMain({
       <SidebarGroupContent className="">
         <SidebarMenu>
           {items.map(({ icon: Icon, title, url }, idx) => (
-            <NavLink to={url} key={idx}>
+            <NavLink to={url} key={idx} viewTransition>
               <SidebarMenuItem key={title}>
                 <SidebarMenuButton
                   isActive={isNavLinkActive(url)}

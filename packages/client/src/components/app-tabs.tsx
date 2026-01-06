@@ -29,7 +29,7 @@ const AppTabs = ({
           value="home"
           className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-secondary/75 data-[state=active]:bg-secondary dark:text-foreground dark:data-[state=active]:border-border/50"
         >
-          <Link to="/home" className="flex items-center gap-1">
+          <Link to="/home" className="flex items-center gap-1" viewTransition>
             <Home />
             <span className="hidden lg:block group-data-[state=active]:block text-xs">
               Home
@@ -43,6 +43,7 @@ const AppTabs = ({
           <Link
             to="/directory"
             className="flex items-center gap-2 bg-transparent"
+            viewTransition
           >
             <Library />
             <span className="hidden lg:block group-data-[state=active]:block text-xs">
@@ -55,7 +56,11 @@ const AppTabs = ({
           value="notice-board"
           className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-secondary/75 data-[state=active]:bg-secondary dark:text-foreground dark:data-[state=active]:border-border/50"
         >
-          <Link to="/notice-board" className="flex items-center gap-2">
+          <Link
+            to="/notice-board"
+            className="flex items-center gap-2"
+            viewTransition
+          >
             <Megaphone />
             <span className="hidden lg:block group-data-[state=active]:block text-xs">
               Notice
@@ -67,7 +72,11 @@ const AppTabs = ({
           value="educational-hub"
           className="group p-4 data-[state=active]:shadow-none dark:data-[state=active]:bg-secondary/75 data-[state=active]:bg-secondary dark:text-foreground dark:data-[state=active]:border-border/50"
         >
-          <Link to="/educational-hub" className="flex items-center gap-2">
+          <Link
+            to="/educational-hub"
+            className="flex items-center gap-2"
+            viewTransition
+          >
             <GraduationCap />
             <span className="hidden lg:block group-data-[state=active]:block text-xs">
               Learn

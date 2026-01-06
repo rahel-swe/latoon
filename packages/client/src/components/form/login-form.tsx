@@ -87,7 +87,6 @@ export function LoginForm({
               placeholder={'**********'}
               fiedError={formErrors.password}
               showPasswordIcon={true}
-              inputClassName="text-lg"
             />
 
             <Button
@@ -100,7 +99,10 @@ export function LoginForm({
             </Button>
           </FieldSet>
           <FieldDescription className="text-center">
-            Don&apos;t have an account? <Link to={'/auth/signup'}>Sign up</Link>
+            Don&apos;t have an account?{' '}
+            <Link to={'/auth/signup'} viewTransition>
+              Sign up
+            </Link>
           </FieldDescription>
         </FieldGroup>
       </form>

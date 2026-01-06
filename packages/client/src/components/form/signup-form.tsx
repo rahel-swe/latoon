@@ -122,7 +122,10 @@ export function SignupForm({
           </Button>
 
           <FieldDescription className="text-center">
-            Already have an account? <Link to={'/auth/login'}>Login</Link>
+            Already have an account?{' '}
+            <Link to={'/auth/login'} viewTransition>
+              Login
+            </Link>
           </FieldDescription>
         </FieldGroup>
       </form>

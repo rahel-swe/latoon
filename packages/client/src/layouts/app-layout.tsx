@@ -6,6 +6,7 @@ import { authClient } from '@/lib/auth-client';
 import '@/app.css';
 import { AppSkeleton } from '@/components/skeletons/app-skeleton';
 import { Suspense } from 'react';
+import PostCardSkeleton from '@/components/skeletons/post-card-sckeleton';
 
 function AppLayout() {
   const { data, isPending } = authClient.useSession();
@@ -14,11 +15,11 @@ function AppLayout() {
 
   return (
     <SidebarProvider>
-      {data?.user && <AppSidebar />}
+      <AppSidebar />
       <SidebarInset>
         <AppHeader user={data?.user} />
-        <main className="sm:p-2">
-          <Suspense fallback={<AppSkeleton />}>
+        <main>
+          <Suspense fallback={<PostCardSkeleton />}>
             <Outlet />
           </Suspense>
         </main>

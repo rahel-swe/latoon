@@ -21,7 +21,11 @@ const NotFoundPage = () => {
           variant="outline"
           className=" mx-auto font-normal bg-primary/40"
         >
-          <Link to="/home" className="flex items-center justify-center ">
+          <Link
+            to="/home"
+            className="flex items-center justify-center"
+            viewTransition
+          >
             Take me home
           </Link>
         </Button>

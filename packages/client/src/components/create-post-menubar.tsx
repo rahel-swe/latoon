@@ -25,47 +25,47 @@ const CreatePostMenubar = () => {
           <PlusCircle />
         </MenubarTrigger>
         <MenubarContent className="">
-          <Link to={'post-creator/lost'}>
+          <Link to={'post-creator/lost'} viewTransition>
             <MenubarItem>
               <CircleQuestionMark className="size-5 text-lost" />
               <p className="text-[0.9rem]">Report Lost Item</p>
             </MenubarItem>
           </Link>
-          <Link to={'post-creator/found'}>
+          <Link to={'post-creator/found'} viewTransition>
             <MenubarItem>
               <PackageCheck className="size-5 text-found" />
               <p className="text-[0.9rem]">Report Found Item</p>
             </MenubarItem>
           </Link>
-          <Link to={'post-creator/notice'}>
+          <Link to={'post-creator/notice'} viewTransition>
             <MenubarItem className="">
               <Megaphone className="size-5 text-notice" />
               <p className="text-[0.9rem]">Post Notice</p>
             </MenubarItem>
           </Link>
 
-          <Link to={'post-creator/help_request'}>
+          <Link to={'post-creator/help_request'} viewTransition>
             <MenubarItem className="">
               <LifeBuoy className="size-5 text-help_request" />
               <p className="text-[0.9rem]">Request Help</p>
             </MenubarItem>
           </Link>
 
-          <Link to={'post-creator/help_offer'}>
+          <Link to={'post-creator/help_offer'} viewTransition>
             <MenubarItem className="">
               <Handshake className="size-5 text-help_offer" />
               <p className="text-[0.9rem]">Offer Help</p>
             </MenubarItem>
           </Link>
 
-          <Link to={'post-creator/emergency'}>
+          <Link to={'post-creator/emergency'} viewTransition>
             <MenubarItem className="">
               <AlertTriangle className="size-5 text-emergency" />
               <p className="text-[0.9rem]">Report Emergency</p>
             </MenubarItem>
           </Link>
 
-          <Link to={'post-creator/news'}>
+          <Link to={'post-creator/news'} viewTransition>
             <MenubarItem className="">
               <Newspaper className="size-5 text-news" />
               <p className="text-[0.9rem]">Share News</p>

@@ -38,7 +38,7 @@ const HomePage = () => {
   const posts: Post[] = data?.pages.flatMap((page) => page.data) ?? [];
 
   return (
-    <div className="w-full overflow-x-hidden sm:p-1 pt-2 mb-16">
+    <div className="w-full overflow-x-hidden sm:p-3 pt-2 mb-16">
       <div className="w-full overflow-x-hidden columns-sm gap-4">
         {posts.map((post: Post) => (
           <div key={post._id} className="break-inside-avoid mb-4">

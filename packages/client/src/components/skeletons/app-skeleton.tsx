@@ -3,7 +3,7 @@ import PostCardSkeleton from './post-card-sckeleton';
 export function AppSkeleton() {
   return (
     <div className="flex h-screen">
-      <aside className="hidden md:flex w-64 border-r border-border/70  flex-col">
+      <aside className="hidden md:flex w-56 border-r border-border/70  flex-col">
         {/* Logo + App name */}
         <div className="flex items-center space-x-2 mb-4 px-4 pt-[0.99rem]">
           <div className="size-9.5 bg-muted rounded-md animate-pulse" />

@@ -1,17 +1,15 @@
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
-import { authClient } from '@/lib/auth-client';
+import type { User } from 'better-auth';
 import { Search } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import AppHeaderRight from './app-header-right';
 import AppLogo from './app-logo';
 import AppTabs from './app-tabs';
-import type { User } from 'better-auth';
 
 export function AppHeader({ user }: { user?: User }) {
   const { pathname } = useLocation();
-  const { data } = authClient.useSession();
   const { isMobile } = useSidebar();
 
   return (
@@ -43,13 +41,15 @@ export function AppHeader({ user }: { user?: User }) {
           {!user ? (
             <div className="flex items-center gap-2 mr-4">
               <Button asChild variant={'outline'} className="px-5">
-                <Link to={'/auth/login'} className="">
+                <Link to={'/auth/login'} viewTransition>
                   Login
                 </Link>
               </Button>
 
               <Button asChild variant={'outline'} className="px-4">
-                <Link to={'/auth/signup'}>Sign Up</Link>
+                <Link to={'/auth/signup'} viewTransition>
+                  Sign Up
+                </Link>
               </Button>
             </div>
           ) : (
@@ -59,7 +59,7 @@ export function AppHeader({ user }: { user?: User }) {
         {!isMobile && (
           <AppTabs
             pathname={pathname}
-            className={`${data?.session ?? 'md:left-45 lg:left-56'}`}
+            className={`${user ?? 'md:left-45 lg:left-56'}`}
           />
         )}
       </header>
