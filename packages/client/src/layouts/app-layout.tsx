@@ -5,6 +5,7 @@ import { Outlet } from 'react-router-dom';
 import { authClient } from '@/lib/auth-client';
 import '@/app.css';
 import { AppSkeleton } from '@/components/skeletons/app-skeleton';
+import { Suspense } from 'react';
 
 function AppLayout() {
   const { data, isPending } = authClient.useSession();
@@ -16,9 +17,11 @@ function AppLayout() {
       {data?.user && <AppSidebar />}
       <SidebarInset>
         <AppHeader user={data?.user} />
-        <div className="sm:p-2">
-          <Outlet />
-        </div>
+        <main className="sm:p-2">
+          <Suspense fallback={<AppSkeleton />}>
+            <Outlet />
+          </Suspense>
+        </main>
       </SidebarInset>
     </SidebarProvider>
   );

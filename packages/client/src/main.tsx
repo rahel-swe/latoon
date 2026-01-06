@@ -15,7 +15,9 @@ createRoot(document.getElementById('root')!).render(
       <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
         <RouterProvider
           router={router}
-          onError={() => <p>An error occured!</p>}
+          onError={(error) => {
+            console.error('Router error:', error);
+          }}
         />
         <Toaster />
       </ThemeProvider>

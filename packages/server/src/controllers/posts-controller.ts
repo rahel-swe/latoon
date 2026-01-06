@@ -20,6 +20,7 @@ export const postController = {
         return;
       }
 
+      // just for connecting
       new UserModel();
 
       const {
@@ -76,9 +77,7 @@ export const postController = {
       const limitNum = Number(limit);
 
       // If cursor exists, only fetch posts older than that timestamp
-      if (cursor) {
-        filter.createdAt = { $lt: new Date(cursor as string) };
-      }
+      if (cursor) filter.createdAt = { $lt: new Date(cursor as string) };
 
       const posts = await PostModel.find(filter)
         .sort({ createdAt: -1 })

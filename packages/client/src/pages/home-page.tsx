@@ -21,9 +21,7 @@ const HomePage = () => {
   useEffect(() => {
     if (!loadMoreRef.current || !hasNextPage) return;
     const observer = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        fetchNextPage();
-      }
+      if (entries[0].isIntersecting) fetchNextPage();
     });
 
     observer.observe(loadMoreRef.current);
@@ -31,6 +29,7 @@ const HomePage = () => {
   }, [hasNextPage, fetchNextPage]);
 
   if (isLoading) return <PostCardSkeleton />;
+
   if (isError)
     return (
       <p className="text-center text-red-500 py-4">Failed to fetch posts</p>

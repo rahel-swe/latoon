@@ -38,6 +38,7 @@ const PostMediaCarousel = ({ media }: { media: Post['media'] }) => {
                         src={file.url}
                         alt="post media"
                         className="w-full h-auto object-cover"
+                        loading="lazy"
                       />
                     ) : (
                       <video
