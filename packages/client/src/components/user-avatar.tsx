@@ -1,4 +1,4 @@
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { authClient } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
 import { Navigate } from 'react-router-dom';
@@ -9,7 +9,7 @@ type UserAvatarProps = {
 };
 
 const UserAvatar = ({ className }: UserAvatarProps) => {
-  const { data, isPending, error } = authClient.useSession();
+  const { data, isPending } = authClient.useSession();
 
   if (isPending)
     return (
@@ -22,7 +22,6 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
         <Spinner className="size-9" strokeWidth={1} />
       </Avatar>
     );
-  if (error) console.log(error);
 
   if (!data?.user) return <Navigate to={'/auth'} />;
 

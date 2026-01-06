@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import apiClient from '@/lib/api-client';
 import {
-  useInfiniteQuery,
   useMutation,
   useQuery,
   useQueryClient,
+  useSuspenseInfiniteQuery,
 } from '@tanstack/react-query';
 import { type Post, type PostFormType } from 'shared';
 
@@ -19,7 +19,7 @@ export type PostsResponse = {
 };
 
 export const useInfinitePostsQuery = (filters?: Record<string, any>) =>
-  useInfiniteQuery<PostsResponse>({
+  useSuspenseInfiniteQuery<PostsResponse>({
     queryKey: ['posts', 'feed', filters],
     queryFn: async ({ pageParam = null }) => {
       const { data } = await apiClient.get('/api/posts', {

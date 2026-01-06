@@ -1,10 +1,4 @@
-import {
-  ArrowBigDownDash,
-  ArrowBigUpDash,
-  Bookmark,
-  MessageCircleMore,
-  Share,
-} from 'lucide-react';
+import { ArrowBigUpDash, Bookmark, MessageCircle, Share } from 'lucide-react';
 import type { Post } from 'shared';
 import { Button } from '../ui/button';
 import { CardFooter } from '../ui/card';
@@ -21,42 +15,28 @@ const PostFooter = ({ post }: PostFooterProps) => {
       <div className="flex items-center justify-between gap-4 mx-auto w-full">
         <div className="flex">
           <div className="flex flex-col items-center">
-            <div>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                aria-label="Like post"
-                className="text-primary"
-              >
-                <ArrowBigUpDash
-                  className=""
-                  strokeWidth={2.5}
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                aria-label="Like post"
-                className="text-red-400"
-              >
-                <ArrowBigDownDash
-                  className=""
-                  strokeWidth={2.5}
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                />
-              </Button>
-            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Like post"
+              className="text-primary"
+            >
+              <ArrowBigUpDash
+                className="size-4"
+                strokeWidth={2.5}
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+            </Button>
+
             <span className="text-[0.7rem] font-extralight cursor-pointer">
               {likesCount ?? 0}
             </span>
           </div>
 
           <div className="flex flex-col items-center">
-            <Button variant="ghost" size="icon-sm" aria-label="Comment on post">
-              <MessageCircleMore className="" strokeWidth={2.5} />
+            <Button variant="ghost" size="icon" aria-label="Comment on post">
+              <MessageCircle className="size-4" strokeWidth={2.5} />
             </Button>
             <span className="text-[0.7rem] font-extralight cursor-pointer">
               {commentsCount ?? 0}
@@ -64,9 +44,9 @@ const PostFooter = ({ post }: PostFooterProps) => {
           </div>
 
           <div className="flex flex-col items-center">
-            <Button variant="ghost" size="icon-sm" aria-label="Share post">
+            <Button variant="ghost" size="icon" aria-label="Share post">
               <Share
-                className=""
+                className="size-4"
                 strokeWidth={2.3}
                 strokeLinejoin="round"
                 strokeLinecap="round"
@@ -78,8 +58,9 @@ const PostFooter = ({ post }: PostFooterProps) => {
           </div>
         </div>
 
-        <Button variant="ghost" size="icon-sm" aria-label="Save post">
+        <Button variant="ghost" size="icon" aria-label="Save post">
           <Bookmark
+            className="size-4.5"
             strokeWidth={2.5}
             strokeLinejoin="round"
             strokeLinecap="round"

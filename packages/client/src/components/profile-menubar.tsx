@@ -24,7 +24,7 @@ const ProfileMenubar = ({ user }: { user: UserType }) => {
         <MenubarTrigger className="rounded-full border-none focus:bg-transparent data-[state=open]:bg-transparent cursor-pointer">
           <UserAvatar />
         </MenubarTrigger>
-        <MenubarContent className="mr-4">
+        <MenubarContent className="mr-4 -mt-1.5">
           <div className=" text-sm flex gap-4 items-center pr-2">
             <div className="p-2">
               <h3 className="font-semibold">{user.name}</h3>

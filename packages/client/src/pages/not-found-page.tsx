@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { IterationCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const NotFoundPage = () => {
@@ -6,7 +7,7 @@ const NotFoundPage = () => {
     <div className="flex h-dvh items-center justify-center">
       <div className="grid max-w-lg gap-4 p-10 text-center">
         <div>
-          <h1 className="mt-4 text-6xl font-semibold">404</h1>
+          <h1 className="text-6xl font-semibold">404</h1>
 
           <h3 className="text-xl font-semibold mt-2">PAGE NOT FOUND</h3>
         </div>
@@ -19,13 +20,14 @@ const NotFoundPage = () => {
         <Button
           asChild
           variant="outline"
-          className=" mx-auto font-normal bg-primary/40"
+          className=" mx-auto font-normal max-w-52 w-full"
         >
           <Link
             to="/home"
             className="flex items-center justify-center"
             viewTransition
           >
+            <IterationCw />
             Take me home
           </Link>
         </Button>

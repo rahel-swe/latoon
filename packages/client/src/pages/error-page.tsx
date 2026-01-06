@@ -1,20 +1,21 @@
-import { RotateCw, Siren } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { RotateCw } from 'lucide-react';
 
 const ErrorPage = ({ message }: { message?: string }) => {
   return (
     <div className="flex h-dvh items-center justify-center">
-      <div className="grid max-w-lg gap-4 rounded-lg p-10 text-center place-items-center">
+      <div className="grid max-w-lg gap-4 p-10 text-center">
         <div>
-          <Siren className="mx-auto h-12 w-12 text-red-500" />
+          <h1 className="mt-4 text-6xl font-semibold">500</h1>
 
-          <h2 className="mt-4 text-2xl font-bold">
+          <h3 className="text-xl font-semibold mt-2">
             {' '}
             Double-check your <br />
             connection
-          </h2>
+          </h3>
         </div>
 
-        <p className="text-base max-w-xs text-muted-foreground mt-4">
+        <p className="text-sm text-muted-foreground max-w-xs mt-4">
           It looks like your connection is limited. Check your network and try
           again.
         </p>
@@ -23,12 +24,14 @@ const ErrorPage = ({ message }: { message?: string }) => {
           <p className="text-sm font-medium text-red-400">{message}</p>
         )}
 
-        <div
+        <Button
           onClick={() => window.location.reload()}
-          className="max-w-70 w-full rounded-full flex items-center justify-center gap-2 bg-secondary py-2 cursor-pointer hover:bg-secondary/60 transition-all"
+          variant="outline"
+          className="mx-auto font-normal  max-w-52 w-full"
         >
-          <RotateCw className="size-6" />
-        </div>
+          <RotateCw className="size-5" />
+          Reload
+        </Button>
       </div>
     </div>
   );

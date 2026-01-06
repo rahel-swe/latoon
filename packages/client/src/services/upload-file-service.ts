@@ -7,6 +7,7 @@ type UploadOptions = {
   fileKey?: string;
   overwriteFile?: boolean;
   bucket?: string;
+  cacheTime?: string;
   onUpdate: (key: string, update: Partial<AppFile>) => void;
 };
 
@@ -16,6 +17,7 @@ export const uploadFiles = async ({
   files,
   onUpdate,
   bucket = APP_BUCKET,
+  cacheTime,
   fileKey,
   overwriteFile = false,
 }: UploadOptions) => {
@@ -41,6 +43,7 @@ export const uploadFiles = async ({
       const { error: uploadError, data: uploadData } =
         await supabaseClient.storage.from(bucket).upload(targetKey, f.file, {
           upsert: overwriteFile,
+          cacheControl: cacheTime || '31536000',
         });
 
       if (uploadError) {
