@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { uploadFiles } from '@/services/upload-file-service';
+import { uploadFiles } from '@/services/file/upload-file-service';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import type { AppFile } from 'shared';
 

@@ -5,7 +5,7 @@ import { useUploadPostMedia } from '@/hooks/use-upload-post-media';
 import { useCreatePostMutation } from '@/queries/posts';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { postSchema, type PostFormValues, type PostType } from 'shared';
@@ -35,6 +35,14 @@ export default function PostCreator() {
     () => POST_TYPE_CONFIG[type as PostType],
     [type]
   );
+
+  useEffect(() => {
+    form.reset((prev) => ({
+      ...prev,
+      media,
+      category: postTypeConfig.defaultCategory,
+    }));
+  }, [form, media, postTypeConfig]);
 
   const buildPostPayload = useCallback(
     async (values: PostFormValues) => ({

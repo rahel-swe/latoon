@@ -1,4 +1,4 @@
-import { uploadFiles } from '@/services/upload-file-service';
+import { uploadFiles } from '@/services/file/upload-file-service';
 import { authClient } from '@/lib/auth-client';
 import { optimizedAndPreview } from '@/lib/optimized-and-preview';
 import { useState } from 'react';

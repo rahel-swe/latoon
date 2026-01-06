@@ -7,7 +7,7 @@ import {
 import { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { authClient } from '@/lib/auth-client';
 import { Check, Flag, MoreVertical, Pencil } from 'lucide-react';
-import type { PostType } from 'shared';
+import type { AppFile, PostType } from 'shared';
 import { Button } from '../ui/button';
 import PostMenuDeleteItem from './post-menu-delete-item';
 
@@ -15,10 +15,12 @@ const PostDropdownMenu = ({
   type,
   authorId,
   postId,
+  media,
 }: {
+  media?: AppFile[];
   type: PostType;
   authorId: string;
-  postId?: string;
+  postId: string;
 }) => {
   const postConfig = POST_TYPE_CONFIG[type as PostType];
 
@@ -49,7 +51,7 @@ const PostDropdownMenu = ({
               <Pencil />
               Edit
             </DropdownMenuItem>
-            <PostMenuDeleteItem postId={postId} />
+            <PostMenuDeleteItem postId={postId} media={media} />
           </div>
         )}
       </DropdownMenuContent>

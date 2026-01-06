@@ -29,6 +29,7 @@ const PostHeader = ({ post }: PostHeaderProps) => {
       <div className="flex items-center">
         <PostTypeBadge postType={type} />
         <PostDropdownMenu
+          media={post.media}
           type={type}
           authorId={post.author._id}
           postId={post._id}

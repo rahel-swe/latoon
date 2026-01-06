@@ -67,8 +67,7 @@ export const useDeletePostMutation = () => {
 
   return useMutation<void, Error, string>({
     mutationKey: ['posts', 'delete'],
-    mutationFn: (id) =>
-      apiClient.delete(`/api/posts/${id}`).then((res) => res.data),
+    mutationFn: async (id) => await apiClient.delete(`/api/posts/${id}`),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ['posts', 'feed'] }),
   });

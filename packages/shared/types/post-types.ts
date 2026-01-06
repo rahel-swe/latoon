@@ -43,7 +43,7 @@ export type PostAuthor = {
 };
 
 export type Post = {
-  _id?: string;
+  _id: string;
   type: PostType;
   content?: string | any;
   media?: AppFile[];
