@@ -16,7 +16,7 @@ type PostCreatorHeaderProps = {
   isCreating: boolean;
 };
 
-const PostCreatorHeader = ({
+const PostFormHeader = ({
   type,
   onSubmit,
   isCreating,
@@ -60,4 +60,4 @@ const PostCreatorHeader = ({
   );
 };
 
-export default PostCreatorHeader;
+export default PostFormHeader;

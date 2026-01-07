@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import { Button } from '../ui/button';
 import { usePostDraftStore } from '@/store/post-draft-store';
 
-const PostMediaPreview = () => {
+const PostFormMediaPreview = () => {
   const { media, removeMedia, isPostCreating } = usePostDraftStore();
 
   if (!media.length) return null;
@@ -87,4 +87,4 @@ const PostMediaPreview = () => {
   );
 };
 
-export default PostMediaPreview;
+export default PostFormMediaPreview;

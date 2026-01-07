@@ -6,10 +6,11 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { authClient } from '@/lib/auth-client';
 import { Flag, MoreVertical, Pencil } from 'lucide-react';
-import type { AppFile, PostStatus } from 'shared';
+import type { AppFile, PostStatus, PostType } from 'shared';
 import PostMenuDeleteItem from './post-menu-delete-item';
 import PostMenuMarkItem from './post-menu-mark-item';
 import { toast } from 'sonner';
+import { Link } from 'react-router-dom';
 
 type PostDropdownMenuProps = {
   media: AppFile[];
@@ -17,6 +18,7 @@ type PostDropdownMenuProps = {
   postId: string;
   nextStatus?: PostStatus;
   showStatus: boolean;
+  postType: PostType;
 };
 
 const PostMenuDropdown = ({
@@ -25,12 +27,11 @@ const PostMenuDropdown = ({
   media,
   nextStatus,
   showStatus,
+  postType,
 }: PostDropdownMenuProps) => {
   const { data, isPending } = authClient.useSession();
 
   if (isPending) return;
-
-  console.log(authorId, data?.user.id);
 
   return (
     <DropdownMenu>
@@ -51,12 +52,14 @@ const PostMenuDropdown = ({
             {showStatus && (
               <PostMenuMarkItem postId={postId} nextStatus={nextStatus} />
             )}
-            <DropdownMenuItem
-              onClick={() => toast.info('This feature is comming soone!')}
-            >
-              <Pencil />
-              Edit
-            </DropdownMenuItem>
+            <Link to={`/post/edit/${postType}/${postId}`}>
+              <DropdownMenuItem
+                onClick={() => toast.info('This feature is comming soone!')}
+              >
+                <Pencil />
+                Edit
+              </DropdownMenuItem>
+            </Link>
             <PostMenuDeleteItem postId={postId} media={media} />
           </div>
         )}

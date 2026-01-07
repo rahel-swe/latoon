@@ -63,7 +63,7 @@ const categories: {
   },
 ];
 
-const PostCategoriesSelect = () => {
+const PostFormCategories = () => {
   const { control } = useFormContext<PostFormValues>();
   const {
     field: { value, onChange },
@@ -92,4 +92,4 @@ const PostCategoriesSelect = () => {
   );
 };
 
-export default PostCategoriesSelect;
+export default PostFormCategories;

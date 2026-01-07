@@ -7,16 +7,23 @@ import { usePostDraftStore } from '@/store/post-draft-store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { postSchema, type PostFormValues, type PostType } from 'shared';
-import AddPostCreatorMedia from './add-post-creator-media';
-import PostCategoriesSelect from './post-categories-select';
-import PostCreatorExtras from './post-creator-extras';
-import PostCreatorHeader from './post-creator-header';
-import PostMediaPreview from './post-media-preview';
+import PostFormAddMedia from './post-form-add-media';
+import PostFormCategories from './post-form-categories';
+import PostFormExtras from './post-form-extras';
+import PostFormHeader from './post-form-header';
+import PostFormMediaPreview from './post-form-media-preview';
 
-export default function PostForm() {
-  const { type } = useParams<{ type: PostType }>();
+export default function PostForm({
+  type,
+  id,
+  mode,
+}: {
+  mode?: 'new' | 'edit';
+  type: PostType;
+  id?: string;
+}) {
   const { media, locationUrl, resetDraft, author } = usePostDraftStore();
   const { uploadPostMedia, uploading } = useUploadPostMedia();
   const navigate = useNavigate();
@@ -67,7 +74,7 @@ export default function PostForm() {
   return (
     <FormProvider {...form}>
       <Card className="w-full transition border-border/0 shadow-none">
-        <PostCreatorHeader
+        <PostFormHeader
           type={type as PostType}
           onSubmit={handleFormSubmit}
           isCreating={uploading || isPending}
@@ -80,10 +87,10 @@ export default function PostForm() {
             disabled={uploading || isPending}
             maxLength={500}
           />
-          <AddPostCreatorMedia />
-          <PostMediaPreview />
-          <PostCategoriesSelect />
-          <PostCreatorExtras postConfig={postTypeConfig} />
+          <PostFormAddMedia />
+          <PostFormMediaPreview />
+          <PostFormCategories />
+          <PostFormExtras postConfig={postTypeConfig} />
         </CardContent>
       </Card>
     </FormProvider>

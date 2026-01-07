@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { Button } from '../ui/button';
 import { optimizedAndPreview } from '@/lib/optimized-and-preview';
 
-const AddPostCreatorMedia = () => {
+const PostFormAddMedia = () => {
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const videoInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -63,4 +63,4 @@ const AddPostCreatorMedia = () => {
   );
 };
 
-export default AddPostCreatorMedia;
+export default PostFormAddMedia;

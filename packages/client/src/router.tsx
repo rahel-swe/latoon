@@ -12,11 +12,10 @@ import DirectoryPage from './pages/directory-page';
 import ErrorPage from './pages/error-page';
 import LoginPage from './pages/login-page';
 import NotFoundPage from './pages/not-found-page';
-import PostEditPage from './pages/post-edit-page';
 import SignupPage from './pages/signup-page';
 
 const HomePage = lazy(() => import('@/pages/home-page'));
-const PostCreatePage = lazy(() => import('@/pages/post-create-page'));
+const PostComposerPage = lazy(() => import('@/pages/post-composer-page'));
 const ProfilePage = lazy(() => import('@/pages/profile-page'));
 
 const routes: RouteObject[] = [
@@ -50,8 +49,7 @@ const routes: RouteObject[] = [
             path: 'educational-hub',
             element: <h1 className="text-2xl">App Educational Hub Content</h1>,
           },
-          { path: 'post/new/:type', element: <PostCreatePage /> },
-          { path: 'post/:id/edit', element: <PostEditPage /> },
+          { path: 'post/:mode/:type/:id?', element: <PostComposerPage /> },
           { path: 'profile', element: <ProfilePage /> },
           {
             path: 'dashboard',

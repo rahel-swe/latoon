@@ -6,7 +6,7 @@ import PostLocationInput from '../form/post-location-input';
 import type { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { usePostDraftStore } from '@/store/post-draft-store';
 
-const PostCreatorExtras = ({
+const PostFormExtras = ({
   postConfig,
 }: {
   postConfig: (typeof POST_TYPE_CONFIG)[PostType];
@@ -33,4 +33,4 @@ const PostCreatorExtras = ({
   );
 };
 
-export default PostCreatorExtras;
+export default PostFormExtras;

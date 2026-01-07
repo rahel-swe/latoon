@@ -36,6 +36,7 @@ const PostHeader = ({ post, showStatus, nextStatus }: PostHeaderProps) => {
           postId={post._id}
           showStatus={showStatus}
           nextStatus={nextStatus}
+          postType={type}
         />
       </div>
     </CardHeader>
