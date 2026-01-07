@@ -38,6 +38,7 @@ export const postSchema = z
         'other',
       ])
       .optional(),
+    status: z.enum(['open', 'resolved', 'active']).optional(),
   })
   .refine(
     (data) => {
@@ -46,7 +47,7 @@ export const postSchema = z
     },
     {
       message: 'Post must have either content or media',
-      path: ['content'], // error will show under content
+      path: ['content'],
     }
   );
 

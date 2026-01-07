@@ -40,12 +40,11 @@ const PostSchema = new Schema(
 
     media: [
       {
-        key: { type: String, required: true },
-        url: { type: String, required: true },
+        key: { type: String },
+        url: { type: String },
         type: {
           type: String,
           enum: ['image', 'video', 'audio', 'document', 'unknown'],
-          required: true,
         },
         status: {
           type: String,
@@ -76,8 +75,7 @@ const PostSchema = new Schema(
 
     status: {
       type: String,
-      enum: ['open', 'resolved', 'active', 'reported', 'removed'],
-      default: 'active',
+      enum: ['open', 'resolved', 'active'],
       index: true,
     },
   },

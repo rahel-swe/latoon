@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import { PostModel } from '../models/post-model';
-import { type Post, postSchema } from 'shared';
+import { type Post, postSchema, type PostStatus } from 'shared';
 import type { AuthenticatedRequest } from '../middleware/auth-middleware';
 import { UserModel } from '../models/user-model';
 
@@ -31,7 +31,7 @@ export const postController = {
         locationUrl,
         category,
         status,
-      } = result.data as Post;
+      } = result.data;
 
       const post = await PostModel.create({
         type,

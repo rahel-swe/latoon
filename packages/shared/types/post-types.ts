@@ -10,12 +10,7 @@ export type PostType =
   | 'emergency'
   | 'news';
 
-export type PostStatus =
-  | 'open'
-  | 'resolved'
-  | 'active'
-  | 'reported'
-  | 'removed';
+export type PostStatus = 'open' | 'resolved' | 'active' | undefined;
 
 export type PostCategory =
   | 'documents'
@@ -46,7 +41,7 @@ export type Post = {
   _id: string;
   type: PostType;
   content?: string | any;
-  media?: AppFile[];
+  media: AppFile[];
   compensation?: number;
   author: PostAuthor;
   likesCount?: number;
@@ -58,6 +53,14 @@ export type Post = {
   status?: PostStatus;
   createdAt?: Date;
   updatedAt?: Date;
+};
+
+export type Report = {
+  _id: string;
+  postId: string;
+  userId: string;
+  reason?: string;
+  createdAt: Date;
 };
 
 export type Like = {

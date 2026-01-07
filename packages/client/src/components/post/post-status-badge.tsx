@@ -1,20 +1,35 @@
-import { BadgeCheck, BadgeHelp, BadgeAlert } from 'lucide-react';
-import { Badge } from '../ui/badge';
 import { cn } from '@/lib/utils';
+import {
+  BadgeAlert,
+  BadgeCheck,
+  BadgeHelp,
+  type LucideIcon,
+} from 'lucide-react';
 import type { PostStatus } from 'shared';
+import { Badge } from '../ui/badge';
 
-const STATUS_BADGE_CONFIG = {
+const STATUS_BADGE_CONFIG: Record<
+  Exclude<PostStatus, undefined>,
+  {
+    icon: LucideIcon;
+    baseClass: string;
+    overlayClass: string;
+  }
+> = {
   resolved: {
     icon: BadgeCheck,
-    className: 'bg-resolved/70 text-resolved-foreground',
+    baseClass: 'bg-resolved/70 text-resolved-foreground',
+    overlayClass: 'bg-resolved text-resolved-foreground',
   },
   active: {
     icon: BadgeHelp,
-    className: 'bg-active/70 text-active-foreground',
+    baseClass: 'bg-active/70 text-active-foreground',
+    overlayClass: 'bg-active/70 text-active-foreground',
   },
   open: {
     icon: BadgeAlert,
-    className: 'bg-open/70 text-open-foreground',
+    baseClass: 'bg-open/70 text-open-foreground',
+    overlayClass: 'bg-open/70 text-open-foreground',
   },
 };
 
@@ -25,15 +40,18 @@ const PostStatusBadge = ({
   status: PostStatus;
   isImage: boolean;
 }) => {
-  if (!(status in STATUS_BADGE_CONFIG)) return null;
+  if (!status) return;
 
-  const { icon: Icon, className } =
-    STATUS_BADGE_CONFIG[status as keyof typeof STATUS_BADGE_CONFIG];
+  const config = STATUS_BADGE_CONFIG[status];
+  if (!config) return null;
+
+  const { icon: Icon, baseClass, overlayClass } = config;
+  const targetClassName = isImage ? overlayClass : baseClass;
 
   return (
     <Badge
       className={cn(
-        className + ' -rotate-45 ',
+        targetClassName + ' -rotate-45 ',
         isImage ? 'absolute bottom-6 right-2 backdrop-blur-xs' : ' mt-2 ml-auto'
       )}
     >

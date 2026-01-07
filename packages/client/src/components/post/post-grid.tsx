@@ -1,4 +1,4 @@
-import { useInfinitePostsQuery } from '@/queries/posts';
+import { useInfinitePostsQuery } from '@/queries/posts-queries';
 import { Smile } from 'lucide-react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import type { Post } from 'shared';

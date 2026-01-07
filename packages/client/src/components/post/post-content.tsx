@@ -10,9 +10,10 @@ import PostMediaCarousel from './post-media-carousel';
 
 interface PostContentProps {
   post: Post;
+  showStatus: boolean;
 }
 
-const PostContent = ({ post }: PostContentProps) => {
+const PostContent = ({ post, showStatus }: PostContentProps) => {
   const { content, media, status, locationUrl } = post;
   const hasMedia = Boolean(media?.length);
 
@@ -54,7 +55,7 @@ const PostContent = ({ post }: PostContentProps) => {
 
         <PostRewardBadge reward={post.compensation} isImage={hasMedia} />
 
-        {status && <PostStatusBadge status={status} isImage={hasMedia} />}
+        {showStatus && <PostStatusBadge status={status} isImage={hasMedia} />}
       </div>
     </CardContent>
   );

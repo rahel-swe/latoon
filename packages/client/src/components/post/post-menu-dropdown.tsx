@@ -4,48 +4,46 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { authClient } from '@/lib/auth-client';
-import { Check, Flag, MoreVertical, Pencil } from 'lucide-react';
-import type { AppFile, PostType } from 'shared';
-import { Button } from '../ui/button';
+import { Flag, MoreVertical, Pencil } from 'lucide-react';
+import type { AppFile, PostStatus } from 'shared';
 import PostMenuDeleteItem from './post-menu-delete-item';
+import PostMenuMarkItem from './post-menu-mark-item';
 
-const PostDropdownMenu = ({
-  type,
+type PostDropdownMenuProps = {
+  media: AppFile[];
+  authorId: string;
+  postId: string;
+  nextStatus?: PostStatus;
+  showStatus: boolean;
+};
+
+const PostMenuDropdown = ({
   authorId,
   postId,
   media,
-}: {
-  media?: AppFile[];
-  type: PostType;
-  authorId: string;
-  postId: string;
-}) => {
-  const postConfig = POST_TYPE_CONFIG[type as PostType];
-
+  nextStatus,
+  showStatus,
+}: PostDropdownMenuProps) => {
   const { data, isPending } = authClient.useSession();
-
   if (isPending) return;
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <MoreVertical className="h-4 w-4" />
-        </Button>
+      <DropdownMenuTrigger className="mx-2 focus-visible:border-none">
+        <MoreVertical className="h-4 w-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="mr-6 sm:mr-12 lg:mr-20">
-        <DropdownMenuItem>
-          <Flag /> Report
-        </DropdownMenuItem>
+        {data?.user.id !== authorId && (
+          <DropdownMenuItem>
+            <Flag /> Report
+          </DropdownMenuItem>
+        )}
 
         {data?.user.id === authorId && (
           <div>
-            {postConfig.showStatus && (
-              <DropdownMenuItem>
-                <Check /> Mark Resolved
-              </DropdownMenuItem>
+            {showStatus && (
+              <PostMenuMarkItem postId={postId} nextStatus={nextStatus} />
             )}
             <DropdownMenuItem>
               <Pencil />
@@ -59,4 +57,4 @@ const PostDropdownMenu = ({
   );
 };
 
-export default PostDropdownMenu;
+export default PostMenuDropdown;

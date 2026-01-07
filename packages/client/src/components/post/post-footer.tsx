@@ -1,4 +1,9 @@
-import { ArrowBigUpDash, Bookmark, MessageCircle, Share } from 'lucide-react';
+import {
+  Bookmark,
+  HeartHandshake,
+  MessageCircleHeart,
+  Share2,
+} from 'lucide-react';
 import type { Post } from 'shared';
 import { Button } from '../ui/button';
 import { CardFooter } from '../ui/card';
@@ -19,10 +24,10 @@ const PostFooter = ({ post }: PostFooterProps) => {
               variant="ghost"
               size="icon"
               aria-label="Like post"
-              className="text-primary"
+              className="text-emerald-500"
             >
-              <ArrowBigUpDash
-                className="size-4"
+              <HeartHandshake
+                className="size-4.5"
                 strokeWidth={2.5}
                 strokeLinejoin="round"
                 strokeLinecap="round"
@@ -36,7 +41,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
 
           <div className="flex flex-col items-center">
             <Button variant="ghost" size="icon" aria-label="Comment on post">
-              <MessageCircle className="size-4" strokeWidth={2.5} />
+              <MessageCircleHeart className="size-4" strokeWidth={2.5} />
             </Button>
             <span className="text-[0.7rem] font-extralight cursor-pointer">
               {commentsCount ?? 0}
@@ -45,7 +50,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
 
           <div className="flex flex-col items-center">
             <Button variant="ghost" size="icon" aria-label="Share post">
-              <Share
+              <Share2
                 className="size-4"
                 strokeWidth={2.3}
                 strokeLinejoin="round"
@@ -58,9 +63,14 @@ const PostFooter = ({ post }: PostFooterProps) => {
           </div>
         </div>
 
-        <Button variant="ghost" size="icon" aria-label="Save post">
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Save post"
+          className="text-sky-400"
+        >
           <Bookmark
-            className="size-4.5"
+            className="size-4"
             strokeWidth={2.5}
             strokeLinejoin="round"
             strokeLinecap="round"

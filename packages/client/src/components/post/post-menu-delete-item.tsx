@@ -1,4 +1,4 @@
-import { useDeletePostMutation } from '@/queries/posts';
+import { useDeletePostMutation } from '@/queries/posts-queries';
 import { removeFiles } from '@/services/file/remove-file-service';
 import { Trash } from 'lucide-react';
 import type { AppFile } from 'shared';
@@ -12,13 +12,18 @@ const PostMenuDeleteItem = ({
   media?: AppFile[];
   postId: string;
 }) => {
-  const { mutate } = useDeletePostMutation();
+  const { mutateAsync } = useDeletePostMutation();
   const totalMediaKeys: string[] = media!.map((file) => file.key);
 
   const deletePost = async () => {
-    mutate(postId);
-    await removeFiles('app_files', totalMediaKeys);
-    toast.info('Your post was deleted successfuly');
+    try {
+      await mutateAsync(postId);
+      await removeFiles('app_files', totalMediaKeys);
+      toast.info('Your post was deleted successfully');
+    } catch (error) {
+      toast.error(`Failed to delete post`);
+      console.log(error);
+    }
   };
 
   return (

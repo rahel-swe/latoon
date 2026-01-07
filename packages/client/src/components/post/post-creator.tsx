@@ -2,7 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { useUploadPostMedia } from '@/hooks/use-upload-post-media';
-import { useCreatePostMutation } from '@/queries/posts';
+import { useCreatePostMutation } from '@/queries/posts-queries';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback, useEffect, useMemo } from 'react';
@@ -21,28 +21,29 @@ export default function PostCreator() {
   const { uploadPostMedia, uploading } = useUploadPostMedia();
   const navigate = useNavigate();
   const { mutate: createPost, isPending } = useCreatePostMutation();
+  const postTypeConfig = useMemo(
+    () => POST_TYPE_CONFIG[type as PostType],
+    [type]
+  );
   const form = useForm({
     resolver: zodResolver(postSchema),
     defaultValues: {
       type,
       media,
-      category: POST_TYPE_CONFIG[type as PostType].defaultCategory,
+      category: postTypeConfig.defaultCategory,
+      status: undefined,
     },
     mode: 'onChange',
   });
-
-  const postTypeConfig = useMemo(
-    () => POST_TYPE_CONFIG[type as PostType],
-    [type]
-  );
 
   useEffect(() => {
     form.reset((prev) => ({
       ...prev,
       media,
       category: postTypeConfig.defaultCategory,
+      status: postTypeConfig.defaultStatus,
     }));
-  }, [form, media, postTypeConfig]);
+  }, [form, media, postTypeConfig, type]);
 
   const buildPostPayload = useCallback(
     async (values: PostFormValues) => ({
