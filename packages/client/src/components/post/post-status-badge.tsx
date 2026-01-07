@@ -46,7 +46,7 @@ const PostStatusBadge = ({
   if (!config) return null;
 
   const { icon: Icon, baseClass, overlayClass } = config;
-  const targetClassName = isImage ? overlayClass : baseClass;
+  const targetClassName = isImage ? baseClass : overlayClass;
 
   return (
     <Badge

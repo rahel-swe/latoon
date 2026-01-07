@@ -55,13 +55,13 @@ export function LoginForm({
   return (
     <div className={cn('flex flex-col gap-6 max-w-md', className)} {...props}>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <FieldGroup>
+        <FieldGroup className="">
           <Field className="text-center">
             <h1 className="text-2xl font-semibold">Welcome Back to Latoon</h1>
           </Field>
 
           <FieldSet
-            className="grid gap-4 sm:grid-cols-2"
+            className="grid gap-4 sm:grid-cols-2 mx-auto w-full "
             disabled={isSubmitting}
           >
             <OAuthButton provider="Facebook" Icon={Facebook} />
@@ -91,11 +91,12 @@ export function LoginForm({
 
             <Button
               type="submit"
-              className="py-5.5 cursor-pointer tracking-wider"
+              className="py-5.5 max-w-44 rounded-full w-full self-center cursor-pointer tracking-wider"
               disabled={isSubmitting}
+              size={'sm'}
             >
-              {isSubmitting && <Spinner strokeWidth={4} />}
-              Login
+              {isSubmitting && <Spinner strokeWidth={5} />}
+              Continue
             </Button>
           </FieldSet>
           <FieldDescription className="text-center">

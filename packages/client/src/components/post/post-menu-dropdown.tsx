@@ -9,6 +9,7 @@ import { Flag, MoreVertical, Pencil } from 'lucide-react';
 import type { AppFile, PostStatus } from 'shared';
 import PostMenuDeleteItem from './post-menu-delete-item';
 import PostMenuMarkItem from './post-menu-mark-item';
+import { toast } from 'sonner';
 
 type PostDropdownMenuProps = {
   media: AppFile[];
@@ -26,16 +27,21 @@ const PostMenuDropdown = ({
   showStatus,
 }: PostDropdownMenuProps) => {
   const { data, isPending } = authClient.useSession();
+
   if (isPending) return;
+
+  console.log(authorId, data?.user.id);
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="mx-2 focus-visible:border-none">
+      <DropdownMenuTrigger className="mx-2 focus-visible:border-none cursor-pointer">
         <MoreVertical className="h-4 w-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="mr-6 sm:mr-12 lg:mr-20">
         {data?.user.id !== authorId && (
-          <DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() => toast.info('This feature is comming soone!')}
+          >
             <Flag /> Report
           </DropdownMenuItem>
         )}
@@ -45,7 +51,9 @@ const PostMenuDropdown = ({
             {showStatus && (
               <PostMenuMarkItem postId={postId} nextStatus={nextStatus} />
             )}
-            <DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => toast.info('This feature is comming soone!')}
+            >
               <Pencil />
               Edit
             </DropdownMenuItem>

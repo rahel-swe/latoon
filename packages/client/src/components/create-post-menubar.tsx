@@ -25,50 +25,50 @@ const CreatePostMenubar = () => {
           <PlusCircle />
         </MenubarTrigger>
         <MenubarContent className="">
-          <Link to={'post-creator/lost'} viewTransition>
+          <Link to={'post/new/lost'} viewTransition>
             <MenubarItem>
-              <CircleQuestionMark className="size-5 text-lost" />
-              <p className="text-[0.9rem]">Report Lost Item</p>
+              <CircleQuestionMark className="size-4.5 text-lost" />
+              <p className="text-[0.8rem]">Report Lost Item</p>
             </MenubarItem>
           </Link>
-          <Link to={'post-creator/found'} viewTransition>
+          <Link to={'post/new/found'} viewTransition>
             <MenubarItem>
-              <PackageCheck className="size-5 text-found" />
-              <p className="text-[0.9rem]">Report Found Item</p>
+              <PackageCheck className="size-4.5 text-found" />
+              <p className="text-[0.8rem]">Report Found Item</p>
             </MenubarItem>
           </Link>
-          <Link to={'post-creator/notice'} viewTransition>
+          <Link to={'post/new/notice'} viewTransition>
             <MenubarItem className="">
-              <Megaphone className="size-5 text-notice" />
-              <p className="text-[0.9rem]">Post Notice</p>
-            </MenubarItem>
-          </Link>
-
-          <Link to={'post-creator/help_request'} viewTransition>
-            <MenubarItem className="">
-              <LifeBuoy className="size-5 text-help_request" />
-              <p className="text-[0.9rem]">Request Help</p>
+              <Megaphone className="size-4.5 text-notice" />
+              <p className="text-[0.8rem]">Post Notice</p>
             </MenubarItem>
           </Link>
 
-          <Link to={'post-creator/help_offer'} viewTransition>
+          <Link to={'post/new/help_request'} viewTransition>
             <MenubarItem className="">
-              <Handshake className="size-5 text-help_offer" />
-              <p className="text-[0.9rem]">Offer Help</p>
+              <LifeBuoy className="size-4.5 text-help_request" />
+              <p className="text-[0.8rem]">Request Help</p>
             </MenubarItem>
           </Link>
 
-          <Link to={'post-creator/emergency'} viewTransition>
+          <Link to={'post/new/help_offer'} viewTransition>
             <MenubarItem className="">
-              <AlertTriangle className="size-5 text-emergency" />
-              <p className="text-[0.9rem]">Report Emergency</p>
+              <Handshake className="size-4.5 text-help_offer" />
+              <p className="text-[0.8rem]">Offer Help</p>
             </MenubarItem>
           </Link>
 
-          <Link to={'post-creator/news'} viewTransition>
+          <Link to={'post/new/emergency'} viewTransition>
             <MenubarItem className="">
-              <Newspaper className="size-5 text-news" />
-              <p className="text-[0.9rem]">Share News</p>
+              <AlertTriangle className="size-4.5 text-emergency" />
+              <p className="text-[0.8rem]">Report Emergency</p>
+            </MenubarItem>
+          </Link>
+
+          <Link to={'post/new/news'} viewTransition>
+            <MenubarItem className="">
+              <Newspaper className="size-4.5 text-news" />
+              <p className="text-[0.8rem]">Share News</p>
             </MenubarItem>
           </Link>
         </MenubarContent>

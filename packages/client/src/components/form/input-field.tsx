@@ -29,7 +29,7 @@ const InputField = ({
   showPasswordIcon,
 }: FieldProps) => {
   return (
-    <ShadcnField>
+    <ShadcnField className="mx-auto max-w-90 gap-1">
       <FieldLabel htmlFor={fieldName}>{fieldLabel}</FieldLabel>
       <div className="relative">
         <Input
@@ -37,7 +37,7 @@ const InputField = ({
           placeholder={placeholder}
           aria-invalid={fiedError && true}
           {...register}
-          className={cn('py-5.5', inputClassName)}
+          className={cn('py-5.5  w-full', inputClassName)}
         />
         {showPasswordIcon && <ShowPasswordButton />}
       </div>

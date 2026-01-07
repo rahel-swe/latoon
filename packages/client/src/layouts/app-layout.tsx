@@ -15,7 +15,7 @@ function AppLayout() {
 
   return (
     <SidebarProvider>
-      <AppSidebar />
+      {data?.user && <AppSidebar />}
       <SidebarInset>
         <AppHeader user={data?.user} />
         <main>

@@ -9,7 +9,11 @@ const OAuthButton = ({
   provider: string;
 }) => {
   return (
-    <Button variant="outline" type="button" className="py-5 cursor-pointer">
+    <Button
+      variant="outline"
+      type="button"
+      className="py-5 cursor-pointer max-w-90 w-full place-self-center"
+    >
       <Icon />
       Continue with {provider}
     </Button>

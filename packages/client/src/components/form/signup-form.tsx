@@ -90,7 +90,7 @@ export function SignupForm({
               fiedError={formErrors.email}
             />
 
-            <div className="flex gap-2">
+            <div className="flex gap-2 flex-col">
               <InputField
                 fieldName={'password'}
                 fieldLabel={'Password'}
@@ -114,11 +114,12 @@ export function SignupForm({
 
           <Button
             type="submit"
-            className=" py-5.5 cursor-pointer"
+            className="py-5.5 max-w-44 rounded-full w-full self-center cursor-pointer tracking-wider"
             disabled={isSubmitting}
+            size={'sm'}
           >
-            {isSubmitting && <Spinner strokeWidth={4} />}
-            Signup
+            {isSubmitting && <Spinner strokeWidth={5} />}
+            Continue
           </Button>
 
           <FieldDescription className="text-center">

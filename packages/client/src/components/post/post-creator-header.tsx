@@ -53,7 +53,7 @@ const PostCreatorHeader = ({
       >
         <ArrowBigRightDash />
         {isCreating && (
-          <Spinner className="absolute size-12" strokeWidth={2.5} />
+          <Spinner className="absolute size-11.5" strokeWidth={4} />
         )}
       </Button>
     </CardHeader>

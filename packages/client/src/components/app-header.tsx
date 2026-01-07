@@ -35,7 +35,7 @@ export function AppHeader({ user }: { user?: User }) {
               <span className="text-muted-foreground/90 text-xs hidden lg:block">
                 Search
               </span>
-              <Search className="text-foreground/90" />
+              <Search className="text-foreground/90 size-4 lg:size-3.5" />
             </Button>
           </div>
           {!user ? (
@@ -59,7 +59,7 @@ export function AppHeader({ user }: { user?: User }) {
         {!isMobile && (
           <AppTabs
             pathname={pathname}
-            className={`${user ?? 'md:left-45 lg:left-56'}`}
+            className={`${!user ? 'md:left-45 lg:left-58' : 'lg:left-46'}`}
           />
         )}
       </header>

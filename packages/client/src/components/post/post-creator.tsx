@@ -15,7 +15,7 @@ import PostCreatorExtras from './post-creator-extras';
 import PostCreatorHeader from './post-creator-header';
 import PostMediaPreview from './post-media-preview';
 
-export default function PostCreator() {
+export default function PostForm() {
   const { type } = useParams<{ type: PostType }>();
   const { media, locationUrl, resetDraft, author } = usePostDraftStore();
   const { uploadPostMedia, uploading } = useUploadPostMedia();

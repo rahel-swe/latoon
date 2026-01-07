@@ -1,21 +1,22 @@
+import { lazy } from 'react';
 import {
   createBrowserRouter,
   Navigate,
   type RouteObject,
 } from 'react-router-dom';
-import { lazy } from 'react';
 
-import RootLayout from './layouts/root-layout';
-import AuthLayout from './layouts/auth-layout';
 import AppLayout from './layouts/app-layout';
-import LoginPage from './pages/login-page';
-import SignupPage from './pages/signup-page';
+import AuthLayout from './layouts/auth-layout';
+import RootLayout from './layouts/root-layout';
 import DirectoryPage from './pages/directory-page';
-import NotFoundPage from './pages/not-found-page';
 import ErrorPage from './pages/error-page';
+import LoginPage from './pages/login-page';
+import NotFoundPage from './pages/not-found-page';
+import PostEditPage from './pages/post-edit-page';
+import SignupPage from './pages/signup-page';
 
 const HomePage = lazy(() => import('@/pages/home-page'));
-const PostCreatorPage = lazy(() => import('@/pages/post-creator-page'));
+const PostCreatePage = lazy(() => import('@/pages/post-create-page'));
 const ProfilePage = lazy(() => import('@/pages/profile-page'));
 
 const routes: RouteObject[] = [
@@ -49,7 +50,8 @@ const routes: RouteObject[] = [
             path: 'educational-hub',
             element: <h1 className="text-2xl">App Educational Hub Content</h1>,
           },
-          { path: 'post-creator/:type', element: <PostCreatorPage /> },
+          { path: 'post/new/:type', element: <PostCreatePage /> },
+          { path: 'post/:id/edit', element: <PostEditPage /> },
           { path: 'profile', element: <ProfilePage /> },
           {
             path: 'dashboard',
