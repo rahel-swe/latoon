@@ -1,5 +1,5 @@
 import { expo } from '@better-auth/expo';
-import { betterAuth } from 'better-auth';
+import { betterAuth, isProduction } from 'better-auth';
 import { mongodbAdapter } from 'better-auth/adapters/mongodb';
 import { getClient } from '../database/db';
 
@@ -18,23 +18,53 @@ export const auth = betterAuth({
   },
 
   advanced: {
-    useSecureCookies: true,
-    defaultCookieAttributes: {
-      sameSite: 'none',
-      secure: true,
+    ...(isProduction
+      ? {
+          defaultCookieAttributes: {
+            sameSite: 'none', // Changed from 'lax' for cross-domain
+            secure: true,
+          },
+          useSecureCookies: true,
+          // Remove crossSubDomainCookies - not needed for different domains
+        }
+      : {
+          defaultCookieAttributes: {
+            sameSite: 'lax',
+            secure: false,
+          },
+          useSecureCookies: false,
+        }),
+
+    cookies: {
+      session_token: {
+        attributes: {
+          httpOnly: true,
+          sameSite: isProduction ? 'none' : 'lax', // Changed for cross-domain
+          path: '/',
+          ...(isProduction
+            ? {
+                secure: true,
+                // Remove domain - not needed for different domains
+              }
+            : {}),
+        },
+      },
     },
   },
 
   secret: Bun.env.BETTER_AUTH_SECRET,
+
+  // Add your actual Vercel client URL here
   trustedOrigins: [
     Bun.env.CLIENT_URL,
     'latoon-ma://*',
     // Development mode - Expo's exp:// scheme with local IP ranges
     ...(Bun.env.NODE_ENV === 'development'
       ? [
-          'exp://', // Trust all Expo URLs (prefix matching)
-          'exp://**', // Trust all Expo URLs (wildcard matching)
-          'exp://192.168.*.*:*/**', // Trust 192.168.x.x IP range with any port and path
+          'exp://',
+          'exp://**',
+          'exp://192.168.*.*:*/**',
+          'http://localhost:3000', // Add localhost for development
         ]
       : []),
   ],
@@ -76,5 +106,3 @@ export const auth = betterAuth({
     },
   },
 });
-
-type Session = typeof auth.$Infer.Session;
