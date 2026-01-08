@@ -27,7 +27,7 @@ export const PostContent = ({ text, maxChars = 180 }: PostContentProps) => {
       {isTruncated && (
         <Badge
           variant={'outline'}
-          className="mt-1 flex items-center gap-0.5 cursor-pointer"
+          className={`mt-1 flex items-center gap-0.5 cursor-pointer absolute bottom-6`}
           onClick={() => setExpanded((e) => !e)}
           aria-expanded={expanded}
         >

@@ -11,25 +11,25 @@ import { toast } from 'sonner';
 import PostMenuDeleteItem from './post-menu-delete-item';
 import PostMenuEditItem from './post-menu-edit-item';
 import PostMenuMarkItem from './post-menu-mark-item';
+import { POST_TYPE_CONFIG } from '@/config/post-type-config';
 
 type PostDropdownMenuProps = {
   media?: AppFile[];
   authorId: string;
   postId: string;
-  nextStatus?: PostStatus;
-  showStatus: boolean;
   postType: PostType;
+  currentStatus: PostStatus;
 };
 
 const PostMenuDropdown = ({
   authorId,
   postId,
   media,
-  nextStatus,
-  showStatus,
+  currentStatus,
   postType,
 }: PostDropdownMenuProps) => {
   const { data, isPending } = authClient.useSession();
+  const { showStatus, defaultStatus, nextStatus } = POST_TYPE_CONFIG[postType];
 
   if (isPending) return;
 
@@ -50,7 +50,12 @@ const PostMenuDropdown = ({
         {data?.user.id === authorId && (
           <div>
             {showStatus && (
-              <PostMenuMarkItem postId={postId} nextStatus={nextStatus} />
+              <PostMenuMarkItem
+                postId={postId}
+                currentStatus={currentStatus}
+                defaultStatus={defaultStatus}
+                nextStatus={nextStatus}
+              />
             )}
             <PostMenuEditItem postType={postType} postId={postId} />
             <PostMenuDeleteItem postId={postId} media={media} />

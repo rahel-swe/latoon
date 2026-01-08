@@ -25,7 +25,7 @@ export async function Authenticate(
 
     request.user = {
       id: session.user.id,
-      role: session.user.role,
+      role: session.user.role ?? 'user',
     };
 
     if (requiredRole && session.user.role !== requiredRole) {

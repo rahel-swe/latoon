@@ -55,7 +55,7 @@ export function SignupForm({
   return (
     <div className={cn('flex flex-col gap-6 max-w-md', className)} {...props}>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <FieldGroup>
+        <FieldGroup className="px-4">
           <Field className="text-center">
             <h1 className="text-2xl font-semibold">Welcome to Latoon</h1>
           </Field>

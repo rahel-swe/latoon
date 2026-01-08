@@ -11,11 +11,11 @@ export type PostCardProps = {
 
 export function PostCard({ post }: PostCardProps) {
   const { type } = post;
-  const { nextStatus, showStatus } = POST_TYPE_CONFIG[type as PostType];
+  const { showStatus } = POST_TYPE_CONFIG[type as PostType];
 
   return (
     <Card className="flex flex-col w-full overflow-hidden">
-      <PostHeader post={post} showStatus={showStatus} nextStatus={nextStatus} />
+      <PostHeader post={post} />
       <PostBody post={post} showStatus={showStatus} />
       <PostFooter post={post} />
     </Card>

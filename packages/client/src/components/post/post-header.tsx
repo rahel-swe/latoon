@@ -1,17 +1,15 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import type { Post, PostStatus } from 'shared';
+import type { Post } from 'shared';
 import { CardHeader } from '../ui/card';
 import PostMenuDropdown from './post-menu-dropdown';
 import PostTypeBadge from './post-type-badge';
 
 interface PostHeaderProps {
   post: Post;
-  nextStatus: PostStatus;
-  showStatus: boolean;
 }
 
-const PostHeader = ({ post, showStatus, nextStatus }: PostHeaderProps) => {
-  const { author, type, createdAt } = post;
+const PostHeader = ({ post }: PostHeaderProps) => {
+  const { author, type, createdAt, status } = post;
 
   return (
     <CardHeader className="flex flex-row items-center justify-between">
@@ -34,9 +32,8 @@ const PostHeader = ({ post, showStatus, nextStatus }: PostHeaderProps) => {
           media={post!.media}
           authorId={post.author._id}
           postId={post._id}
-          showStatus={showStatus}
-          nextStatus={nextStatus}
           postType={type}
+          currentStatus={status}
         />
       </div>
     </CardHeader>

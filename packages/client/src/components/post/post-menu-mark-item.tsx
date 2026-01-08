@@ -5,23 +5,30 @@ import { DropdownMenuItem } from '../ui/dropdown-menu';
 
 const PostMenuMarkItem = ({
   postId,
+  currentStatus,
+  defaultStatus,
   nextStatus,
 }: {
-  nextStatus: PostStatus;
   postId: string;
+  defaultStatus: PostStatus;
+  currentStatus: PostStatus;
+  nextStatus: PostStatus;
 }) => {
   const { mutate } = useUpdatePostMutation();
 
   const handleStatus = () => {
+    const targetStatus =
+      currentStatus === 'resolved' ? defaultStatus : nextStatus;
+
     mutate({
       id: postId,
-      status: nextStatus,
+      status: targetStatus,
     });
   };
 
   return (
     <DropdownMenuItem onClick={handleStatus}>
-      <Check /> Mark Resolved
+      <Check /> Mark {currentStatus === 'resolved' ? defaultStatus : 'Resolved'}
     </DropdownMenuItem>
   );
 };
