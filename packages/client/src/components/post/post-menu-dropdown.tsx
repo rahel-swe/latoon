@@ -53,9 +53,7 @@ const PostMenuDropdown = ({
               <PostMenuMarkItem postId={postId} nextStatus={nextStatus} />
             )}
             <Link to={`/post/edit/${postType}/${postId}`}>
-              <DropdownMenuItem
-                onClick={() => toast.info('This feature is comming soone!')}
-              >
+              <DropdownMenuItem>
                 <Pencil />
                 Edit
               </DropdownMenuItem>

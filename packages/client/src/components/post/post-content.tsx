@@ -1,12 +1,11 @@
-import type { Post } from 'shared';
-import { CardContent } from '../ui/card';
 import { cn } from '@/lib/utils';
+import { Map } from 'lucide-react';
+import type { Post } from 'shared';
 import { Button } from '../ui/button';
-import { MessageCircleMore, Map } from 'lucide-react';
-import PostStatusBadge from './post-status-badge';
-import { toast } from 'sonner';
-import PostRewardBadge from './post-reward-badge';
+import { CardContent } from '../ui/card';
 import PostMediaCarousel from './post-media-carousel';
+import PostRewardBadge from './post-reward-badge';
+import PostStatusBadge from './post-status-badge';
 
 interface PostContentProps {
   post: Post;
@@ -31,15 +30,6 @@ const PostContent = ({ post, showStatus }: PostContentProps) => {
             hasMedia ? 'absolute bottom-8 ml-6' : 'self-start'
           )}
         >
-          <Button
-            variant="secondary"
-            size="sm"
-            className="cursor-pointer"
-            aria-label="Open Message"
-            onClick={() => toast.info('Messaging is coming soon!')}
-          >
-            <MessageCircleMore />
-          </Button>
           {locationUrl && (
             <Button
               variant="secondary"
@@ -53,7 +43,7 @@ const PostContent = ({ post, showStatus }: PostContentProps) => {
           )}
         </div>
 
-        <PostRewardBadge reward={post.compensation} isImage={hasMedia} />
+        <PostRewardBadge reward={post.reward} isImage={hasMedia} />
 
         {showStatus && <PostStatusBadge status={status} isImage={hasMedia} />}
       </div>

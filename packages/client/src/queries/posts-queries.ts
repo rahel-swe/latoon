@@ -8,7 +8,7 @@ import {
 } from '@tanstack/react-query';
 import { type Post, type PostFormType } from 'shared';
 
-export type PostsResponse = {
+export type PostsFeedResponse = {
   success: boolean;
   data: Post[];
   pagination: {
@@ -19,7 +19,7 @@ export type PostsResponse = {
 };
 
 export const useInfinitePostsQuery = (filters?: Record<string, any>) =>
-  useSuspenseInfiniteQuery<PostsResponse>({
+  useSuspenseInfiniteQuery<PostsFeedResponse>({
     queryKey: ['posts', 'feed', filters],
     queryFn: async ({ pageParam = null }) => {
       const { data } = await apiClient.get('/api/posts', {
@@ -31,8 +31,8 @@ export const useInfinitePostsQuery = (filters?: Record<string, any>) =>
     getNextPageParam: (lastPage) => lastPage.pagination.nextCursor ?? undefined,
   });
 
-export const usePostByIdQuery = (id: string) =>
-  useQuery<Post>({
+export const usePostByIdQuery = (id?: string) =>
+  useQuery<{ data: Post }>({
     queryKey: ['posts', 'detail', id],
     queryFn: () => apiClient.get(`/api/posts/${id}`).then((res) => res.data),
     enabled: !!id,

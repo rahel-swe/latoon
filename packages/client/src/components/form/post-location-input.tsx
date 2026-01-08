@@ -6,7 +6,7 @@ import { usePostDraftStore } from '@/store/post-draft-store';
 import { validateGoogleMapsUrl } from '@/helpers/validate-maps-url';
 
 const PostLocationInput = () => {
-  const { locationUrl, setLocationUrl, isPostCreating } = usePostDraftStore();
+  const { locationUrl, setLocationUrl, isPostSubmiting } = usePostDraftStore();
   const isValid = locationUrl ? validateGoogleMapsUrl(locationUrl) : false;
 
   return (
@@ -24,7 +24,7 @@ const PostLocationInput = () => {
             !isValid && locationUrl && 'border-red-400 focus:ring-red-200'
           )}
           iconClassName="text-blue-600 dark:text-blue-400"
-          disabled={isPostCreating}
+          disabled={isPostSubmiting}
         />
         {!isValid && locationUrl && (
           <p className="mt-1 text-[0.7rem] text-red-400">
@@ -36,7 +36,7 @@ const PostLocationInput = () => {
       <Button
         variant="ghost"
         className="font-light ml-auto border transition-all transition-discrete"
-        disabled={isPostCreating}
+        disabled={isPostSubmiting}
       >
         <a
           href={locationUrl || 'https://maps.google.com'}

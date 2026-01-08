@@ -10,7 +10,7 @@ const PostFormAddMedia = () => {
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const videoInputRef = useRef<HTMLInputElement | null>(null);
 
-  const { addMedia, isPostCreating } = usePostDraftStore();
+  const { addMedia, isPostSubmiting } = usePostDraftStore();
 
   const handleChange = async (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -47,7 +47,7 @@ const PostFormAddMedia = () => {
         variant="outline"
         size="icon-lg"
         onClick={() => imageInputRef.current?.click()}
-        disabled={isPostCreating}
+        disabled={isPostSubmiting}
       >
         <Image className="text-blue-400" />
       </Button>
@@ -55,7 +55,7 @@ const PostFormAddMedia = () => {
         variant="outline"
         size="icon-lg"
         onClick={() => toast.info('Video not allowed yet!')}
-        disabled={isPostCreating}
+        disabled={isPostSubmiting}
       >
         <Video className="text-green-400" />
       </Button>

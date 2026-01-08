@@ -17,9 +17,55 @@ import {
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 
+const MENU_ITEMS = [
+  {
+    type: 'lost',
+    label: 'Report Lost Item',
+    icon: CircleQuestionMark,
+    colorClass: 'text-lost',
+  },
+  {
+    type: 'found',
+    label: 'Report Found Item',
+    icon: PackageCheck,
+    colorClass: 'text-found',
+  },
+  {
+    type: 'notice',
+    label: 'Post Notice',
+    icon: Megaphone,
+    colorClass: 'text-notice',
+  },
+  {
+    type: 'help_request',
+    label: 'Request Help',
+    icon: LifeBuoy,
+    colorClass: 'text-help_request',
+  },
+  {
+    type: 'help_offer',
+    label: 'Offer Help',
+    icon: Handshake,
+    colorClass: 'text-help_offer',
+  },
+  {
+    type: 'emergency',
+    label: 'Report Emergency',
+    icon: AlertTriangle,
+    colorClass: 'text-emergency',
+  },
+  {
+    type: 'news',
+    label: 'Share News',
+    icon: Newspaper,
+    colorClass: 'text-news',
+  },
+];
+
 const CreatePostMenubar = () => {
-  const param = useParams();
-  const postComposerMode = param.mode || 'new';
+  const { mode, id } = useParams();
+  const postComposerMode = mode || 'new';
+  const targetPostId = id ? `/${id}` : '';
 
   return (
     <Menubar className="border-none">
@@ -29,54 +75,18 @@ const CreatePostMenubar = () => {
         </MenubarTrigger>
 
         <MenubarContent>
-          <Link to={`post/${postComposerMode}/lost`} viewTransition>
-            <MenubarItem>
-              <CircleQuestionMark className="size-4.5 text-lost" />
-              <p className="text-[0.8rem]">Report Lost Item</p>
-            </MenubarItem>
-          </Link>
-
-          <Link to={`post/${postComposerMode}/found`} viewTransition>
-            <MenubarItem>
-              <PackageCheck className="size-4.5 text-found" />
-              <p className="text-[0.8rem]">Report Found Item</p>
-            </MenubarItem>
-          </Link>
-
-          <Link to={`post/${postComposerMode}/notice`} viewTransition>
-            <MenubarItem>
-              <Megaphone className="size-4.5 text-notice" />
-              <p className="text-[0.8rem]">Post Notice</p>
-            </MenubarItem>
-          </Link>
-
-          <Link to={`post/${postComposerMode}/help_request`} viewTransition>
-            <MenubarItem>
-              <LifeBuoy className="size-4.5 text-help_request" />
-              <p className="text-[0.8rem]">Request Help</p>
-            </MenubarItem>
-          </Link>
-
-          <Link to={`post/${postComposerMode}/help_offer`} viewTransition>
-            <MenubarItem>
-              <Handshake className="size-4.5 text-help_offer" />
-              <p className="text-[0.8rem]">Offer Help</p>
-            </MenubarItem>
-          </Link>
-
-          <Link to={`post/${postComposerMode}/emergency`} viewTransition>
-            <MenubarItem>
-              <AlertTriangle className="size-4.5 text-emergency" />
-              <p className="text-[0.8rem]">Report Emergency</p>
-            </MenubarItem>
-          </Link>
-
-          <Link to={`post/${postComposerMode}/news`} viewTransition>
-            <MenubarItem>
-              <Newspaper className="size-4.5 text-news" />
-              <p className="text-[0.8rem]">Share News</p>
-            </MenubarItem>
-          </Link>
+          {MENU_ITEMS.map(({ type, label, icon: Icon, colorClass }) => (
+            <Link
+              key={type}
+              to={`post/${postComposerMode}/${type}${targetPostId}`}
+              viewTransition
+            >
+              <MenubarItem>
+                <Icon className={`size-4.5 ${colorClass}`} />
+                <p className="text-[0.8rem]">{label}</p>
+              </MenubarItem>
+            </Link>
+          ))}
         </MenubarContent>
       </MenubarMenu>
     </Menubar>

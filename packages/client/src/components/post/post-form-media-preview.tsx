@@ -2,14 +2,23 @@ import { cn } from '@/lib/utils';
 import { X } from 'lucide-react';
 import { Button } from '../ui/button';
 import { usePostDraftStore } from '@/store/post-draft-store';
+import { removeFilesFromSupabase } from '@/services/file/remove-file-service';
+import type { AppFile } from 'shared';
 
 const PostFormMediaPreview = () => {
-  const { media, removeMedia, isPostCreating } = usePostDraftStore();
+  const { media, removeMedia, isPostSubmiting } = usePostDraftStore();
 
   if (!media.length) return null;
 
   const images = media.filter((m) => m.type === 'image');
   const videos = media.filter((m) => m.type === 'video');
+
+  const handleRemove = async (file: AppFile) => {
+    URL.revokeObjectURL(file.url);
+    removeMedia(file.key);
+    if (!file.url.startsWith('blob'))
+      await removeFilesFromSupabase('app_files', [file.key]);
+  };
 
   return (
     <div className="grid gap-4">
@@ -35,12 +44,9 @@ const PostFormMediaPreview = () => {
                 size="icon"
                 variant="secondary"
                 aria-label="Remove image"
-                onClick={() => {
-                  URL.revokeObjectURL(m.url);
-                  removeMedia(m.key);
-                }}
+                onClick={() => handleRemove(m)}
                 className="absolute bg-secondary/70 top-2 right-2"
-                disabled={isPostCreating}
+                disabled={isPostSubmiting}
               >
                 <X />
               </Button>
@@ -71,10 +77,7 @@ const PostFormMediaPreview = () => {
                 size="icon"
                 variant="secondary"
                 aria-label="Remove video"
-                onClick={() => {
-                  URL.revokeObjectURL(m.url);
-                  removeMedia(m.key);
-                }}
+                onClick={() => handleRemove(m)}
                 className="absolute bg-secondary/70 top-2 right-2"
               >
                 <X />

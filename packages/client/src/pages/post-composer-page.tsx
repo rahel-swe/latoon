@@ -1,4 +1,6 @@
 import PostForm from '@/components/post/post-form';
+import PostCardSkeleton from '@/components/skeletons/post-card-sckeleton';
+import { usePostByIdQuery } from '@/queries/posts-queries';
 import { useParams } from 'react-router-dom';
 import type { PostType } from 'shared';
 
@@ -8,10 +10,13 @@ const PostComposerPage = () => {
     type?: PostType;
     id: string;
   }>();
+  const { data, isLoading } = usePostByIdQuery(id);
+
+  if (isLoading) return <PostCardSkeleton />;
 
   return (
     <div className="w-full p-2">
-      <PostForm mode={mode} type={type as PostType} id={id} />
+      <PostForm mode={mode} type={type as PostType} post={data?.data} />
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import { useFormContext } from 'react-hook-form';
-import type { PostFormValues, PostType } from 'shared';
+import type { PostFormType, PostType } from 'shared';
 import IconInput from '../form/icon-input';
 import { Coins } from 'lucide-react';
 import PostLocationInput from '../form/post-location-input';
@@ -11,8 +11,8 @@ const PostFormExtras = ({
 }: {
   postConfig: (typeof POST_TYPE_CONFIG)[PostType];
 }) => {
-  const form = useFormContext<PostFormValues>();
-  const { isPostCreating } = usePostDraftStore();
+  const form = useFormContext<PostFormType>();
+  const { isPostSubmiting } = usePostDraftStore();
 
   return (
     <div className="flex items-start gap-2">
@@ -20,11 +20,11 @@ const PostFormExtras = ({
         <IconInput
           placeholder="Reward"
           type="number"
-          {...form.register('compensation')}
+          {...form.register('reward')}
           className="hide-number-icon w-24 transition-all transition-discrete"
           icon={Coins}
           iconClassName="text-green-400"
-          disabled={isPostCreating}
+          disabled={isPostSubmiting}
         />
       )}
 

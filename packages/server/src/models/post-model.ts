@@ -53,7 +53,7 @@ const PostSchema = new Schema(
       },
     ],
 
-    compensation: {
+    reward: {
       type: Number,
       min: 0,
     },

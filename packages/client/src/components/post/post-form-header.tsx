@@ -3,7 +3,7 @@ import UserAvatar from '../user-avatar';
 import { CardHeader } from '../ui/card';
 import PostTypeBadge from './post-type-badge';
 import { authClient } from '@/lib/auth-client';
-import { type PostFormValues, type PostType } from 'shared';
+import { type PostFormType, type PostType } from 'shared';
 import { ArrowBigRightDash } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
 import { Spinner } from '../ui/spinner';
@@ -12,22 +12,22 @@ import { useEffect } from 'react';
 
 type PostCreatorHeaderProps = {
   type: PostType;
-  onSubmit: (value: PostFormValues) => void;
-  isCreating: boolean;
+  onSubmit: (value: PostFormType) => void;
+  isSubmiting: boolean;
 };
 
 const PostFormHeader = ({
   type,
   onSubmit,
-  isCreating,
+  isSubmiting,
 }: PostCreatorHeaderProps) => {
   const { data, isPending } = authClient.useSession();
-  const { handleSubmit, formState } = useFormContext<PostFormValues>();
-  const { setIsPostCreating, setAuthor } = usePostDraftStore();
+  const { handleSubmit, formState } = useFormContext<PostFormType>();
+  const { setIsPostSubmiting, setAuthor } = usePostDraftStore();
 
   useEffect(() => {
-    setIsPostCreating(isCreating);
-  }, [isCreating, setIsPostCreating]);
+    setIsPostSubmiting(isSubmiting);
+  }, [isSubmiting, setIsPostSubmiting]);
 
   useEffect(() => {
     setAuthor(data!.user.id);
@@ -48,11 +48,11 @@ const PostFormHeader = ({
       <Button
         className="cursor-pointer"
         onClick={handleSubmit(onSubmit)}
-        disabled={!formState.isValid || isCreating}
+        disabled={!formState.isValid || isSubmiting}
         size={'icon-lg'}
       >
         <ArrowBigRightDash />
-        {isCreating && (
+        {isSubmiting && (
           <Spinner className="absolute size-11.5" strokeWidth={4} />
         )}
       </Button>

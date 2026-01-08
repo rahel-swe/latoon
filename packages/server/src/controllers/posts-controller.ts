@@ -23,21 +23,14 @@ export const postController = {
       // just for connecting
       new UserModel();
 
-      const {
-        type,
-        content,
-        media,
-        compensation,
-        locationUrl,
-        category,
-        status,
-      } = result.data;
+      const { type, content, media, reward, locationUrl, category, status } =
+        result.data;
 
       const post = await PostModel.create({
         type,
         content,
         media,
-        compensation,
+        reward,
         locationUrl,
         category,
         status,

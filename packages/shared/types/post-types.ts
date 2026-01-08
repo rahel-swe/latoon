@@ -28,7 +28,7 @@ export type AppFile = {
   url: string;
   type: FileType;
   file?: File;
-  status?: 'preview' | 'uploading' | 'uploaded' | 'failed';
+  status: 'preview' | 'uploading' | 'uploaded' | 'failed';
 };
 
 export type PostAuthor = {
@@ -41,8 +41,8 @@ export type Post = {
   _id: string;
   type: PostType;
   content?: string | any;
-  media: AppFile[];
-  compensation?: number;
+  media?: AppFile[];
+  reward?: number;
   author: PostAuthor;
   likesCount?: number;
   commentsCount?: number;

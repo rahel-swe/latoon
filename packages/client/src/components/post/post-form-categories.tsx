@@ -5,7 +5,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import type { PostCategory, PostFormValues } from 'shared';
+import type { PostCategory, PostFormType } from 'shared';
 import {
   Car,
   Circle,
@@ -64,18 +64,18 @@ const categories: {
 ];
 
 const PostFormCategories = () => {
-  const { control } = useFormContext<PostFormValues>();
+  const { control } = useFormContext<PostFormType>();
   const {
     field: { value, onChange },
   } = useController({
     name: 'category',
     control,
   });
-  const { isPostCreating } = usePostDraftStore();
+  const { isPostSubmiting } = usePostDraftStore();
 
   return (
     <Select value={value || ''} onValueChange={onChange}>
-      <SelectTrigger className="w-55 shadow-none" disabled={isPostCreating}>
+      <SelectTrigger className="w-55 shadow-none" disabled={isPostSubmiting}>
         <SelectValue placeholder="Select category" />
       </SelectTrigger>
       <SelectContent>
