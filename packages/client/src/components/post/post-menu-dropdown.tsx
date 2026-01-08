@@ -5,12 +5,12 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { authClient } from '@/lib/auth-client';
-import { Flag, MoreVertical, Pencil } from 'lucide-react';
+import { Flag, MoreVertical } from 'lucide-react';
 import type { AppFile, PostStatus, PostType } from 'shared';
-import PostMenuDeleteItem from './post-menu-delete-item';
-import PostMenuMarkItem from './post-menu-mark-item';
 import { toast } from 'sonner';
-import { Link } from 'react-router-dom';
+import PostMenuDeleteItem from './post-menu-delete-item';
+import PostMenuEditItem from './post-menu-edit-item';
+import PostMenuMarkItem from './post-menu-mark-item';
 
 type PostDropdownMenuProps = {
   media: AppFile[];
@@ -52,12 +52,7 @@ const PostMenuDropdown = ({
             {showStatus && (
               <PostMenuMarkItem postId={postId} nextStatus={nextStatus} />
             )}
-            <Link to={`/post/edit/${postType}/${postId}`}>
-              <DropdownMenuItem>
-                <Pencil />
-                Edit
-              </DropdownMenuItem>
-            </Link>
+            <PostMenuEditItem postType={postType} postId={postId} />
             <PostMenuDeleteItem postId={postId} media={media} />
           </div>
         )}

@@ -24,7 +24,6 @@ export const postSchema = z
           status: z.enum(['preview', 'uploading', 'uploaded', 'failed']),
         })
       )
-      .nullable()
       .optional(),
     category: z.enum([
       'documents',

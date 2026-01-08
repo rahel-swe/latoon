@@ -40,7 +40,7 @@ export function usePostForm({
   const queryClient = useQueryClient();
 
   const defaultValuesBaseOnQuery: PostFormType =
-    mode === 'edit'
+    mode === 'edit' || !!post
       ? {
           type,
           media: post?.media,
@@ -55,6 +55,7 @@ export function usePostForm({
           media,
           content: '',
           locationUrl,
+          reward: null,
           category: postTypeConfig?.defaultCategory,
           status: postTypeConfig?.defaultStatus,
         };
