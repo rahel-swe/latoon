@@ -51,7 +51,6 @@ export function usePostForm({
           media,
           content: '',
           locationUrl,
-          reward: 0,
           category: postTypeConfig?.defaultCategory,
           status: postTypeConfig?.defaultStatus,
         };
@@ -66,10 +65,11 @@ export function usePostForm({
     form.reset({
       ...form.getValues(),
       media,
+      type,
       category: postTypeConfig.defaultCategory,
       status: postTypeConfig.defaultStatus,
     });
-  }, [form, media, postTypeConfig]);
+  }, [form, media, postTypeConfig, type]);
 
   const pickQueryByMode = (payload: PostFormType) => {
     if (mode === 'new') {

@@ -1,6 +1,6 @@
 import { Card } from '@/components/ui/card';
 import type { Post, PostType } from 'shared';
-import PostContent from './post-content';
+import PostBody from './post-body';
 import PostFooter from './post-footer';
 import PostHeader from './post-header';
 import { POST_TYPE_CONFIG } from '@/config/post-type-config';
@@ -16,7 +16,7 @@ export function PostCard({ post }: PostCardProps) {
   return (
     <Card className="flex flex-col w-full overflow-hidden">
       <PostHeader post={post} showStatus={showStatus} nextStatus={nextStatus} />
-      <PostContent post={post} showStatus={showStatus} />
+      <PostBody post={post} showStatus={showStatus} />
       <PostFooter post={post} />
     </Card>
   );

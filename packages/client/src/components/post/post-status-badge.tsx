@@ -24,12 +24,12 @@ const STATUS_BADGE_CONFIG: Record<
   active: {
     icon: BadgeHelp,
     baseClass: 'bg-active/70 text-active-foreground',
-    overlayClass: 'bg-active/70 text-active-foreground',
+    overlayClass: 'bg-active text-active-foreground',
   },
   open: {
     icon: BadgeAlert,
     baseClass: 'bg-open/70 text-open-foreground',
-    overlayClass: 'bg-open/70 text-open-foreground',
+    overlayClass: 'bg-open text-open-foreground',
   },
 };
 

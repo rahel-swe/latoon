@@ -51,7 +51,7 @@ export const useCreatePostMutation = () => {
 
 export const useUpdatePostMutation = () => {
   const queryClient = useQueryClient();
-  return useMutation<Post, Error, PostFormType & { id: string }>({
+  return useMutation<Post, Error, Partial<PostFormType> & { id: string }>({
     mutationKey: ['posts', 'update'],
     mutationFn: ({ id, ...data }) =>
       apiClient.put(`/api/posts/${id}`, data).then((res) => res.data),
