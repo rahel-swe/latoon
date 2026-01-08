@@ -4,6 +4,7 @@ import { Trash } from 'lucide-react';
 import type { AppFile } from 'shared';
 import { DropdownMenuItem } from '../ui/dropdown-menu';
 import { toast } from 'sonner';
+import { usePostDraftStore } from '@/store/post-draft-store';
 
 const PostMenuDeleteItem = ({
   postId,
@@ -13,12 +14,14 @@ const PostMenuDeleteItem = ({
   postId: string;
 }) => {
   const { mutateAsync } = useDeletePostMutation();
+  const removeMedia = usePostDraftStore((store) => store.removeMedia);
   const totalMediaKeys: string[] = media!.map((file) => file.key);
 
   const deletePost = async () => {
     try {
       await mutateAsync(postId);
       await removeFilesFromSupabase('app_files', totalMediaKeys);
+      totalMediaKeys.map((key) => removeMedia(key));
       toast.info('Your post was deleted successfully');
     } catch (error) {
       toast.error(`Failed to delete post`);

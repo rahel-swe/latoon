@@ -1,7 +1,7 @@
 // utils/post-helpers.ts
-import { type PostFormType, type AppFile } from 'shared';
+import { type PostFormType, type AppFile, type PostType } from 'shared';
 
-export function buildPostPayload({
+export const buildPostPayload = async ({
   values,
   media,
   uploadPostMedia,
@@ -14,21 +14,28 @@ export function buildPostPayload({
   uploadPostMedia: (files: AppFile[]) => Promise<AppFile[] | null>;
   locationUrl?: string;
   author?: string;
-  type: string;
-}) {
+  type: PostType;
+}): Promise<PostFormType> => {
   // Split media into existing vs new
-  const existingMedia = media.filter((m) => !m.url.startsWith('blob'));
-  const newMedia = media.filter((m) => m.url.startsWith('blob'));
+  const isNew = (m: AppFile) => m.url.startsWith('blob');
+  const existingMedia = media.filter((m) => !isNew(m));
+  const newMedia = media.filter(isNew);
 
-  return (async () => {
-    const uploadedNewMedia = await uploadPostMedia(newMedia);
+  let uploadedNewMedia: AppFile[] | null = [];
 
-    return {
-      ...values,
-      media: [...existingMedia, ...(uploadedNewMedia ?? [])],
-      locationUrl,
-      author,
-      type,
-    };
-  })();
-}
+  try {
+    const result = await uploadPostMedia(newMedia);
+    uploadedNewMedia = result ?? [];
+  } catch (err) {
+    uploadedNewMedia = [];
+    console.log(err);
+  }
+
+  return {
+    ...values,
+    media: [...existingMedia, ...(uploadedNewMedia ?? [])],
+    locationUrl,
+    author,
+    type,
+  };
+};

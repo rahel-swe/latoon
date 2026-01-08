@@ -63,9 +63,9 @@ const MENU_ITEMS = [
 ];
 
 const CreatePostMenubar = () => {
-  const { mode, id } = useParams();
+  const { mode, id } = useParams<{ mode: 'new' | 'edit'; id: string }>();
   const postComposerMode = mode || 'new';
-  const targetPostId = id ? `/${id}` : '';
+  const targetPostId = postComposerMode === 'edit' && id ? `/${id}` : '';
 
   return (
     <Menubar className="border-none">

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -33,20 +32,17 @@ export function usePostForm({
   const { uploadPostMedia, uploading } = useUploadPostMedia();
   const { mutate: createPost, isPending: creating } = useCreatePostMutation();
   const { mutate: updatePost, isPending: updating } = useUpdatePostMutation();
-  const postTypeConfig = useMemo(
-    () => POST_TYPE_CONFIG[type as PostType],
-    [type]
-  );
   const queryClient = useQueryClient();
+  const postTypeConfig = useMemo(() => POST_TYPE_CONFIG[type], [type]);
 
-  const defaultValuesBaseOnQuery: PostFormType =
-    mode === 'edit' || !!post
+  const defaultValuesBasedOnMode: PostFormType =
+    mode === 'edit' && !!post
       ? {
           type,
           media: post?.media,
           content: post?.content,
           locationUrl: post?.locationUrl,
-          category: postTypeConfig?.defaultCategory,
+          category: post?.category ?? postTypeConfig.defaultCategory,
           status: postTypeConfig?.defaultStatus,
           reward: post?.reward,
         }
@@ -55,51 +51,53 @@ export function usePostForm({
           media,
           content: '',
           locationUrl,
-          reward: null,
+          reward: 0,
           category: postTypeConfig?.defaultCategory,
           status: postTypeConfig?.defaultStatus,
         };
 
   const form = useForm<PostFormType>({
     resolver: zodResolver(postSchema),
-    defaultValues: defaultValuesBaseOnQuery,
+    defaultValues: defaultValuesBasedOnMode,
     mode: 'onChange',
   });
 
   useEffect(() => {
-    form.reset((prev) => ({
-      ...prev,
+    form.reset({
+      ...form.getValues(),
       media,
-      type,
       category: postTypeConfig.defaultCategory,
       status: postTypeConfig.defaultStatus,
-    }));
-  }, [form, media, postTypeConfig, type]);
+    });
+  }, [form, media, postTypeConfig]);
 
-  const pickQueryByMode = (payload: any) =>
-    mode === 'new'
-      ? createPost(payload as PostFormType, {
+  const pickQueryByMode = (payload: PostFormType) => {
+    if (mode === 'new') {
+      createPost(payload as PostFormType, {
+        onSuccess: () => {
+          resetDraft();
+          navigate('/home', { replace: true, viewTransition: true });
+        },
+      });
+      return;
+    } else if (post?._id)
+      updatePost(
+        {
+          id: post?._id,
+          ...payload,
+        },
+        {
           onSuccess: () => {
-            resetDraft();
+            queryClient.invalidateQueries({
+              queryKey: ['posts', 'detail', post?._id],
+            });
             navigate('/home', { replace: true, viewTransition: true });
           },
-        })
-      : updatePost(
-          {
-            id: post?._id,
-            ...payload,
-          },
-          {
-            onSuccess: () => {
-              queryClient.invalidateQueries({
-                queryKey: ['posts', 'detail', post?._id],
-              });
-              navigate('/home', { replace: true, viewTransition: true });
-            },
-          }
-        );
+        }
+      );
+  };
 
-  const handleSubmit = async (values: any) => {
+  const handleSubmit = async (values: PostFormType) => {
     const payload = await buildPostPayload({
       values,
       media,
