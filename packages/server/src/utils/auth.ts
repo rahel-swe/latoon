@@ -8,11 +8,20 @@ const client = await getClient();
 export const auth = betterAuth({
   database: mongodbAdapter(client),
   plugins: [expo()],
+
   session: {
     cookieCache: {
       enabled: true,
       maxAge: 5 * 60,
       strategy: 'compact',
+    },
+  },
+
+  advanced: {
+    useSecureCookies: true,
+    defaultCookieAttributes: {
+      sameSite: 'none',
+      secure: true,
     },
   },
 
