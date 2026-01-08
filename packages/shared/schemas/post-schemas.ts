@@ -45,5 +45,3 @@ export const postSchema = z
       path: ['content'],
     }
   );
-
-export type PostFormType = z.infer<typeof postSchema>;

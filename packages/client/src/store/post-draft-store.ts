@@ -39,5 +39,7 @@ export const usePostDraftStore = create<PostDraftState>((set) => ({
       media: [],
       locationUrl: '',
       author: '',
+      editPostId: '',
+      isPostSubmiting: false,
     })),
 }));

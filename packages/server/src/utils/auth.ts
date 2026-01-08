@@ -40,12 +40,15 @@ export const auth = betterAuth({
       role: {
         type: 'string',
         input: false,
+        required: false,
       },
       phoneNumber: {
         type: 'string',
+        required: false,
       },
       imageKey: {
         type: 'string',
+        required: false,
       },
     },
   },

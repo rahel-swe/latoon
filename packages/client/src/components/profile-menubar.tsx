@@ -1,4 +1,8 @@
-import React from 'react';
+import { authClient } from '@/lib/auth-client';
+import type { User as UserType } from 'better-auth';
+import { LogOut, Settings2, Share2, User } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ModeToggle } from './mode-toggle';
 import {
   Menubar,
   MenubarContent,
@@ -8,12 +12,7 @@ import {
   MenubarShortcut,
   MenubarTrigger,
 } from './ui/menubar';
-import { Link, useNavigate } from 'react-router-dom';
-import { authClient } from '@/lib/auth-client';
-import { Settings2, Share2, LogOut, User } from 'lucide-react';
-import { ModeToggle } from './mode-toggle';
 import UserAvatar from './user-avatar';
-import type { User as UserType } from 'better-auth';
 
 const ProfileMenubar = ({ user }: { user: UserType }) => {
   const navigate = useNavigate();

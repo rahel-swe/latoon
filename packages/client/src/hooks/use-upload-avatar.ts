@@ -37,7 +37,7 @@ export const useUploadAvatar = () => {
         files: [avatarFile],
         bucket: AVATAR_BUCKET,
         overwriteFile: isImageExist,
-        fileKey: data?.user?.imageKey,
+        fileKey: data!.user!.imageKey,
         onUpdate: handleUpdate,
       });
     } catch (err) {

@@ -1,15 +1,7 @@
-import { Badge } from '@/components/ui/badge';
-import type { PostCardProps } from './post/post-card';
-import UserAvatar from './user-avatar';
-
-interface RecentPostsProps {
-  posts: PostCardProps[];
-}
-
-export function RecentPosts({ posts }: RecentPostsProps) {
+export function RecentPosts() {
   return (
     <ul className="divide-y">
-      {posts.map((post) => {
+      {/* {posts.map((post) => {
         const isFound = post.type === 'found';
 
         return (
@@ -24,7 +16,7 @@ export function RecentPosts({ posts }: RecentPostsProps) {
               <AvatarFallback>{post.userName.charAt(0)}</AvatarFallback>
             </Avatar> */}
 
-            <div className="flex-1">
+      {/* <div className="flex-1">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium line-clamp-1">
                   {post.userName}
@@ -51,7 +43,7 @@ export function RecentPosts({ posts }: RecentPostsProps) {
             </div>
           </li>
         );
-      })}
+      })} */}
     </ul>
   );
 }

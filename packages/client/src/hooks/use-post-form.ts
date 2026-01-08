@@ -35,24 +35,45 @@ export function usePostForm({
   const queryClient = useQueryClient();
   const postTypeConfig = useMemo(() => POST_TYPE_CONFIG[type], [type]);
 
+  useEffect(() => {
+    if (mode === 'edit' && post) {
+      usePostDraftStore.setState({
+        media: post.media ?? [],
+        locationUrl: post.locationUrl ?? '',
+        author: post.author._id ?? '',
+        editPostId: post._id ?? '',
+      });
+      return;
+    } else if (mode === 'new') {
+      usePostDraftStore.setState({
+        media: [],
+        locationUrl: locationUrl ?? '',
+        author: author,
+      });
+    }
+  }, [mode, post]);
+
   const defaultValuesBasedOnMode: PostFormType =
     mode === 'edit' && !!post
       ? {
           type,
           media: post?.media,
           content: post?.content,
-          locationUrl: post?.locationUrl,
+          locationUrl: postTypeConfig.location
+            ? post?.locationUrl ?? ''
+            : undefined,
           category: post?.category ?? postTypeConfig.defaultCategory,
           status: postTypeConfig?.defaultStatus,
-          reward: post?.reward,
+          reward: postTypeConfig.reward ? post?.reward ?? null : undefined,
         }
       : {
           type,
           media,
           content: '',
-          locationUrl,
+          locationUrl: postTypeConfig.location ? locationUrl ?? '' : undefined,
           category: postTypeConfig?.defaultCategory,
           status: postTypeConfig?.defaultStatus,
+          reward: postTypeConfig.reward ? null : undefined,
         };
 
   const form = useForm<PostFormType>({

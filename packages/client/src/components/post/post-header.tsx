@@ -31,7 +31,7 @@ const PostHeader = ({ post, showStatus, nextStatus }: PostHeaderProps) => {
       <div className="flex items-center">
         <PostTypeBadge postType={type} />
         <PostMenuDropdown
-          media={post.media}
+          media={post!.media}
           authorId={post.author._id}
           postId={post._id}
           showStatus={showStatus}

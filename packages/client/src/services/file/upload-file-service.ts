@@ -4,7 +4,7 @@ import type { AppFile } from 'shared';
 
 type UploadOptions = {
   files: AppFile[];
-  fileKey?: string;
+  fileKey?: string | null;
   overwriteFile?: boolean;
   bucket?: string;
   cacheTime?: string;

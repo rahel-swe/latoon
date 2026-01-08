@@ -13,7 +13,7 @@ import PostMenuEditItem from './post-menu-edit-item';
 import PostMenuMarkItem from './post-menu-mark-item';
 
 type PostDropdownMenuProps = {
-  media: AppFile[];
+  media?: AppFile[];
   authorId: string;
   postId: string;
   nextStatus?: PostStatus;

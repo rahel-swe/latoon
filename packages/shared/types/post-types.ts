@@ -69,7 +69,7 @@ export type Like = {
   userId: string;
 };
 
-type Comment = {
+export type Comment = {
   _id: string;
   postId: string;
   author: string;

@@ -16,10 +16,10 @@ const PostMenuEditItem = ({
   return (
     <DropdownMenuItem
       onClick={() => {
-        navigate(`/post/edit/${postType}/${postId}`, { viewTransition: true });
         queryClient.invalidateQueries({
           queryKey: ['posts', 'detail', postId],
         });
+        navigate(`/post/edit/${postType}/${postId}`, { viewTransition: true });
       }}
     >
       <Pencil />

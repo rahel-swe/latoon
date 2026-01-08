@@ -91,7 +91,7 @@ export function LoginForm({
 
             <Button
               type="submit"
-              className="py-5.5 max-w-44 rounded-full w-full self-center cursor-pointer tracking-wider"
+              className="py-5.5 max-w-44 rounded-md w-full self-center cursor-pointer tracking-wider"
               disabled={isSubmitting}
               size={'sm'}
             >

@@ -10,15 +10,19 @@ export const authClient = createAuthClient({
       user: {
         imageKey: {
           type: 'string',
+          required: false,
         },
         phoneNumber: {
           type: 'string',
+          required: false,
         },
         language: {
           type: 'string',
+          required: false,
         },
         role: {
           type: 'string',
+          required: false,
         },
       },
     }),

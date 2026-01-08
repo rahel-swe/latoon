@@ -16,7 +16,11 @@ const PostComposerPage = () => {
 
   return (
     <div className="w-full p-2">
-      <PostForm mode={mode} type={type as PostType} post={data?.data} />
+      <PostForm
+        mode={mode ? mode : 'edit'}
+        type={type as PostType}
+        post={data?.data}
+      />
     </div>
   );
 };
