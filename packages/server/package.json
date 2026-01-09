@@ -4,9 +4,9 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "start": "bun run index.ts",
-    "dev": "bun run --watch index.ts",
-    "build": "bun build ./index.ts --outdir ./build --target=bun"
+    "dev": "bun run api/index.ts",
+    "start": "bun run api/index.ts",
+    "build": "bun build ./api/index.ts --outdir ./build --target=bun"
   },
   "dependencies": {
     "@arcjet/bun": "^1.0.0-beta.15",

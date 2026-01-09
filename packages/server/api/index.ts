@@ -1,12 +1,12 @@
 import cors from 'cors';
 import express, { type Request, type Response } from 'express';
-import errorMiddleware from './src/middleware/error-middleware';
-import arcjetMiddleware from './src/middleware/arcjet-middleware';
+import errorMiddleware from '../src/middleware/error-middleware';
+import arcjetMiddleware from '../src/middleware/arcjet-middleware';
 import { toNodeHandler } from 'better-auth/node';
-import { auth } from './src/utils/auth';
-import postsRouter from './src/routes/posts-route';
-import userRouter from './src/routes/users-route';
-import directoryRouter from './src/routes/directory-route';
+import { auth } from '../src/utils/auth';
+import postsRouter from '../src/routes/posts-route';
+import userRouter from '../src/routes/users-route';
+import directoryRouter from '../src/routes/directory-route';
 
 const app = express();
 
