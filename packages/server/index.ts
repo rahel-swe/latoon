@@ -36,6 +36,9 @@ app.use(errorMiddleware);
 
 const PORT = Bun.env.PORT || 3000;
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+if (Bun.env.NODE_ENV !== 'production')
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
+
+export default app;
