@@ -13,61 +13,46 @@ export const auth = betterAuth({
     cookieCache: {
       enabled: true,
       maxAge: 5 * 60,
-      strategy: 'compact',
     },
   },
 
-  advanced: {
-    ...(isProduction
-      ? {
-          defaultCookieAttributes: {
-            sameSite: 'none', // Changed from 'lax' for cross-domain
-            secure: true,
-          },
-          useSecureCookies: true,
-          // Remove crossSubDomainCookies - not needed for different domains
-        }
-      : {
-          defaultCookieAttributes: {
-            sameSite: 'lax',
-            secure: false,
-          },
-          useSecureCookies: false,
-        }),
+  trustedOrigins: [
+    process.env.CLIENT_URL,
+    process.env.SERVER_URL,
+    'latoon-ma://*',
+    ...(process.env.NODE_ENV === 'development'
+      ? [
+          'exp://',
+          'exp://**',
+          'exp://192.168.*.*:*/**',
+          'http://localhost:3000',
+        ]
+      : []),
+  ],
 
+  advanced: {
+    // Configure cookies for cross-domain
+    defaultCookieAttributes: {
+      sameSite: isProduction ? 'none' : 'lax',
+      secure: isProduction ? true : false,
+      httpOnly: true,
+    },
+    useSecureCookies: isProduction,
+
+    // Individual cookie configuration
     cookies: {
       session_token: {
         attributes: {
           httpOnly: true,
-          sameSite: isProduction ? 'none' : 'lax', // Changed for cross-domain
+          sameSite: isProduction ? 'none' : 'lax',
+          secure: isProduction ? true : false,
           path: '/',
-          ...(isProduction
-            ? {
-                secure: true,
-                // Remove domain - not needed for different domains
-              }
-            : {}),
         },
       },
     },
   },
 
-  secret: Bun.env.BETTER_AUTH_SECRET,
-
-  // Add your actual Vercel client URL here
-  trustedOrigins: [
-    Bun.env.CLIENT_URL,
-    'latoon-ma://*',
-    // Development mode - Expo's exp:// scheme with local IP ranges
-    ...(Bun.env.NODE_ENV === 'development'
-      ? [
-          'exp://',
-          'exp://**',
-          'exp://192.168.*.*:*/**',
-          'http://localhost:3000', // Add localhost for development
-        ]
-      : []),
-  ],
+  secret: process.env.BETTER_AUTH_SECRET,
 
   emailAndPassword: {
     enabled: true,
@@ -94,8 +79,8 @@ export const auth = betterAuth({
 
   socialProviders: {
     google: {
-      clientId: Bun.env.GOOGLE_CLIENT_ID,
-      clientSecret: Bun.env.GOOGLE_CLIENT_SECRET,
+      clientId: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
       accessType: 'offline',
       prompt: 'select_account consent',
       mapProfileToUser: (profile) => ({
