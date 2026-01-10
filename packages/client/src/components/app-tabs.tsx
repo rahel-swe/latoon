@@ -31,7 +31,7 @@ const AppTabs = ({
         >
           <Link to="/home" className="flex items-center gap-1" viewTransition>
             <Home />
-            <span className="hidden lg:block group-data-[state=active]:block text-xs lg:border-b lg:border-border">
+            <span className="hidden lg:block group-data-[state=active]:block text-xs lg:border-b lg:border-border group-data-[state=active]:border-none">
               Home
             </span>
           </Link>
@@ -46,7 +46,7 @@ const AppTabs = ({
             viewTransition
           >
             <Library />
-            <span className="hidden lg:block group-data-[state=active]:block text-xs lg:border-b lg:border-border">
+            <span className="hidden lg:block group-data-[state=active]:block text-xs lg:border-b lg:border-border group-data-[state=active]:border-none">
               Directory
             </span>
           </Link>
@@ -62,7 +62,7 @@ const AppTabs = ({
             viewTransition
           >
             <Megaphone />
-            <span className="hidden lg:block group-data-[state=active]:block text-xs lg:border-b lg:border-border">
+            <span className="hidden lg:block group-data-[state=active]:block text-xs lg:border-b lg:border-border group-data-[state=active]:border-none">
               Notice
             </span>
           </Link>
@@ -78,7 +78,7 @@ const AppTabs = ({
             viewTransition
           >
             <GraduationCap />
-            <span className="hidden lg:block group-data-[state=active]:block text-xs lg:border-b lg:border-border">
+            <span className="hidden lg:block group-data-[state=active]:block text-xs lg:border-b lg:border-border group-data-[state=active]:border-none">
               Learn
             </span>
           </Link>

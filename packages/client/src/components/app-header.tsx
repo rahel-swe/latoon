@@ -3,14 +3,17 @@ import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 import type { User } from 'better-auth';
 import { Search } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import AppHeaderRight from './app-header-right';
 import AppLogo from './app-logo';
 import AppTabs from './app-tabs';
+import { useAppHeaderStore } from '@/store/app-header-store';
 
 export function AppHeader({ user }: { user?: User }) {
   const { pathname } = useLocation();
   const { isMobile } = useSidebar();
+  const { setIsSearchVisible } = useAppHeaderStore();
+  const navigate = useNavigate();
 
   return (
     <>
@@ -31,7 +34,14 @@ export function AppHeader({ user }: { user?: User }) {
               className="mx-2 data-[orientation=vertical]:h-4"
             />
 
-            <Button variant={'outline'} className="rounded-full">
+            <Button
+              variant={'outline'}
+              className="rounded-full"
+              onClick={() => {
+                navigate('/home');
+                setIsSearchVisible(true);
+              }}
+            >
               <span className="text-muted-foreground/90 text-xs hidden lg:block">
                 Search
               </span>

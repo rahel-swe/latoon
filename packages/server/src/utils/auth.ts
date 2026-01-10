@@ -17,8 +17,8 @@ export const auth = betterAuth({
   },
 
   trustedOrigins: [
-    process.env.CLIENT_URL,
-    process.env.SERVER_URL,
+    Bun.env.CLIENT_URL,
+    Bun.env.SERVER_URL,
     'http://localhost:3000',
     'http://localhost:5173',
     'http://localhost:4173',

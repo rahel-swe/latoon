@@ -15,7 +15,7 @@ export type InputProps = {
 } & React.ComponentProps<'input'>;
 
 const Input = ({ className, icons, ...props }: InputProps) => {
-  const iconClass = 'absolute top-2 opacity-85';
+  const iconClass = 'absolute top-2 opacity-85 size-5';
   return (
     <div className="relative">
       {icons?.leftIcon && <icons.leftIcon className={`${iconClass} left-2`} />}

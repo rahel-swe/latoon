@@ -2,11 +2,12 @@ import {
   Bookmark,
   HeartHandshake,
   MessageCircleHeart,
-  Share2,
+  Share,
 } from 'lucide-react';
 import type { Post } from 'shared';
 import { Button } from '../ui/button';
 import { CardFooter } from '../ui/card';
+import { Toggle } from '../ui/toggle';
 
 interface PostFooterProps {
   post: Post;
@@ -20,11 +21,9 @@ const PostFooter = ({ post }: PostFooterProps) => {
       <div className="flex items-center justify-between gap-4 mx-auto w-full">
         <div className="flex">
           <div className="flex flex-col items-center">
-            <Button
-              variant="ghost"
-              size="icon"
+            <Toggle
               aria-label="Like post"
-              className="text-emerald-500"
+              className="data-[state=on]:bg-transparent  data-[state=on]:*:[svg]:stroke-emerald-500 cursor-pointer"
             >
               <HeartHandshake
                 className="size-4.5"
@@ -32,7 +31,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
                 strokeLinejoin="round"
                 strokeLinecap="round"
               />
-            </Button>
+            </Toggle>
 
             <span className="text-[0.7rem] font-extralight cursor-pointer">
               {likesCount ?? 0}
@@ -49,8 +48,13 @@ const PostFooter = ({ post }: PostFooterProps) => {
           </div>
 
           <div className="flex flex-col items-center">
-            <Button variant="ghost" size="icon" aria-label="Share post">
-              <Share2
+            <Button
+              aria-label="Share post"
+              variant={'ghost'}
+              size="icon"
+              className=""
+            >
+              <Share
                 className="size-4"
                 strokeWidth={2.3}
                 strokeLinejoin="round"
@@ -63,11 +67,11 @@ const PostFooter = ({ post }: PostFooterProps) => {
           </div>
         </div>
 
-        <Button
-          variant="ghost"
-          size="icon"
+        <Toggle
           aria-label="Save post"
-          className="text-sky-400"
+          size="sm"
+          // variant=""
+          className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500 cursor-pointer"
         >
           <Bookmark
             className="size-4"
@@ -75,7 +79,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
             strokeLinejoin="round"
             strokeLinecap="round"
           />
-        </Button>
+        </Toggle>
       </div>
     </CardFooter>
   );
