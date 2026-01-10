@@ -1,11 +1,11 @@
 import { create } from 'zustand';
 
 type AppHeaderState = {
-  isSeachVisible: boolean;
+  isSearchVisible: boolean;
   setIsSearchVisible: (val: boolean) => void;
 };
 
 export const useAppHeaderStore = create<AppHeaderState>((set) => ({
-  isSeachVisible: false,
-  setIsSearchVisible: (val) => set({ isSeachVisible: val }),
+  isSearchVisible: false,
+  setIsSearchVisible: (val) => set({ isSearchVisible: val }),
 }));

@@ -64,20 +64,34 @@ export const postController = {
         ...(author && { author }),
         ...(category && { category }),
         ...(status && { status }),
-        ...(search && { $text: { $search: String(search) } }),
       };
+
+      let projection: Record<string, any> = {};
+      let sort: Record<string, any> = { createdAt: -1 };
+
+      if (search) {
+        const searchStr = String(search).trim();
+
+        if (searchStr.length < 10) {
+          // Regex search → no textScore
+          filter.content = { $regex: searchStr, $options: 'i' };
+        } else {
+          // Full-text search → include textScore
+          filter.$text = { $search: searchStr };
+          projection = { score: { $meta: 'textScore' } };
+          sort = { score: { $meta: 'textScore' }, createdAt: -1 };
+        }
+      }
 
       const limitNum = Number(limit);
 
-      // If cursor exists, only fetch posts older than that timestamp
       if (cursor) filter.createdAt = { $lt: new Date(cursor as string) };
 
-      const posts = await PostModel.find(filter)
-        .sort({ createdAt: -1 })
+      const posts = await PostModel.find(filter, projection)
+        .sort(sort)
         .limit(limitNum)
         .populate('author', 'name image');
 
-      // Next cursor is the createdAt of the last post in this batch
       const nextCursor =
         posts.length > 0
           ? posts[posts.length - 1]?.createdAt.toISOString()

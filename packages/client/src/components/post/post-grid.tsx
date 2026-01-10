@@ -4,10 +4,20 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 import type { Post } from 'shared';
 import { Spinner } from '../ui/spinner';
 import { PostCard } from './post-card';
+import PostCardSkeleton from '../skeletons/post-card-sckeleton';
 
 const PostGrid = () => {
-  const { data, isError, fetchNextPage, error, hasNextPage } =
-    useInfinitePostsQuery();
+  const {
+    data,
+    isError,
+    fetchNextPage,
+    error,
+    hasNextPage,
+    isPending,
+    isFetching,
+  } = useInfinitePostsQuery();
+
+  if (isFetching || isPending) return <PostCardSkeleton />;
 
   if (isError)
     return (
@@ -22,7 +32,7 @@ const PostGrid = () => {
       next={fetchNextPage}
       hasMore={!!hasNextPage}
       loader={<Spinner className="size-14 place-self-center" strokeWidth={2} />}
-      className="w-full overflow-x-hidden columns-sm gap-4"
+      className="w-full overflow-x-hidden columns-sm gap-4 sm:p-3 pt-2"
       endMessage={
         <>
           <Smile

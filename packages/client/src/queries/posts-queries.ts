@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import apiClient from '@/lib/api-client';
+import { usePostQueryStore } from '@/store/post-query-store';
 import {
+  useInfiniteQuery,
   useMutation,
   useQuery,
   useQueryClient,
-  useSuspenseInfiniteQuery,
 } from '@tanstack/react-query';
 import { type Post, type PostFormType } from 'shared';
 
@@ -18,18 +19,21 @@ export type PostsFeedResponse = {
   };
 };
 
-export const useInfinitePostsQuery = (filters?: Record<string, any>) =>
-  useSuspenseInfiniteQuery<PostsFeedResponse>({
-    queryKey: ['posts', 'feed', filters],
+export const useInfinitePostsQuery = () => {
+  const postQuery = usePostQueryStore((s) => s.postQuery);
+
+  return useInfiniteQuery<PostsFeedResponse>({
+    queryKey: ['posts', 'feed', postQuery],
     queryFn: async ({ pageParam = null }) => {
       const { data } = await apiClient.get('/api/posts', {
-        params: { cursor: pageParam, ...filters },
+        params: { cursor: pageParam, search: postQuery.searchText },
       });
       return data;
     },
     initialPageParam: null,
     getNextPageParam: (lastPage) => lastPage.pagination.nextCursor ?? undefined,
   });
+};
 
 export const usePostByIdQuery = (id?: string) =>
   useQuery<{ data: Post }>({

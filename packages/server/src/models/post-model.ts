@@ -15,7 +15,6 @@ const PostSchema = new Schema(
         'news',
       ],
       required: true,
-      index: true,
     },
 
     content: {
@@ -82,6 +81,6 @@ const PostSchema = new Schema(
   { timestamps: true }
 );
 
-PostSchema.index({ content: 'text' });
+PostSchema.index({ content: 'text', category: 'text', type: 'text' });
 
 export const PostModel = mongoose.model('Post', PostSchema);
