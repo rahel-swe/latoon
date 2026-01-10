@@ -59,7 +59,7 @@ export function AppHeader({ user }: { user?: User }) {
         {!isMobile && (
           <AppTabs
             pathname={pathname}
-            className={`${!user ? 'md:left-45 lg:left-58' : 'lg:left-46'}`}
+            className={`${!user ? 'md:left-45 lg:left-62' : 'lg:left-46'}`}
           />
         )}
       </header>
