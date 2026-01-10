@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "bun run api/index.ts",
+    "dev": "bun run --watch api/index.ts",
     "start": "bun run api/index.ts",
     "build": "bun build ./api/index.ts --outdir ./build --target=bun"
   },

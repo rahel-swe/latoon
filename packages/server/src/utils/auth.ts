@@ -19,6 +19,9 @@ export const auth = betterAuth({
   trustedOrigins: [
     process.env.CLIENT_URL,
     process.env.SERVER_URL,
+    'http://localhost:3000',
+    'http://localhost:5173',
+    'http://localhost:4173',
     'latoon-ma://*',
     ...(process.env.NODE_ENV === 'development'
       ? [
