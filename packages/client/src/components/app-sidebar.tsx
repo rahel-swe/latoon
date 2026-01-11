@@ -18,7 +18,7 @@ import AppLogo from './app-logo';
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar collapsible="icon" variant="sidebar" {...props}>
-      <SidebarHeader className="mt-3">
+      <SidebarHeader className="mt-3.5">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild className=" ">

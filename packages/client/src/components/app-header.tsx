@@ -36,7 +36,7 @@ export function AppHeader({ user }: { user?: User }) {
 
             <Button
               variant={'outline'}
-              className="rounded-full"
+              className="py-4.5"
               onClick={() => {
                 navigate('/home');
                 setIsSearchVisible(true);

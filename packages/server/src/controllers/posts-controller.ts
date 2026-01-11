@@ -72,7 +72,7 @@ export const postController = {
       if (search) {
         const searchStr = String(search).trim();
 
-        if (searchStr.length < 10) {
+        if (searchStr.length < 7) {
           // Regex search → no textScore
           filter.content = { $regex: searchStr, $options: 'i' };
         } else {

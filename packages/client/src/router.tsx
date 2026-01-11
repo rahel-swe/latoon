@@ -13,6 +13,8 @@ import ErrorPage from './pages/error-page';
 import LoginPage from './pages/login-page';
 import NotFoundPage from './pages/not-found-page';
 import SignupPage from './pages/signup-page';
+import SettingsPage from './pages/settings-page';
+import AccountPage from './pages/account-page';
 
 const HomePage = lazy(() => import('@/pages/home-page'));
 const PostComposerPage = lazy(() => import('@/pages/post-composer-page'));
@@ -75,7 +77,13 @@ const routes: RouteObject[] = [
           },
           {
             path: 'settings',
-            element: <h1 className="text-2xl mx-auto mt-16">Settings Page</h1>,
+            element: <SettingsPage />,
+            children: [
+              {
+                path: 'user-account',
+                element: <AccountPage />,
+              },
+            ],
           },
           {
             path: 'get-help',

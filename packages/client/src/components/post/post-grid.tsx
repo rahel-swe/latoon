@@ -6,17 +6,10 @@ import { Spinner } from '../ui/spinner';
 import { PostCard } from './post-card';
 
 const PostGrid = () => {
-  const {
-    data,
-    isError,
-    fetchNextPage,
-    error,
-    hasNextPage,
-    isPending,
-    isFetching,
-  } = useInfinitePostsQuery();
+  const { data, isError, fetchNextPage, error, hasNextPage, isPending } =
+    useInfinitePostsQuery();
 
-  if (isFetching || isPending) return <PostCardSkeleton />;
+  if (isPending) return <PostCardSkeleton />;
 
   if (isError)
     return (
@@ -32,7 +25,7 @@ const PostGrid = () => {
       hasMore={!!hasNextPage}
       loader={<Spinner className="size-14 place-self-center" strokeWidth={2} />}
       className="w-full overflow-x-hidden columns-sm gap-4 sm:p-3 pt-2"
-      endMessage={<p className="font-medium my-5 text-center">End of posts!</p>}
+      endMessage={<p className="font-normal my-5 text-center">End of posts!</p>}
     >
       {posts.map((post: Post) => (
         <div key={post._id} className="break-inside-avoid mb-4">
