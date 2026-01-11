@@ -27,6 +27,10 @@ export const authClient = createAuthClient({
           type: 'string',
           required: false,
         },
+        verificationStatus: {
+          type: 'string',
+          required: false,
+        },
       },
     }),
   ],

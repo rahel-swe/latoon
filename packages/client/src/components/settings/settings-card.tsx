@@ -34,7 +34,7 @@ const SettingCard: React.FC<SettingCardProps> = ({
     >
       <CardHeader className="ml-4 sm:ml-0 flex items-center gap-2">
         {icon}
-        <CardTitle>{title}</CardTitle>
+        <CardTitle className="text-sm">{title}</CardTitle>
       </CardHeader>
       <CardContent>
         {description && <CardDescription>{description}</CardDescription>}

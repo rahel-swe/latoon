@@ -5,15 +5,15 @@ export type VerificationStatus = 'pending' | 'verified' | 'rejected';
 export type UserRole = 'user' | 'admin' | 'organization';
 
 export type User = {
-  _id: string;
+  id: string;
   name: string;
   email?: string;
-  emailVerified: boolean;
+  emailVerified?: boolean;
   phoneNumber?: string;
   language?: Language;
   image?: string;
-  role: UserRole;
-  verificationStatus: VerificationStatus;
+  role?: UserRole;
+  verificationStatus?: VerificationStatus;
   createdAt: Date;
   updatedAt: Date;
 };

@@ -16,7 +16,7 @@ const SecuritySettings: React.FC = () => {
   };
 
   return (
-    <section className="rounded-lg p-6 shadow-sm space-y-4">
+    <section className="rounded-lg p-6 space-y-4">
       {/* Two-factor authentication */}
       <div className="flex items-center justify-between py-3">
         <div>
@@ -31,9 +31,9 @@ const SecuritySettings: React.FC = () => {
           className="scale-120"
         >
           {security.twoFA ? (
-            <ShieldCheck className="h-4 w-4 text-primary" />
+            <ShieldCheck className=" text-primary" />
           ) : (
-            <ShieldOff className="h-4 w-4 text-muted-foreground" />
+            <ShieldOff className=" text-muted-foreground" />
           )}
         </Switch>
       </div>
@@ -46,8 +46,8 @@ const SecuritySettings: React.FC = () => {
             Keep your account secure by updating regularly
           </div>
         </div>
-        <Button variant="outline" size="sm" className="flex items-center gap-1">
-          <KeyRound className="h-4 w-4" />
+        <Button variant="outline" size="sm" className="flex items-center gap-2">
+          <KeyRound className="" />
           Change
         </Button>
       </div>

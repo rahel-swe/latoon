@@ -77,6 +77,10 @@ export const auth = betterAuth({
         type: 'string',
         required: false,
       },
+      verificationStatus: {
+        type: 'string',
+        required: false,
+      },
     },
   },
 

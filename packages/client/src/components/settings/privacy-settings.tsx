@@ -1,8 +1,8 @@
-import React from 'react';
+import * as React from 'react';
 import { useSettings } from '../../context/settings-provider';
-import { RadioGroup as RadioGroupPrimitive } from 'radix-ui';
-import { CircleCheck, Globe, Lock } from 'lucide-react';
+import { Globe, Lock, CircleCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const options = [
   {
@@ -31,8 +31,8 @@ const PrivacySettings: React.FC = () => {
   };
 
   return (
-    <section className="rounded-lg p-6 shadow-sm">
-      <RadioGroupPrimitive.Root
+    <section className="px-6 py-4">
+      <RadioGroup
         value={privacy.profileVisibility}
         onValueChange={(v) =>
           update({ profileVisibility: v as 'public' | 'private' })
@@ -42,25 +42,33 @@ const PrivacySettings: React.FC = () => {
         {options.map((option) => {
           const Icon = option.icon;
           return (
-            <RadioGroupPrimitive.Item
-              key={option.value}
-              value={option.value}
-              className={cn(
-                'relative group flex items-center gap-2 px-4 py-2 rounded-md border text-sm cursor-pointer transition',
-                'hover:bg-accent hover:text-accent-foreground',
-                'data-[state=checked]:border-primary data-[state=checked]:bg-primary/10 data-[state=checked]:text-primary'
-              )}
-            >
-              <CircleCheck className="absolute -top-2 -right-2 h-5 w-5 text-primary fill-blue-500 stroke-white group-data-[state=unchecked]:hidden" />
-              <Icon className="hidden sm:block size-4" />
-              <span className="font-medium">{option.label}</span>
-              <p className="text-xs text-muted-foreground">
-                {option.description}
-              </p>
-            </RadioGroupPrimitive.Item>
+            <div key={option.value} className="relative">
+              <RadioGroupItem
+                id={option.value}
+                value={option.value}
+                className="peer sr-only"
+              />
+              <label
+                htmlFor={option.value}
+                className={cn(
+                  'group flex flex-col items-start gap-1 px-4 py-2 rounded-md border cursor-pointer transition',
+                  'hover:bg-accent hover:text-accent-foreground',
+                  'peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/10 peer-data-[state=checked]:text-primary'
+                )}
+              >
+                <div className="flex items-center gap-2">
+                  <Icon className="h-4 w-4" />
+                  <span className="font-medium text-sm">{option.label}</span>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  {option.description}
+                </p>
+              </label>
+              <CircleCheck className="absolute -top-1 -right-1 h-5 w-5 text-primary fill-blue-500 stroke-white peer-data-[state=unchecked]:hidden" />
+            </div>
           );
         })}
-      </RadioGroupPrimitive.Root>
+      </RadioGroup>
     </section>
   );
 };

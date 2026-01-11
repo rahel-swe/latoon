@@ -1,8 +1,7 @@
-// src/components/settings/NotificationSettings.tsx
 import { Checkbox } from '@/components/ui/checkbox';
 import React from 'react';
 import { useSettings } from '../../context/settings-provider';
-import { Label } from '../ui/label';
+import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 
 const NotificationSettings: React.FC = () => {
@@ -17,15 +16,13 @@ const NotificationSettings: React.FC = () => {
   };
 
   return (
-    <section className="rounded-lg p-6 shadow-sm lg:flex-row items-center justify-around gap-4 flex flex-col">
+    <section className="rounded-lg p-6 flex flex-col lg:flex-row items-center justify-around gap-4">
       <Label
+        htmlFor="toggle-email"
         className={cn(
-          'cursor-pointer w-full flex items-center justify-between gap-4 rounded-lg border p-3 py-3',
-          // base hover + transition
-          'hover:bg-accent/10 transition-colors duration-150',
-          // when the label itself reflects a checked state (if you use aria-checked)
-          'has-[[aria-checked=true]]:border-primary-600 has-[[aria-checked=true]]:bg-primary/10',
-          'dark:has-[[aria-checked=true]]:border-primary-700 dark:has-[[aria-checked=true]]:bg-primary/20'
+          'cursor-pointer w-full flex items-center justify-between gap-4 rounded-md border p-3 transition-colors duration-150',
+          'hover:bg-accent hover:text-accent-foreground',
+          'has-[[aria-checked=true]]:border-primary has-[[aria-checked=true]]:bg-primary/10 has-[[aria-checked=true]]:text-primary'
         )}
       >
         <div>
@@ -41,21 +38,18 @@ const NotificationSettings: React.FC = () => {
           onCheckedChange={(checked: boolean) => update({ email: checked })}
           className={cn(
             'transition-colors duration-150',
-            // checked visual
-            'data-[state=checked]:border-primary-600 data-[state=checked]:bg-primary-600 data-[state=checked]:text-white',
-            'dark:data-[state=checked]:border-primary-700 dark:data-[state=checked]:bg-primary-700',
-            // focus ring for keyboard users
+            'data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground',
             'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30'
           )}
         />
       </Label>
 
       <Label
+        htmlFor="toggle-push"
         className={cn(
-          'cursor-pointer w-full flex items-center justify-between gap-4 rounded-lg border p-3 py-3',
-          'hover:bg-accent/10 transition-colors duration-150',
-          'has-[[aria-checked=true]]:border-primary-600 has-[[aria-checked=true]]:bg-primary/10',
-          'dark:has-[[aria-checked=true]]:border-primary-700 dark:has-[[aria-checked=true]]:bg-primary/20'
+          'cursor-pointer w-full flex items-center justify-between gap-4 rounded-md border p-3 transition-colors duration-150',
+          'hover:bg-accent hover:text-accent-foreground',
+          'has-[[aria-checked=true]]:border-primary has-[[aria-checked=true]]:bg-primary/10 has-[[aria-checked=true]]:text-primary'
         )}
       >
         <div>
@@ -71,8 +65,7 @@ const NotificationSettings: React.FC = () => {
           onCheckedChange={(checked: boolean) => update({ push: checked })}
           className={cn(
             'transition-colors duration-150',
-            'data-[state=checked]:border-primary-600 data-[state=checked]:bg-primary-600 data-[state=checked]:text-white',
-            'dark:data-[state=checked]:border-primary-700 dark:data-[state=checked]:bg-primary-700',
+            'data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground',
             'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30'
           )}
         />
