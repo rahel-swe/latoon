@@ -1,14 +1,13 @@
 import React from 'react';
 import { SettingsProvider } from '../context/settings-provider';
 
+import SettingCard from '@/components/settings/settings-card';
+import { Bell, Lock, Monitor, User } from 'lucide-react';
+import { Outlet, useLocation } from 'react-router-dom';
+import { type SettingsDataType } from 'shared';
 import AppearanceSettings from '../components/settings/appearance-settings';
 import NotificationSettings from '../components/settings/notification-settings';
 import PrivacySettings from '../components/settings/privacy-settings';
-import SecuritySettings from '../components/settings/security-settings';
-import SettingCard from '@/components/settings/settings-card';
-import { Bell, Lock, Monitor, ShieldCheck, User } from 'lucide-react';
-import { Outlet, useLocation } from 'react-router-dom';
-import { type SettingsDataType } from 'shared';
 
 type SettingsPageProps = {
   initialData: SettingsDataType;
@@ -56,14 +55,6 @@ const SettingsPage: React.FC<SettingsPageProps> = ({ initialData }) => {
               description="Control your data visibility and safeguard personal information."
             >
               <PrivacySettings />
-            </SettingCard>
-
-            <SettingCard
-              icon={<ShieldCheck className="text-muted-foreground" />}
-              title="Security"
-              description="Manage your account’s protection with two‑factor authentication and password controls to keep your data safe."
-            >
-              <SecuritySettings />
             </SettingCard>
           </div>
         </div>

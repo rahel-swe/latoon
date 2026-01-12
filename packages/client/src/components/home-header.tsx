@@ -13,10 +13,10 @@ export const HomeHeader = () => {
     <AnimatePresence>
       {isSearchVisible && (
         <motion.header
-          initial={{ opacity: 0, y: -5, height: 0 }}
+          initial={{ opacity: 0, y: -10, height: 0 }}
           animate={{ opacity: 1, y: 0, height: 'auto' }}
-          exit={{ opacity: 0, y: -5, height: 0 }}
-          transition={{ duration: 0.15, ease: 'easeInOut' }}
+          exit={{ opacity: 0, y: -10, height: 0 }}
+          transition={{ duration: 0.1, ease: 'easeInOut' }}
           className={'mx-2'}
         >
           <div className="w-full px-2 flex items-center justify-between bg-background py-1 md:py-1.5 max-w-xs md:max-w-md border mx-auto md:mr-auto mt-2 rounded-xl">

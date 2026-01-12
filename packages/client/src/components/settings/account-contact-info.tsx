@@ -1,3 +1,4 @@
+import { splitPhoneNumber } from '@/helpers/splite-phone-number';
 import { authClient } from '@/lib/auth-client';
 import { RefreshCw } from 'lucide-react';
 import { useEffect } from 'react';
@@ -6,8 +7,7 @@ import { toast } from 'sonner';
 import InputField from '../form/input-field';
 import PhoneField from '../form/phone-field';
 import { Badge } from '../ui/badge';
-import { Button } from '../ui/button';
-import { splitPhoneNumber } from '@/helpers/splite-phone-number';
+import AccountSaveBar from './account-save-bar';
 
 export type ContactFormType = {
   name: string;
@@ -36,7 +36,6 @@ const AccountContactInfo = () => {
     },
   });
 
-  // Reset when user data arrives
   useEffect(() => {
     if (data?.user) {
       const { countryCode, mobile } = splitPhoneNumber(data?.user?.phoneNumber);
@@ -55,7 +54,11 @@ const AccountContactInfo = () => {
 
   const onSubmit = async (values: ContactFormType) => {
     try {
-      const fullNumber = `${values.countryCode}${values.mobile}`;
+      const fullNumber =
+        !values.countryCode || !values.mobile
+          ? ''
+          : `${values.countryCode}${values.mobile}`;
+
       await authClient.updateUser({
         name: values.name,
         phoneNumber: fullNumber,
@@ -84,7 +87,7 @@ const AccountContactInfo = () => {
         email: data.user.email ?? '',
         mobile: mobile ?? '',
         location: data.user.location ?? '',
-        countryCode: countryCode ?? '',
+        countryCode: countryCode ?? '+93',
       });
     }
     toast.info('Changes discarded');
@@ -108,15 +111,33 @@ const AccountContactInfo = () => {
           type="text"
           fieldName="name"
           fieldLabel="Name"
-          register={register('name')}
+          fieldError={errors.name}
+          register={register('name', {
+            minLength: {
+              value: 3,
+              message: 'Name must be at least 3 characters',
+            },
+            maxLength: 30,
+            required: {
+              value: true,
+              message: "Name shouldn't be empty",
+            },
+          })}
         />
 
         <InputField
           type="text"
           fieldName="location"
           fieldLabel="Location"
+          fieldError={errors.location}
           placeholder="Enter your location"
-          register={register('location')}
+          register={register('location', {
+            minLength: {
+              value: 2,
+              message: 'Location must be at least 2 characters',
+            },
+            maxLength: 30,
+          })}
         />
 
         <div className="relative max-w-90 w-full">
@@ -143,45 +164,41 @@ const AccountContactInfo = () => {
         <div className="relative max-w-90 w-full">
           <PhoneField
             control={control}
-            mobileRegister={register('mobile')}
+            mobileRegister={register('mobile', {
+              minLength: {
+                value: 7,
+                message: 'Phone number is too short',
+              },
+              maxLength: {
+                value: 15,
+                message: 'Phone number is too long',
+              },
+            })}
             mobileError={errors.mobile}
+            isPhoneNumberExist={!!data?.user.phoneNumber}
             defaultCountyCode={
               splitPhoneNumber(data?.user.phoneNumber).countryCode
             }
           />
-          <Badge
-            variant="outline"
-            className="absolute right-1.5 top-[1.95rem] cursor-pointer ml-auto bg-secondary py-2 rounded-sm"
-            onClick={() => toast.info('This feature is coming soon!')}
-          >
-            <RefreshCw />
-            <span className="text-[0.57rem]">Change phone number</span>
-          </Badge>
+
+          {/* {data?.user.phoneNumber && (
+            <Badge
+              variant="outline"
+              className="absolute right-1.5 top-7.5 cursor-pointer ml-auto bg-secondary py-2 rounded-sm"
+              onClick={() => toast.info('This feature is coming soon!')}
+            >
+              <RefreshCw />
+              Update number
+            </Badge>
+          )} */}
         </div>
       </div>
 
-      {isDirty && (
-        <div className="flex justify-end gap-2 pt-4">
-          <Button
-            type="button"
-            variant="outline"
-            size={'sm'}
-            onClick={handleCancel}
-            disabled={isSubmitting}
-          >
-            Cancel
-          </Button>
-          <Button
-            type="submit"
-            size={'sm'}
-            variant={'secondary'}
-            disabled={isSubmitting}
-            className="px-4"
-          >
-            {isSubmitting ? 'Saving...' : 'Save'}
-          </Button>
-        </div>
-      )}
+      <AccountSaveBar
+        isDirty={isDirty}
+        isSubmitting={isSubmitting}
+        handleCancel={handleCancel}
+      />
     </form>
   );
 };

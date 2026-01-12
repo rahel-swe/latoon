@@ -12,5 +12,6 @@ declare module 'bun' {
     GOOGLE_CLIENT_SECRET: string;
     DB_NAME: string;
     SERVER_URL: string;
+    RESEND_API_KEY: string;
   }
 }

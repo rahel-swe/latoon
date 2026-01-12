@@ -22,12 +22,14 @@ type PhoneFieldProps = {
   mobileRegister?: UseFormRegisterReturn;
   mobileError?: Error;
   defaultCountyCode?: string;
+  isPhoneNumberExist: boolean;
 };
 
 const PhoneField = ({
   control,
   mobileRegister,
   mobileError,
+  isPhoneNumberExist,
   defaultCountyCode,
 }: PhoneFieldProps) => {
   const { field } = useController({
@@ -36,12 +38,17 @@ const PhoneField = ({
     defaultValue: '+93',
   });
 
+  const targetCountryCode = field.value || defaultCountyCode;
+
   return (
     <Field className={cn('mx-auto max-w-90 gap-1 w-full')}>
       <FieldLabel htmlFor="mobile">Phone</FieldLabel>
       <div className="flex items-center gap-2 w-full">
-        <Select onValueChange={field.onChange} value={defaultCountyCode}>
-          <SelectTrigger className="w-min py-5.5" disabled>
+        <Select onValueChange={field.onChange} value={targetCountryCode}>
+          <SelectTrigger
+            className="w-min py-5.5"
+            //  disabled={isPhoneNumberExist}
+          >
             <SelectValue placeholder="Code" />
           </SelectTrigger>
           <SelectContent>
@@ -54,12 +61,12 @@ const PhoneField = ({
         </Select>
 
         <Input
-          type="text"
+          type="number"
           placeholder="Enter your phone number"
           aria-invalid={!!mobileError}
           {...mobileRegister}
-          className="py-5.5 w-full flex-1"
-          disabled
+          className="py-5.5 w-full flex-1 hide-number-icon"
+          // disabled={isPhoneNumberExist}
         />
       </div>
       {mobileError && <FieldError errors={[mobileError]} />}

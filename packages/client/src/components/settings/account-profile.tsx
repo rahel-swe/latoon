@@ -1,25 +1,37 @@
-import UserAvatar from '../user-avatar';
-import { cn } from '@/lib/utils';
-import { BadgeCheck, BadgeAlert } from 'lucide-react';
-import { Button } from '../ui/button';
 import { useUploadAvatar } from '@/hooks/use-upload-avatar';
+import { authClient } from '@/lib/auth-client';
 import { useRef } from 'react';
-import type { User } from 'better-auth';
 import { Badge } from '../ui/badge';
+import UserAvatar from '../user-avatar';
 
-const AccountProfile = ({ user }: { user: User }) => {
-  const imageInputRef = useRef<HTMLInputElement | null>(null);
+const AccountProfile = () => {
+  const { data, isPending, error } = authClient.useSession();
   const { uploading, handleUpload } = useUploadAvatar();
-  const isVerified = user.emailVerified;
+  const imageInputRef = useRef<HTMLInputElement | null>(null);
+
+  if (isPending) return <p className="text-center">Loading profile...</p>;
+  if (error) return <p className="text-red-500">{error.message}</p>;
+
+  const user = data!.user;
+
   return (
     <section className="bg-card">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <UserAvatar className="size-20 sm:size-24 border-4 border-background rounded-full" />
-          <Button
+        <div className="flex items-center flex-col gap-3">
+          <div className="flex items-center gap-1 md:gap-2">
+            <UserAvatar className="size-16 sm:size-22 border-4 border-background rounded-full" />
+            <div>
+              <h3 className="font-semibold text-sm md:text-base">
+                {user.name}
+              </h3>
+              <h3 className="font-semibold text-muted-foreground text-xs md:text-sm">
+                {user.email}
+              </h3>
+            </div>
+          </div>
+          <Badge
             variant="outline"
-            size={'sm'}
-            className="cursor-pointer text-xs"
+            className="cursor-pointer text-[0.65rem] py-1 self-start"
             onClick={() => imageInputRef.current?.click()}
           >
             <input
@@ -30,22 +42,8 @@ const AccountProfile = ({ user }: { user: User }) => {
               onChange={(e) => handleUpload(e.target.files)}
             />
             {uploading ? 'Uploading...' : 'Change picture'}
-          </Button>
+          </Badge>
         </div>
-        <Badge
-          variant={isVerified ? 'default' : 'destructive'}
-          className={cn(
-            'flex items-center gap-1 px-2 py-1 rounded-md text-xs',
-            isVerified && 'bg-green-500 text-white'
-          )}
-        >
-          {isVerified ? (
-            <BadgeCheck className="h-4 w-4" />
-          ) : (
-            <BadgeAlert className="h-4 w-4" />
-          )}
-          {isVerified ? 'Verified' : 'Not verified'}
-        </Badge>
       </div>
     </section>
   );
