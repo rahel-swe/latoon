@@ -76,7 +76,7 @@ export function SignupForm({
               fieldLabel={'Full Name'}
               type={'text'}
               placeholder={'John Doe'}
-              fiedError={formErrors.name}
+              fieldError={formErrors.name}
               register={register('name')}
             />
 
@@ -86,7 +86,7 @@ export function SignupForm({
               register={register('email')}
               type={'email'}
               placeholder={'m@example.com'}
-              fiedError={formErrors.email}
+              fieldError={formErrors.email}
             />
 
             <div className="flex gap-2 flex-col">
@@ -96,7 +96,7 @@ export function SignupForm({
                 register={register('password')}
                 type={!isShowPassword ? 'password' : 'text'}
                 placeholder={'**********'}
-                fiedError={formErrors.password}
+                fieldError={formErrors.password}
                 showPasswordIcon={true}
               />
               <InputField
@@ -106,7 +106,7 @@ export function SignupForm({
                 type={!isShowPassword ? 'password' : 'text'}
                 placeholder={'**********'}
                 showPasswordIcon={true}
-                fiedError={formErrors.confirmPassword}
+                fieldError={formErrors.confirmPassword}
               />
             </div>
           </FieldSet>

@@ -76,7 +76,7 @@ export function LoginForm({
               register={register('email')}
               type={'email'}
               placeholder={'m@example.com'}
-              fiedError={formErrors.email}
+              fieldError={formErrors.email}
             />
 
             <InputField
@@ -85,7 +85,7 @@ export function LoginForm({
               register={register('password')}
               type={!isShowPassword ? 'password' : 'text'}
               placeholder={'**********'}
-              fiedError={formErrors.password}
+              fieldError={formErrors.password}
               showPasswordIcon={true}
             />
 

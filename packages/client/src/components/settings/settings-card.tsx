@@ -44,7 +44,7 @@ const SettingCard: React.FC<SettingCardProps> = ({
   );
 
   return link ? (
-    <Link to={link} className={linkClassName}>
+    <Link to={link} className={linkClassName} viewTransition>
       {card}
     </Link>
   ) : (

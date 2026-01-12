@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils';
 import type {
   FieldError as Error,
   UseFormRegisterReturn,
@@ -5,43 +6,48 @@ import type {
 import { FieldError, FieldLabel, Field as ShadcnField } from '../ui/field';
 import Input from './input';
 import ShowPasswordButton from './show-password-button';
-import { cn } from '@/lib/utils';
 
 type FieldProps = {
   fieldName: string;
   fieldLabel: string;
-  fiedError?: Error;
+  fieldError?: Error;
   placeholder: string;
-  type: 'text' | 'email' | 'password' | 'number';
-  register?: UseFormRegisterReturn;
+  type: React.HTMLInputTypeAttribute;
+  register: UseFormRegisterReturn;
   showPasswordIcon?: boolean;
   inputClassName?: string;
+  className?: string;
+  disabled?: boolean;
 };
 
 const InputField = ({
   fieldName,
   fieldLabel,
-  fiedError,
+  fieldError,
   placeholder,
   type,
   register,
+  className,
   inputClassName,
   showPasswordIcon,
+  disabled,
 }: FieldProps) => {
   return (
-    <ShadcnField className="mx-auto max-w-90 gap-1">
+    <ShadcnField className={cn('mx-auto max-w-90 gap-1', className)}>
       <FieldLabel htmlFor={fieldName}>{fieldLabel}</FieldLabel>
       <div className="relative">
         <Input
           type={type}
+          id={fieldName}
           placeholder={placeholder}
-          aria-invalid={fiedError && true}
+          aria-invalid={!!fieldError}
           {...register}
-          className={cn('py-5.5  w-full', inputClassName)}
+          disabled={disabled}
+          className={cn('py-5.5 w-full', inputClassName)}
         />
         {showPasswordIcon && <ShowPasswordButton />}
       </div>
-      {fiedError && <FieldError errors={[fiedError]} />}
+      {fieldError && <FieldError errors={[fieldError]} />}
     </ShadcnField>
   );
 };

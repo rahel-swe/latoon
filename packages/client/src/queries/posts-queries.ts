@@ -26,7 +26,10 @@ export const useInfinitePostsQuery = () => {
     queryKey: ['posts', 'feed', postQuery],
     queryFn: async ({ pageParam = null }) => {
       const { data } = await apiClient.get('/api/posts', {
-        params: { cursor: pageParam, search: postQuery.searchText },
+        params: {
+          cursor: pageParam,
+          search: postQuery.searchText,
+        },
       });
       return data;
     },

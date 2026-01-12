@@ -19,7 +19,7 @@ export const HomeHeader = () => {
           transition={{ duration: 0.15, ease: 'easeInOut' }}
           className={'mx-2'}
         >
-          <div className="w-full px-4 flex items-center justify-between bg-background py-2 max-w-xs md:max-w-md border mx-auto md:mr-auto mt-2 rounded-xl">
+          <div className="w-full px-2 flex items-center justify-between bg-background py-1 md:py-1.5 max-w-xs md:max-w-md border mx-auto md:mr-auto mt-2 rounded-xl">
             <div className="flex-1">
               <Input
                 type="text"
@@ -34,7 +34,7 @@ export const HomeHeader = () => {
               variant="ghost"
               size="icon"
               onClick={() => setIsSearchVisible(false)}
-              className="ml-2"
+              className=""
             >
               <X />
             </Button>
