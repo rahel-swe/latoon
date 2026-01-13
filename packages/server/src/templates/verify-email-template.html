@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Verification</title>
+  <style>
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      background-color: oklch(1 0 0);
+      /* background */
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 40px auto;
+      background: oklch(1 0 0);
+      /* card */
+      border-radius: 1rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .header {
+      background: hsl(195, 73%, 48%);
+      /* primary */
+      padding: 28px;
+      text-align: center;
+    }
+
+    .header img {
+      height: 52px;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: #ffffffec;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .content {
+      padding: 36px 28px;
+      text-align: center;
+      color: oklch(0.145 0 0);
+      /* foreground */
+    }
+
+    .content h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .content p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 16px 32px;
+      background: hsl(195, 73%, 48%);
+      /* primary */
+      color: #f3ededff;
+      /* primary-foreground */
+      text-decoration: none;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background 0.2s ease-in-out;
+    }
+
+    .button:hover {
+      background: hsl(195, 73%, 42%);
+    }
+
+    .note {
+      margin-top: 28px;
+      font-size: 13px;
+      color: oklch(0.556 0 0);
+      /* muted-foreground */
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="https://durpansvkjzwsxmewlvu.supabase.co/storage/v1/object/public/avatars/latoon_favicon.png"
+        alt="Latoon Logo" />
+      <div class="tagline">Connect • Share • Help • Learn</div>
+    </div>
+    <div class="content">
+      <h1>Hi {{name}},</h1>
+      <p>Welcome to <strong>Latoon</strong> — your community space for sharing news, finding help, and staying
+        connected. Please verify your email address to get started.</p>
+      <a href="{{url}}" class="button">Verify Email</a>
+      <div class="note">
+        This link will expire in 24 hours for your security.<br />
+        If you didn’t sign up, you can safely ignore this email.
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

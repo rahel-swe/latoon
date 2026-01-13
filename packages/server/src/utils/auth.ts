@@ -2,13 +2,14 @@ import { expo } from '@better-auth/expo';
 import { betterAuth, isProduction } from 'better-auth';
 import { mongodbAdapter } from 'better-auth/adapters/mongodb';
 import { getClient } from '../database/db';
+import { sendEmail } from './email';
+import { loadTemplate } from './load-templates';
 
 const client = await getClient();
 
 export const auth = betterAuth({
   database: mongodbAdapter(client),
   plugins: [expo()],
-
   session: {
     cookieCache: {
       enabled: true,
@@ -34,7 +35,6 @@ export const auth = betterAuth({
   ],
 
   advanced: {
-    // Configure cookies for cross-domain
     defaultCookieAttributes: {
       sameSite: isProduction ? 'none' : 'lax',
       secure: isProduction ? true : false,
@@ -42,7 +42,6 @@ export const auth = betterAuth({
     },
     useSecureCookies: isProduction,
 
-    // Individual cookie configuration
     cookies: {
       session_token: {
         attributes: {
@@ -55,10 +54,24 @@ export const auth = betterAuth({
     },
   },
 
-  secret: process.env.BETTER_AUTH_SECRET,
+  secret: Bun.env.BETTER_AUTH_SECRET,
 
+  emailVerification: {
+    sendVerificationEmail: async ({ user, url }, request) => {
+      void sendEmail({
+        to: user.email,
+        subject: 'Verify your email address',
+        html: loadTemplate('verify-email-template.html')
+          .replace('{{name}}', user.name || 'there')
+          .replace('{{url}}', url),
+      });
+    },
+    autoSignInAfterVerification: true,
+    sendOnSignUp: true,
+  },
   emailAndPassword: {
     enabled: true,
+    requireEmailVerification: true,
   },
 
   user: {

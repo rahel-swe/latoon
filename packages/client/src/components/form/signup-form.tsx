@@ -1,4 +1,3 @@
-import { Chrome, Facebook } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Field,
@@ -11,8 +10,9 @@ import { authClient } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
 import { useAuthFormStore } from '@/store/auth-form-store';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Chrome, Facebook } from 'lucide-react';
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { signupFormSchema, type signupFormType } from 'shared';
 import { toast } from 'sonner';
 import { Spinner } from '../ui/spinner';
@@ -30,22 +30,25 @@ export function SignupForm({
   } = useForm<signupFormType>({
     resolver: zodResolver(signupFormSchema),
   });
-  const navigate = useNavigate();
   const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
 
   const onSubmit = async (formData: signupFormType) => {
     await authClient.signUp
-      .email(formData, {
-        onSuccess: () =>
-          navigate('/home', {
-            replace: true,
-            viewTransition: true,
-          }),
-        onError: (ctx) => {
-          toast.error(`${ctx.error.message}`);
-          console.log(ctx);
+      .email(
+        {
+          email: formData.email,
+          name: formData.name,
+          password: formData.password,
+          // change the url in production
+          callbackURL: 'http://localhost:5173/home',
         },
-      })
+        {
+          onError: (ctx) => {
+            toast.error(`${ctx.error.message}`);
+            console.log(ctx);
+          },
+        }
+      )
       .catch((error) => {
         console.error(error);
         toast('error', error.message);
