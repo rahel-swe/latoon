@@ -1,7 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { authClient } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
-import { Navigate } from 'react-router-dom';
+import { UserRound } from 'lucide-react';
 import { Spinner } from './ui/spinner';
 
 type UserAvatarProps = {
@@ -23,7 +23,17 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
       </Avatar>
     );
 
-  if (!data?.user) return <Navigate to={'/auth'} />;
+  if (!data?.user)
+    return (
+      <Avatar
+        className={cn(
+          'size-10 border relavtive grid place-items-center',
+          className
+        )}
+      >
+        <UserRound className="opacity-85" />
+      </Avatar>
+    );
 
   return (
     <Avatar className={cn('size-10', className)}>

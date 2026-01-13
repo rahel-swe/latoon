@@ -34,15 +34,18 @@ export function SignupForm({
   const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
 
   const onSubmit = async (formData: signupFormType) => {
+    const mode = import.meta.env.MODE;
+
     await authClient.signUp
       .email(
         {
           email: formData.email,
           name: formData.name,
           password: formData.password,
-          // change the url in production
-
-          callbackURL: 'http://localhost:5173/home',
+          callbackURL:
+            mode === 'production'
+              ? 'https://latoon-web.vercel.app/home'
+              : 'http://localhost:5173/home',
         },
         {
           onError: (ctx) => {
