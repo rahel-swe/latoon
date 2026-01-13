@@ -68,6 +68,7 @@ export const auth = betterAuth({
     },
     autoSignInAfterVerification: true,
     sendOnSignUp: true,
+    sendOnSignIn: true,
   },
   emailAndPassword: {
     enabled: true,

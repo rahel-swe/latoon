@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 import { useAuthFormStore } from '@/store/auth-form-store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { loginFormSchema, type loginFormType } from 'shared';
 import { toast } from 'sonner';
 import { Spinner } from '../ui/spinner';
@@ -31,6 +31,7 @@ export function LoginForm({
   } = useForm<loginFormType>({
     resolver: zodResolver(loginFormSchema),
   });
+  const navigate = useNavigate();
   const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
 
   const onSubmit = async (formData: loginFormType) => {
@@ -44,6 +45,11 @@ export function LoginForm({
         },
         {
           onError: (ctx) => {
+            if (ctx.error.message === 'Email not verified')
+              navigate('/auth/verify-email', {
+                viewTransition: true,
+                replace: true,
+              });
             toast.error(ctx.error.message);
           },
         }

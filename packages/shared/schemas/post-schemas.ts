@@ -14,7 +14,7 @@ export const postSchema = z
     author: z.string().optional(),
     content: z.string().optional(),
     locationUrl: z.string().nullable().optional(),
-    reward: z.number().nullable().optional(),
+    reward: z.number().optional().nullable(),
     media: z
       .array(
         z.object({

@@ -51,7 +51,7 @@ export function usePostForm({
         author: author,
       });
     }
-  }, [mode, post]);
+  }, [author, locationUrl, mode, post]);
 
   const defaultValuesBasedOnMode: PostFormType =
     mode === 'edit' && !!post

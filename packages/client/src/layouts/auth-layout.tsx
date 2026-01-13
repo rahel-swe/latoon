@@ -5,7 +5,7 @@ import { Link, Outlet } from 'react-router-dom';
 
 const AuthLayout = () => {
   return (
-    <div className="grid place-items-center w-full p-4  min-h-screen gap-0">
+    <div className="grid place-items-center w-full p-4">
       <div className="flex items-center justify-between w-full">
         <Link to={'/home'} viewTransition>
           <Button variant={'outline'} className="w-max">

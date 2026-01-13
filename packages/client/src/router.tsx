@@ -15,6 +15,7 @@ import NotFoundPage from './pages/not-found-page';
 import SignupPage from './pages/signup-page';
 import SettingsPage from './pages/settings-page';
 import AccountPage from './pages/account-page';
+import VerifyEmailPage from './pages/verify-email-page';
 
 const HomePage = lazy(() => import('@/pages/home-page'));
 const PostComposerPage = lazy(() => import('@/pages/post-composer-page'));
@@ -34,6 +35,7 @@ const routes: RouteObject[] = [
           { index: true, element: <Navigate to="login" replace /> },
           { path: 'login', element: <LoginPage /> },
           { path: 'signup', element: <SignupPage /> },
+          { path: 'verify-email', element: <VerifyEmailPage /> },
         ],
       },
       {

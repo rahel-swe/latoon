@@ -1,23 +1,17 @@
-import React from 'react';
 import { SettingsProvider } from '../context/settings-provider';
 
 import SettingCard from '@/components/settings/settings-card';
 import { Bell, Lock, Monitor, User } from 'lucide-react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { type SettingsDataType } from 'shared';
 import AppearanceSettings from '../components/settings/appearance-settings';
 import NotificationSettings from '../components/settings/notification-settings';
 import PrivacySettings from '../components/settings/privacy-settings';
 
-type SettingsPageProps = {
-  initialData: SettingsDataType;
-};
-
-const SettingsPage: React.FC<SettingsPageProps> = ({ initialData }) => {
+const SettingsPage = () => {
   const location = useLocation();
 
   return (
-    <SettingsProvider initialData={initialData}>
+    <SettingsProvider>
       {location.pathname === '/settings/user-account' ? (
         <Outlet />
       ) : (

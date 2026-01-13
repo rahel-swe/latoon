@@ -1,3 +1,4 @@
+import { Chrome, Facebook } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Field,
@@ -10,9 +11,8 @@ import { authClient } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
 import { useAuthFormStore } from '@/store/auth-form-store';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Chrome, Facebook } from 'lucide-react';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { signupFormSchema, type signupFormType } from 'shared';
 import { toast } from 'sonner';
 import { Spinner } from '../ui/spinner';
@@ -30,6 +30,7 @@ export function SignupForm({
   } = useForm<signupFormType>({
     resolver: zodResolver(signupFormSchema),
   });
+  const navigate = useNavigate();
   const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
 
   const onSubmit = async (formData: signupFormType) => {
@@ -40,12 +41,17 @@ export function SignupForm({
           name: formData.name,
           password: formData.password,
           // change the url in production
+
           callbackURL: 'http://localhost:5173/home',
         },
         {
           onError: (ctx) => {
-            toast.error(`${ctx.error.message}`);
-            console.log(ctx);
+            if (ctx.error.message === 'Email not verified')
+              navigate('/auth/verify-email', {
+                viewTransition: true,
+                replace: true,
+              });
+            toast.error(ctx.error.message);
           },
         }
       )
