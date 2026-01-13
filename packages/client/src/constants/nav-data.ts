@@ -1,5 +1,4 @@
 import {
-  AlignHorizontalSpaceAround,
   BookmarkCheck,
   CircleGauge,
   CircleQuestionMark,
@@ -14,7 +13,6 @@ export const sidebarData = {
       url: 'dashboard',
       icon: CircleGauge,
     },
-    { title: 'My Posts', url: 'my-posts', icon: AlignHorizontalSpaceAround },
     { title: 'Quick Actions', url: 'quick-action', icon: RefreshCcwDot },
     { title: 'Saved', url: 'saved-items', icon: BookmarkCheck },
     {
@@ -28,6 +26,4 @@ export const sidebarData = {
       icon: CircleQuestionMark,
     },
   ],
-
-  navSecondary: [],
 };

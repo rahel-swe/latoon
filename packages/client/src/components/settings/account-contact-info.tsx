@@ -38,7 +38,9 @@ const AccountContactInfo = () => {
 
   useEffect(() => {
     if (data?.user) {
-      const { countryCode, mobile } = splitPhoneNumber(data?.user?.phoneNumber);
+      const { countryCode, mobile } = splitPhoneNumber(
+        data?.user?.phoneNumber ?? ''
+      );
 
       reset({
         name: data.user.name ?? '',
@@ -80,7 +82,9 @@ const AccountContactInfo = () => {
 
   const handleCancel = () => {
     if (data?.user) {
-      const { countryCode, mobile } = splitPhoneNumber(data?.user?.phoneNumber);
+      const { countryCode, mobile } = splitPhoneNumber(
+        data?.user?.phoneNumber ?? ''
+      );
 
       reset({
         name: data.user.name ?? '',
@@ -175,22 +179,22 @@ const AccountContactInfo = () => {
               },
             })}
             mobileError={errors.mobile}
-            isPhoneNumberExist={!!data?.user.phoneNumber}
+            // isPhoneNumberExist={!!data?.user.phoneNumber}
             defaultCountyCode={
-              splitPhoneNumber(data?.user.phoneNumber).countryCode
+              splitPhoneNumber(data?.user.phoneNumber ?? '').countryCode
             }
           />
 
-          {/* {data?.user.phoneNumber && (
+          {data?.user.phoneNumber && (
             <Badge
               variant="outline"
               className="absolute right-1.5 top-7.5 cursor-pointer ml-auto bg-secondary py-2 rounded-sm"
               onClick={() => toast.info('This feature is coming soon!')}
             >
               <RefreshCw />
-              Update number
+              Verify number
             </Badge>
-          )} */}
+          )}
         </div>
       </div>
 

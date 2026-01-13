@@ -39,6 +39,7 @@
     "@tailwindcss/vite": "^4.1.17",
     "@tanstack/react-query": "^5.90.16",
     "@tanstack/react-table": "^8.21.3",
+    "@types/google-libphonenumber": "^7.4.30",
     "axios": "^1.13.2",
     "better-auth": "^1.4.9",
     "browser-image-compression": "^2.0.2",

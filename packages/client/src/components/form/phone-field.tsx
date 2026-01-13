@@ -22,14 +22,14 @@ type PhoneFieldProps = {
   mobileRegister?: UseFormRegisterReturn;
   mobileError?: Error;
   defaultCountyCode?: string;
-  isPhoneNumberExist: boolean;
+  // isPhoneNumberExist: boolean;
 };
 
 const PhoneField = ({
   control,
   mobileRegister,
   mobileError,
-  isPhoneNumberExist,
+  // isPhoneNumberExist,
   defaultCountyCode,
 }: PhoneFieldProps) => {
   const { field } = useController({
