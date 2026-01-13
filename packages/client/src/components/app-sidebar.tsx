@@ -28,9 +28,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarSeparator className="mt-2 ml-0" />
-      <SidebarContent>
+      <SidebarContent className="justify-between scrollbar-hide">
         <NavMain items={sidebarData.navMain} />
-        <NavSecondary items={sidebarData.navSecondary} className="mt-auto" />
+        <NavSecondary />
       </SidebarContent>
     </Sidebar>
   );

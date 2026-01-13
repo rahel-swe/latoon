@@ -13,7 +13,7 @@ const CommentInput = () => {
       <Button
         size={'sm'}
         variant={'secondary'}
-        className="absolute dark:bg-background dark:hover:bg-background/85 right-2 top-2"
+        className="absolute dark:bg-background/90 dark:hover:bg-background/85 right-2 top-2"
       >
         Send
       </Button>

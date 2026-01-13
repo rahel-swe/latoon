@@ -15,11 +15,8 @@ export const sidebarData = {
       icon: CircleGauge,
     },
     { title: 'My Posts', url: 'my-posts', icon: AlignHorizontalSpaceAround },
-    { title: 'Saved', url: 'saved-items', icon: BookmarkCheck },
     { title: 'Quick Actions', url: 'quick-action', icon: RefreshCcwDot },
-  ],
-
-  navSecondary: [
+    { title: 'Saved', url: 'saved-items', icon: BookmarkCheck },
     {
       title: 'Settings',
       url: 'settings',
@@ -31,4 +28,6 @@ export const sidebarData = {
       icon: CircleQuestionMark,
     },
   ],
+
+  navSecondary: [],
 };

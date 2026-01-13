@@ -13,7 +13,7 @@ const AuthLayout = () => {
             <ArrowRightCircle />
           </Button>
         </Link>
-        <ModeToggle align="end" />
+        <ModeToggle className="scale-90" />
       </div>
 
       <img

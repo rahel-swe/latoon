@@ -1,43 +1,54 @@
-import { Moon, Sun } from 'lucide-react';
-
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { Monitor, Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/context/theme-provider';
+import { RadioGroup, RadioGroupItem } from './ui/radio-group';
+import { cn } from '@/lib/utils';
+
+const options = [
+  { value: 'light', label: 'Light', icon: Sun },
+  { value: 'dark', label: 'Dark', icon: Moon },
+  { value: 'system', label: 'System', icon: Monitor },
+];
 
 export function ModeToggle({
-  align = 'start',
+  shouldLabelShow,
+  className,
 }: {
-  align?: 'start' | 'end' | 'center';
+  shouldLabelShow?: boolean;
+  className?: string;
 }) {
-  const { setTheme } = useTheme();
+  const { setTheme, theme } = useTheme();
 
   return (
-    <DropdownMenu>
-      <div className="flex items-end justify-end ml-auto">
-        <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="icon">
-            <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-            <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-            <span className="sr-only">Toggle theme</span>
-          </Button>
-        </DropdownMenuTrigger>
-      </div>
-      <DropdownMenuContent align={align}>
-        <DropdownMenuItem onClick={() => setTheme('light')}>
-          Light
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('dark')}>
-          Dark
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('system')}>
-          System
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <section className="rounded-lg p-4">
+      <RadioGroup
+        value={theme}
+        onValueChange={(v) => setTheme(v as 'light' | 'dark' | 'system')}
+        className={cn('flex items-center justify-center', className)}
+      >
+        {options.map((option) => {
+          const Icon = option.icon;
+          return (
+            <div key={option.value} className="flex items-center">
+              <RadioGroupItem
+                id={option.value}
+                value={option.value}
+                className="peer sr-only"
+              />
+              <label
+                htmlFor={option.value}
+                className={cn(
+                  'flex items-center gap-1 px-3 py-1.5 rounded-md border text-sm cursor-pointer transition',
+                  'hover:bg-accent hover:text-accent-foreground',
+                  'peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/10 peer-data-[state=checked]:text-primary'
+                )}
+              >
+                <Icon className="h-4 w-4" />
+                {shouldLabelShow && <span>{option.label}</span>}
+              </label>
+            </div>
+          );
+        })}
+      </RadioGroup>
+    </section>
   );
 }
