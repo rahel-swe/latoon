@@ -11,13 +11,12 @@ type InputIcons = {
 export type InputProps = {
   className?: string;
   icons?: InputIcons;
-  newIcon?: LucideIcon;
 } & React.ComponentProps<'input'>;
 
 const Input = ({ className, icons, ...props }: InputProps) => {
-  const iconClass = 'absolute top-2 opacity-85 size-5';
+  const iconClass = 'absolute top-2 opacity-80 w-5 h-5';
   return (
-    <div className="relative">
+    <div className="relative w-full">
       {icons?.leftIcon && <icons.leftIcon className={`${iconClass} left-2`} />}
       <ShadcnInput
         className={cn(
@@ -27,7 +26,7 @@ const Input = ({ className, icons, ...props }: InputProps) => {
         {...props}
       />
       {icons?.rightIcon && (
-        <icons.rightIcon className={`${iconClass} + right-2`} />
+        <icons.rightIcon className={`${iconClass} right-2`} />
       )}
     </div>
   );

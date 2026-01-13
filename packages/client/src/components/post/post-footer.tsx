@@ -5,6 +5,7 @@ import {
   Share,
 } from 'lucide-react';
 import type { Post } from 'shared';
+import CommentInput from '../form/comment-input';
 import { Button } from '../ui/button';
 import { CardFooter } from '../ui/card';
 import { Toggle } from '../ui/toggle';
@@ -17,7 +18,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
   const { likesCount, commentsCount, sharesCount } = post;
 
   return (
-    <CardFooter className="flex items-center justify-between -mt-4 sm:-mt-2">
+    <CardFooter className="grid place-items-center -mt-6 gap-4 sm:-mt-2">
       <div className="flex items-center justify-between gap-4 mx-auto w-full">
         <div className="flex">
           <div className="flex flex-col items-center">
@@ -81,6 +82,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
           />
         </Toggle>
       </div>
+      <CommentInput />
     </CardFooter>
   );
 };
