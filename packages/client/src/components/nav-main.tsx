@@ -5,8 +5,9 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import type { LucideIcon } from 'lucide-react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { authClient } from '@/lib/auth-client';
+import { LogOut, type LucideIcon } from 'lucide-react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 export function NavMain({
   items,
@@ -18,6 +19,7 @@ export function NavMain({
   }[];
 }) {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const isNavLinkActive = (url: string) =>
     pathname.split('/').pop() === url ? true : false;
 
@@ -45,6 +47,22 @@ export function NavMain({
               </SidebarMenuItem>
             </NavLink>
           ))}
+          <SidebarMenuItem
+            onClick={() => {
+              navigate('/auth/login');
+              authClient.signOut();
+            }}
+          >
+            <SidebarMenuButton tooltip={'Log Out'}>
+              <LogOut
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2.3}
+              />
+
+              <span>Log Out</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>

@@ -47,34 +47,45 @@ const routes: RouteObject[] = [
           { path: 'directory', element: <DirectoryPage /> },
           {
             path: 'notice-board',
-            element: <h1 className="text-2xl">App Notice Board Content</h1>,
+            element: (
+              <h1 className="text-2xl font-semibold text-center mt-20">
+                App Notice Board Content
+              </h1>
+            ),
           },
           {
             path: 'educational-hub',
-            element: <h1 className="text-2xl">App Educational Hub Content</h1>,
+            element: (
+              <h1 className="text-2xl font-semibold text-center mt-20">
+                App Educational Hub Content
+              </h1>
+            ),
           },
           { path: 'post/:mode/:type/:id?', element: <PostComposerPage /> },
           { path: 'profile', element: <ProfilePage /> },
           {
             path: 'dashboard',
             element: (
-              <h1 className="text-2xl mx-auto mt-16">My Dashboard Page</h1>
+              <h1 className="text-2xl font-semibold text-center mt-20">
+                My Dashboard Page
+              </h1>
             ),
           },
-          {
-            path: 'my-posts',
-            element: <h1 className="text-2xl mx-auto mt-16">My Posts Page</h1>,
-          },
+
           {
             path: 'saved-items',
             element: (
-              <h1 className="text-2xl mx-auto mt-16">Your Saved Items Page</h1>
+              <h1 className="text-2xl font-semibold text-center mt-20">
+                Your Saved Items Page
+              </h1>
             ),
           },
           {
             path: 'quick-action',
             element: (
-              <h1 className="text-2xl mx-auto mt-16">Quick Action Page</h1>
+              <h1 className="text-2xl font-semibold text-center mt-20">
+                Quick Action Page
+              </h1>
             ),
           },
           {
@@ -89,7 +100,11 @@ const routes: RouteObject[] = [
           },
           {
             path: 'get-help',
-            element: <h1 className="text-2xl mx-auto mt-16">Get Help Page</h1>,
+            element: (
+              <h1 className="text-2xl font-semibold text-center mt-20">
+                Get Help Page
+              </h1>
+            ),
           },
         ],
       },
