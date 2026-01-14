@@ -41,19 +41,19 @@ const AppTabs = ({
   return (
     <Tabs
       className={cn(
-        'fixed bottom-3 z-30 md:absolute md:top-1 md:left-30 w-full lg:left-44 md:w-auto pointer-events-none px-2',
+        'fixed bottom-0 z-30 md:absolute md:top-1 md:left-30 w-full lg:left-44 md:w-auto pointer-events-none',
         className
       )}
       value={activeTab}
     >
-      <TabsList className="mx-auto max-w-85 w-full flex border-x border-border py-7 md:py-6 px-4 rounded-full md:border-none md:px-0 backdrop-blur-xl md:bg-secondary/0 md:backdrop-blur-none bg-secondary/30 pointer-events-auto">
+      <TabsList className="mx-auto max-w-dvw w-full flex border-t border-border py-7 md:py-6 px-4 md:border-none md:px-0 backdrop-blur-xl md:bg-secondary/0 md:backdrop-blur-none bg-secondary/40 pointer-events-auto rounded-none">
         {TABS.map(({ value, to, icon: Icon, label, gap }) => (
           <TabsTrigger
             key={value}
             value={value}
-            className="group px-4 py-4.5 data-[state=active]:shadow-none dark:data-[state=active]:bg-secondary/75 
+            className="group px-4  py-4.5 data-[state=active]:shadow-none dark:data-[state=active]:bg-secondary 
                        data-[state=active]:bg-secondary dark:text-foreground 
-                       dark:data-[state=active]:border-border/50"
+                       dark:data-[state=active]:border-none"
           >
             <Link to={to} className={`flex items-center ${gap}`} viewTransition>
               <Icon />

@@ -19,7 +19,6 @@ export const auth = betterAuth({
 
   trustedOrigins: [
     Bun.env.CLIENT_URL,
-    Bun.env.SERVER_URL,
     'http://localhost:3000',
     'http://localhost:5173',
     'http://localhost:4173',
@@ -33,7 +32,7 @@ export const auth = betterAuth({
         ]
       : []),
   ],
-
+  baseURL: Bun.env.SERVER_URL,
   advanced: {
     defaultCookieAttributes: {
       sameSite: isProduction ? 'none' : 'lax',
@@ -41,17 +40,6 @@ export const auth = betterAuth({
       httpOnly: true,
     },
     useSecureCookies: isProduction,
-
-    cookies: {
-      session_token: {
-        attributes: {
-          httpOnly: true,
-          sameSite: isProduction ? 'none' : 'lax',
-          secure: isProduction ? true : false,
-          path: '/',
-        },
-      },
-    },
   },
 
   secret: Bun.env.BETTER_AUTH_SECRET,

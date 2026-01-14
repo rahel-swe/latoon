@@ -10,9 +10,9 @@ import AuthLayout from './layouts/auth-layout';
 import RootLayout from './layouts/root-layout';
 import DirectoryPage from './pages/directory-page';
 import ErrorPage from './pages/error-page';
-import LoginPage from './pages/login-page';
+import SignInPage from './pages/sign-in-page';
 import NotFoundPage from './pages/not-found-page';
-import SignupPage from './pages/signup-page';
+import SignUpPage from './pages/sign-up-page';
 import SettingsPage from './pages/settings-page';
 import AccountPage from './pages/account-page';
 import VerifyEmailPage from './pages/verify-email-page';
@@ -33,8 +33,8 @@ const routes: RouteObject[] = [
         errorElement: <ErrorPage />,
         children: [
           { index: true, element: <Navigate to="login" replace /> },
-          { path: 'login', element: <LoginPage /> },
-          { path: 'signup', element: <SignupPage /> },
+          { path: 'login', element: <SignInPage /> },
+          { path: 'signup', element: <SignUpPage /> },
           { path: 'verify-email', element: <VerifyEmailPage /> },
         ],
       },

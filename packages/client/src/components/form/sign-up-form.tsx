@@ -19,7 +19,7 @@ import { Spinner } from '../ui/spinner';
 import InputField from './input-field';
 import OAuthButton from './oauth-button';
 
-export function SignupForm({
+export function SignUpForm({
   className,
   ...props
 }: React.ComponentProps<'div'>) {

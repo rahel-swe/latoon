@@ -9,6 +9,7 @@ import CommentInput from '../form/comment-input';
 import { Button } from '../ui/button';
 import { CardFooter } from '../ui/card';
 import { Toggle } from '../ui/toggle';
+import { Separator } from '../ui/separator';
 
 interface PostFooterProps {
   post: Post;
@@ -82,6 +83,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
           />
         </Toggle>
       </div>
+      <Separator />
       <CommentInput />
     </CardFooter>
   );
