@@ -7,7 +7,7 @@ import {
 import { Bell } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
-const NotificationMenubar = () => {
+const NotificationMenu = () => {
   return (
     <Menubar className="border-none shadow-none">
       <MenubarMenu>
@@ -38,4 +38,4 @@ const NotificationMenubar = () => {
   );
 };
 
-export default NotificationMenubar;
+export default NotificationMenu;

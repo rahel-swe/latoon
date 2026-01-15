@@ -6,7 +6,7 @@ import {
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { authClient } from '@/lib/auth-client';
-import { LogOut, type LucideIcon } from 'lucide-react';
+import { type LucideIcon } from 'lucide-react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 export function NavMain({
@@ -52,17 +52,7 @@ export function NavMain({
               navigate('/auth/login');
               authClient.signOut();
             }}
-          >
-            <SidebarMenuButton tooltip={'Log Out'}>
-              <LogOut
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2.3}
-              />
-
-              <span>Log Out</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          ></SidebarMenuItem>
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>

@@ -14,7 +14,7 @@ export function PostCard({ post }: PostCardProps) {
   const { showStatus } = POST_TYPE_CONFIG[type as PostType];
 
   return (
-    <Card className="flex flex-col w-full overflow-hidden">
+    <Card className="flex flex-col w-full overflow-hidden ">
       <PostHeader post={post} />
       <PostBody post={post} showStatus={showStatus} />
       <PostFooter post={post} />

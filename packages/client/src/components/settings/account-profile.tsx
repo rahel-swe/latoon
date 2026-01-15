@@ -3,8 +3,9 @@ import { authClient } from '@/lib/auth-client';
 import { useRef } from 'react';
 import { Badge } from '../ui/badge';
 import UserAvatar from '../user-avatar';
+import { cn } from '@/lib/utils';
 
-const AccountProfile = () => {
+const AccountProfile = ({ className }: { className?: string }) => {
   const { data, isPending, error } = authClient.useSession();
   const { uploading, handleUpload } = useUploadAvatar();
   const imageInputRef = useRef<HTMLInputElement | null>(null);
@@ -15,7 +16,7 @@ const AccountProfile = () => {
   const user = data!.user;
 
   return (
-    <section className="bg-card">
+    <section className={cn('bg-card', className)}>
       <div className="flex items-center justify-between">
         <div className="flex items-center flex-col gap-3">
           <div className="flex items-center gap-1 md:gap-2">
@@ -31,7 +32,7 @@ const AccountProfile = () => {
           </div>
           <Badge
             variant="outline"
-            className="cursor-pointer text-[0.65rem] py-1 self-start"
+            className="cursor-pointer text-[0.67rem] py-1 self-start"
             onClick={() => imageInputRef.current?.click()}
           >
             <input

@@ -4,27 +4,24 @@ import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
 import { cn } from '@/lib/utils';
 
 const TABS = [
-  { value: 'home', to: '/home', icon: Home, label: 'Home', gap: 'gap-1' },
+  { value: 'feed', to: '/feed', icon: Home, label: 'Feed' },
   {
     value: 'directory',
     to: '/directory',
     icon: Library,
     label: 'Directory',
-    gap: 'gap-2',
   },
   {
     value: 'notice-board',
     to: '/notice-board',
     icon: Megaphone,
     label: 'Notice',
-    gap: 'gap-2',
   },
   {
     value: 'educational-hub',
     to: '/educational-hub',
     icon: GraduationCap,
     label: 'Learn',
-    gap: 'gap-2',
   },
 ];
 
@@ -41,25 +38,40 @@ const AppTabs = ({
   return (
     <Tabs
       className={cn(
-        'fixed bottom-0 z-30 md:absolute md:top-1 md:left-30 w-full lg:left-44 md:w-auto pointer-events-none',
+        'fixed bottom-0 z-30 sm:absolute sm:left-30 w-full lg:left-44 sm:w-auto pointer-events-none',
         className
       )}
       value={activeTab}
     >
-      <TabsList className="mx-auto max-w-dvw w-full flex border-t border-border py-7 md:py-6 px-4 md:border-none md:px-0 backdrop-blur-xl md:bg-secondary/0 md:backdrop-blur-none bg-secondary/40 pointer-events-auto rounded-none">
-        {TABS.map(({ value, to, icon: Icon, label, gap }) => (
+      <TabsList className="mx-auto max-w-dvw w-full flex border-t border-border py-7 md:py-6 sm:border-none md:px-0 backdrop-blur-xl sm:bg-transparent sm:backdrop-blur-none bg-secondary/40 pointer-events-auto rounded-none">
+        {TABS.map(({ value, to, icon: Icon, label }) => (
           <TabsTrigger
             key={value}
             value={value}
-            className="group px-4  py-4.5 data-[state=active]:shadow-none dark:data-[state=active]:bg-secondary 
-                       data-[state=active]:bg-secondary dark:text-foreground 
-                       dark:data-[state=active]:border-none"
+            className="group px-4 py-4.5 
+          data-[state=active]:shadow-none 
+          dark:data-[state=active]:bg-secondary/0 
+          data-[state=active]:bg-secondary/0 
+          dark:text-foreground 
+          data-[state=active]:border-none"
           >
-            <Link to={to} className={`flex items-center ${gap}`} viewTransition>
-              <Icon />
+            <Link
+              to={to}
+              className="group flex flex-col items-center gap-0.5 text-center"
+            >
+              <Icon
+                className="size-4.5
+              group-data-[state=active]:fill-black 
+              group-data-[state=active]:stroke-black 
+              dark:group-data-[state=active]:fill-white 
+              dark:group-data-[state=active]:stroke-white
+            "
+              />
               <span
-                className="hidden lg:block group-data-[state=active]:block text-xs 
-                               lg:border-b lg:border-border group-data-[state=active]:border-none"
+                className="hidden sm:block 
+              group-data-[state=active]:block 
+              text-[0.57rem] 
+              group-data-[state=active]:sm:border-b border-border"
               >
                 {label}
               </span>

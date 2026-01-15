@@ -5,18 +5,19 @@ import {
   Share,
 } from 'lucide-react';
 import type { Post } from 'shared';
-import CommentInput from '../form/comment-input';
 import { Button } from '../ui/button';
 import { CardFooter } from '../ui/card';
 import { Toggle } from '../ui/toggle';
-import { Separator } from '../ui/separator';
+import CommentSection from './comment-section';
+import { useCommentStore } from '@/store/comment-store';
 
 interface PostFooterProps {
   post: Post;
 }
 
 const PostFooter = ({ post }: PostFooterProps) => {
-  const { likesCount, commentsCount, sharesCount } = post;
+  const { likesCount, commentsCount, sharesCount, _id } = post;
+  const { setOpen, setTargetPostId } = useCommentStore();
 
   return (
     <CardFooter className="grid place-items-center -mt-6 gap-4 sm:-mt-2">
@@ -25,7 +26,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
           <div className="flex flex-col items-center">
             <Toggle
               aria-label="Like post"
-              className="data-[state=on]:bg-transparent  data-[state=on]:*:[svg]:stroke-emerald-500 cursor-pointer"
+              className="data-[state=on]:bg-transparent  data-[state=on]:*:[svg]:stroke-emerald-500  cursor-pointer"
             >
               <HeartHandshake
                 className="size-4.5"
@@ -41,7 +42,15 @@ const PostFooter = ({ post }: PostFooterProps) => {
           </div>
 
           <div className="flex flex-col items-center">
-            <Button variant="ghost" size="icon" aria-label="Comment on post">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Comment on post"
+              onClick={() => {
+                setTargetPostId(_id);
+                setOpen(true);
+              }}
+            >
               <MessageCircleHeart className="size-4" strokeWidth={2.5} />
             </Button>
             <span className="text-[0.7rem] font-extralight cursor-pointer">
@@ -72,7 +81,6 @@ const PostFooter = ({ post }: PostFooterProps) => {
         <Toggle
           aria-label="Save post"
           size="sm"
-          // variant=""
           className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500 cursor-pointer"
         >
           <Bookmark
@@ -83,8 +91,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
           />
         </Toggle>
       </div>
-      <Separator />
-      <CommentInput />
+      <CommentSection comments={[]} postId={_id} />
     </CardFooter>
   );
 };

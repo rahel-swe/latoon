@@ -4,16 +4,16 @@ import UserAvatar from '../user-avatar';
 
 const CommentInput = () => {
   return (
-    <div className="relative max-w-95 w-full flex items-center">
-      <UserAvatar className="absolute size-8.5 top-[0.35rem] left-[0.45rem]" />
+    <div className="relative w-full flex items-center gap-2">
+      <UserAvatar className="size-8.5 self-start mt-2" />
       <Textarea
         placeholder="Add a comment"
-        className="text-sm pl-12 pr-14 h-auto py-3 rounded-xl focus-visible:ring-0 border shadow-none dark:border-none dark:focus-visible:border-none resize-none min-h-10 max-h-40 scrollbar-hide"
+        className="text-sm pl-4 pr-14 h-auto py-3 rounded-xl focus-visible:ring-0 border shadow-none dark:border-none dark:focus-visible:border-none resize-none min-h-10 max-h-40 scrollbar-hide wrap-break-word whitespace-pre-wrap"
       />
       <Button
         size={'sm'}
         variant={'secondary'}
-        className="absolute dark:bg-background/90 dark:hover:bg-background/85 right-1.5 bottom-1.5"
+        className="absolute dark:bg-background/90 dark:hover:bg-background/70 right-1.5 bottom-1.5"
       >
         Send
       </Button>

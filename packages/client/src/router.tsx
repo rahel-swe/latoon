@@ -42,8 +42,8 @@ const routes: RouteObject[] = [
         element: <AppLayout />,
         errorElement: <ErrorPage />,
         children: [
-          { index: true, element: <Navigate to="home" replace /> },
-          { path: 'home', element: <HomePage /> },
+          { index: true, element: <Navigate to="feed" replace /> },
+          { path: 'feed', element: <HomePage /> },
           { path: 'directory', element: <DirectoryPage /> },
           {
             path: 'notice-board',

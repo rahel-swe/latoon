@@ -62,7 +62,7 @@ const MENU_ITEMS = [
   },
 ];
 
-const PostTypesMenubar = () => {
+const CreatePostMenu = () => {
   const { mode, id } = useParams<{ mode: 'new' | 'edit'; id: string }>();
   const postComposerMode = mode || 'new';
   const targetPostId = postComposerMode === 'edit' && id ? `/${id}` : '';
@@ -93,4 +93,4 @@ const PostTypesMenubar = () => {
   );
 };
 
-export default PostTypesMenubar;
+export default CreatePostMenu;

@@ -44,11 +44,11 @@ export function SignInForm({
           callbackURL:
             mode === 'production'
               ? 'https://latoon-web.vercel.app/home'
-              : 'http://localhost:5173/home',
+              : 'http://localhost:5173/feed',
         },
         {
           onError: (ctx) => {
-            if (ctx.error.message === 'Email not verified')
+            if (ctx.error.status === 403)
               navigate('/auth/verify-email', {
                 viewTransition: true,
                 replace: true,
@@ -89,15 +89,27 @@ export function SignInForm({
               fieldError={formErrors.email}
             />
 
-            <InputField
-              fieldName={'password'}
-              fieldLabel={'Password'}
-              register={register('password')}
-              type={!isShowPassword ? 'password' : 'text'}
-              placeholder={'**********'}
-              fieldError={formErrors.password}
-              showPasswordIcon={true}
-            />
+            <div className="flex flex-col relative">
+              <InputField
+                fieldName={'password'}
+                fieldLabel={'Password'}
+                register={register('password')}
+                type={!isShowPassword ? 'password' : 'text'}
+                placeholder={'**********'}
+                fieldError={formErrors.password}
+                showPasswordIcon={true}
+              />
+
+              <Button variant={'ghost'} disabled={isSubmitting}>
+                <Link
+                  to="#"
+                  onClick={() => toast.info('This feature is comming soon')}
+                  className="text-xs border-b absolute -top-1 right-10 hover:text-primary transition-[color]"
+                >
+                  Forgot Password
+                </Link>
+              </Button>
+            </div>
 
             <Button
               type="submit"
@@ -106,7 +118,7 @@ export function SignInForm({
               size={'sm'}
             >
               {isSubmitting && <Spinner strokeWidth={5} />}
-              Continue
+              Sing In
             </Button>
           </FieldSet>
           <FieldDescription className="text-center">

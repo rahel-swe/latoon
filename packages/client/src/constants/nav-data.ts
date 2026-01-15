@@ -21,7 +21,7 @@ export const sidebarData = {
       icon: Settings,
     },
     {
-      title: 'Get Help',
+      title: ' Help & Support',
       url: 'get-help',
       icon: CircleQuestionMark,
     },

@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 import { NavMain } from '@/components/nav-main';
 import { NavSecondary } from '@/components/nav-secondary';
 

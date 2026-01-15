@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
+import { SidebarTrigger } from '@/components/ui/sidebar';
 import type { User } from 'better-auth';
 import { Search } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -11,7 +11,6 @@ import { useAppHeaderStore } from '@/store/app-header-store';
 
 export function AppHeader({ user }: { user?: User }) {
   const { pathname } = useLocation();
-  const { isMobile } = useSidebar();
   const { setIsSearchVisible } = useAppHeaderStore();
   const navigate = useNavigate();
 
@@ -19,7 +18,7 @@ export function AppHeader({ user }: { user?: User }) {
     <>
       <header
         className={
-          'sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-3xl transition-[width,height] ease-linear py-2 md:rounded-lg border-b pr-1 bg-background/50'
+          'sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-3xl transition-[width,height] ease-linear py-2 md:rounded-lg border-b pr-2 bg-background/50'
         }
       >
         <div className="flex w-full items-center gap-1 justify-between pl-4">
@@ -38,7 +37,7 @@ export function AppHeader({ user }: { user?: User }) {
               variant={'outline'}
               className="py-4.5"
               onClick={() => {
-                navigate('/home');
+                navigate('/feed');
                 setIsSearchVisible(true);
               }}
             >
@@ -66,14 +65,16 @@ export function AppHeader({ user }: { user?: User }) {
             <AppHeaderRight />
           )}
         </div>
-        {!isMobile && (
-          <AppTabs
-            pathname={pathname}
-            className={`${!user ? 'md:left-45 lg:left-62' : 'lg:left-46'}`}
-          />
-        )}
+        <AppTabs
+          pathname={pathname}
+          className={`${
+            !user
+              ? 'sm:left-45 lg:left-62 hidden sm:block'
+              : 'lg:left-46 hidden sm:block'
+          }`}
+        />
       </header>
-      {isMobile && <AppTabs pathname={pathname} />}
+      <AppTabs pathname={pathname} className="sm:hidden" />
     </>
   );
 }

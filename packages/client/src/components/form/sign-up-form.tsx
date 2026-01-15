@@ -45,16 +45,20 @@ export function SignUpForm({
           callbackURL:
             mode === 'production'
               ? 'https://latoon-web.vercel.app/home'
-              : 'http://localhost:5173/home',
+              : 'http://localhost:5173/feed',
         },
         {
           onError: (ctx) => {
-            if (ctx.error.message === 'Email not verified')
+            if (ctx.error.status === 403)
               navigate('/auth/verify-email', {
                 viewTransition: true,
                 replace: true,
               });
-            toast.error(ctx.error.message);
+            toast.error(
+              ctx.error.status === 403
+                ? 'Please verify your email address'
+                : ctx.error.message
+            );
           },
         }
       )
@@ -130,7 +134,7 @@ export function SignUpForm({
             size={'sm'}
           >
             {isSubmitting && <Spinner strokeWidth={5} />}
-            Continue
+            Sign Up
           </Button>
 
           <FieldDescription className="text-center">

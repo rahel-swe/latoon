@@ -23,7 +23,7 @@ const NotFoundPage = () => {
           className=" mx-auto font-normal max-w-52 w-full"
         >
           <Link
-            to="/home"
+            to="/feed"
             className="flex items-center justify-center"
             viewTransition
           >
