@@ -1,5 +1,6 @@
 import PostForm from '@/components/post/post-form';
 import PostCardSkeleton from '@/components/skeletons/post-card-sckeleton';
+import { authClient } from '@/lib/auth-client';
 import { usePostByIdQuery } from '@/queries/posts-queries';
 import { useParams } from 'react-router-dom';
 import type { PostType } from 'shared';
@@ -10,9 +11,10 @@ const PostComposerPage = () => {
     type?: PostType;
     id: string;
   }>();
+  const { isPending, data: UserData } = authClient.useSession();
   const { data, isLoading } = usePostByIdQuery(id);
 
-  if (isLoading) return <PostCardSkeleton />;
+  if (isLoading || isPending) return <PostCardSkeleton />;
 
   return (
     <div className="w-full p-2">
@@ -20,6 +22,7 @@ const PostComposerPage = () => {
         mode={mode ? mode : 'edit'}
         type={type as PostType}
         post={data?.data}
+        authorId={UserData!.user!.id}
       />
     </div>
   );

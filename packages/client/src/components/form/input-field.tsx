@@ -4,7 +4,7 @@ import type {
   UseFormRegisterReturn,
 } from 'react-hook-form';
 import { FieldError, FieldLabel, Field as ShadcnField } from '../ui/field';
-import Input from './input';
+import { Input } from '@/components/ui/input';
 import ShowPasswordButton from './show-password-button';
 
 type FieldProps = {

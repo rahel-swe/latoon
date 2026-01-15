@@ -22,63 +22,72 @@ export function usePostForm({
   mode,
   post,
   type,
+  authorId,
 }: {
+  authorId: string;
   mode: 'new' | 'edit';
   post?: Post;
   type: PostType;
 }) {
   const navigate = useNavigate();
-  const { media, locationUrl, resetDraft, author } = usePostDraftStore();
+  const { media, resetDraft } = usePostDraftStore();
   const { uploadPostMedia, uploading } = useUploadPostMedia();
   const { mutate: createPost, isPending: creating } = useCreatePostMutation();
   const { mutate: updatePost, isPending: updating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
-  const postTypeConfig = useMemo(() => POST_TYPE_CONFIG[type], [type]);
+  const postConfig = useMemo(() => POST_TYPE_CONFIG[type], [type]);
 
   useEffect(() => {
-    if (mode === 'edit' && post) {
+    if (mode === 'edit' && post)
       usePostDraftStore.setState({
         media: post.media ?? [],
-        locationUrl: post.locationUrl ?? '',
-        author: post.author._id ?? '',
         editPostId: post._id ?? '',
       });
-      return;
-    } else if (mode === 'new') {
+    else if (mode === 'new')
       usePostDraftStore.setState({
         media: [],
-        locationUrl: locationUrl ?? '',
-        author: author,
       });
-    }
-  }, [author, locationUrl, mode, post]);
+  }, [mode, post]);
 
-  const defaultValuesBasedOnMode: PostFormType =
-    mode === 'edit' && !!post
-      ? {
-          type,
-          media: post?.media,
-          content: post?.content,
-          locationUrl: postTypeConfig.location
-            ? post?.locationUrl ?? ''
-            : undefined,
-          category: post?.category ?? postTypeConfig.defaultCategory,
-          status: postTypeConfig?.defaultStatus,
-          reward: postTypeConfig.reward ? post?.reward ?? null : undefined,
-        }
-      : {
-          type,
-          media,
-          content: '',
-          locationUrl: postTypeConfig.location ? locationUrl ?? '' : undefined,
-          category: postTypeConfig?.defaultCategory,
-          status: postTypeConfig?.defaultStatus,
-          reward: postTypeConfig.reward ? null : undefined,
-        };
+  const getInitialValues = () => {
+    const initialReward =
+      postConfig.reward && mode === 'edit'
+        ? post?.reward ?? undefined
+        : undefined;
+
+    const initialLocation =
+      postConfig.reward && mode === 'edit'
+        ? post?.locationUrl ?? undefined
+        : undefined;
+
+    if (mode === 'edit' && post)
+      return {
+        type,
+        media: post?.media,
+        content: post?.content,
+        locationUrl: initialLocation,
+        category: post?.category ?? postConfig.defaultCategory,
+        status: postConfig?.defaultStatus,
+        author: post!.author._id,
+        reward: initialReward,
+      };
+
+    return {
+      type,
+      media,
+      content: '',
+      author: authorId,
+      locationUrl: initialLocation,
+      category: postConfig?.defaultCategory,
+      status: postConfig?.defaultStatus,
+      reward: initialReward,
+    };
+  };
 
   const form = useForm<PostFormType>({
+    // this is becuase of z.coerce.number()
     resolver: zodResolver(postSchema),
-    defaultValues: defaultValuesBasedOnMode,
+    defaultValues: getInitialValues(),
     mode: 'onChange',
   });
 
@@ -87,54 +96,45 @@ export function usePostForm({
       ...form.getValues(),
       media,
       type,
-      category: postTypeConfig.defaultCategory,
-      status: postTypeConfig.defaultStatus,
+      category: postConfig.defaultCategory,
+      status: postConfig.defaultStatus,
     });
-  }, [form, media, postTypeConfig, type]);
+  }, [form, media, postConfig, type]);
 
-  const pickQueryByMode = (payload: PostFormType) => {
+  const submitPost = async (values: PostFormType) => {
+    const payload = await buildPostPayload({
+      values,
+      media,
+      uploadPostMedia,
+      type,
+    });
+
     if (mode === 'new') {
       createPost(payload as PostFormType, {
         onSuccess: () => {
           resetDraft();
-          navigate('/home', { replace: true, viewTransition: true });
+          navigate('/feed', { replace: true, viewTransition: true });
         },
       });
       return;
-    } else if (post?._id)
+    } else if (mode === 'edit' && post?._id)
       updatePost(
-        {
-          id: post?._id,
-          ...payload,
-        },
+        { id: post?._id, ...payload },
         {
           onSuccess: () => {
             queryClient.invalidateQueries({
               queryKey: ['posts', 'detail', post?._id],
             });
-            navigate('/home', { replace: true, viewTransition: true });
+            navigate('/feed', { replace: true, viewTransition: true });
           },
         }
       );
   };
 
-  const handleSubmit = async (values: PostFormType) => {
-    const payload = await buildPostPayload({
-      values,
-      media,
-      uploadPostMedia,
-      locationUrl,
-      author,
-      type,
-    });
-
-    pickQueryByMode(payload);
-  };
-
   return {
     form,
-    handleSubmit,
+    submitPost,
     isSubmitting: uploading || creating || updating,
-    postTypeConfig,
+    postTypeConfig: postConfig,
   };
 }

@@ -1,0 +1,47 @@
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import type { PostFormType } from 'shared';
+
+import { useController, useFormContext } from 'react-hook-form';
+import type { CategoriesSelectItem } from '@/constants/post-categories';
+
+const CategoriesSelect = ({
+  isDisabled,
+  items,
+}: {
+  isDisabled?: boolean;
+  items: CategoriesSelectItem[];
+}) => {
+  const { control } = useFormContext<PostFormType>();
+  const {
+    field: { value, onChange },
+  } = useController({
+    name: 'category',
+    control,
+  });
+
+  return (
+    <Select value={value || ''} onValueChange={onChange}>
+      <SelectTrigger className="min-w shadow-none" disabled={isDisabled}>
+        <SelectValue placeholder="Select category" />
+      </SelectTrigger>
+      <SelectContent>
+        {items.map(({ value, label, icon: Icon, className }) => (
+          <SelectItem key={value} value={value}>
+            <div className="flex items-center gap-2">
+              <Icon className={className} size={16} />
+              <span>{label}</span>
+            </div>
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+};
+
+export default CategoriesSelect;

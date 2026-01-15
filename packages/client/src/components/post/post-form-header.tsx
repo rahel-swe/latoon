@@ -23,15 +23,11 @@ const PostFormHeader = ({
 }: PostCreatorHeaderProps) => {
   const { data, isPending } = authClient.useSession();
   const { handleSubmit, formState } = useFormContext<PostFormType>();
-  const { setIsPostSubmiting, setAuthor } = usePostDraftStore();
+  const { setIsPostSubmiting } = usePostDraftStore();
 
   useEffect(() => {
     setIsPostSubmiting(isSubmiting);
   }, [isSubmiting, setIsPostSubmiting]);
-
-  useEffect(() => {
-    setAuthor(data!.user.id);
-  }, [data, setAuthor]);
 
   if (isPending) return <p>Loading...</p>;
 

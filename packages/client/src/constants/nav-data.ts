@@ -1,7 +1,6 @@
 import {
   BookmarkCheck,
   CircleGauge,
-  CircleQuestionMark,
   RefreshCcwDot,
   Settings,
 } from 'lucide-react';
@@ -20,10 +19,10 @@ export const sidebarData = {
       url: 'settings',
       icon: Settings,
     },
-    {
-      title: ' Help & Support',
-      url: 'get-help',
-      icon: CircleQuestionMark,
-    },
+    // {
+    //   title: ' Help & Support',
+    //   url: 'get-help',
+    //   icon: CircleQuestionMark,
+    // },
   ],
 };

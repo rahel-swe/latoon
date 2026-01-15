@@ -5,15 +5,11 @@ export const buildPostPayload = async ({
   values,
   media,
   uploadPostMedia,
-  locationUrl,
-  author,
   type,
 }: {
   values: PostFormType;
   media: AppFile[];
   uploadPostMedia: (files: AppFile[]) => Promise<AppFile[] | null>;
-  locationUrl?: string;
-  author?: string;
   type: PostType;
 }): Promise<PostFormType> => {
   // Split media into existing vs new
@@ -34,8 +30,6 @@ export const buildPostPayload = async ({
   return {
     ...values,
     media: [...existingMedia, ...(uploadedNewMedia ?? [])],
-    locationUrl,
-    author,
     type,
   };
 };

@@ -27,8 +27,8 @@ const PostMenuMarkItem = ({
   };
 
   return (
-    <DropdownMenuItem onClick={handleStatus}>
-      <Check /> Mark {currentStatus === 'resolved' ? defaultStatus : 'Resolved'}
+    <DropdownMenuItem onClick={handleStatus} className="capitalize">
+      <Check /> Mark {currentStatus === 'resolved' ? defaultStatus : 'resolved'}
     </DropdownMenuItem>
   );
 };

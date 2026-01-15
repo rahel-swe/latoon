@@ -1,4 +1,5 @@
 import z from 'zod';
+import { validateMapUrl } from '../helpers/validate-maps-url';
 
 export const postSchema = z
   .object({
@@ -11,10 +12,15 @@ export const postSchema = z
       'emergency',
       'news',
     ]),
-    author: z.string().optional(),
+    author: z.string(),
     content: z.string().optional(),
-    locationUrl: z.string().nullable().optional(),
-    reward: z.number().nullable().optional(),
+    locationUrl: z
+      .string()
+      .optional()
+      .refine((val) => !val || validateMapUrl(val), {
+        message: 'Must be a valid map URL or empty',
+      }),
+    reward: z.coerce.number().min(0, 'Can’t be negative').optional(),
     media: z
       .array(
         z.object({

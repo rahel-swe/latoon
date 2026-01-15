@@ -3,7 +3,7 @@ import { useAppHeaderStore } from '@/store/app-header-store';
 import { usePostQueryStore } from '@/store/post-query-store';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X } from 'lucide-react';
-import Input from './form/input';
+import IconInput from './form/icon-input';
 
 export const HomeHeader = () => {
   const { setIsSearchVisible, isSearchVisible } = useAppHeaderStore();
@@ -21,12 +21,12 @@ export const HomeHeader = () => {
         >
           <div className="w-full px-1 flex items-center justify-between bg-background py-0.5 max-w-xs md:max-w-md border mx-auto md:mr-auto mt-2 rounded-xl">
             <div className="flex-1">
-              <Input
+              <IconInput
                 type="text"
                 placeholder="Search..."
-                className="border-none bg-transparent dark:bg-transparent focus-visible:ring-0 text-sm"
-                icons={{ leftIcon: Search }}
+                className="border-none bg-transparent dark:bg-transparent focus-visible:ring-0"
                 onChange={(e) => setSearchText(e.target.value)}
+                icon={Search}
               />
             </div>
 

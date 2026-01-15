@@ -4,24 +4,28 @@ import { usePostForm } from '@/hooks/use-post-form';
 import { FormProvider } from 'react-hook-form';
 import { type Post, type PostType } from 'shared';
 import PostFormAddMedia from './post-form-add-media';
-import PostFormCategories from './post-form-categories';
+import CategoriesSelect from '../form/categories-select';
 import PostFormExtras from './post-form-extras';
 import PostFormHeader from './post-form-header';
 import PostFormMediaPreview from './post-form-media-preview';
+import { PostCategories } from '@/constants/post-categories';
 
 export default function PostForm({
   type,
   mode,
   post,
+  authorId,
 }: {
   mode: 'new' | 'edit';
   type: PostType;
   post?: Post;
+  authorId: string;
 }) {
-  const { form, handleSubmit, isSubmitting, postTypeConfig } = usePostForm({
+  const { form, submitPost, isSubmitting, postTypeConfig } = usePostForm({
     mode,
     type,
     post,
+    authorId,
   });
 
   return (
@@ -29,7 +33,7 @@ export default function PostForm({
       <Card className="w-full transition border-border/0 shadow-none">
         <PostFormHeader
           type={type as PostType}
-          onSubmit={handleSubmit}
+          onSubmit={submitPost}
           isSubmiting={isSubmitting}
         />
         <CardContent className="grid gap-4 flex-1">
@@ -42,7 +46,7 @@ export default function PostForm({
           />
           <PostFormAddMedia />
           <PostFormMediaPreview />
-          <PostFormCategories />
+          <CategoriesSelect items={PostCategories} isDisabled={isSubmitting} />
           <PostFormExtras postConfig={postTypeConfig} />
         </CardContent>
       </Card>

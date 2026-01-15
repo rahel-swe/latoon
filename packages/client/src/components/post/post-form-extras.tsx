@@ -11,24 +11,37 @@ const PostFormExtras = ({
 }: {
   postConfig: (typeof POST_TYPE_CONFIG)[PostType];
 }) => {
-  const form = useFormContext<PostFormType>();
+  const {
+    register,
+    formState: { errors },
+  } = useFormContext<PostFormType>();
   const { isPostSubmiting } = usePostDraftStore();
 
   return (
     <div className="flex items-start gap-2">
-      {postConfig.reward && (
-        <IconInput
-          placeholder="Reward"
-          type="number"
-          {...form.register('reward')}
-          className="hide-number-icon w-24 transition-all transition-discrete"
-          icon={Coins}
-          iconClassName="text-green-400"
-          disabled={isPostSubmiting}
-        />
-      )}
+      <div className="flex flex-col">
+        {postConfig.reward && (
+          <IconInput
+            placeholder="Reward"
+            type="number"
+            {...register('reward')}
+            className="hide-number-icon w-24 transition-all transition-discrete"
+            icon={Coins}
+            iconClassName="text-green-400"
+            disabled={isPostSubmiting}
+          />
+        )}
 
-      {postConfig.location && <PostLocationInput />}
+        {errors.reward && (
+          <p className="mt-1 text-[0.7rem] text-red-400 ">
+            {errors.reward.message}
+          </p>
+        )}
+      </div>
+
+      {postConfig.location && (
+        <PostLocationInput isPostSubmiting={isPostSubmiting} />
+      )}
     </div>
   );
 };

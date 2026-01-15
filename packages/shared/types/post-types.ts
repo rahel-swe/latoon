@@ -12,7 +12,7 @@ export type PostType =
 
 export type PostStatus = 'open' | 'resolved' | 'active' | undefined;
 
-export type PostCategory =
+export type PostCategoryType =
   | 'documents'
   | 'electronics'
   | 'money'
@@ -49,7 +49,7 @@ export type Post = {
   sharesCount?: number;
   savesCount?: number;
   locationUrl?: string;
-  category: PostCategory;
+  category: PostCategoryType;
   status?: PostStatus;
   createdAt?: Date;
   updatedAt?: Date;

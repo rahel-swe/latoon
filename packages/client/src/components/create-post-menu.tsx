@@ -74,7 +74,7 @@ const CreatePostMenu = () => {
           <PlusCircle />
         </MenubarTrigger>
 
-        <MenubarContent>
+        <MenubarContent className="mr-6 mt-2">
           {MENU_ITEMS.map(({ type, label, icon: Icon, colorClass }) => (
             <Link
               key={type}
