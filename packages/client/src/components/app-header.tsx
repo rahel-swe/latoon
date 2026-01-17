@@ -18,11 +18,11 @@ export function AppHeader({ user }: { user?: User }) {
     <>
       <header
         className={
-          'sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-3xl transition-[width,height] ease-linear py-2 md:rounded-lg border-b pr-2 bg-background/50'
+          'sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-3xl transition-[width,height] ease-linear py-3 md:rounded-lg border-b px-2 bg-background/50'
         }
       >
-        <div className="flex w-full items-center gap-1 justify-between pl-4">
-          <div className="flex items-center">
+        <div className="flex w-full items-center gap-1 justify-between">
+          <div className="flex items-center ml-2">
             {user ? (
               <SidebarTrigger className="cursor-pointer" />
             ) : (

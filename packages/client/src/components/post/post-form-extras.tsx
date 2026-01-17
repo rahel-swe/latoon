@@ -2,7 +2,7 @@ import { useFormContext } from 'react-hook-form';
 import type { PostFormType, PostType } from 'shared';
 import IconInput from '../form/icon-input';
 import { Coins } from 'lucide-react';
-import PostLocationInput from '../form/post-location-input';
+import LocationInput from '../form/location-input';
 import type { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { usePostDraftStore } from '@/store/post-draft-store';
 
@@ -18,14 +18,14 @@ const PostFormExtras = ({
   const { isPostSubmiting } = usePostDraftStore();
 
   return (
-    <div className="flex items-start gap-2">
-      <div className="flex flex-col">
+    <div className="flex items-start">
+      <div className="flex flex-col items-center flex-wrap">
         {postConfig.reward && (
           <IconInput
             placeholder="Reward"
             type="number"
             {...register('reward')}
-            className="hide-number-icon w-24 transition-all transition-discrete"
+            className="hide-number-icon w-24 transition-all transition-discrete mr-2"
             icon={Coins}
             iconClassName="text-green-400"
             disabled={isPostSubmiting}
@@ -40,7 +40,7 @@ const PostFormExtras = ({
       </div>
 
       {postConfig.location && (
-        <PostLocationInput isPostSubmiting={isPostSubmiting} />
+        <LocationInput isPostSubmiting={isPostSubmiting} />
       )}
     </div>
   );

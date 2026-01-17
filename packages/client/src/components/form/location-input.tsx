@@ -5,11 +5,7 @@ import { useFormContext } from 'react-hook-form';
 import { type PostFormType } from 'shared';
 import { Button } from '../ui/button';
 
-const PostLocationInput = ({
-  isPostSubmiting,
-}: {
-  isPostSubmiting: boolean;
-}) => {
+const LocationInput = ({ isPostSubmiting }: { isPostSubmiting: boolean }) => {
   const {
     register,
     watch,
@@ -38,6 +34,7 @@ const PostLocationInput = ({
         variant="ghost"
         className="font-light ml-auto border transition-all transition-discrete"
         disabled={isPostSubmiting}
+        aria-label="Open Map"
       >
         <a
           href={(isValid && watch('locationUrl')) || 'https://maps.google.com'}
@@ -59,4 +56,4 @@ const PostLocationInput = ({
   );
 };
 
-export default PostLocationInput;
+export default LocationInput;

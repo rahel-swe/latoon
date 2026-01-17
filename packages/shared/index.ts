@@ -4,3 +4,4 @@ export * from './types/auth-types.ts';
 export * from './types/user-types.ts';
 export * from './types/post-types.ts';
 export * from './types/settings-types.ts';
+export * from './types/orginizaion-types.ts';

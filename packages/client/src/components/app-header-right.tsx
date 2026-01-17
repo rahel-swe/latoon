@@ -4,10 +4,11 @@ import ProfileMenu from './profile-menu';
 
 const AppHeaderRight = () => {
   return (
-    <div className="flex items-center gap-2 pr-1 sm:pr-2">
-      <CreatePostMenu />
-
-      <NotificationMenu />
+    <div className="flex items-center gap-1">
+      <div className="flex gap-2 items-center">
+        <CreatePostMenu />
+        <NotificationMenu />
+      </div>
       <ProfileMenu />
     </div>
   );

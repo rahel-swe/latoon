@@ -27,7 +27,7 @@ export const POST_TYPE_CONFIG = {
   },
   help_request: {
     location: true,
-    reward: false,
+    reward: true,
     defaultCategory: 'other',
     showStatus: true,
     defaultStatus: 'open' as PostStatus,
