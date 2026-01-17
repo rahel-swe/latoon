@@ -14,7 +14,7 @@ const PostRewardBadge = ({
   return (
     <Badge
       className={cn(
-        'flex items-center justify-center left-1/2 -translate-x-1/2 text-black/85 absolute',
+        'flex items-center justify-center left-20 -translate-x-1/2 text-black/75 absolute',
         isImage
           ? ' bottom-6 bg-emerald-500/50 text-white/90 backdrop-blur-xl'
           : 'bottom-0 bg-emerald-400 '

@@ -8,13 +8,17 @@ const PostMenuMarkItem = ({
   currentStatus,
   defaultStatus,
   nextStatus,
+  showStatus,
 }: {
   postId: string;
   defaultStatus: PostStatus;
   currentStatus: PostStatus;
   nextStatus: PostStatus;
+  showStatus: boolean;
 }) => {
   const { mutate } = useUpdatePostMutation();
+
+  if (!showStatus) return null;
 
   const handleStatus = () => {
     const targetStatus =

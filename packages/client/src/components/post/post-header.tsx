@@ -9,7 +9,7 @@ interface PostHeaderProps {
 }
 
 const PostHeader = ({ post }: PostHeaderProps) => {
-  const { author, type, createdAt, status } = post;
+  const { author, type, createdAt, status, locationUrl } = post;
 
   return (
     <CardHeader className="flex flex-row items-center justify-between">
@@ -34,6 +34,7 @@ const PostHeader = ({ post }: PostHeaderProps) => {
           postId={post._id}
           postType={type}
           currentStatus={status}
+          locationUrl={locationUrl}
         />
       </div>
     </CardHeader>

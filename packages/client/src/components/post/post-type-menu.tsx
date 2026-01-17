@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 
-const MENU_ITEMS = [
+const POST_TYPE_ITEMS = [
   {
     type: 'lost',
     label: 'Report Lost Item',
@@ -62,7 +62,7 @@ const MENU_ITEMS = [
   },
 ];
 
-const CreatePostMenu = () => {
+const PostTypeMenu = () => {
   const { mode, id } = useParams<{ mode: 'new' | 'edit'; id: string }>();
   const postComposerMode = mode || 'new';
   const targetPostId = postComposerMode === 'edit' && id ? `/${id}` : '';
@@ -74,8 +74,8 @@ const CreatePostMenu = () => {
           <PlusCircle />
         </MenubarTrigger>
 
-        <MenubarContent className="mr-6 mt-2">
-          {MENU_ITEMS.map(({ type, label, icon: Icon, colorClass }) => (
+        <MenubarContent className="mr-6 mt-3">
+          {POST_TYPE_ITEMS.map(({ type, label, icon: Icon, colorClass }) => (
             <Link
               key={type}
               to={`post/${postComposerMode}/${type}${targetPostId}`}
@@ -93,4 +93,4 @@ const CreatePostMenu = () => {
   );
 };
 
-export default CreatePostMenu;
+export default PostTypeMenu;

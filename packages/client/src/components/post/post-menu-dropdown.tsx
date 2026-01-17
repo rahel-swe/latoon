@@ -12,6 +12,7 @@ import PostMenuDeleteItem from './post-menu-delete-item';
 import PostMenuEditItem from './post-menu-edit-item';
 import PostMenuMarkItem from './post-menu-mark-item';
 import { POST_TYPE_CONFIG } from '@/config/post-type-config';
+import PostMenuLocationItem from './post-menu-location-item';
 
 type PostDropdownMenuProps = {
   media?: AppFile[];
@@ -19,6 +20,7 @@ type PostDropdownMenuProps = {
   postId: string;
   postType: PostType;
   currentStatus: PostStatus;
+  locationUrl?: string;
 };
 
 const PostMenuDropdown = ({
@@ -27,6 +29,7 @@ const PostMenuDropdown = ({
   media,
   currentStatus,
   postType,
+  locationUrl,
 }: PostDropdownMenuProps) => {
   const { data, isPending } = authClient.useSession();
   const { showStatus, defaultStatus, nextStatus } = POST_TYPE_CONFIG[postType];
@@ -49,18 +52,19 @@ const PostMenuDropdown = ({
 
         {data?.user.id === authorId && (
           <div>
-            {showStatus && (
-              <PostMenuMarkItem
-                postId={postId}
-                currentStatus={currentStatus}
-                defaultStatus={defaultStatus}
-                nextStatus={nextStatus}
-              />
-            )}
+            <PostMenuMarkItem
+              postId={postId}
+              currentStatus={currentStatus}
+              defaultStatus={defaultStatus}
+              nextStatus={nextStatus}
+              showStatus={showStatus}
+            />
             <PostMenuEditItem postType={postType} postId={postId} />
             <PostMenuDeleteItem postId={postId} media={media} />
           </div>
         )}
+
+        <PostMenuLocationItem locationUrl={locationUrl} />
       </DropdownMenuContent>
     </DropdownMenu>
   );

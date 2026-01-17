@@ -14,7 +14,7 @@ const DirectoryCard = ({ org }: { org: Directory }) => {
   return (
     <Card className="p-4 border rounded-xl hover:shadow-sm hover:scale-102 transition ">
       <CardHeader className="flex items-center gap-2">
-        <Building2 className="w-5 h-5 text-blue-600" />
+        <Building2 className="w-5 h-5 text-blue-400" />
         <div>
           <CardTitle className="text-lg font-semibold">{org.name}</CardTitle>
           <CardDescription className="text-sm text-muted-foreground">
