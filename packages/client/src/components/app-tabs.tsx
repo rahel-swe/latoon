@@ -1,29 +1,7 @@
-import { GraduationCap, Home, Library, Megaphone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
 import { cn } from '@/lib/utils';
-
-const TABS = [
-  { value: 'feed', to: '/feed', icon: Home, label: 'Feed' },
-  {
-    value: 'directory',
-    to: '/directory',
-    icon: Library,
-    label: 'Directory',
-  },
-  {
-    value: 'notice-board',
-    to: '/notice-board',
-    icon: Megaphone,
-    label: 'Notice',
-  },
-  {
-    value: 'educational-hub',
-    to: '/educational-hub',
-    icon: GraduationCap,
-    label: 'Learn',
-  },
-];
+import { TABS_ITEMS } from '@/constants/tabs-and-sidebar';
 
 const AppTabs = ({
   pathname,
@@ -33,7 +11,8 @@ const AppTabs = ({
   className?: string;
 }) => {
   const activeTab =
-    TABS.find((tab) => pathname.split('/').pop() === tab.value)?.value ?? '';
+    TABS_ITEMS.find((tab) => pathname.split('/').pop() === tab.value)?.value ??
+    '';
 
   return (
     <Tabs
@@ -44,7 +23,7 @@ const AppTabs = ({
       value={activeTab}
     >
       <TabsList className="mx-auto max-w-dvw w-full flex border-t border-border py-7 sm:border-none md:px-0 backdrop-blur-xl sm:bg-transparent sm:backdrop-blur-none bg-secondary/40 pointer-events-auto rounded-none">
-        {TABS.map(({ value, to, icon: Icon, label }) => (
+        {TABS_ITEMS.map(({ value, to, icon: Icon, label }) => (
           <TabsTrigger
             key={value}
             value={value}

@@ -1,4 +1,4 @@
-export type Organizaion = {
+export type Directory = {
   _id: string;
   name: string;
   category:

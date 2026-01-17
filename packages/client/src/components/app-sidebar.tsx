@@ -10,7 +10,7 @@ import {
   SidebarMenuItem,
   SidebarSeparator,
 } from '@/components/ui/sidebar';
-import { sidebarData } from '@/constants/nav-data';
+import { SIDEBAR_ITEMS } from '@/constants/tabs-and-sidebar';
 import AppLogo from './app-logo';
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
@@ -27,7 +27,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarSeparator className="mt-2 ml-0" />
       <SidebarContent className="justify-between scrollbar-hide">
-        <NavMain items={sidebarData.navMain} />
+        <NavMain items={SIDEBAR_ITEMS.navMain} />
         <NavSecondary />
       </SidebarContent>
     </Sidebar>

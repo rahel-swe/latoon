@@ -1,47 +1,10 @@
-import { Button } from '@/components/ui/button';
-import { useAppHeaderStore } from '@/store/app-header-store';
 import { usePostQueryStore } from '@/store/post-query-store';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Search, X } from 'lucide-react';
-import IconInput from './form/icon-input';
+import SearchInput from './form/search-input';
 
 export const HomeHeader = () => {
-  const { setIsSearchVisible, isSearchVisible } = useAppHeaderStore();
   const setSearchText = usePostQueryStore((s) => s.setSearchText);
 
-  return (
-    <AnimatePresence>
-      {isSearchVisible && (
-        <motion.header
-          initial={{ opacity: 0, y: -5 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -5 }}
-          transition={{ duration: 0.15, ease: 'easeInOut' }}
-          className={'mx-2'}
-        >
-          <div className="w-full px-1 flex items-center justify-between bg-background py-0.5 max-w-xs md:max-w-md border mx-auto md:mr-auto mt-2 rounded-xl">
-            <div className="flex-1">
-              <IconInput
-                type="text"
-                placeholder="Search..."
-                className="border-none bg-transparent dark:bg-transparent focus-visible:ring-0"
-                onChange={(e) => setSearchText(e.target.value)}
-                icon={Search}
-              />
-            </div>
-
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsSearchVisible(false)}
-            >
-              <X />
-            </Button>
-          </div>
-        </motion.header>
-      )}
-    </AnimatePresence>
-  );
+  return <SearchInput onSearchChange={(e) => setSearchText(e.target.value)} />;
 };
 
 export default HomeHeader;

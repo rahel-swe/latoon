@@ -1,11 +1,15 @@
 import {
   BookmarkCheck,
   CircleGauge,
+  GraduationCap,
+  Home,
+  Library,
+  Megaphone,
   RefreshCcwDot,
   Settings,
 } from 'lucide-react';
 
-export const sidebarData = {
+export const SIDEBAR_ITEMS = {
   navMain: [
     {
       title: 'Dashboard',
@@ -26,3 +30,25 @@ export const sidebarData = {
     // },
   ],
 };
+
+export const TABS_ITEMS = [
+  { value: 'feed', to: '/feed', icon: Home, label: 'Feed' },
+  {
+    value: 'directory',
+    to: '/directory',
+    icon: Library,
+    label: 'Directory',
+  },
+  {
+    value: 'notice-board',
+    to: '/notice-board',
+    icon: Megaphone,
+    label: 'Notice',
+  },
+  {
+    value: 'educational-hub',
+    to: '/educational-hub',
+    icon: GraduationCap,
+    label: 'Learn',
+  },
+];

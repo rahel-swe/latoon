@@ -8,7 +8,7 @@ import {
 import type { PostFormType } from 'shared';
 
 import { useController, useFormContext } from 'react-hook-form';
-import type { CategoriesSelectItem } from '@/constants/post-categories';
+import type { CategoriesSelectItem } from '@/types/category-select-item';
 
 const CategoriesSelect = ({
   isDisabled,

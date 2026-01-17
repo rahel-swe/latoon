@@ -1,6 +1,21 @@
+import DirectoryCard from '@/components/directory/directory-card';
+import SearchInput from '@/components/form/search-input';
+import { organizations } from '@/constants/directories';
+import { useState } from 'react';
+
 const DirectoryPage = () => {
+  const [searchText, setSearchText] = useState('');
+
   return (
-    <h1 className="text-2xl font-semibold text-center mt-20">Directory Page</h1>
+    <div className="flex flex-col gap-2">
+      <SearchInput onSearchChange={(e) => setSearchText(e.target.value)} />
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 m-3 mb-18">
+        {organizations.map((org) => (
+          <DirectoryCard key={org._id} org={org} />
+        ))}
+      </div>
+    </div>
   );
 };
 
