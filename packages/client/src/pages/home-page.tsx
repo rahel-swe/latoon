@@ -3,7 +3,7 @@ import PostGrid from '@/components/post/post-grid';
 
 const HomePage = () => {
   return (
-    <div className="w-full overflow-x-hidden mb-16">
+    <div className="w-full mb-16">
       <HomeHeader />
       <PostGrid />
     </div>

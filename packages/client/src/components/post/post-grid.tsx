@@ -24,7 +24,7 @@ const PostGrid = () => {
       next={fetchNextPage}
       hasMore={!!hasNextPage}
       loader={<Spinner className="size-14 place-self-center" strokeWidth={2} />}
-      className="w-full overflow-x-hidden columns-sm gap-4 sm:p-3 pt-2"
+      className="w-full overflow-x-hidden columns-sm gap-4 sm:px-3"
       endMessage={<p className="font-normal my-5 text-center">End of posts!</p>}
     >
       {posts.map((post: Post) => (

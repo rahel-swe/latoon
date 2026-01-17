@@ -2,6 +2,7 @@ import { Monitor, Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/context/theme-provider';
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { cn } from '@/lib/utils';
+import { Label } from './ui/label';
 
 const options = [
   { value: 'light', label: 'Light', icon: Sun },
@@ -34,7 +35,7 @@ export function ModeToggle({
                 value={option.value}
                 className="peer sr-only"
               />
-              <label
+              <Label
                 htmlFor={option.value}
                 className={cn(
                   'flex items-center gap-1 px-3 py-1.5 rounded-md border text-sm cursor-pointer transition',
@@ -44,7 +45,7 @@ export function ModeToggle({
               >
                 <Icon className="h-4 w-4" />
                 {shouldLabelShow && <span>{option.label}</span>}
-              </label>
+              </Label>
             </div>
           );
         })}

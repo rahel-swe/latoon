@@ -29,6 +29,7 @@ export const useInfinitePostsQuery = () => {
         params: {
           cursor: pageParam,
           search: postQuery.searchText,
+          category: postQuery.category,
         },
       });
       return data;
