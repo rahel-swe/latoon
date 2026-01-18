@@ -9,7 +9,6 @@ export type Directory = {
   _id: string;
   name: string;
   category: DirectoryCategoryType;
-
   address: string;
   contact: string;
   description?: string;

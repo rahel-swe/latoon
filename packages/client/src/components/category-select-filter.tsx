@@ -14,7 +14,7 @@ const CategorySelectFilter = ({
 }: CategorySelectFilterProps) => {
   return (
     <RadioGroup
-      className="flex items-center p-4 flex-wrap"
+      className="flex items-center p-4 overflow-x-auto scrollbar-hide"
       defaultValue="all"
       onValueChange={onCategoryFilter}
     >
@@ -28,7 +28,7 @@ const CategorySelectFilter = ({
           <Label
             htmlFor={item.value}
             className={cn(
-              'bg-secondary py-2.5 px-4 text-secondary-foreground dark:peer-data-[state=checked]:bg-white dark:peer-data-[state=checked]:text-background peer-data-[state=checked]:bg-black peer-data-[state=checked]:text-background rounded-sm cursor-pointer'
+              'bg-secondary py-2.5 px-4 w-max text-secondary-foreground dark:peer-data-[state=checked]:bg-white dark:peer-data-[state=checked]:text-background peer-data-[state=checked]:bg-black peer-data-[state=checked]:text-background rounded-sm cursor-pointer'
             )}
           >
             {item.label}

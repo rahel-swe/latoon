@@ -3,14 +3,11 @@ import DirectoryCard from '@/components/directory/directory-card';
 import SearchInput from '@/components/form/search-input';
 import { directoryCategoriesSelectItems } from '@/constants/categories';
 import { organizations } from '@/constants/directories';
-import { useState } from 'react';
 
 const DirectoryPage = () => {
-  const [searchText, setSearchText] = useState('');
-
   return (
     <div className="flex flex-col">
-      <SearchInput onSearchChange={(e) => setSearchText(e.target.value)} />
+      <SearchInput onSearchChange={() => {}} />
 
       <CategorySelectFilter
         onCategoryFilter={() => {}}

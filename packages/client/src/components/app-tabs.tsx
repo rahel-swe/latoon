@@ -22,7 +22,7 @@ const AppTabs = ({
       )}
       value={activeTab}
     >
-      <TabsList className="mx-auto max-w-dvw w-full flex border-t border-border py-7 sm:border-none md:px-0 backdrop-blur-xl sm:bg-transparent sm:backdrop-blur-none bg-secondary/40 pointer-events-auto rounded-none">
+      <TabsList className="mx-auto max-w-dvw w-full flex border-t border-border py-7 sm:border-none md:px-0 backdrop-blur-3xl sm:bg-transparent sm:backdrop-blur-none bg-secondary/50 pointer-events-auto rounded-none">
         {TABS_ITEMS.map(({ value, to, icon: Icon, label }) => (
           <TabsTrigger
             key={value}

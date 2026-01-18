@@ -18,7 +18,7 @@ function AppLayout() {
       {data?.user && <AppSidebar />}
       <SidebarInset>
         <AppHeader user={data?.user} />
-        <main>
+        <main className="flex-1 relative overflow-clip w-full">
           <Suspense fallback={<PostCardSkeleton />}>
             <Outlet />
           </Suspense>

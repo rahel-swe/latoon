@@ -7,7 +7,7 @@ export const HomeHeader = () => {
   const { setSearchText, setCategory } = usePostQueryStore();
 
   return (
-    <div>
+    <div className="">
       <SearchInput onSearchChange={(e) => setSearchText(e.target.value)} />
       <CategorySelectFilter
         onCategoryFilter={(v) => {
