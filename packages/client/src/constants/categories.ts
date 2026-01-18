@@ -9,7 +9,13 @@ import {
   Users,
 } from 'lucide-react';
 
-export const PostCategories: CategoriesSelectItem[] = [
+export const postCategoriesSelectItems: CategoriesSelectItem[] = [
+  {
+    value: 'all',
+    label: 'All',
+    icon: FileText,
+    className: 'text-blue-400',
+  },
   {
     value: 'documents',
     label: 'Documents',
@@ -46,5 +52,32 @@ export const PostCategories: CategoriesSelectItem[] = [
     label: 'Other',
     icon: Circle,
     className: 'text-gray-400',
+  },
+];
+
+export const directoryCategoriesSelectItems: CategoriesSelectItem[] = [
+  {
+    label: 'All',
+    value: 'all',
+  },
+  {
+    label: 'Police Office',
+    value: 'police-office',
+  },
+  {
+    label: 'School',
+    value: 'school',
+  },
+  {
+    label: 'Fire Department',
+    value: 'fire-department',
+  },
+  {
+    label: 'Hospital',
+    value: 'hospital',
+  },
+  {
+    label: 'Other',
+    value: 'other',
   },
 ];

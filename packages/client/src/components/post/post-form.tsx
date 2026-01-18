@@ -4,11 +4,11 @@ import { usePostForm } from '@/hooks/use-post-form';
 import { FormProvider } from 'react-hook-form';
 import { type Post, type PostType } from 'shared';
 import PostFormAddMedia from './post-form-add-media';
-import CategoriesSelect from '../form/categories-select';
+import CategorySelect from '../form/category-select';
 import PostFormExtras from './post-form-extras';
 import PostFormHeader from './post-form-header';
 import PostFormMediaPreview from './post-form-media-preview';
-import { PostCategories } from '@/constants/post-categories';
+import { postCategoriesSelectItems } from '@/constants/categories';
 
 export default function PostForm({
   type,
@@ -46,7 +46,12 @@ export default function PostForm({
           />
           <PostFormAddMedia />
           <PostFormMediaPreview />
-          <CategoriesSelect items={PostCategories} isDisabled={isSubmitting} />
+          <CategorySelect
+            items={postCategoriesSelectItems.filter(
+              (item) => item.value !== 'all'
+            )}
+            isDisabled={isSubmitting}
+          />
           <PostFormExtras postConfig={postTypeConfig} />
         </CardContent>
       </Card>

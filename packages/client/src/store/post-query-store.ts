@@ -1,9 +1,10 @@
+import type { PostStatus, PostType } from 'shared';
 import { create } from 'zustand';
 
 type PostQuery = {
   searchText?: string;
-  type?: number;
-  author?: number;
+  type?: string;
+  author?: string;
   category?: string;
   status?: string;
 };
@@ -11,14 +12,16 @@ type PostQuery = {
 type PostQueryState = {
   postQuery: PostQuery;
   setSearchText: (searchText: string) => void;
-  setType?: (genreId: number) => void;
+  setType?: (type: PostType) => void;
   setCategory: (category: string) => void;
-  setStatus?: (sortOrder: string) => void;
-  setAuthor?: (sortOrder: string) => void;
+  setStatus?: (status: PostStatus) => void;
+  setAuthor?: (authorId: string) => void;
 };
 
 export const usePostQueryStore = create<PostQueryState>((set) => ({
   postQuery: {},
-  setSearchText: (searchText) => set(() => ({ postQuery: { searchText } })),
-  setCategory: (category) => set(() => ({ postQuery: { category } })),
+  setSearchText: (searchText) =>
+    set((store) => ({ postQuery: { ...store.postQuery, searchText } })),
+  setCategory: (category) =>
+    set((store) => ({ postQuery: { ...store.postQuery, category } })),
 }));

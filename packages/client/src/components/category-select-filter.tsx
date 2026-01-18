@@ -1,27 +1,21 @@
-import type { PostCategoryType } from 'shared';
+import type { CategoriesSelectItem } from '@/types/category-select-item';
 import { Label } from './ui/label';
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { cn } from '@/lib/utils';
 
 type CategorySelectFilterProps = {
-  onCategoryFilter: (value: PostCategoryType) => void;
-  items: {
-    id: string;
-    value: PostCategoryType;
-  }[];
-  selectedCategory?: string;
+  onCategoryFilter: (value: string) => void;
+  items: CategoriesSelectItem[];
 };
 
 const CategorySelectFilter = ({
   onCategoryFilter,
   items,
-  selectedCategory,
 }: CategorySelectFilterProps) => {
   return (
     <RadioGroup
       className="flex items-center p-4 flex-wrap"
-      value={selectedCategory}
-      defaultValue=""
+      defaultValue="all"
       onValueChange={onCategoryFilter}
     >
       {items.map((item) => (
@@ -29,15 +23,15 @@ const CategorySelectFilter = ({
           <RadioGroupItem
             value={item.value}
             className="peer sr-only"
-            id={item.id}
+            id={item.value}
           />
           <Label
-            htmlFor={item.id}
+            htmlFor={item.value}
             className={cn(
-              'bg-secondary py-2.5 px-4 text-secondary-foreground peer-data-[state=checked]:bg-background peer-data-[state=checked]:border rounded-sm cursor-pointer capitalize'
+              'bg-secondary py-2.5 px-4 text-secondary-foreground dark:peer-data-[state=checked]:bg-white dark:peer-data-[state=checked]:text-background peer-data-[state=checked]:bg-black peer-data-[state=checked]:text-background rounded-sm cursor-pointer'
             )}
           >
-            {item.value}
+            {item.label}
           </Label>
         </div>
       ))}

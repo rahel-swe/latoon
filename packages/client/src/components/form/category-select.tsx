@@ -10,7 +10,7 @@ import type { PostFormType } from 'shared';
 import { useController, useFormContext } from 'react-hook-form';
 import type { CategoriesSelectItem } from '@/types/category-select-item';
 
-const CategoriesSelect = ({
+const CategorySelect = ({
   isDisabled,
   items,
 }: {
@@ -44,4 +44,4 @@ const CategoriesSelect = ({
   );
 };
 
-export default CategoriesSelect;
+export default CategorySelect;
