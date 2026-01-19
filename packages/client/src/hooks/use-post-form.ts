@@ -85,7 +85,6 @@ export function usePostForm({
   };
 
   const form = useForm<PostFormType>({
-    // this is becuase of z.coerce.number()
     resolver: zodResolver(postSchema) as Resolver<PostFormType>,
     defaultValues: getInitialValues(),
     mode: 'onChange',
