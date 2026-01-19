@@ -7,7 +7,7 @@ const AuthHeader = () => {
   return (
     <div className="grid place-items-center gap-4 w-full">
       <div className="flex items-center justify-between w-full">
-        <Link to={'/home'} viewTransition>
+        <Link to={'/feed'} viewTransition>
           <Button variant={'outline'} className="w-max md:ml-10">
             Skip
             <ArrowRightCircle />

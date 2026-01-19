@@ -25,7 +25,7 @@ export function AppHeader({ user }: { user?: User }) {
             {user ? (
               <SidebarTrigger className="cursor-pointer" />
             ) : (
-              <AppLogo title="Latoon" />
+              <AppLogo title="Latoon" showTitle={!!user} />
             )}
             <Separator
               orientation="vertical"
@@ -34,7 +34,7 @@ export function AppHeader({ user }: { user?: User }) {
 
             <Button
               variant={'outline'}
-              className="py-4.5"
+              className=""
               onClick={() => setIsSearchVisible(true)}
             >
               <span className="text-muted-foreground/90 text-xs hidden lg:block">
@@ -65,8 +65,8 @@ export function AppHeader({ user }: { user?: User }) {
           pathname={pathname}
           className={`${
             !user
-              ? 'sm:left-45 lg:left-62 hidden sm:block'
-              : 'lg:left-46 hidden sm:block'
+              ? 'sm:left-44 lg:left-56 hidden sm:block'
+              : 'lg:left-42 hidden sm:block'
           }`}
         />
       </header>

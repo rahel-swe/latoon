@@ -44,7 +44,7 @@ export function SignUpForm({
           password: formData.password,
           callbackURL:
             mode === 'production'
-              ? 'https://latoon-web.vercel.app/home'
+              ? 'https://latoon-web.vercel.app/feed'
               : 'http://localhost:5173/feed',
         },
         {
@@ -57,10 +57,10 @@ export function SignUpForm({
             toast.error(
               ctx.error.status === 403
                 ? 'Please verify your email address'
-                : ctx.error.message
+                : ctx.error.message,
             );
           },
-        }
+        },
       )
       .catch((error) => {
         console.error(error);

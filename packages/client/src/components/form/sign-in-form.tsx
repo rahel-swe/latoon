@@ -43,7 +43,7 @@ export function SignInForm({
           password: formData.password,
           callbackURL:
             mode === 'production'
-              ? 'https://latoon-web.vercel.app/home'
+              ? 'https://latoon-web.vercel.app/feed'
               : 'http://localhost:5173/feed',
         },
         {
@@ -55,7 +55,7 @@ export function SignInForm({
               });
             toast.error(ctx.error.message);
           },
-        }
+        },
       )
       .catch((error) => {
         toast.error(error.message);

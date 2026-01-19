@@ -20,7 +20,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild className=" ">
-              <AppLogo title="Latoon" />
+              <AppLogo title="Latoon" showTitle={true} />
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
