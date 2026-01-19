@@ -4,7 +4,7 @@ export const organizations: Directory[] = [
   {
     _id: 'org-001',
     name: 'Kabul Central High School',
-    category: 'School',
+    category: 'school',
     address: 'Street 12, Karte Seh, Kabul',
     contact: '+93 700 123 456',
     description:
@@ -13,7 +13,7 @@ export const organizations: Directory[] = [
   {
     _id: 'org-002',
     name: 'District 3 Police Office',
-    category: 'Police Office',
+    category: 'police-office',
     address: 'Police HQ, 3rd District, Kabul',
     contact: '+93 700 987 654',
     description:
@@ -22,7 +22,7 @@ export const organizations: Directory[] = [
   {
     _id: 'org-003',
     name: 'Kabul Fire & Rescue Station',
-    category: 'Fire Department',
+    category: 'fire-department',
     address: 'Main Road, Karte Naw, Kabul',
     contact: '+93 700 222 333',
     description:
@@ -31,7 +31,7 @@ export const organizations: Directory[] = [
   {
     _id: 'org-004',
     name: 'City General Hospital',
-    category: 'Hospital',
+    category: 'hospital',
     address: 'Darulaman Road, Kabul',
     contact: '+93 700 444 555',
     description:
@@ -40,7 +40,7 @@ export const organizations: Directory[] = [
   {
     _id: 'org-005',
     name: 'Afghan Red Crescent Society',
-    category: 'Other',
+    category: 'other',
     address: 'Shahr-e-Naw, Kabul',
     contact: '+93 700 666 777',
     description:

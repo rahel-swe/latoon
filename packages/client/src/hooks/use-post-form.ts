@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   postSchema,
@@ -86,7 +86,7 @@ export function usePostForm({
 
   const form = useForm<PostFormType>({
     // this is becuase of z.coerce.number()
-    resolver: zodResolver(postSchema),
+    resolver: zodResolver(postSchema) as Resolver<PostFormType>,
     defaultValues: getInitialValues(),
     mode: 'onChange',
   });

@@ -34,7 +34,7 @@ const CategorySelect = ({
         {items.map(({ value, label, icon: Icon, className }) => (
           <SelectItem key={value} value={value}>
             <div className="flex items-center gap-2">
-              <Icon className={className} size={16} />
+              {Icon && <Icon className={className} size={16} />}
               <span>{label}</span>
             </div>
           </SelectItem>
