@@ -9,6 +9,7 @@ import { useFormContext } from 'react-hook-form';
 import { Spinner } from '../ui/spinner';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { useEffect } from 'react';
+import PostTypeMenu from './post-type-menu';
 
 type PostCreatorHeaderProps = {
   type: PostType;
@@ -37,7 +38,7 @@ const PostFormHeader = ({
         <UserAvatar className="size-12 ml-4 sm:ml-0" />
         <div className="grid gap-2">
           <p className="text-sm font-semibold">{data?.user.name}</p>
-          <PostTypeBadge postType={type} />
+          <PostTypeMenu menuTrigger={<PostTypeBadge postType={type} />} />
         </div>
       </div>
 

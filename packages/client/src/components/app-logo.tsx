@@ -14,7 +14,7 @@ const AppLogo = ({
     <Link to="#" className={`flex items-center gap-x-2 text-lg `}>
       <img src="/assets/latoon_favicon.png" className="size-7" />
       {(open || isMobile || showTitle) && (
-        <span className="font-semibold text-gray-900 dark:text-gray-50 tracking-wide">
+        <span className="text-gray-900 dark:text-gray-50 tracking-wide">
           {title}
         </span>
       )}

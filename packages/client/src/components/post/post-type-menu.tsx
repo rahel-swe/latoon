@@ -13,7 +13,6 @@ import {
   Megaphone,
   Newspaper,
   PackageCheck,
-  PlusCircle,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 
@@ -62,23 +61,34 @@ const POST_TYPE_ITEMS = [
   },
 ];
 
-const PostTypeMenu = () => {
+const PostTypeMenu = ({ menuTrigger }: { menuTrigger: React.ReactNode }) => {
   const { mode, id } = useParams<{ mode: 'new' | 'edit'; id: string }>();
   const postComposerMode = mode || 'new';
-  const targetPostId = postComposerMode === 'edit' && id ? `/${id}` : '';
+  const targetPostId = postComposerMode === 'edit' && id ? id : '';
 
   return (
     <Menubar className="border-none">
       <MenubarMenu>
-        <MenubarTrigger className="app_header-menubar-trigger rounded-full p-[0.42rem]">
-          <PlusCircle />
+        <MenubarTrigger
+          className="focus:bg-transparent
+           data-[state=open]:bg-transparent
+           cursor-pointer
+           border
+           border-border/70 bg-accent/40
+           hover:bg-accent/70
+           hover:text-accent-foreground
+           dark:bg-input/30
+           dark:border-input
+           dark:hover:bg-input/50 rounded-full p-[0.42rem]"
+        >
+          {menuTrigger}
         </MenubarTrigger>
 
-        <MenubarContent className="mr-6 mt-3">
+        <MenubarContent className="">
           {POST_TYPE_ITEMS.map(({ type, label, icon: Icon, colorClass }) => (
             <Link
               key={type}
-              to={`post/${postComposerMode}/${type}${targetPostId}`}
+              to={`/post/${postComposerMode}/${type}/${targetPostId}`}
               viewTransition
             >
               <MenubarItem>
