@@ -8,7 +8,7 @@ import SettingCard from './settings-card';
 
 const AccountSettings = () => {
   return (
-    <div className="w-full flex flex-col gap-6 px-6 mb-20 md:px-8 my-4">
+    <div className="w-full flex flex-col gap-6 px-6 mb-20 sm:my-8 md:px-12 my-4">
       <AccountProfile />
       <Separator />
       <AccountContactInfo />

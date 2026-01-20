@@ -91,12 +91,10 @@ const routes: RouteObject[] = [
           {
             path: 'settings',
             element: <SettingsPage />,
-            children: [
-              {
-                path: 'user-account',
-                element: <AccountPage />,
-              },
-            ],
+          },
+          {
+            path: 'user-account',
+            element: <AccountPage />,
           },
           {
             path: 'get-help',

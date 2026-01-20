@@ -22,7 +22,7 @@ const SearchInput = ({
           transition={{ duration: 0.15, ease: 'easeInOut' }}
           className={'mx-2'}
         >
-          <div className="w-full px-1 flex items-center justify-between bg-background py-0.5 max-w-xs md:max-w-md border mx-auto md:mr-auto mt-2 rounded-xl">
+          <div className="w-full px-1 flex items-center justify-between bg-background py-0.5 max-w-xs md:max-w-md border mx-auto md:mr-auto mt-3 rounded-xl">
             <div className="flex-1">
               <IconInput
                 type="text"

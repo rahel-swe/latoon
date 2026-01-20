@@ -1,4 +1,3 @@
-import { AppSidebar } from '@/components/app-sidebar';
 import { AppHeader } from '@/components/app-header';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { Outlet } from 'react-router-dom';
@@ -15,7 +14,8 @@ function AppLayout() {
 
   return (
     <SidebarProvider>
-      {data?.user && <AppSidebar />}
+      {/* If you need sideba consider to uncomment this sidebar component  */}
+      {/* {data?.user && <AppSidebar />} */}
       <SidebarInset>
         <AppHeader user={data?.user} />
         <main className="flex-1 relative overflow-clip w-full">

@@ -1,6 +1,12 @@
 import { authClient } from '@/lib/auth-client';
-
-import { LogOut, Settings2, User } from 'lucide-react';
+import {
+  LogOut,
+  Settings2,
+  User,
+  BookmarkCheck,
+  CircleGauge,
+  Settings,
+} from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ModeToggle } from './mode-toggle';
 import AccountProfile from './settings/account-profile';
@@ -14,6 +20,14 @@ import {
 } from './ui/menubar';
 import UserAvatar from './user-avatar';
 
+const menuItems = [
+  { title: 'View Profile', url: '/profile', icon: User },
+  { title: 'Account', url: '/user-account', icon: Settings2 },
+  { title: 'Saved', url: '/saved-items', icon: BookmarkCheck },
+  { title: 'Dashboard', url: '/dashboard', icon: CircleGauge },
+  { title: 'Settings', url: '/settings', icon: Settings },
+];
+
 export const ProfileMenu = () => {
   const navigate = useNavigate();
 
@@ -26,31 +40,32 @@ export const ProfileMenu = () => {
         >
           <UserAvatar />
         </MenubarTrigger>
-        <MenubarContent className="mr-4 mt-1">
-          <div className=" text-sm flex flex-col">
+
+        <MenubarContent className="mr-4 mt-1 min-w-50">
+          <div className="text-sm flex flex-col gap-2 px-2 py-1">
             <AccountProfile className="scale-90" />
             <ModeToggle className="scale-80 md:scale-90" />
           </div>
-          <MenubarSeparator />
-          <Link to={'/profile'} viewTransition>
-            <MenubarItem>
-              <User /> View Profile
-            </MenubarItem>
-          </Link>
-          <Link to={'/settings/user-account'} viewTransition>
-            <MenubarItem>
-              <Settings2 /> Account
-            </MenubarItem>
-          </Link>
 
           <MenubarSeparator />
+
+          {menuItems.map(({ title, url, icon: Icon }) => (
+            <Link key={title} to={url} viewTransition>
+              <MenubarItem>
+                <Icon className="" /> {title}
+              </MenubarItem>
+            </Link>
+          ))}
+
+          <MenubarSeparator />
+
           <MenubarItem
             onClick={async () => {
               await authClient.signOut();
               navigate('/auth/login');
             }}
           >
-            <LogOut /> Sign Out
+            <LogOut className="mr-2 h-4 w-4" /> Sign Out
           </MenubarItem>
         </MenubarContent>
       </MenubarMenu>

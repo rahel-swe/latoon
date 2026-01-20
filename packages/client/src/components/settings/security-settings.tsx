@@ -1,23 +1,13 @@
-import React from 'react';
-import { useSettings } from '../../context/settings-provider';
+import React, { useState } from 'react';
 import { Switch } from '@/components/ui/switch';
 import { ShieldCheck, ShieldOff, KeyRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const SecuritySettings: React.FC = () => {
-  const { state, dispatch } = useSettings();
-  const security = state.data.security;
-
-  const update = (patch: Partial<typeof security>) => {
-    dispatch({
-      type: 'UPDATE_SLICE',
-      payload: { key: 'security', value: { ...security, ...patch } },
-    });
-  };
+  const [twoFA, setTwoFA] = useState(false);
 
   return (
     <section className="rounded-lg p-6 space-y-4">
-      {/* Two-factor authentication */}
       <div className="flex items-center justify-between py-3">
         <div>
           <div className="text-sm font-medium">Two-factor authentication</div>
@@ -26,11 +16,11 @@ const SecuritySettings: React.FC = () => {
           </div>
         </div>
         <Switch
-          checked={security.twoFA}
-          onCheckedChange={(v) => update({ twoFA: !!v })}
+          checked={twoFA}
+          onCheckedChange={(v) => setTwoFA(v)}
           className="scale-120"
         >
-          {security.twoFA ? (
+          {twoFA ? (
             <ShieldCheck className=" text-primary" />
           ) : (
             <ShieldOff className=" text-muted-foreground" />
@@ -38,7 +28,6 @@ const SecuritySettings: React.FC = () => {
         </Switch>
       </div>
 
-      {/* Change password */}
       <div className="flex items-center justify-between py-3">
         <div>
           <div className="text-sm font-medium">Password</div>

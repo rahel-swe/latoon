@@ -1,6 +1,5 @@
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useAppHeaderStore } from '@/store/app-header-store';
 import type { User } from 'better-auth';
 import { Search } from 'lucide-react';
@@ -17,16 +16,17 @@ export function AppHeader({ user }: { user?: User }) {
     <>
       <header
         className={
-          'sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-3xl transition-[width,height] ease-linear py-3 md:rounded-lg border-b px-2 bg-background/50'
+          'sticky top-1 z-40 flex flex-col gap-3 backdrop-blur-3xl transition-[width,height] ease-linear py-3 rounded-lg border px-2 bg-background/70 mx-1.5'
         }
       >
         <div className="flex w-full items-center gap-1 justify-between">
           <div className="flex items-center ml-2">
-            {user ? (
+            {/* If you need sideba consider to uncomment this triger  */}
+            {/* {user ? (
               <SidebarTrigger className="cursor-pointer" />
-            ) : (
-              <AppLogo title="Latoon" showTitle={!!user} />
-            )}
+            ) : ( */}
+            <AppLogo title="Latoon" showTitle={true} />
+            {/* // )} */}
             <Separator
               orientation="vertical"
               className="mx-2 data-[orientation=vertical]:h-4"
@@ -35,7 +35,13 @@ export function AppHeader({ user }: { user?: User }) {
             <Button
               variant={'outline'}
               className=""
-              onClick={() => setIsSearchVisible(true)}
+              onClick={() => {
+                window.scrollTo({
+                  top: 0,
+                  behavior: 'smooth',
+                });
+                setIsSearchVisible(true);
+              }}
             >
               <span className="text-muted-foreground/90 text-xs hidden lg:block">
                 Search
@@ -66,7 +72,7 @@ export function AppHeader({ user }: { user?: User }) {
           className={`${
             !user
               ? 'sm:left-44 lg:left-56 hidden sm:block'
-              : 'lg:left-42 hidden sm:block'
+              : 'sm:left-44 lg:left-54 hidden sm:block'
           }`}
         />
       </header>

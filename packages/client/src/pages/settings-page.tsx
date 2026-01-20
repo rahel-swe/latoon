@@ -1,58 +1,44 @@
 import { SettingsProvider } from '../context/settings-provider';
 
 import SettingCard from '@/components/settings/settings-card';
-import { Bell, Lock, Monitor, User } from 'lucide-react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Bell, Lock, Monitor } from 'lucide-react';
 import AppearanceSettings from '../components/settings/appearance-settings';
 import NotificationSettings from '../components/settings/notification-settings';
 import PrivacySettings from '../components/settings/privacy-settings';
 
 const SettingsPage = () => {
-  const location = useLocation();
-
   return (
     <SettingsProvider>
-      {location.pathname === '/settings/user-account' ? (
-        <Outlet />
-      ) : (
-        <div className="p-4 mx-auto md:px-6 mb-16 md:mb-0">
-          <header className="mb-4">
-            <h1 className="text-2xl font-semibold">Settings</h1>
-          </header>
-          <div className="grid gap-4">
-            <SettingCard
-              icon={<User className="text-muted-foreground" />}
-              title="Your Account"
-              description="See information about your account, edit your info, or learn about deactivation options."
-              link="user-account"
-            />
+      <div className="p-4 mx-auto md:px-6 mb-16 md:mb-0">
+        <header className="mb-4">
+          <h1 className="text-2xl font-semibold">Settings</h1>
+        </header>
+        <div className="grid gap-4">
+          <SettingCard
+            icon={<Bell className="text-muted-foreground" />}
+            title="Notifications"
+            description="Configure push and email alerts to stay informed without distractions."
+          >
+            <NotificationSettings />
+          </SettingCard>
 
-            <SettingCard
-              icon={<Bell className="text-muted-foreground" />}
-              title="Notifications"
-              description="Configure push and email alerts to stay informed without distractions."
-            >
-              <NotificationSettings />
-            </SettingCard>
+          <SettingCard
+            icon={<Monitor className="text-muted-foreground" />}
+            title="Appearance"
+            description="Personalize your interface with light, dark, or system themes."
+          >
+            <AppearanceSettings />
+          </SettingCard>
 
-            <SettingCard
-              icon={<Monitor className="text-muted-foreground" />}
-              title="Appearance"
-              description="Personalize your interface with light, dark, or system themes."
-            >
-              <AppearanceSettings />
-            </SettingCard>
-
-            <SettingCard
-              icon={<Lock className="text-muted-foreground" />}
-              title="Privacy"
-              description="Control your data visibility and safeguard personal information."
-            >
-              <PrivacySettings />
-            </SettingCard>
-          </div>
+          <SettingCard
+            icon={<Lock className="text-muted-foreground" />}
+            title="Privacy"
+            description="Control your data visibility and safeguard personal information."
+          >
+            <PrivacySettings />
+          </SettingCard>
         </div>
-      )}
+      </div>
     </SettingsProvider>
   );
 };
