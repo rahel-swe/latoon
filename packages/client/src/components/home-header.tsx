@@ -4,7 +4,7 @@ import CategorySelectFilter from './category-select-filter';
 import { postCategoriesSelectItems } from '@/constants/categories';
 
 export const HomeHeader = () => {
-  const { setSearchText, setCategory } = usePostQueryStore();
+  const { setSearchText, setCategory, postQuery } = usePostQueryStore();
 
   return (
     <div className="">
@@ -14,6 +14,7 @@ export const HomeHeader = () => {
           if (v === 'all') setCategory('');
           else setCategory(v);
         }}
+        checkedCategory={postQuery.category}
         items={postCategoriesSelectItems}
       />
     </div>

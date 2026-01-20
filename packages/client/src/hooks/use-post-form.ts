@@ -17,6 +17,7 @@ import { buildPostPayload } from '@/lib/post-helpers';
 import { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { useEffect, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import { postFormInitialValues } from '@/helpers/post-form-initial-values';
 
 export function usePostForm({
   mode,
@@ -36,6 +37,18 @@ export function usePostForm({
   const { mutate: updatePost, isPending: updating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
   const postConfig = useMemo(() => POST_TYPE_CONFIG[type], [type]);
+  const form = useForm<PostFormType>({
+    resolver: zodResolver(postSchema) as Resolver<PostFormType>,
+    defaultValues: postFormInitialValues({
+      authorId,
+      media,
+      mode,
+      post,
+      postConfig,
+      type,
+    }),
+    mode: 'onChange',
+  });
 
   useEffect(() => {
     if (mode === 'edit' && post)
@@ -48,47 +61,6 @@ export function usePostForm({
         media: [],
       });
   }, [mode, post]);
-
-  const getInitialValues = () => {
-    const initialReward =
-      postConfig.reward && mode === 'edit'
-        ? post?.reward ?? undefined
-        : undefined;
-
-    const initialLocation =
-      postConfig.reward && mode === 'edit'
-        ? post?.locationUrl ?? undefined
-        : undefined;
-
-    if (mode === 'edit' && post)
-      return {
-        type,
-        media: post?.media,
-        content: post?.content,
-        locationUrl: initialLocation,
-        category: post?.category ?? postConfig.defaultCategory,
-        status: postConfig?.defaultStatus,
-        author: post!.author._id,
-        reward: initialReward,
-      };
-
-    return {
-      type,
-      media,
-      content: '',
-      author: authorId,
-      locationUrl: initialLocation,
-      category: postConfig?.defaultCategory,
-      status: postConfig?.defaultStatus,
-      reward: initialReward,
-    };
-  };
-
-  const form = useForm<PostFormType>({
-    resolver: zodResolver(postSchema) as Resolver<PostFormType>,
-    defaultValues: getInitialValues(),
-    mode: 'onChange',
-  });
 
   useEffect(() => {
     form.reset({
@@ -126,7 +98,7 @@ export function usePostForm({
             });
             navigate('/feed', { replace: true, viewTransition: true });
           },
-        }
+        },
       );
   };
 

@@ -6,16 +6,18 @@ import { cn } from '@/lib/utils';
 type CategorySelectFilterProps = {
   onCategoryFilter: (value: string) => void;
   items: CategoriesSelectItem[];
+  checkedCategory?: string;
 };
 
 const CategorySelectFilter = ({
   onCategoryFilter,
   items,
+  checkedCategory,
 }: CategorySelectFilterProps) => {
   return (
     <RadioGroup
       className="flex items-center p-4 overflow-x-auto scrollbar-hide"
-      defaultValue="all"
+      defaultValue={checkedCategory || 'all'}
       onValueChange={onCategoryFilter}
     >
       {items.map((item) => (
@@ -28,7 +30,7 @@ const CategorySelectFilter = ({
           <Label
             htmlFor={item.value}
             className={cn(
-              'bg-secondary py-2.5 px-4 w-max text-secondary-foreground dark:peer-data-[state=checked]:bg-white dark:peer-data-[state=checked]:text-background peer-data-[state=checked]:bg-black peer-data-[state=checked]:text-background rounded-sm cursor-pointer'
+              'bg-secondary py-2.5 px-4 w-max text-secondary-foreground dark:peer-data-[state=checked]:bg-white dark:peer-data-[state=checked]:text-background peer-data-[state=checked]:bg-black peer-data-[state=checked]:text-background rounded-sm cursor-pointer',
             )}
           >
             {item.label}

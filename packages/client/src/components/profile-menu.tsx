@@ -65,7 +65,7 @@ export const ProfileMenu = () => {
               navigate('/auth/login');
             }}
           >
-            <LogOut className="mr-2 h-4 w-4" /> Sign Out
+            <LogOut /> Sign Out
           </MenubarItem>
         </MenubarContent>
       </MenubarMenu>
