@@ -16,11 +16,11 @@ export function AppHeader({ user }: { user?: User }) {
     <>
       <header
         className={
-          'sticky top-1 z-40 flex flex-col gap-3 backdrop-blur-3xl transition-[width,height] ease-linear py-3 rounded-lg border px-2 bg-background/70 mx-1.5'
+          'sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-3xl transition-[width,height] ease-linear py-3 border-b px-3 sm:px-3 bg-background/90 '
         }
       >
         <div className="flex w-full items-center gap-1 justify-between">
-          <div className="flex items-center ml-2">
+          <div className="flex items-center">
             {/* If you need sideba consider to uncomment this triger  */}
             {/* {user ? (
               <SidebarTrigger className="cursor-pointer" />
@@ -50,7 +50,7 @@ export function AppHeader({ user }: { user?: User }) {
             </Button>
           </div>
           {!user ? (
-            <div className="flex items-center gap-2 mr-4">
+            <div className="flex items-center gap-2">
               <Button asChild variant={'outline'} className="px-5">
                 <Link to={'/auth/login'} viewTransition>
                   Login
