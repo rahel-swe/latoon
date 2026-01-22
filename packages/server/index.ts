@@ -21,7 +21,7 @@ app.use(
     origin: allowedOrigins,
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true,
-  })
+  }),
 );
 
 app.all('/api/auth/*splat', toNodeHandler(auth));

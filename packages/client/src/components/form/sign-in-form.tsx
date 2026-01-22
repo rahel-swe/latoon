@@ -53,7 +53,12 @@ export function SignInForm({
                 viewTransition: true,
                 replace: true,
               });
-            toast.error(ctx.error.message);
+
+            toast.error(
+              ctx.error.status === 403
+                ? 'Please verify your email address'
+                : ctx.error.message,
+            );
           },
         },
       )

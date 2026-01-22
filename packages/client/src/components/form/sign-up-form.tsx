@@ -48,12 +48,14 @@ export function SignUpForm({
               : 'http://localhost:5173/feed',
         },
         {
-          onError: (ctx) => {
-            if (ctx.error.status === 403)
+          onSuccess: (ctx) => {
+            if (ctx.data.user)
               navigate('/auth/verify-email', {
                 viewTransition: true,
                 replace: true,
               });
+          },
+          onError: (ctx) => {
             toast.error(
               ctx.error.status === 403
                 ? 'Please verify your email address'

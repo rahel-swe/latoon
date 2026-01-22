@@ -1,12 +1,12 @@
 import { create } from 'zustand';
 
-interface AuthFormStoreType {
+interface AuthFormStoreState {
   isShowPassword: boolean;
-  onShowPassword?: () => void;
+  setShowPassword?: () => void;
 }
 
-export const useAuthFormStore = create<AuthFormStoreType>((set) => ({
+export const useAuthFormStore = create<AuthFormStoreState>((set) => ({
   isShowPassword: false,
-  onShowPassword: () =>
+  setShowPassword: () =>
     set((state) => ({ isShowPassword: !state.isShowPassword })),
 }));

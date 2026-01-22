@@ -4,7 +4,7 @@ import { useAuthFormStore } from '@/store/auth-form-store';
 
 const ShowPasswordButton = () => {
   const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
-  const onShowPassword = useAuthFormStore((s) => s.onShowPassword);
+  const onShowPassword = useAuthFormStore((s) => s.setShowPassword);
 
   return (
     <Button
