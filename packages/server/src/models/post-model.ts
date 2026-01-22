@@ -1,5 +1,6 @@
 import mongoose, { Schema, Types } from 'mongoose';
 import { type Post } from 'shared';
+import { required } from 'zod/mini';
 
 const PostSchema = new Schema(
   {
@@ -68,8 +69,19 @@ const PostSchema = new Schema(
       index: true,
     },
 
-    locationUrl: {
-      type: String,
+    location: {
+      latitude: {
+        type: Number,
+        required: false,
+        min: -90,
+        max: 90,
+      },
+      longitude: {
+        type: Number,
+        required: false,
+        min: -180,
+        max: 180,
+      },
     },
 
     status: {
@@ -78,7 +90,7 @@ const PostSchema = new Schema(
       index: true,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 PostSchema.index({ content: 'text', category: 'text', type: 'text' });

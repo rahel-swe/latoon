@@ -14,12 +14,21 @@ export const postSchema = z
     ]),
     author: z.string(),
     content: z.string().optional(),
-    locationUrl: z
-      .string()
-      .optional()
-      .refine((val) => !val || validateMapUrl(val), {
-        message: 'Must be a valid map URL or empty',
-      }),
+    location: z
+      .object({
+        latitude: z
+          .number()
+          .min(-90, { message: ' Latitude must be between -90 and 90' })
+          .max(90, { message: 'Latitude must be between -90 and 90' })
+          .optional(),
+
+        longitude: z
+          .number()
+          .min(-180, { message: 'Longitude must be between -180 and 180' })
+          .max(180, { message: 'Longitude must be between -180 and 180' })
+          .optional(),
+      })
+      .optional(),
     reward: z.coerce.number().min(0, 'Can’t be negative').optional(),
     media: z
       .array(
@@ -28,7 +37,7 @@ export const postSchema = z
           key: z.string(),
           type: z.enum(['image', 'video', 'audio', 'document', 'unknown']),
           status: z.enum(['preview', 'uploading', 'uploaded', 'failed']),
-        })
+        }),
       )
       .optional(),
     category: z.enum([
@@ -49,5 +58,5 @@ export const postSchema = z
     {
       message: 'Post must have either content or media',
       path: ['content'],
-    }
+    },
   );

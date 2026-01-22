@@ -170,17 +170,19 @@
 
   /* Post Types Colors */
 
-  --found: oklch(82% 0.11 200);
+  --lost: oklch(93% 0.14 80);
+  --lost-foreground: oklch(24% 0.06 80);
+  --found: oklch(83.465% 0.11897 199.893);
   --found-foreground: oklch(24% 0.06 200);
   --notice: oklch(90% 0.13 140);
   --notice-foreground: oklch(24% 0.06 140);
-  --help_request: oklch(86% 0.12 285);
+  --help_request: oklch(80.329% 0.104 286.275);
   --help_request-foreground: oklch(24% 0.06 285);
-  --help_offer: oklch(88% 0.1 165);
+  --help_offer: oklch(86.052% 0.13044 163.33);
   --help_offer-foreground: oklch(24% 0.06 165);
   --emergency: oklch(80% 0.15 20);
   --emergency-foreground: oklch(22% 0.06 20);
-  --news: oklch(85.189% 0.07342 245.675);
+  --news: oklch(79.621% 0.09004 245.163);
   --news-foreground: oklch(24% 0.06 250);
 }
 

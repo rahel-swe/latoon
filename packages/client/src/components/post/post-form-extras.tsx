@@ -18,7 +18,7 @@ const PostFormExtras = ({
   const { isPostSubmiting } = usePostDraftStore();
 
   return (
-    <div className="flex items-start">
+    <div className="flex flex-col gap-4 items-start">
       <div className="flex flex-col items-center flex-wrap">
         {postConfig.reward && (
           <IconInput

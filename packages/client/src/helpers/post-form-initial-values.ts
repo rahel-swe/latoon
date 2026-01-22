@@ -23,7 +23,7 @@ export const postFormInitialValues = ({
 
   const initialLocation =
     postConfig.location && mode === 'edit'
-      ? (post?.locationUrl ?? undefined)
+      ? (post?.location ?? undefined)
       : undefined;
 
   if (mode === 'edit' && post)
@@ -31,7 +31,7 @@ export const postFormInitialValues = ({
       type,
       media: post?.media,
       content: post?.content,
-      locationUrl: initialLocation,
+      location: initialLocation,
       category: post?.category ?? postConfig.defaultCategory,
       status: postConfig?.defaultStatus,
       author: post!.author._id,
@@ -43,7 +43,7 @@ export const postFormInitialValues = ({
     media,
     content: '',
     author: authorId,
-    locationUrl: initialLocation,
+    location: initialLocation,
     category: postConfig?.defaultCategory,
     status: postConfig?.defaultStatus,
     reward: initialReward,

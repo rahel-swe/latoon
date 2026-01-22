@@ -1,57 +1,72 @@
-import IconInput from '@/components/form/icon-input';
-import { cn } from '@/lib/utils';
-import { LocateFixed, MapPin, MapPinCheck } from 'lucide-react';
+import { LocateFixed, MapPin } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
 import { type PostFormType } from 'shared';
 import { Button } from '../ui/button';
+import 'leaflet/dist/leaflet.css';
+import { useEffect, useState } from 'react';
+import MapDrawer from '../map/map-drawer';
+import { Spinner } from '../ui/spinner';
 
 const LocationInput = ({ isPostSubmiting }: { isPostSubmiting: boolean }) => {
-  const {
-    register,
-    watch,
-    formState: { errors, isValid },
-  } = useFormContext<PostFormType>();
+  const { setValue, register } = useFormContext<PostFormType>();
+  const [locationLoading, setLocationLoading] = useState(false);
+
+  const [markerPos, setMarkerPos] = useState({
+    latitude: 34.5553, // Default is kabul
+    longitude: 69.2075,
+  });
+
+  useEffect(() => {
+    register('location');
+  }, [register]);
+
+  const handleUseCurrentLocation = () => {
+    setLocationLoading(true);
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+
+          setValue('location', { latitude, longitude });
+          setMarkerPos({ latitude, longitude });
+          setLocationLoading(false);
+        },
+        (err) => {
+          console.error('Error getting location:', err);
+          setLocationLoading(false);
+        },
+      );
+    }
+  };
 
   return (
-    <div className="flex items-start justify-between gap-2 w-full">
-      <div className="w-full">
-        <IconInput
-          icon={LocateFixed}
-          {...register('locationUrl')}
-          placeholder="Google Maps link"
-          className={cn('text-sm max-w-120 w-full')}
-          iconClassName="text-blue-600 dark:text-blue-400"
-          disabled={isPostSubmiting}
-        />
-        {errors.locationUrl && (
-          <p className="mt-1 text-[0.7rem] text-red-400">
-            {errors.locationUrl.message}
-          </p>
-        )}
-      </div>
-
+    <div className="flex flex-col gap-3">
       <Button
-        variant="ghost"
-        className="font-light ml-auto border transition-all transition-discrete"
+        variant="secondary"
+        onClick={handleUseCurrentLocation}
         disabled={isPostSubmiting}
-        aria-label="Open Map"
       >
-        <a
-          href={(isValid && watch('locationUrl')) || 'https://maps.google.com'}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex gap-1"
-        >
-          <span className="hidden min-[23rem]:block">
-            {watch('locationUrl') && isValid ? 'Open Location' : 'Open Map'}
-          </span>
-          {watch('locationUrl') && isValid ? (
-            <MapPinCheck className="text-blue-500 dark:text-blue-400" />
-          ) : (
-            <MapPin className="text-blue-500 dark:text-blue-400" />
-          )}
-        </a>
+        {locationLoading ? (
+          <Spinner className="" strokeWidth={3.5} />
+        ) : (
+          <LocateFixed />
+        )}
+        Use My Location
       </Button>
+
+      <MapDrawer
+        markerPos={markerPos}
+        onPositionChange={(position) => {
+          setMarkerPos(position);
+          setValue('location', position);
+        }}
+        drawerDiscription="Set location by clicking or with tap"
+        mapDrawerTrigger={
+          <Button variant="secondary">
+            <MapPin /> Add Manually
+          </Button>
+        }
+      />
     </div>
   );
 };

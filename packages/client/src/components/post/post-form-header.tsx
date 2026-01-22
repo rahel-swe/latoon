@@ -10,6 +10,8 @@ import { Spinner } from '../ui/spinner';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { useEffect } from 'react';
 import PostTypeMenu from './post-type-menu';
+import CategorySelect from '../form/category-select';
+import { postCategoriesSelectItems } from '@/constants/categories';
 
 type PostCreatorHeaderProps = {
   type: PostType;
@@ -24,7 +26,7 @@ const PostFormHeader = ({
 }: PostCreatorHeaderProps) => {
   const { data, isPending } = authClient.useSession();
   const { handleSubmit, formState } = useFormContext<PostFormType>();
-  const { setIsPostSubmiting } = usePostDraftStore();
+  const { setIsPostSubmiting, isPostSubmiting } = usePostDraftStore();
 
   useEffect(() => {
     setIsPostSubmiting(isSubmiting);
@@ -34,11 +36,19 @@ const PostFormHeader = ({
 
   return (
     <CardHeader className="flex items-center justify-between">
-      <div className="flex items-center gap-4">
+      <div className="flex items-start gap-4">
         <UserAvatar className="size-12 ml-4 sm:ml-0" />
         <div className="grid gap-2">
-          <p className="text-sm font-semibold">{data?.user.name}</p>
-          <PostTypeMenu menuTrigger={<PostTypeBadge postType={type} />} />
+          <p className=" font-semibold">{data?.user.name}</p>
+          <div className="flex items-center gap-2">
+            <PostTypeMenu menuTrigger={<PostTypeBadge postType={type} />} />
+            <CategorySelect
+              items={postCategoriesSelectItems.filter(
+                (item) => item.value !== 'all',
+              )}
+              isDisabled={isPostSubmiting}
+            />
+          </div>
         </div>
       </div>
 

@@ -17,7 +17,7 @@ const PostComposerPage = () => {
   if (isLoading || isPending) return <PostCardSkeleton />;
 
   return (
-    <div className="w-full p-2">
+    <div className="w-full p-2 mb-16 sm:mb-2">
       <PostForm
         mode={mode ? mode : 'edit'}
         type={type as PostType}

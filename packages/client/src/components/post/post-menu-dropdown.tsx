@@ -6,7 +6,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { authClient } from '@/lib/auth-client';
 import { Flag, MoreVertical } from 'lucide-react';
-import type { AppFile, PostStatus, PostType } from 'shared';
+import type { AppFile, LocationType, PostStatus, PostType } from 'shared';
 import { toast } from 'sonner';
 import PostMenuDeleteItem from './post-menu-delete-item';
 import PostMenuEditItem from './post-menu-edit-item';
@@ -20,7 +20,7 @@ type PostDropdownMenuProps = {
   postId: string;
   postType: PostType;
   currentStatus: PostStatus;
-  locationUrl?: string;
+  location?: LocationType;
 };
 
 const PostMenuDropdown = ({
@@ -29,7 +29,7 @@ const PostMenuDropdown = ({
   media,
   currentStatus,
   postType,
-  locationUrl,
+  location,
 }: PostDropdownMenuProps) => {
   const { data, isPending } = authClient.useSession();
   const { showStatus, defaultStatus, nextStatus } = POST_TYPE_CONFIG[postType];
@@ -64,7 +64,7 @@ const PostMenuDropdown = ({
           </div>
         )}
 
-        <PostMenuLocationItem locationUrl={locationUrl} />
+        <PostMenuLocationItem location={location} />
       </DropdownMenuContent>
     </DropdownMenu>
   );

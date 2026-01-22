@@ -37,6 +37,8 @@ export type PostAuthor = {
   image: string;
 };
 
+export type LocationType = { latitude: number; longitude: number };
+
 export type Post = {
   _id: string;
   type: PostType;
@@ -48,7 +50,7 @@ export type Post = {
   commentsCount?: number;
   sharesCount?: number;
   savesCount?: number;
-  locationUrl?: string;
+  location?: LocationType;
   category: PostCategoryType;
   status?: PostStatus;
   createdAt?: Date;
