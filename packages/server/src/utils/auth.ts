@@ -32,7 +32,7 @@ export const auth = betterAuth({
         ]
       : []),
   ],
-  baseURL: Bun.env.SERVER_URL,
+  // baseURL: Bun.env.CLIENT_URL,
   advanced: {
     defaultCookieAttributes: {
       sameSite: isProduction ? 'none' : 'lax',

@@ -14,5 +14,6 @@ declare module 'bun' {
     SERVER_URL: string;
     RESEND_API_KEY: string;
     EAMAIL_APP_PASSWORD: string;
+    EMAIL_USER: string;
   }
 }

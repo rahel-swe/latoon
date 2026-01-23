@@ -13,11 +13,11 @@ import {
   useUpdatePostMutation,
 } from '@/queries/posts-queries';
 import { usePostDraftStore } from '@/store/post-draft-store';
-import { buildPostPayload } from '@/lib/post-helpers';
+import { buildPostPayload } from '@/lib/build-post-payload';
 import { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { useEffect, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { postFormInitialValues } from '@/helpers/post-form-initial-values';
+import { usePostFormInitialValues } from '@/hooks/use-post-form-initial-values';
 
 export function usePostForm({
   mode,
@@ -37,24 +37,26 @@ export function usePostForm({
   const { mutate: updatePost, isPending: updating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
   const postConfig = useMemo(() => POST_TYPE_CONFIG[type], [type]);
+  const { initialValues } = usePostFormInitialValues({
+    authorId,
+    media,
+    mode,
+    post,
+    postConfig,
+    type,
+  });
+
   const form = useForm<PostFormType>({
     resolver: zodResolver(postSchema) as Resolver<PostFormType>,
-    defaultValues: postFormInitialValues({
-      authorId,
-      media,
-      mode,
-      post,
-      postConfig,
-      type,
-    }),
+    defaultValues: initialValues(),
     mode: 'onChange',
   });
 
+  // reset media in draft store
   useEffect(() => {
     if (mode === 'edit' && post)
       usePostDraftStore.setState({
         media: post.media ?? [],
-        editPostId: post._id ?? '',
       });
     else if (mode === 'new')
       usePostDraftStore.setState({
@@ -62,14 +64,17 @@ export function usePostForm({
       });
   }, [mode, post]);
 
+  // reset form with media and default data changes
   useEffect(() => {
-    form.reset({
-      ...form.getValues(),
-      media,
-      type,
-      category: postConfig.defaultCategory,
-      status: postConfig.defaultStatus,
-    });
+    form.reset(
+      {
+        media,
+        type,
+        category: postConfig.defaultCategory,
+        status: postConfig.defaultStatus,
+      },
+      { keepValues: true },
+    );
   }, [form, media, postConfig, type]);
 
   const submitPost = async (values: PostFormType) => {
@@ -81,12 +86,15 @@ export function usePostForm({
     });
 
     if (mode === 'new') {
-      createPost(payload as PostFormType, {
-        onSuccess: () => {
-          resetDraft();
-          navigate('/feed', { replace: true, viewTransition: true });
+      createPost(
+        { ...payload, location: payload.location },
+        {
+          onSuccess: () => {
+            navigate('/feed', { replace: true, viewTransition: true });
+            resetDraft();
+          },
         },
-      });
+      );
       return;
     } else if (mode === 'edit' && post?._id)
       updatePost(
@@ -97,6 +105,7 @@ export function usePostForm({
               queryKey: ['posts', 'detail', post?._id],
             });
             navigate('/feed', { replace: true, viewTransition: true });
+            resetDraft();
           },
         },
       );

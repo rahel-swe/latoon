@@ -9,7 +9,7 @@ export const postController = {
   async createPost(
     req: AuthenticatedRequest,
     res: Response,
-    next: NextFunction
+    next: NextFunction,
   ) {
     try {
       const result = postSchema.safeParse(req.body);
@@ -23,7 +23,7 @@ export const postController = {
       // just for connecting
       new UserModel();
 
-      const { type, content, media, reward, locationUrl, category, status } =
+      const { type, content, media, reward, location, category, status } =
         result.data;
 
       const post = await PostModel.create({
@@ -31,7 +31,7 @@ export const postController = {
         content,
         media,
         reward,
-        locationUrl,
+        location,
         category,
         status,
         author: req.user?.id,
@@ -115,7 +115,7 @@ export const postController = {
     try {
       const post = await PostModel.findById(req.params.id).populate(
         'author',
-        'name photo'
+        'name photo',
       );
       if (!post) {
         return res

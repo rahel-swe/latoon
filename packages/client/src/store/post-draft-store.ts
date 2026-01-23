@@ -4,8 +4,6 @@ import { create } from 'zustand';
 type PostDraftState = {
   media: AppFile[];
   isPostSubmiting: boolean;
-  editPostId: string;
-  setEditPostId: (id: string) => void;
   addMedia: (m: AppFile[]) => void;
   updateMedia: (key: string, update: Partial<AppFile>) => void;
   removeMedia: (key: string) => void;
@@ -16,9 +14,6 @@ type PostDraftState = {
 export const usePostDraftStore = create<PostDraftState>((set) => ({
   isPostSubmiting: false,
   media: [],
-  author: '',
-  editPostId: '',
-  setEditPostId: (id) => set({ editPostId: id }),
   setIsPostSubmiting: (val) => set({ isPostSubmiting: val }),
   addMedia: (m) => set((s) => ({ media: [...s.media, ...m] })),
   updateMedia: (key, update) =>
@@ -30,9 +25,6 @@ export const usePostDraftStore = create<PostDraftState>((set) => ({
   resetDraft: () =>
     set(() => ({
       media: [],
-      locationUrl: '',
-      author: '',
-      editPostId: '',
       isPostSubmiting: false,
     })),
 }));

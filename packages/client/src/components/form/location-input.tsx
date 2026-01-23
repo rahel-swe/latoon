@@ -62,7 +62,7 @@ const LocationInput = ({ isPostSubmiting }: { isPostSubmiting: boolean }) => {
         }}
         drawerDiscription="Set location by clicking or with tap"
         mapDrawerTrigger={
-          <Button variant="secondary">
+          <Button variant="secondary" disabled={isPostSubmiting}>
             <MapPin /> Add Manually
           </Button>
         }

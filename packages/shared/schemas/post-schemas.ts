@@ -16,19 +16,11 @@ export const postSchema = z
     content: z.string().optional(),
     location: z
       .object({
-        latitude: z
-          .number()
-          .min(-90, { message: ' Latitude must be between -90 and 90' })
-          .max(90, { message: 'Latitude must be between -90 and 90' })
-          .optional(),
-
-        longitude: z
-          .number()
-          .min(-180, { message: 'Longitude must be between -180 and 180' })
-          .max(180, { message: 'Longitude must be between -180 and 180' })
-          .optional(),
+        latitude: z.number().min(-90).max(90),
+        longitude: z.number().min(-180).max(180),
       })
       .optional(),
+
     reward: z.coerce.number().min(0, 'Can’t be negative').optional(),
     media: z
       .array(

@@ -9,9 +9,6 @@ const PostMenuLocationItem = ({ location }: { location?: LocationType }) => {
   return (
     <MapDrawer
       markerPos={location}
-      onPositionChange={(pos) => {
-        console.log(pos);
-      }}
       drawerDiscription="Explore the exact location on the map"
       mapDrawerTrigger={
         <DropdownMenuItem
