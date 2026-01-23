@@ -9,21 +9,15 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer';
-import { LocationPicker } from './location-picker';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { MapContainer, Marker, TileLayer } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import type { PositionChangeFuncType } from './map-container';
+import MapContainer from './map-container';
 
 type MapDrawerProps = {
   markerPos: { latitude: number; longitude: number };
-  onPositionChange?: ({
-    latitude,
-    longitude,
-  }: {
-    latitude: number;
-    longitude: number;
-  }) => void;
+  onPositionChange?: PositionChangeFuncType;
   mapDrawerTrigger: ReactNode;
   drawerDiscription: string;
 };
@@ -61,17 +55,10 @@ const MapDrawer = ({
           </DrawerHeader>
           {open && (
             <MapContainer
-              ref={mapRef}
-              center={[markerPos.latitude, markerPos.longitude]}
-              zoom={13}
-              className="w-full h-92 rounded-sm md:h-100"
-            >
-              <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-              <Marker position={[markerPos.latitude, markerPos.longitude]} />
-              {onPositionChange && (
-                <LocationPicker setMarkerPos={(pos) => onPositionChange(pos)} />
-              )}
-            </MapContainer>
+              mapRef={mapRef}
+              markerPos={markerPos}
+              onPositionChange={onPositionChange}
+            />
           )}
           <DrawerFooter>
             <DrawerClose asChild>

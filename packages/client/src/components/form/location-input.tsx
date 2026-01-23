@@ -1,10 +1,10 @@
-import { LocateFixed, MapPin } from 'lucide-react';
+import 'leaflet/dist/leaflet.css';
+import { Crosshair, MapPin } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { type PostFormType } from 'shared';
-import { Button } from '../ui/button';
-import 'leaflet/dist/leaflet.css';
-import { useEffect, useState } from 'react';
 import MapDrawer from '../map/map-drawer';
+import { Button } from '../ui/button';
 import { Spinner } from '../ui/spinner';
 
 const LocationInput = ({ isPostSubmiting }: { isPostSubmiting: boolean }) => {
@@ -40,18 +40,18 @@ const LocationInput = ({ isPostSubmiting }: { isPostSubmiting: boolean }) => {
   };
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-wrap justify-center items-center gap-4 mx-auto">
       <Button
         variant="secondary"
         onClick={handleUseCurrentLocation}
         disabled={isPostSubmiting}
       >
         {locationLoading ? (
-          <Spinner className="" strokeWidth={3.5} />
+          <Spinner strokeWidth={3.5} />
         ) : (
-          <LocateFixed />
+          <Crosshair className="text-indigo-300" />
         )}
-        Use My Location
+        Use Current Location
       </Button>
 
       <MapDrawer
@@ -60,10 +60,11 @@ const LocationInput = ({ isPostSubmiting }: { isPostSubmiting: boolean }) => {
           setMarkerPos(position);
           setValue('location', position);
         }}
-        drawerDiscription="Set location by clicking or with tap"
+        drawerDiscription="Click or tap on the map to set your location"
         mapDrawerTrigger={
           <Button variant="secondary" disabled={isPostSubmiting}>
-            <MapPin /> Add Manually
+            <MapPin className="text-indigo-300" />
+            Pick Location on Map
           </Button>
         }
       />
