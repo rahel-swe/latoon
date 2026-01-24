@@ -24,6 +24,7 @@ export type Directory = {
     email?: string;
     website?: string;
     social?: {
+      linkedin?: string;
       facebook?: string;
       twitter?: string;
       whatsapp?: string;

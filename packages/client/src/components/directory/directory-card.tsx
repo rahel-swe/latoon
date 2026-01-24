@@ -58,9 +58,9 @@ const DirectoryCard = ({ org }: { org: Directory }) => {
 
   const statusColor =
     org.verificationStatus === 'verified'
-      ? 'text-green-500'
+      ? 'text-green-400'
       : org.verificationStatus === 'pending'
-        ? 'text-yellow-500'
+        ? 'text-yellow-400'
         : 'text-red-500';
 
   return (
@@ -76,8 +76,8 @@ const DirectoryCard = ({ org }: { org: Directory }) => {
           </Badge>
         </div>
         <div className="ml-auto flex items-center gap-1 text-xs">
-          <StatusIcon className={`w-4 h-4 ${statusColor}`} />
           <Badge variant="outline" className={`${statusColor} capitalize`}>
+            <StatusIcon />
             {org.verificationStatus}
           </Badge>
         </div>

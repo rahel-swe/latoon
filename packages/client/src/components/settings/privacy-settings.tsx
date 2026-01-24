@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { useSettings } from '../../context/settings-provider';
 import { Globe, Lock, CircleCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -21,23 +20,13 @@ const options = [
 ];
 
 const PrivacySettings: React.FC = () => {
-  const { state, dispatch } = useSettings();
-  const privacy = state.data.privacy;
-
-  const update = (patch: Partial<typeof privacy>) => {
-    dispatch({
-      type: 'UPDATE_SLICE',
-      payload: { key: 'privacy', value: { ...privacy, ...patch } },
-    });
-  };
-
   return (
     <section className="px-6 py-4">
       <RadioGroup
-        value={privacy.profileVisibility}
-        onValueChange={(v) =>
-          update({ profileVisibility: v as 'public' | 'private' })
-        }
+        // value={privacy.profileVisibility}
+        // onValueChange={(v) =>
+        //   update({ profileVisibility: v as 'public' | 'private' })
+        // }
         className="flex items-center gap-4"
       >
         {options.map((option) => {
@@ -54,7 +43,7 @@ const PrivacySettings: React.FC = () => {
                 className={cn(
                   'group flex flex-col items-start gap-1 px-4 py-2 rounded-md border cursor-pointer transition',
                   'hover:bg-accent hover:text-accent-foreground',
-                  'peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/10 peer-data-[state=checked]:text-primary'
+                  'peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/10 peer-data-[state=checked]:text-primary',
                 )}
               >
                 <div className="flex items-center gap-2">

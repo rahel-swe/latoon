@@ -20,7 +20,7 @@ export const organizations: Directory[] = [
       'A public high school serving grades 7–12 with a focus on science and technology.',
     availability: 'Mon–Fri 8am–4pm',
     coverageArea: 'Kabul City',
-    verificationStatus: 'verified',
+    verificationStatus: 'unverified',
     createdAt: new Date(),
     updatedAt: new Date(),
   },

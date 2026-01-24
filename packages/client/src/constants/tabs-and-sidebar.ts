@@ -3,7 +3,7 @@ import {
   CircleGauge,
   GraduationCap,
   Home,
-  Library,
+  LibraryBig,
   Megaphone,
   RefreshCcwDot,
   Settings,
@@ -36,7 +36,7 @@ export const TABS_ITEMS = [
   {
     value: 'directory',
     to: '/directory',
-    icon: Library,
+    icon: LibraryBig,
     label: 'Directory',
   },
   {
