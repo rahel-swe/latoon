@@ -1,3 +1,5 @@
+import type { LocationType } from './post-types';
+
 export type DirectoryCategoryType =
   | 'school'
   | 'university'
@@ -16,6 +18,7 @@ export type Directory = {
   name: string;
   category: DirectoryCategoryType;
   address: string;
+  location?: LocationType;
   contact: {
     phone?: string;
     email?: string;

@@ -27,6 +27,8 @@ const PostFormExtras = ({
   } = useFormContext<PostFormType>();
   const { isPostSubmiting } = usePostDraftStore();
 
+  if (!postConfig.reward && !postConfig.location) return null;
+
   return (
     <Dialog>
       <DialogTrigger className="w-min">

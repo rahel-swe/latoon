@@ -69,12 +69,36 @@ export const directoryCategoriesSelectItems: CategoriesSelectItem[] = [
     value: 'school',
   },
   {
+    label: 'University',
+    value: 'university',
+  },
+  {
     label: 'Fire Department',
     value: 'fire-department',
   },
   {
     label: 'Hospital',
     value: 'hospital',
+  },
+  {
+    label: 'Government Office',
+    value: 'government-office',
+  },
+  {
+    label: 'Library',
+    value: 'library',
+  },
+  {
+    label: 'Transportation',
+    value: 'transportation',
+  },
+  {
+    label: 'Utility Service',
+    value: 'utility-service',
+  },
+  {
+    label: 'Emergency Hotline',
+    value: 'emergency-hotline',
   },
   {
     label: 'Other',
