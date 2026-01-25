@@ -26,9 +26,13 @@
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false,
 
-    "baseUrl": "./src",
+    "declaration": true,
+    "outDir": "./build",
+    "baseUrl": ".",
     "paths": {
-      "@ui/*": ["components/ui/*"]
+      "@latoon/ui/*": ["./src/*"]
     }
-  }
+  },
+  "include": ["."],
+  "exclude": ["node_modules", "dist"]
 }

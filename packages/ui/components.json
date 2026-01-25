@@ -5,17 +5,17 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "../client/src/index.css",
+    "css": "src/styles/globals.css",
     "baseColor": "neutral",
     "cssVariables": true,
     "prefix": ""
   },
   "aliases": {
-    "components": "@/components",
-    "utils": "@/lib/utils",
-    "ui": "@/components/ui",
-    "lib": "@/lib",
-    "hooks": "@/hooks"
+    "components": "@latoon/ui/components",
+    "utils": "@latoon/ui/lib/utils",
+    "hooks": "@latoon/ui/hooks",
+    "lib": "@latoon/ui/lib",
+    "ui": "@latoon/ui/components"
   },
   "iconLibrary": "lucide"
 }
