@@ -13,7 +13,7 @@ import { useAuthFormStore } from '@/store/auth-form-store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
-import { signupFormSchema, type signupFormType } from 'shared';
+import { signupFormSchema, type signupFormType } from 'contracts';
 import { toast } from 'sonner';
 import { Spinner } from '../ui/spinner';
 import InputField from './input-field';

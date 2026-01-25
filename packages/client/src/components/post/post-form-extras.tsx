@@ -1,10 +1,12 @@
-import { useFormContext } from 'react-hook-form';
-import type { PostFormType, PostType } from 'shared';
-import IconInput from '../form/icon-input';
-import { Coins, Sparkles } from 'lucide-react';
-import LocationInput from '../form/location-input';
 import type { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { usePostDraftStore } from '@/store/post-draft-store';
+import { DialogTitle } from '@radix-ui/react-dialog';
+import { Coins, PlusCircle } from 'lucide-react';
+import { useFormContext } from 'react-hook-form';
+import type { PostFormType, PostType } from 'contracts';
+import IconInput from '../form/icon-input';
+import LocationInput from '../form/location-input';
+import { Button } from '../ui/button';
 import {
   Dialog,
   DialogContent,
@@ -12,8 +14,6 @@ import {
   DialogHeader,
   DialogTrigger,
 } from '../ui/dialog';
-import { DialogTitle } from '@radix-ui/react-dialog';
-import { Button } from '../ui/button';
 import { FieldError } from '../ui/field';
 
 const PostFormExtras = ({
@@ -33,14 +33,14 @@ const PostFormExtras = ({
     <Dialog>
       <DialogTrigger className="w-min">
         <Button variant="outline" className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-active" />
-          <span>Enhance Post</span>
+          <PlusCircle className="w-4 h-4 text-active" />
+          <span>Add Details</span>
         </Button>
       </DialogTrigger>
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Enhance Your Post</DialogTitle>
+          <DialogTitle>Details of Your Post</DialogTitle>
           <DialogDescription>
             Add optional details like a reward or location to make your post
             more engaging. Availability depends on the post type.

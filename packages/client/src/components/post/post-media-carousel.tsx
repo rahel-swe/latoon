@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/carousel';
 import { cn } from '@/lib/utils';
 import * as React from 'react';
-import type { Post } from 'shared';
+import type { Post } from 'contracts';
 
 const PostMediaCarousel = ({ media }: { media: Post['media'] }) => {
   const [api, setApi] = React.useState<CarouselApi>();

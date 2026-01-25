@@ -3,7 +3,7 @@ import UserAvatar from '../user-avatar';
 import { CardHeader } from '../ui/card';
 import PostTypeBadge from './post-type-badge';
 import { authClient } from '@/lib/auth-client';
-import { type PostFormType, type PostType } from 'shared';
+import { type PostFormType, type PostType } from 'contracts';
 import { ArrowBigRightDash } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
 import { Spinner } from '../ui/spinner';

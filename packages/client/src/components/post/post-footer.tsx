@@ -1,6 +1,6 @@
 import { useCommentStore } from '@/store/comment-store';
 import { Bookmark, HeartHandshake, MessageCircle, Share } from 'lucide-react';
-import type { Post } from 'shared';
+import type { Post } from 'contracts';
 import { Button } from '../ui/button';
 import { CardFooter } from '../ui/card';
 import { Toggle } from '../ui/toggle';

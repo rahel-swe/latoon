@@ -1,6 +1,6 @@
 import { useInfinitePostsQuery } from '@/queries/posts-queries';
 import InfiniteScroll from 'react-infinite-scroll-component';
-import type { Post } from 'shared';
+import type { Post } from 'contracts';
 import PostCardSkeleton from '../skeletons/post-card-sckeleton';
 import { Spinner } from '../ui/spinner';
 import { PostCard } from './post-card';

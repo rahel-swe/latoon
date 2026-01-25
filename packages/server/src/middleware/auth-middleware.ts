@@ -1,7 +1,7 @@
 import { fromNodeHeaders } from 'better-auth/node';
 import { auth } from '../utils/auth';
 import type { Request, Response, NextFunction } from 'express';
-import type { UserRole } from 'shared';
+import type { UserRole } from 'contracts';
 
 export interface AuthenticatedRequest extends Request {
   user?: {
@@ -12,7 +12,7 @@ export interface AuthenticatedRequest extends Request {
 
 export async function Authenticate(
   request: AuthenticatedRequest,
-  requiredRole?: string
+  requiredRole?: string,
 ): Promise<{ code: string; message: string } | null> {
   try {
     const session = await auth.api.getSession({
@@ -42,7 +42,7 @@ export function Authorize(requiredRole?: UserRole) {
   return async (
     req: AuthenticatedRequest,
     res: Response,
-    next: NextFunction
+    next: NextFunction,
   ) => {
     const result = await Authenticate(req, requiredRole);
 

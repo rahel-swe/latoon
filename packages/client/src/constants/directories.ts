@@ -1,4 +1,4 @@
-import type { Directory } from 'shared';
+import type { Directory } from 'contracts';
 
 export const organizations: Directory[] = [
   {

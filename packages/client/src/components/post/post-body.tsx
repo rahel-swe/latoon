@@ -1,4 +1,4 @@
-import type { Post } from 'shared';
+import type { Post } from 'contracts';
 import { CardContent } from '../ui/card';
 import PostContent from './post-content';
 import PostMediaCarousel from './post-media-carousel';

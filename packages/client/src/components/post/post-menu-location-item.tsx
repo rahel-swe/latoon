@@ -1,6 +1,6 @@
 import { Map } from 'lucide-react';
 import { DropdownMenuItem } from '../ui/dropdown-menu';
-import type { LocationType } from 'shared';
+import type { LocationType } from 'contracts';
 import MapDrawer from '../map/map-drawer';
 
 const PostMenuLocationItem = ({ location }: { location?: LocationType }) => {

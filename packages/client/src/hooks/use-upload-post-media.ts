@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { uploadFiles } from '@/services/file/upload-file-service';
 import { usePostDraftStore } from '@/store/post-draft-store';
-import type { AppFile } from 'shared';
+import type { AppFile } from 'contracts';
 
 export const useUploadPostMedia = () => {
   const [uploading, setUploading] = useState(false);
@@ -21,7 +21,7 @@ export const useUploadPostMedia = () => {
             updateMedia(key, update);
 
             updatedMedia = updatedMedia.map((f) =>
-              f.key === key ? { ...f, ...update } : f
+              f.key === key ? { ...f, ...update } : f,
             );
           },
         });
@@ -31,7 +31,7 @@ export const useUploadPostMedia = () => {
         setUploading(false);
       }
     },
-    [updateMedia]
+    [updateMedia],
   );
 
   return { uploadPostMedia, uploading };

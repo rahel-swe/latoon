@@ -1,5 +1,5 @@
 import type { POST_TYPE_CONFIG } from '@/config/post-type-config';
-import type { AppFile, Post, PostType } from 'shared';
+import type { AppFile, Post, PostType } from 'contracts';
 
 export const usePostFormInitialValues = ({
   mode,

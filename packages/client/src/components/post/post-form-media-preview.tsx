@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import { Button } from '../ui/button';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { removeFilesFromSupabase } from '@/services/file/remove-file-service';
-import type { AppFile } from 'shared';
+import type { AppFile } from 'contracts';
 
 const PostFormMediaPreview = () => {
   const { media, removeMedia, isPostSubmiting } = usePostDraftStore();
@@ -27,7 +27,7 @@ const PostFormMediaPreview = () => {
         <div
           className={cn(
             'grid gap-2',
-            'grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
+            'grid-cols-1 sm:grid-cols-2 md:grid-cols-3',
           )}
         >
           {images.map((m) => (
@@ -60,7 +60,7 @@ const PostFormMediaPreview = () => {
         <div
           className={cn(
             'grid gap-3',
-            'grid-cols-1 sm:grid-cols-2 md:grid-cols-3'
+            'grid-cols-1 sm:grid-cols-2 md:grid-cols-3',
           )}
         >
           {videos.map((m) => (

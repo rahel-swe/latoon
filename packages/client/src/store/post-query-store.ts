@@ -1,4 +1,4 @@
-import type { PostStatus, PostType } from 'shared';
+import type { PostStatus, PostType } from 'contracts';
 import { create } from 'zustand';
 
 type PostQuery = {

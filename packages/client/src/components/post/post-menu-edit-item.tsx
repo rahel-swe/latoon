@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Pencil } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import type { PostType } from 'shared';
+import type { PostType } from 'contracts';
 import { DropdownMenuItem } from '../ui/dropdown-menu';
 
 const PostMenuEditItem = ({

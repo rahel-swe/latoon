@@ -1,8 +1,8 @@
-import type { AppFile, FileType } from 'shared';
+import type { AppFile, FileType } from 'contracts';
 
 export const previewFiles = (
   filesInput: FileList | File[] | null,
-  type: FileType
+  type: FileType,
 ): { previews: AppFile[] } => {
   if (!filesInput || filesInput.length === 0) {
     return { previews: [] };

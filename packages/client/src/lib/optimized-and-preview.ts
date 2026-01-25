@@ -1,11 +1,11 @@
 import { previewFiles } from '@/lib/preview-file';
 import { optimizeImage, type ImageRole } from '@/lib/optimize-image';
-import type { AppFile, FileType } from 'shared';
+import type { AppFile, FileType } from 'contracts';
 
 export const optimizedAndPreview = async (
   filesInput: FileList | File[] | null,
   role: ImageRole,
-  type: FileType
+  type: FileType,
 ): Promise<{ previews: AppFile[] }> => {
   const optimizedFiles = await optimizeImage(filesInput, role);
   return previewFiles(optimizedFiles, type);

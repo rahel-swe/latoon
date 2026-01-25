@@ -1,7 +1,7 @@
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { Image, Video } from 'lucide-react';
 import React, { useRef } from 'react';
-import type { FileType } from 'shared';
+import type { FileType } from 'contracts';
 import { toast } from 'sonner';
 import { Button } from '../ui/button';
 import { optimizedAndPreview } from '@/lib/optimized-and-preview';
@@ -14,12 +14,12 @@ const PostFormAddMedia = () => {
 
   const handleChange = async (
     e: React.ChangeEvent<HTMLInputElement>,
-    type: FileType
+    type: FileType,
   ) => {
     const { previews } = await optimizedAndPreview(
       e.target.files,
       'post',
-      type
+      type,
     );
     addMedia(previews);
     e.target.value = '';

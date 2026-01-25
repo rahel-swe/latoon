@@ -1,6 +1,6 @@
 import { generateFileKey, getFileExtension } from '@/lib/file-utils';
 import { supabaseClient } from '@/lib/supabase-client';
-import type { AppFile } from 'shared';
+import type { AppFile } from 'contracts';
 
 type UploadOptions = {
   files: AppFile[];
@@ -34,10 +34,10 @@ export const uploadFiles = async ({
 
       const ext = getFileExtension(f.file?.name);
       const targetKey = overwriteFile
-        ? fileKey ??
+        ? (fileKey ??
           (() => {
             throw new Error('filePath required when overwriting');
-          })()
+          })())
         : generateFileKey(ext);
 
       const { error: uploadError, data: uploadData } =
@@ -58,7 +58,7 @@ export const uploadFiles = async ({
       if (!publicUrlData.publicUrl) {
         onUpdate(f.key, { status: 'failed' });
         throw new Error(
-          `Faild to get public Url for this file path: ${targetKey}`
+          `Faild to get public Url for this file path: ${targetKey}`,
         );
       }
 
@@ -74,6 +74,6 @@ export const uploadFiles = async ({
         file: undefined,
         status: 'uploaded',
       });
-    })
+    }),
   );
 };

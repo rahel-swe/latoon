@@ -1,7 +1,7 @@
 import { useCommentStore } from '@/store/comment-store';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
-import type { Comment } from 'shared';
+import type { Comment } from 'contracts';
 import CommentInput from '../form/comment-input';
 import { Badge } from '../ui/badge';
 import { Separator } from '../ui/separator';

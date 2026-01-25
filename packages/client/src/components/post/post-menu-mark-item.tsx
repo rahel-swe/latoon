@@ -1,6 +1,6 @@
 import { useUpdatePostMutation } from '@/queries/posts-queries';
 import { Check } from 'lucide-react';
-import type { PostStatus } from 'shared';
+import type { PostStatus } from 'contracts';
 import { DropdownMenuItem } from '../ui/dropdown-menu';
 
 const PostMenuMarkItem = ({

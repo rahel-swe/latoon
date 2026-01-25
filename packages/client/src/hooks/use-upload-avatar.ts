@@ -2,7 +2,7 @@ import { uploadFiles } from '@/services/file/upload-file-service';
 import { authClient } from '@/lib/auth-client';
 import { optimizedAndPreview } from '@/lib/optimized-and-preview';
 import { useState } from 'react';
-import type { AppFile } from 'shared';
+import type { AppFile } from 'contracts';
 
 const AVATAR_BUCKET = 'avatars';
 

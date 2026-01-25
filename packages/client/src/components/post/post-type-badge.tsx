@@ -1,5 +1,5 @@
 import { Badge } from '../ui/badge';
-import type { PostType } from 'shared';
+import type { PostType } from 'contracts';
 
 const PostTypeBadge = ({ postType }: { postType?: PostType }) => {
   const postTypeColors: Record<PostType, string> = {

@@ -5,7 +5,7 @@ import {
   BadgeHelp,
   type LucideIcon,
 } from 'lucide-react';
-import type { PostStatus } from 'shared';
+import type { PostStatus } from 'contracts';
 import { Badge } from '../ui/badge';
 
 const STATUS_BADGE_CONFIG: Record<
@@ -52,7 +52,9 @@ const PostStatusBadge = ({
     <Badge
       className={cn(
         targetClassName + ' -rotate-45 ',
-        isImage ? 'absolute bottom-6 right-2 backdrop-blur-xs' : ' mt-2 ml-auto'
+        isImage
+          ? 'absolute bottom-6 right-2 backdrop-blur-xs'
+          : ' mt-2 ml-auto',
       )}
     >
       <Icon className="h-4 w-4 mr-1" />

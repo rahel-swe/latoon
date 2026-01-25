@@ -1,5 +1,5 @@
 import { Card } from '@/components/ui/card';
-import type { Post, PostType } from 'shared';
+import type { Post, PostType } from 'contracts';
 import PostBody from './post-body';
 import PostFooter from './post-footer';
 import PostHeader from './post-header';

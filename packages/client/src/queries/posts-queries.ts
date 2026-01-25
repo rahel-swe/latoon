@@ -7,7 +7,7 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
-import { type Post, type PostFormType } from 'shared';
+import { type Post, type PostFormType } from 'contracts';
 
 export type PostsFeedResponse = {
   success: boolean;

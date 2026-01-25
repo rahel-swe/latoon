@@ -3,7 +3,7 @@ import PostCardSkeleton from '@/components/skeletons/post-card-sckeleton';
 import { authClient } from '@/lib/auth-client';
 import { usePostByIdQuery } from '@/queries/posts-queries';
 import { useParams } from 'react-router-dom';
-import type { PostType } from 'shared';
+import type { PostType } from 'contracts';
 
 const PostComposerPage = () => {
   const { mode, type, id } = useParams<{

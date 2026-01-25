@@ -1,5 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import type { Post } from 'shared';
+import type { Post } from 'contracts';
 import { CardHeader } from '../ui/card';
 import PostMenuDropdown from './post-menu-dropdown';
 import PostTypeBadge from './post-type-badge';

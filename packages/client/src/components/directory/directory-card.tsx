@@ -1,4 +1,4 @@
-import type { Directory, DirectoryCategoryType } from 'shared';
+import type { Directory, DirectoryCategoryType } from 'contracts';
 import { Button } from '../ui/button';
 import { Badge } from '../ui/badge';
 import {

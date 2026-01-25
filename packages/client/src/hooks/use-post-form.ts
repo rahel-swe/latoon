@@ -5,7 +5,7 @@ import {
   type Post,
   type PostFormType,
   type PostType,
-} from 'shared';
+} from 'contracts';
 import { useNavigate } from 'react-router-dom';
 import { useUploadPostMedia } from '@/hooks/use-upload-post-media';
 import {

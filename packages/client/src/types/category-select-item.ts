@@ -1,4 +1,4 @@
-import type { DirectoryCategoryType, PostCategoryType } from 'shared';
+import type { DirectoryCategoryType, PostCategoryType } from 'contracts';
 
 type PostFilterCategoryType = 'all' | PostCategoryType | DirectoryCategoryType;
 

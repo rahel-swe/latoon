@@ -1,5 +1,5 @@
 import React, { createContext, useReducer, useContext } from 'react';
-import type { SettingsDataType } from 'shared';
+import type { SettingsDataType } from 'contracts';
 
 type State = {
   data: SettingsDataType;

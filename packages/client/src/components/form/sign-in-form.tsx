@@ -1,5 +1,4 @@
 import { Chrome, Facebook } from 'lucide-react';
-
 import { Button } from '@/components/ui/button';
 import {
   Field,
@@ -14,7 +13,7 @@ import { useAuthFormStore } from '@/store/auth-form-store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
-import { loginFormSchema, type loginFormType } from 'shared';
+import { loginFormSchema, type loginFormType } from 'contracts';
 import { toast } from 'sonner';
 import { Spinner } from '../ui/spinner';
 import InputField from './input-field';
@@ -84,6 +83,7 @@ export function SignInForm({
           </FieldSet>
 
           <FieldSeparator>Or</FieldSeparator>
+
           <FieldSet disabled={isSubmitting}>
             <InputField
               fieldName={'email'}

@@ -6,7 +6,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { authClient } from '@/lib/auth-client';
 import { Flag, MoreVertical } from 'lucide-react';
-import type { AppFile, LocationType, PostStatus, PostType } from 'shared';
+import type { AppFile, LocationType, PostStatus, PostType } from 'contracts';
 import { toast } from 'sonner';
 import PostMenuDeleteItem from './post-menu-delete-item';
 import PostMenuEditItem from './post-menu-edit-item';

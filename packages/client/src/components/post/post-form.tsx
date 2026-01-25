@@ -2,7 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { usePostForm } from '@/hooks/use-post-form';
 import { FormProvider } from 'react-hook-form';
-import { type Post, type PostType } from 'shared';
+import { type Post, type PostType } from 'contracts';
 import PostFormAddMedia from './post-form-add-media';
 import PostFormExtras from './post-form-extras';
 import PostFormHeader from './post-form-header';

@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import { PostModel } from '../models/post-model';
-import { type Post, postSchema, type PostStatus } from 'shared';
+import { type Post, postSchema, type PostStatus } from 'contracts';
 import type { AuthenticatedRequest } from '../middleware/auth-middleware';
 import { UserModel } from '../models/user-model';
 

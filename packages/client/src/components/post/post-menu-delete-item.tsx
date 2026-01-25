@@ -1,7 +1,7 @@
 import { useDeletePostMutation } from '@/queries/posts-queries';
 import { removeFilesFromSupabase } from '@/services/file/remove-file-service';
 import { Trash } from 'lucide-react';
-import type { AppFile } from 'shared';
+import type { AppFile } from 'contracts';
 import { DropdownMenuItem } from '../ui/dropdown-menu';
 import { toast } from 'sonner';
 import { usePostDraftStore } from '@/store/post-draft-store';

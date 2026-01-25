@@ -5,7 +5,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import type { PostFormType } from 'shared';
+import type { PostFormType } from 'contracts';
 
 import { useController, useFormContext } from 'react-hook-form';
 import type { CategoriesSelectItem } from '@/types/category-select-item';
