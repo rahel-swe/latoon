@@ -19,10 +19,10 @@
       }
     ],
 
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
-      "@latoon/ui/*": ["../ui/src/*"]
+      "@latoon/ui/*": ["../ui/src/*"],
+      "@contracts/shared/*": ["../contracts/src/*"]
     }
   },
   "include": [

@@ -25,8 +25,8 @@ const AuthHeader = () => {
       <Image
         src="/latoon_favicon.png"
         alt="Latoon Logo"
-        width={55}
-        height={55}
+        width={65}
+        height={65}
       />
     </div>
   );

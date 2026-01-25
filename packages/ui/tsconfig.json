@@ -27,7 +27,6 @@
     "noPropertyAccessFromIndexSignature": false,
 
     "declaration": true,
-    "outDir": "./build",
     "baseUrl": ".",
     "paths": {
       "@latoon/ui/*": ["./src/*"]
