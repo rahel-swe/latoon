@@ -22,20 +22,23 @@ import OAuthButton from './oauth-button';
 import { Button } from '@latoon/ui/components/button';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
 
-export function SignUpForm({
-  className,
-  ...props
-}: React.ComponentProps<'div'>) {
+export function SignUpForm() {
   const {
     handleSubmit,
+    watch,
     register,
     formState: { errors: formErrors, isSubmitting },
   } = useForm<signupFormType>({
     resolver: zodResolver(signupFormSchema),
+    mode: 'onChange',
   });
   const router = useRouter();
   const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
+
+  const passwordValue = watch('password'); // track password input
+  const isPasswordValid = !formErrors.password && passwordValue?.length >= 8;
 
   const onSubmit = async (formData: signupFormType) => {
     const callbackURL = process.env.NEXT_PUBLIC_CLIENT_URL;
@@ -68,9 +71,9 @@ export function SignUpForm({
   };
 
   return (
-    <div className={cn('flex flex-col gap-6 max-w-md', className)} {...props}>
+    <div className={'w-full max-w-md'}>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <FieldGroup className="px-4">
+        <FieldGroup className="mx-auto pb-6">
           <Field className="text-center">
             <h1 className="text-2xl font-semibold">Welcome to Latoon</h1>
           </Field>
@@ -85,66 +88,75 @@ export function SignUpForm({
 
           <FieldSeparator>Or</FieldSeparator>
 
-          <FieldSet disabled={isSubmitting}>
-            <InputField
-              fieldName={'name'}
-              fieldLabel={'Full Name'}
-              type={'text'}
-              placeholder={'John Doe'}
-              fieldError={formErrors.name}
-              register={register('name')}
-            />
-
-            <InputField
-              fieldName={'email'}
-              fieldLabel={'Email'}
-              register={register('email')}
-              type={'email'}
-              placeholder={'m@example.com'}
-              fieldError={formErrors.email}
-            />
-
-            <div className="flex gap-2 flex-col">
+          <FieldGroup className="max-w-85 mx-auto">
+            <FieldSet disabled={isSubmitting} className="gap-5">
               <InputField
-                fieldName={'password'}
-                fieldLabel={'Password'}
-                register={register('password')}
-                type={!isShowPassword ? 'password' : 'text'}
-                placeholder={'**********'}
-                fieldError={formErrors.password}
-                showPasswordIcon={true}
+                fieldName={'name'}
+                fieldLabel={'Full Name'}
+                type={'text'}
+                placeholder={'John Doe'}
+                fieldError={formErrors.name}
+                register={register('name')}
               />
+
               <InputField
-                fieldName={'confirmPassword'}
-                fieldLabel={'Confirm'}
-                register={register('confirmPassword')}
-                type={!isShowPassword ? 'password' : 'text'}
-                placeholder={'**********'}
-                showPasswordIcon={true}
-                fieldError={formErrors.confirmPassword}
+                fieldName={'email'}
+                fieldLabel={'Email'}
+                register={register('email')}
+                type={'email'}
+                placeholder={'m@example.com'}
+                fieldError={formErrors.email}
               />
-            </div>
-          </FieldSet>
 
-          <Button
-            type="submit"
-            className="py-5.5 max-w-44 rounded-md w-full self-center cursor-pointer tracking-wider"
-            disabled={isSubmitting}
-            size={'sm'}
-          >
-            {isSubmitting && <Spinner strokeWidth={5} />}
-            Sign Up
-          </Button>
+              <div className="flex gap-6 flex-col">
+                <InputField
+                  fieldName={'password'}
+                  fieldLabel={'Password'}
+                  register={register('password')}
+                  type={!isShowPassword ? 'password' : 'text'}
+                  placeholder={'**********'}
+                  fieldError={formErrors.password}
+                  showPasswordIcon={true}
+                />
+                <AnimatePresence>
+                  {isPasswordValid && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      // transition={{ duration: 0.3 }}
+                    >
+                      <InputField
+                        fieldName={'confirmPassword'}
+                        fieldLabel={'Confirm'}
+                        register={register('confirmPassword')}
+                        type={!isShowPassword ? 'password' : 'text'}
+                        placeholder={'**********'}
+                        showPasswordIcon={true}
+                        fieldError={formErrors.confirmPassword}
+                      />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </FieldSet>
 
-          <FieldDescription className="text-center">
-            Already have an account? <Link href={'/sign-in'}>Login</Link>
-          </FieldDescription>
+            <Button
+              type="submit"
+              className="py-6 max-w-50 w-full mx-auto rounded-full cursor-pointer tracking-wider mt-4"
+              disabled={isSubmitting}
+              size={'sm'}
+            >
+              {isSubmitting && <Spinner strokeWidth={5} />}
+              Sign Up
+            </Button>
+
+            <FieldDescription className="text-center">
+              Already have an account? <Link href={'/sign-in'}>Sign In</Link>
+            </FieldDescription>
+          </FieldGroup>
         </FieldGroup>
       </form>
-      <FieldDescription className="px-6 text-center">
-        By clicking continue, you agree to our <a href="#">Terms of Service</a>{' '}
-        and <a href="#">Privacy Policy</a>.
-      </FieldDescription>
     </div>
   );
 }

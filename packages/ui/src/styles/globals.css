@@ -1,8 +1,10 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-@source "../../packages/**/*.{ts,tsx}";
-@source "../../components/**/*.{ts,tsx}";
+@source "../../../next-client/**/*.{ts,tsx}";
+@source "../../../next-client/app/**/*.{ts,tsx}";
+@source "../components/**/*.{ts,tsx}";
+@source "../../**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
 
 @custom-variant dark (&:is(.dark *));
@@ -81,7 +83,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: hsl(195, 73%, 48%);
+  --primary: hsla(0, 0%, 8%, 1);
   --primary-foreground: #f3ededff;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -146,15 +148,15 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: hsla(195, 73%, 48%, 1);
-  --primary-foreground: oklch(96.723% 0.00426 15.811);
+  --primary: hsla(180, 13%, 97%, 1);
+  --primary-foreground: oklch(16.842% 0.00002 271.152);
   --secondary: hsla(0, 0%, 15%, 1);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(64.038% 0.23229 24.767);
+  --destructive: oklch(65.24% 0.20885 22.424);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);

@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+6import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import { ThemeProvider } from './context/theme-provider.tsx';

@@ -27,7 +27,6 @@
     "noPropertyAccessFromIndexSignature": false,
     "declaration": true,
 
-    "baseUrl": ".",
     "paths": {
       "@contracts/shared/*": ["./src/*"]
     }

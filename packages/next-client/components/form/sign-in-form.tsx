@@ -23,10 +23,7 @@ import OAuthButton from './oauth-button';
 import { Button } from '@latoon/ui/components/button';
 import { Spinner } from '@latoon/ui/components/spinner';
 
-export function SignInForm({
-  className,
-  ...props
-}: React.ComponentProps<'div'>) {
+export function SignInForm() {
   const {
     handleSubmit,
     register,
@@ -64,15 +61,15 @@ export function SignInForm({
   };
 
   return (
-    <div className={cn('flex flex-col gap-6 max-w-md', className)} {...props}>
+    <div className={'w-full max-w-md'}>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <FieldGroup className="px-4">
+        <FieldGroup className="mx-auto pb-6">
           <Field className="text-center">
             <h1 className="text-2xl font-semibold">Welcome Back to Latoon</h1>
           </Field>
 
           <FieldSet
-            className="grid gap-4 sm:grid-cols-2 mx-auto w-full"
+            className="grid gap-4 md:grid-cols-2 mx-auto w-full"
             disabled={isSubmitting}
           >
             <OAuthButton provider="Facebook" Icon={Facebook} />
@@ -81,62 +78,59 @@ export function SignInForm({
 
           <FieldSeparator>Or</FieldSeparator>
 
-          <FieldSet disabled={isSubmitting}>
-            <InputField
-              fieldName="email"
-              fieldLabel="Email"
-              register={register('email')}
-              type="email"
-              placeholder="m@example.com"
-              fieldError={formErrors.email}
-            />
-
-            <div className="relative">
+          <FieldGroup className="max-w-85 mx-auto">
+            <FieldSet disabled={isSubmitting}>
               <InputField
-                fieldName="password"
-                fieldLabel="Password"
-                register={register('password')}
-                type={!isShowPassword ? 'password' : 'text'}
-                placeholder="**********"
-                fieldError={formErrors.password}
-                showPasswordIcon
+                fieldName="email"
+                fieldLabel="Email"
+                register={register('email')}
+                type="email"
+                placeholder="m@example.com"
+                fieldError={formErrors.email}
               />
-              <Button
-                variant="ghost"
-                disabled={isSubmitting}
-                className="text-xs text  absolute -top-3 text-foreground right-8"
-              >
-                <Link
-                  href="#"
-                  onClick={() => toast.info('This feature is coming soon')}
-                  className="border-b hover:text-primary transition-[color]"
-                >
-                  Forgot Password
-                </Link>
-              </Button>
-            </div>
 
-            <Button
-              type="submit"
-              className="py-5.5 max-w-44 rounded-md w-full self-center cursor-pointer tracking-wider"
-              disabled={isSubmitting}
-              size="sm"
-            >
-              {isSubmitting && <Spinner strokeWidth={5} />}
-              Sign In
-            </Button>
-          </FieldSet>
+              <div className="relative">
+                <InputField
+                  fieldName="password"
+                  fieldLabel="Password"
+                  register={register('password')}
+                  type={!isShowPassword ? 'password' : 'text'}
+                  placeholder="**********"
+                  fieldError={formErrors.password}
+                  showPasswordIcon
+                />
+                <Button
+                  variant="ghost"
+                  disabled={isSubmitting}
+                  className="text-xs text  absolute -top-3 text-foreground right-0 dark:hover:bg-transparent"
+                >
+                  <Link
+                    href="#"
+                    onClick={() => toast.info('This feature is coming soon')}
+                    className="border-b hover:text-blue-400 transition-[color]"
+                  >
+                    Forgot Password
+                  </Link>
+                </Button>
+              </div>
+
+              <Button
+                type="submit"
+                className="py-6 max-w-50 w-full mx-auto rounded-full cursor-pointer tracking-wider mt-2"
+                disabled={isSubmitting}
+                size="sm"
+              >
+                {isSubmitting && <Spinner strokeWidth={5} />}
+                Sign In
+              </Button>
+            </FieldSet>
+          </FieldGroup>
 
           <FieldDescription className="text-center">
             Don&apos;t have an account? <Link href="/sign-up">Sign up</Link>
           </FieldDescription>
         </FieldGroup>
       </form>
-
-      <FieldDescription className="px-6 text-center">
-        By clicking continue, you agree to our <a href="#">Terms of Service</a>{' '}
-        and <a href="#">Privacy Policy</a>.
-      </FieldDescription>
     </div>
   );
 }

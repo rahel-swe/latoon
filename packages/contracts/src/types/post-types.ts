@@ -1,5 +1,5 @@
 import type z from 'zod';
-import type { postSchema } from '../../schemas/post-schemas';
+import type { postSchema } from '../schemas/post-schemas';
 
 export type PostType =
   | 'lost'

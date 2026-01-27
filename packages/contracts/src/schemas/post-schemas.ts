@@ -1,5 +1,4 @@
 import z from 'zod';
-import { validateMapUrl } from '../helpers/validate-maps-url';
 
 export const postSchema = z
   .object({

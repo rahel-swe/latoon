@@ -39,7 +39,7 @@ const InputField = ({
   disabled,
 }: FieldProps) => {
   return (
-    <ShadcnField className={cn('mx-auto max-w-90 gap-1', className)}>
+    <ShadcnField className={cn('mx-auto gap-1', className)}>
       <FieldLabel htmlFor={fieldName}>{fieldLabel}</FieldLabel>
       <div className="relative">
         <Input
