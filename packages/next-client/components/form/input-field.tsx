@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@latoon/ui/lib/utils';
 import type {
   FieldError as Error,
   UseFormRegisterReturn,

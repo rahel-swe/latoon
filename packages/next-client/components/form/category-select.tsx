@@ -1,11 +1,13 @@
+'use client';
+
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import type { PostFormType } from 'contracts';
+} from '@latoon/ui/components/select';
+import type { PostFormType } from '@contracts/shared/types/post-types';
 
 import { useController, useFormContext } from 'react-hook-form';
 import type { CategoriesSelectItem } from '@/types/category-select-item';

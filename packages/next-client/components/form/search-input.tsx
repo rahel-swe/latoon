@@ -1,5 +1,7 @@
+'use client';
+
 import { AnimatePresence, motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
+import { Button } from '@latoon/ui/components/button';
 import { Search, X } from 'lucide-react';
 import IconInput from './icon-input';
 import { useAppHeaderStore } from '@/store/app-header-store';

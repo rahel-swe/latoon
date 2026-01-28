@@ -1,7 +1,7 @@
 'use client';
 
 import { Monitor, Moon, Sun } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn } from '@latoon/ui/lib/utils';
 import { Label } from '@latoon/ui/components/label';
 import { useTheme } from 'next-themes';
 import { RadioGroup, RadioGroupItem } from '@latoon/ui/components/radio-group';

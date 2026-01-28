@@ -10,11 +10,9 @@ import directoryRouter from './src/routes/directory-route';
 
 const app = express();
 
-const allowedOrigins = [
-  'http://localhost:5173',
-  'http://localhost:4173',
-  Bun.env.CLIENT_URL,
-].filter(Boolean);
+const allowedOrigins = ['http://localhost:3000', Bun.env.CLIENT_URL].filter(
+  Boolean,
+);
 
 app.use(
   cors({

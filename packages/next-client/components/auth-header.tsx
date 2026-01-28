@@ -10,7 +10,7 @@ const AuthHeader = () => {
   return (
     <div className="grid place-items-center gap-4 w-full">
       <div className="flex items-center justify-between w-full">
-        <Link href="/feed">
+        <Link href="/">
           <Button
             variant="outline"
             className="w-max md:ml-10 shadow-none cursor-pointer"

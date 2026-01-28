@@ -1,5 +1,5 @@
-import { Button } from '../ui/button';
-import { Textarea } from '../ui/textarea';
+import { Button } from '@latoon/ui/components/button';
+import { Textarea } from '@latoon/ui/components/textarea';
 import UserAvatar from '../user-avatar';
 
 const CommentInput = () => {
