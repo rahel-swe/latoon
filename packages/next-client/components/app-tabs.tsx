@@ -19,7 +19,7 @@ const AppTabs = ({
   return (
     <Tabs
       className={cn(
-        'fixed bottom-0 z-30 sm:absolute w-full sm:w-auto pointer-events-none',
+        'fixed bottom-0 z-30 sm:absolute sm:top-2 w-full sm:w-auto pointer-events-none',
         className,
       )}
       value={activeTab}

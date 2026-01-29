@@ -5,6 +5,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 export const authClient = createAuthClient({
   baseURL: BASE_URL,
+
   fetchOptions: {
     credentials: 'include',
   },

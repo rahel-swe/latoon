@@ -2,11 +2,7 @@
 
 import type { RefObject } from 'react';
 import { LocationPicker } from './location-picker';
-import {
-  MapContainer as LeafletMapContainer,
-  Marker,
-  TileLayer,
-} from 'react-leaflet';
+import dynamic from 'next/dynamic';
 
 export type PositionChangeFuncType = ({
   latitude,
@@ -21,6 +17,21 @@ type MapContainerProps = {
   onPositionChange?: PositionChangeFuncType;
   mapRef: RefObject<L.Map | null>;
 };
+
+const LeafletMapContainer = dynamic(
+  async () => (await import('react-leaflet')).MapContainer,
+  { ssr: false },
+);
+
+const TileLayer = dynamic(
+  async () => (await import('react-leaflet')).TileLayer,
+  {
+    ssr: false,
+  },
+);
+const Marker = dynamic(async () => (await import('react-leaflet')).Marker, {
+  ssr: false,
+});
 
 const MapContainer = ({
   markerPos,

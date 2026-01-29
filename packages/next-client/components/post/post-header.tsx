@@ -16,7 +16,7 @@ const PostHeader = ({ post }: PostHeaderProps) => {
   const { author, type, createdAt, status, location } = post;
 
   return (
-    <CardHeader className="flex flex-row items-center justify-between">
+    <CardHeader className="flex flex-row items-center justify-between px-2 sm:px-6">
       <div className="flex items-center gap-2">
         <Avatar className="ml-4 sm:ml-0 size-10">
           <AvatarImage src={author.image} alt={author._id} />

@@ -19,9 +19,11 @@ export function AppHeader({ user }: { user?: User }) {
   const pathname = usePathname();
   const { setIsSearchVisible } = useAppHeaderStore();
 
+  console.log(user);
+
   return (
     <>
-      <header className="sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-3xl transition-[width,height] ease-linear py-3 border-b px-3 sm:px-3 bg-background/90">
+      <header className="sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-3xl transition-[width,height] ease-linear py-4 border-b px-3 sm:px-3 bg-background/90">
         <div className="flex w-full items-center gap-1 justify-between">
           <div className="flex items-center">
             {/* Uncomment if you want sidebar trigger */}

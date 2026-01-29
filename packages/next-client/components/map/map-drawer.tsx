@@ -13,9 +13,8 @@ import {
 } from '@latoon/ui/components/drawer';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import 'leaflet/dist/leaflet.css';
-import L from 'leaflet';
 import type { PositionChangeFuncType } from './map-container';
-import MapContainer from './map-container';
+import dynamic from 'next/dynamic';
 
 type MapDrawerProps = {
   markerPos: { latitude: number; longitude: number };
@@ -23,6 +22,8 @@ type MapDrawerProps = {
   mapDrawerTrigger: ReactNode;
   drawerDiscription: string;
 };
+
+const MapContainer = dynamic(() => import('./map-container'), { ssr: false });
 
 const MapDrawer = ({
   markerPos,
