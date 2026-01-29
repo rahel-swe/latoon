@@ -1,12 +1,17 @@
-import { Button } from '../ui/button';
+'use client';
+
+import { Button } from '@latoon/ui/components/button';
 import UserAvatar from '../user-avatar';
-import { CardHeader } from '../ui/card';
+import { CardHeader } from '@latoon/ui/components/card';
 import PostTypeBadge from './post-type-badge';
 import { authClient } from '@/lib/auth-client';
-import { type PostFormType, type PostType } from 'contracts';
+import type {
+  PostFormType,
+  PostType,
+} from '@contracts/shared/types/post-types';
 import { ArrowBigRightDash } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
-import { Spinner } from '../ui/spinner';
+import { Spinner } from '@latoon/ui/components/spinner';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { useEffect } from 'react';
 import PostTypeMenu from './post-type-menu';

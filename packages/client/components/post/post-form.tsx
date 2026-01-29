@@ -1,12 +1,16 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { Textarea } from '@/components/ui/textarea';
+'use client';
+
+import { Card, CardContent } from '@latoon/ui/components/card';
+import { Textarea } from '@latoon/ui/components/textarea';
 import { usePostForm } from '@/hooks/use-post-form';
 import { FormProvider } from 'react-hook-form';
-import { type Post, type PostType } from 'contracts';
+import type { Post, PostType } from '@contracts/shared/types/post-types';
 import PostFormAddMedia from './post-form-add-media';
 import PostFormExtras from './post-form-extras';
 import PostFormHeader from './post-form-header';
 import PostFormMediaPreview from './post-form-media-preview';
+
+export type PostMode = 'new' | 'edit';
 
 export default function PostForm({
   type,
@@ -14,7 +18,7 @@ export default function PostForm({
   post,
   authorId,
 }: {
-  mode: 'new' | 'edit';
+  mode: PostMode;
   type: PostType;
   post?: Post;
   authorId: string;

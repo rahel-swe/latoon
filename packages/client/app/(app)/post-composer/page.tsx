@@ -1,21 +1,17 @@
 'use client';
 
-import PostForm from '@/components/post/post-form';
+import PostForm, { PostMode } from '@/components/post/post-form';
 import PostCardSkeleton from '@/components/skeletons/post-card-sckeleton';
+import { usePostComposerParams } from '@/hooks/use-post-composer-params';
 import { authClient } from '@/lib/auth-client';
 import { usePostByIdQuery } from '@/queries/posts-queries';
 import type { PostType } from '@contracts/shared/types/post-types';
-import { useParams } from 'next/navigation';
 
 export default function PostComposerPage() {
-  const { mode, type, id } = useParams<{
-    mode: 'new' | 'edit';
-    type?: PostType;
-    id?: string;
-  }>();
+  const [params] = usePostComposerParams();
 
   const { isPending, data: userData } = authClient.useSession();
-  const { data, isLoading } = usePostByIdQuery(id ?? '');
+  const { data, isLoading } = usePostByIdQuery(params.id ?? '');
 
   if (isLoading || isPending) return <PostCardSkeleton />;
 
@@ -28,8 +24,8 @@ export default function PostComposerPage() {
   return (
     <div className="w-full p-2 mb-16 sm:mb-2">
       <PostForm
-        mode={mode ?? 'edit'}
-        type={type as PostType}
+        mode={(params.mode as PostMode) ?? 'edit'}
+        type={params.type as PostType}
         post={data?.data}
         authorId={userData.user.id}
       />

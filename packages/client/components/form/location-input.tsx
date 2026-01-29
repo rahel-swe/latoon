@@ -1,11 +1,13 @@
+'use client'
+
 import 'leaflet/dist/leaflet.css';
 import { Crosshair, MapPin } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { type PostFormType } from 'contracts';
+import { type PostFormType } from '@contracts/shared/types/post-types';
 import MapDrawer from '../map/map-drawer';
-import { Button } from '../ui/button';
-import { Spinner } from '../ui/spinner';
+import { Button } from '@latoon/ui/components/button';
+import { Spinner } from '@latoon/ui/components/spinner';
 
 const LocationInput = ({ isPostSubmiting }: { isPostSubmiting: boolean }) => {
   const { setValue, register } = useFormContext<PostFormType>();

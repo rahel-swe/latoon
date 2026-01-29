@@ -15,13 +15,14 @@ const PostMenuEditItem = ({
 }) => {
   const queryClient = useQueryClient();
   const router = useRouter();
+
   return (
     <DropdownMenuItem
       onClick={() => {
         queryClient.invalidateQueries({
           queryKey: ['posts', 'detail', postId],
         });
-        router.push(`/post/edit/${postType}/${postId}`);
+        router.push(`/post-composer?mode=edit&type=${postType}&id=${postId}`);
       }}
     >
       <Pencil />

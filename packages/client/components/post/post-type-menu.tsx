@@ -1,5 +1,6 @@
 'use client';
 
+import { usePostComposerParams } from '@/hooks/use-post-composer-params';
 import {
   Menubar,
   MenubarContent,
@@ -16,8 +17,6 @@ import {
   Newspaper,
   PackageCheck,
 } from 'lucide-react';
-import Link from 'next/link';
-import { useParams } from 'next/navigation';
 
 const POST_TYPE_ITEMS = [
   {
@@ -69,9 +68,7 @@ interface PostTypeMenuProps {
 }
 
 export const PostTypeMenu = ({ menuTrigger }: PostTypeMenuProps) => {
-  const { mode, id } = useParams<{ mode?: 'new' | 'edit'; id?: string }>();
-  const postComposerMode = mode ?? 'new';
-  const targetPostId = postComposerMode === 'edit' && id ? id : '';
+  const [{ id, mode, type }, setParams] = usePostComposerParams();
 
   return (
     <Menubar className="border-none">
@@ -85,18 +82,21 @@ export const PostTypeMenu = ({ menuTrigger }: PostTypeMenuProps) => {
         </MenubarTrigger>
         <MenubarContent>
           {POST_TYPE_ITEMS.map(({ type, label, icon: Icon, colorClass }) => (
-            <Link
+            <MenubarItem
               key={type}
-              href={`/post/${postComposerMode}/${type}/${targetPostId}`}
-              passHref
+              onClick={() => {
+                console.log(mode);
+                setParams({
+                  type,
+                });
+              }}
+              asChild
             >
-              <MenubarItem asChild>
-                <div className="flex items-center gap-2">
-                  <Icon className={`size-4.5 ${colorClass}`} />
-                  <p className="text-[0.8rem]">{label}</p>
-                </div>
-              </MenubarItem>
-            </Link>
+              <div className="flex items-center gap-2">
+                <Icon className={`size-4.5 ${colorClass}`} />
+                <p className="text-[0.8rem]">{label}</p>
+              </div>
+            </MenubarItem>
           ))}
         </MenubarContent>
       </MenubarMenu>

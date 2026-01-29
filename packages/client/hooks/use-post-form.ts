@@ -1,12 +1,13 @@
+'use client';
+
 import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  postSchema,
-  type Post,
-  type PostFormType,
-  type PostType,
-} from 'contracts';
-import { useNavigate } from 'react-router-dom';
+import type {
+  Post,
+  PostFormType,
+  PostType,
+} from '@contracts/shared/types/post-types';
+import { postSchema } from '@contracts/shared/schemas/post-schemas';
 import { useUploadPostMedia } from '@/hooks/use-upload-post-media';
 import {
   useCreatePostMutation,
@@ -18,6 +19,7 @@ import { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { useEffect, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { usePostFormInitialValues } from '@/hooks/use-post-form-initial-values';
+import { useRouter } from 'next/navigation';
 
 export function usePostForm({
   mode,
@@ -30,7 +32,7 @@ export function usePostForm({
   post?: Post;
   type: PostType;
 }) {
-  const navigate = useNavigate();
+  const { push} = useRouter();
   const { media, resetDraft } = usePostDraftStore();
   const { uploadPostMedia, uploading } = useUploadPostMedia();
   const { mutate: createPost, isPending: creating } = useCreatePostMutation();
@@ -90,7 +92,7 @@ export function usePostForm({
         { ...payload, location: payload.location },
         {
           onSuccess: () => {
-            navigate('/feed', { replace: true, viewTransition: true });
+            push('/feed');
             resetDraft();
           },
         },
@@ -104,7 +106,7 @@ export function usePostForm({
             queryClient.invalidateQueries({
               queryKey: ['posts', 'detail', post?._id],
             });
-            navigate('/feed', { replace: true, viewTransition: true });
+            push('/feed');
             resetDraft();
           },
         },

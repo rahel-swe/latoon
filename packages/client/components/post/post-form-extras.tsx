@@ -1,20 +1,25 @@
+'use client';
+
 import type { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { usePostDraftStore } from '@/store/post-draft-store';
-import { DialogTitle } from '@radix-ui/react-dialog';
 import { Coins, PlusCircle } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
-import type { PostFormType, PostType } from 'contracts';
+import type {
+  PostFormType,
+  PostType,
+} from '@contracts/shared/types/post-types';
 import IconInput from '../form/icon-input';
 import LocationInput from '../form/location-input';
-import { Button } from '../ui/button';
+import { Button } from '@latoon/ui/components/button';
 import {
   Dialog,
+  DialogTitle,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTrigger,
-} from '../ui/dialog';
-import { FieldError } from '../ui/field';
+} from '@latoon/ui/components/dialog';
+import { FieldError } from '@latoon/ui/components/field';
 
 const PostFormExtras = ({
   postConfig,

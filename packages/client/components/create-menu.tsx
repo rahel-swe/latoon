@@ -12,7 +12,7 @@ import Link from 'next/link';
 
 const MENU_ITEMS = [
   {
-    href: '/post/new/lost',
+    href: '/post-composer?mode=new&type=lost',
     icon: Edit3,
     label: 'Post',
   },
@@ -32,6 +32,8 @@ export const CreateMenu = () => (
   <Menubar className="border-none shadow-none bg-transparent p-0">
     <MenubarMenu>
       <MenubarTrigger className="app_header-menubar-trigger rounded-full p-[0.45rem]">
+        {/* href={`/post?mode=${postComposerMode}&type=${type}${targetPostId ? `&id=${targetPostId}` : ''}`} */}
+
         <PlusCircle />
       </MenubarTrigger>
       <MenubarContent className="mr-6 mt-3 flex flex-col gap-1 w-min">

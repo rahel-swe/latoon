@@ -1,9 +1,11 @@
+'use client';
+
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { Image, Video } from 'lucide-react';
 import React, { useRef } from 'react';
-import type { FileType } from 'contracts';
+import type { FileType } from '@contracts/shared/types/post-types';
 import { toast } from 'sonner';
-import { Button } from '../ui/button';
+import { Button } from '@latoon/ui/components/button';
 import { optimizedAndPreview } from '@/lib/optimized-and-preview';
 
 const PostFormAddMedia = () => {

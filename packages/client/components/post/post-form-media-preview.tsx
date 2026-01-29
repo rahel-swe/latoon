@@ -1,9 +1,11 @@
-import { cn } from '@/lib/utils';
+'use client';
+
+import { cn } from '@latoon/ui/lib/utils';
 import { X } from 'lucide-react';
-import { Button } from '../ui/button';
+import { Button } from '@latoon/ui/components/button';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { removeFilesFromSupabase } from '@/services/file/remove-file-service';
-import type { AppFile } from 'contracts';
+import type { AppFile } from '@contracts/shared/types/post-types';
 
 const PostFormMediaPreview = () => {
   const { media, removeMedia, isPostSubmiting } = usePostDraftStore();
