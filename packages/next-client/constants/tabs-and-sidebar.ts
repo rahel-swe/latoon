@@ -32,7 +32,7 @@ export const SIDEBAR_ITEMS = {
 };
 
 export const TABS_ITEMS = [
-  { value: '', to: '/', icon: Home, label: 'Feed' },
+  { value: 'feed', to: '/feed', icon: Home, label: 'Feed' },
   {
     value: 'directory',
     to: '/directory',
@@ -40,14 +40,14 @@ export const TABS_ITEMS = [
     label: 'Directory',
   },
   {
-    value: 'notice-board',
-    to: '/notice-board',
+    value: 'notice',
+    to: '/notice',
     icon: Megaphone,
     label: 'Notice',
   },
   {
-    value: 'educational-hub',
-    to: '/educational-hub',
+    value: 'learn',
+    to: '/learn',
     icon: GraduationCap,
     label: 'Learn',
   },

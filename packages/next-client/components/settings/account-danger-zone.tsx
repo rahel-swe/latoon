@@ -1,6 +1,8 @@
+'use client';
+
 import { Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { Button } from '../ui/button';
+import { Button } from '@latoon/ui/components/button';
 
 const AccountDangerZone = () => {
   return (

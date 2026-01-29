@@ -1,6 +1,11 @@
-import { Card, CardContent, CardDescription, CardHeader } from '../ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+} from '@latoon/ui/components/card';
 import type { ReactNode } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from '@latoon/ui/lib/utils';
 
 type SettingCardProps = {
   headerNode: ReactNode;
@@ -16,12 +21,7 @@ const SettingCard: React.FC<SettingCardProps> = ({
   className,
 }) => {
   return (
-    <Card
-      className={cn(
-        'space-y-0 gap-2 border rounded-2xl bg-card relative',
-        className,
-      )}
-    >
+    <Card className={cn('gap-2 relative shadow-none', className)}>
       <CardHeader className="ml-4 sm:ml-0 flex items-center gap-2">
         {headerNode}
       </CardHeader>

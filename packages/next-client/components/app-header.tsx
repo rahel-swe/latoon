@@ -37,6 +37,7 @@ export function AppHeader({ user }: { user?: User }) {
 
             <Button
               variant="outline"
+              className="bg-secondary/50 shadow-none"
               onClick={() => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 setIsSearchVisible(true);

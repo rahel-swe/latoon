@@ -1,21 +1,21 @@
-import { cn } from '@/lib/utils';
+import { cn } from '@latoon/ui/lib/utils';
 import {
   useController,
   type Control,
   type FieldError as Error,
   type UseFormRegisterReturn,
 } from 'react-hook-form';
-import { Field, FieldError, FieldLabel } from '../ui/field';
+import { Field, FieldError, FieldLabel } from '@latoon/ui/components/field';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '../ui/select';
+} from '@latoon/ui/components/select';
 
 import type { ContactFormType } from '../settings/account-contact-info';
-import { Input } from '../ui/input';
+import { Input } from '@latoon/ui/components/input';
 
 type PhoneFieldProps = {
   control: Control<ContactFormType>;

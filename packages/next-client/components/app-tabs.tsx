@@ -29,12 +29,14 @@ const AppTabs = ({
           <TabsTrigger
             key={value}
             value={value}
-            className="group px-4 py-4.5 
-          data-[state=active]:shadow-none 
+            className="group px-4 py-4.5
+          data-[state=active]:shadow-2xl 
           dark:data-[state=active]:bg-secondary/0 
           data-[state=active]:bg-secondary/0 
           dark:text-foreground 
-          data-[state=active]:border-none"
+          data-[state=active]:border-none
+          group-data-[variant=default]/tabs-list:data-[state=active]:shadow-none
+          "
           >
             <Link
               href={to}

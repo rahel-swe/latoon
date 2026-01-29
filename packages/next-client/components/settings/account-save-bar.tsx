@@ -1,4 +1,6 @@
-import { Button } from '@/components/ui/button';
+'use client';
+
+import { Button } from '@latoon/ui/components/button';
 
 const AccountSaveBar = ({
   handleCancel,

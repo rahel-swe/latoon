@@ -1,7 +1,9 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Switch } from '@/components/ui/switch';
+import { Switch } from '@latoon/ui/components/switch';
 import { ShieldCheck, ShieldOff, KeyRound } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@latoon/ui/components/button';
 
 const SecuritySettings: React.FC = () => {
   const [twoFA, setTwoFA] = useState(false);

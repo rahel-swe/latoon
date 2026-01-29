@@ -1,6 +1,9 @@
-import type { Directory, DirectoryCategoryType } from 'contracts';
-import { Button } from '../ui/button';
-import { Badge } from '../ui/badge';
+import type {
+  Directory,
+  DirectoryCategoryType,
+} from '@contracts/shared/types/directory-types';
+import { Button } from '@latoon/ui/components/button';
+import { Badge } from '@latoon/ui/components/badge';
 import {
   Card,
   CardHeader,
@@ -8,7 +11,7 @@ import {
   CardDescription,
   CardContent,
   CardFooter,
-} from '../ui/card';
+} from '@latoon/ui/components/card';
 import {
   MapPin,
   Phone,
@@ -64,7 +67,7 @@ const DirectoryCard = ({ org }: { org: Directory }) => {
         : 'text-red-500';
 
   return (
-    <Card className="group border rounded-xl hover:shadow-sidebar-primary transition-all">
+    <Card className="group border shadow-none rounded-xl hover:shadow-md transition-all">
       <CardHeader className="flex items-start gap-3 px-4">
         <div className="rounded-md p-2 bg-muted">
           <Icon className={`w-6 h-6 ${color}`} />

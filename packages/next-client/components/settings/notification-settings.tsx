@@ -1,7 +1,9 @@
-import { Checkbox } from '@/components/ui/checkbox';
+'use client';
+
+import { Checkbox } from '@latoon/ui/components/checkbox';
 import React from 'react';
-import { Label } from '@/components/ui/label';
-import { cn } from '@/lib/utils';
+import { Label } from '@latoon/ui/components/label';
+import { cn } from '@latoon/ui/lib/utils';
 
 const NotificationSettings: React.FC = () => {
   return (

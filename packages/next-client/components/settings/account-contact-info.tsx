@@ -1,3 +1,5 @@
+'use client';
+
 import { splitPhoneNumber } from '@/helpers/splite-phone-number';
 import { authClient } from '@/lib/auth-client';
 import { RefreshCw } from 'lucide-react';
@@ -6,7 +8,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import InputField from '../form/input-field';
 import PhoneField from '../form/phone-field';
-import { Badge } from '../ui/badge';
+import { Badge } from '@latoon/ui/components/badge';
 import AccountSaveBar from './account-save-bar';
 
 export type ContactFormType = {
@@ -39,7 +41,7 @@ const AccountContactInfo = () => {
   useEffect(() => {
     if (data?.user) {
       const { countryCode, mobile } = splitPhoneNumber(
-        data?.user?.phoneNumber ?? ''
+        data?.user?.phoneNumber ?? '',
       );
 
       reset({
@@ -83,7 +85,7 @@ const AccountContactInfo = () => {
   const handleCancel = () => {
     if (data?.user) {
       const { countryCode, mobile } = splitPhoneNumber(
-        data?.user?.phoneNumber ?? ''
+        data?.user?.phoneNumber ?? '',
       );
 
       reset({

@@ -1,10 +1,11 @@
-import { ShieldCheck } from 'lucide-react';
-import { Separator } from '../ui/separator';
+import { ChevronRight, ShieldCheck } from 'lucide-react';
+import { Separator } from '@latoon/ui/components/separator';
 import AccountContactInfo from './account-contact-info';
 import AccountDangerZone from './account-danger-zone';
 import AccountProfile from './account-profile';
 import SecuritySettings from './security-settings';
 import SettingCard from './settings-card';
+import { CardTitle } from '@latoon/ui/components/card';
 
 const AccountSettings = () => {
   return (
@@ -14,8 +15,12 @@ const AccountSettings = () => {
       <AccountContactInfo />
       <Separator />
       <SettingCard
-        icon={<ShieldCheck className="text-muted-foreground" />}
-        title="Security"
+        headerNode={
+          <>
+            <ShieldCheck className="text-muted-foreground" />
+            <CardTitle>Security</CardTitle>
+          </>
+        }
         description="Manage your account’s protection with two‑factor authentication and password controls to keep your data safe."
       >
         <SecuritySettings />

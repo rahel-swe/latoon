@@ -1,6 +1,10 @@
 import { XIcon } from '@/constants/x-icon';
-import { Button } from '../ui/button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
+import { Button } from '@latoon/ui/components/button';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@latoon/ui/components/tooltip';
 import { Facebook, MessageCircle } from 'lucide-react';
 
 const SocialLinks = ({

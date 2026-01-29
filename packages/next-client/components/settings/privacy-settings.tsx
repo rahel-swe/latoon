@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { Globe, Lock, CircleCheck } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '../ui/label';
+import { cn } from '@latoon/ui/lib/utils';
+import { RadioGroup, RadioGroupItem } from '@latoon/ui/components/radio-group';
+import { Label } from '@latoon/ui/components/label';
 
 const options = [
   {

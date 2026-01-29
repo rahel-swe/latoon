@@ -2,7 +2,6 @@
 
 import { SidebarProvider, SidebarInset } from '@latoon/ui/components/sidebar';
 import { AppHeader } from '@/components/app-header';
-import { AppSidebar } from '@/components/app-sidebar';
 import { Suspense } from 'react';
 import PostCardSkeleton from '@/components/skeletons/post-card-sckeleton';
 import { authClient } from '@/lib/auth-client';
