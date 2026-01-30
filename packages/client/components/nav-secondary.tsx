@@ -1,38 +1,40 @@
+'use client';
+
 import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from '@/components/ui/sidebar';
+} from '@latoon/ui/components/sidebar';
 import { CircleQuestionMark } from 'lucide-react';
-import { NavLink, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export function NavSecondary() {
-  const { pathname } = useLocation();
-  const isNavLinkActive = (url: string) =>
-    pathname.split('/').pop() === url ? true : false;
+  const pathname = usePathname();
+  const isNavLinkActive = (url: string) => pathname.split('/').pop() === url;
 
   return (
     <SidebarGroup>
-      <SidebarGroupContent className="">
+      <SidebarGroupContent>
         <SidebarMenu>
-          <NavLink to={'/get-help'} viewTransition>
-            <SidebarMenuItem>
+          <SidebarMenuItem>
+            <Link href="/get-help">
               <SidebarMenuButton
                 isActive={isNavLinkActive('get-help')}
-                tooltip={'Help & Support'}
+                tooltip="Help & Support"
               >
                 <CircleQuestionMark
-                  className={`${isNavLinkActive('get-help') && 'text-primary'}`}
+                  className={isNavLinkActive('get-help') ? 'text-primary' : ''}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2.3}
                 />
                 <span>Help & Support</span>
               </SidebarMenuButton>
-            </SidebarMenuItem>
-          </NavLink>
+            </Link>
+          </SidebarMenuItem>
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>

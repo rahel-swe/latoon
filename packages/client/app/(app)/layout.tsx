@@ -1,27 +1,31 @@
 'use client';
 
-import { SidebarProvider, SidebarInset } from '@latoon/ui/components/sidebar';
 import { AppHeader } from '@/components/app-header';
 import { Suspense } from 'react';
 import PostCardSkeleton from '@/components/skeletons/post-card-sckeleton';
 import { authClient } from '@/lib/auth-client';
 import { AppSkeleton } from '@/components/skeletons/app-skeleton';
+import { AppSidebar } from '@/components/app-sidebar';
+import { usePathname } from 'next/navigation';
+import AppTabs from '@/components/app-tabs';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { isPending, data } = authClient.useSession();
+  const pathname = usePathname();
 
   if (isPending) return <AppSkeleton />;
 
   return (
-    <SidebarProvider>
-      {/* Uncomment when you want the sidebar */}
-      {/* <AppSidebar /> */}
-      <SidebarInset>
-        <AppHeader user={data?.user} />
-        <main className="flex-1 relative overflow-clip w-full">
+    <div className="flex flex-col">
+      <AppHeader user={data?.user} />
+      <AppTabs pathname={pathname} />
+
+      <div className="flex flex-1 relative">
+        <AppSidebar />
+        <main className="flex-1 sm:border-l">
           <Suspense fallback={<PostCardSkeleton />}>{children}</Suspense>
         </main>
-      </SidebarInset>
-    </SidebarProvider>
+      </div>
+    </div>
   );
 }

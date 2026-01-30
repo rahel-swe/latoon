@@ -1,12 +1,15 @@
+'use client';
+
 import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from '@/components/ui/sidebar';
+} from '@latoon/ui/components/sidebar';
 import { type LucideIcon } from 'lucide-react';
-import { NavLink, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export function NavMain({
   items,
@@ -17,24 +20,24 @@ export function NavMain({
     icon?: LucideIcon;
   }[];
 }) {
-  const { pathname } = useLocation();
-  const isNavLinkActive = (url: string) =>
-    pathname.split('/').pop() === url ? true : false;
+  const pathname = usePathname();
+
+  const isNavLinkActive = (url: string) => pathname.split('/').pop() === url;
 
   return (
     <SidebarGroup>
-      <SidebarGroupContent className="">
+      <SidebarGroupContent>
         <SidebarMenu>
           {items.map(({ icon: Icon, title, url }, idx) => (
-            <NavLink to={url} key={idx} viewTransition>
-              <SidebarMenuItem key={title}>
+            <SidebarMenuItem key={idx}>
+              <Link href={url}>
                 <SidebarMenuButton
                   isActive={isNavLinkActive(url)}
                   tooltip={title}
                 >
                   {Icon && (
                     <Icon
-                      className={`${isNavLinkActive(url) && 'text-primary'}`}
+                      className={isNavLinkActive(url) ? 'text-primary' : ''}
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       strokeWidth={2.3}
@@ -42,8 +45,8 @@ export function NavMain({
                   )}
                   <span>{title}</span>
                 </SidebarMenuButton>
-              </SidebarMenuItem>
-            </NavLink>
+              </Link>
+            </SidebarMenuItem>
           ))}
         </SidebarMenu>
       </SidebarGroupContent>

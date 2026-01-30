@@ -16,7 +16,7 @@ const CategorySelectFilter = ({
 }: CategorySelectFilterProps) => {
   return (
     <RadioGroup
-      className="flex items-center p-4 overflow-x-auto scrollbar-hide"
+      className="flex items-center gap-2 p-4 overflow-x-auto flex-wrap overflow-y-hidden whitespace-nowrap"
       defaultValue={checkedCategory || 'all'}
       onValueChange={onCategoryFilter}
     >

@@ -8,7 +8,7 @@ import { organizations } from '@/constants/directories';
 
 const DirectoryPage = () => {
   return (
-    <div className="flex flex-col">
+    <div className="">
       <SearchInput onSearchChange={() => {}} />
 
       <CategorySelectFilter

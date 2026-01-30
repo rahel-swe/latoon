@@ -18,13 +18,10 @@ const AppTabs = ({
 
   return (
     <Tabs
-      className={cn(
-        'fixed bottom-0 z-30 sm:absolute sm:top-2 w-full sm:w-auto pointer-events-none',
-        className,
-      )}
+      className={cn('fixed bottom-0 z-30 sm:hidden w-full', className)}
       value={activeTab}
     >
-      <TabsList className="mx-auto max-w-dvw w-full flex border-t border-border py-7 sm:border-none md:px-0 backdrop-blur-3xl sm:bg-transparent sm:backdrop-blur-none bg-background/90 pointer-events-auto rounded-none rounded-t-lg">
+      <TabsList className="mx-auto w-full flex border-t border-border py-8 backdrop-blur-xl sm:bg-transparent sm:backdrop-blur-none bg-background/50 pointer-events-auto rounded-none rounded-t-lg sm:flex-col">
         {TABS_ITEMS.map(({ value, to, icon: Icon, label }) => (
           <TabsTrigger
             key={value}

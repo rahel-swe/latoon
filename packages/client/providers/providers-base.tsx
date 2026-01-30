@@ -9,7 +9,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   return (
     <NuqsProvider>
       <QueryProvider>
-        <ThemeProvider>{children}</ThemeProvider>;
+        <ThemeProvider>{children}</ThemeProvider>
       </QueryProvider>
     </NuqsProvider>
   );
