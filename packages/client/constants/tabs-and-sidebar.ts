@@ -1,54 +1,45 @@
 import {
-  BookmarkCheck,
-  CircleGauge,
-  GraduationCap,
-  Home,
-  LibraryBig,
-  Megaphone,
-  RefreshCcwDot,
-  Settings,
+  Newspaper,
+  FileSignature,
+  BookOpen,
+  Handshake,
+  EllipsisVertical,
+  AlignVerticalDistributeEnd,
 } from 'lucide-react';
 
-export const SIDEBAR_ITEMS = {
-  navMain: [
-    {
-      title: 'Dashboard',
-      url: 'dashboard',
-      icon: CircleGauge,
-    },
-    { title: 'Quick Actions', url: 'quick-action', icon: RefreshCcwDot },
-    { title: 'Saved', url: 'saved-items', icon: BookmarkCheck },
-    {
-      title: 'Settings',
-      url: 'settings',
-      icon: Settings,
-    },
-    // {
-    //   title: ' Help & Support',
-    //   url: 'get-help',
-    //   icon: CircleQuestionMark,
-    // },
-  ],
-};
+export const SIDEBAR_ITEMS = [
+  { value: 'feed', to: '/feed', icon: Newspaper, label: 'Feed' },
+  {
+    value: 'register',
+    to: '/register',
+    icon: FileSignature,
+    label: 'Register',
+  },
+  {
+    value: 'status',
+    to: '/status',
+    icon: AlignVerticalDistributeEnd,
+    label: 'Status',
+  },
+  { value: 'learn', to: '/learn', icon: BookOpen, label: 'Learn' },
+  { value: 'service', to: '/service', icon: Handshake, label: 'Service' },
+  { value: 'more', to: '/more', icon: EllipsisVertical, label: 'More' },
+];
 
 export const TABS_ITEMS = [
-  { value: 'feed', to: '/feed', icon: Home, label: 'Feed' },
+  { value: 'feed', to: '/feed', icon: Newspaper, label: 'Feed' },
   {
-    value: 'directory',
-    to: '/directory',
-    icon: LibraryBig,
-    label: 'Directory',
+    value: 'register',
+    to: '/register',
+    icon: FileSignature,
+    label: 'Register',
   },
   {
-    value: 'notice',
-    to: '/notice',
-    icon: Megaphone,
-    label: 'Notice',
+    value: 'status',
+    to: '/status',
+    icon: AlignVerticalDistributeEnd,
+    label: 'Status',
   },
-  {
-    value: 'learn',
-    to: '/learn',
-    icon: GraduationCap,
-    label: 'Learn',
-  },
+  { value: 'learn', to: '/learn', icon: BookOpen, label: 'Learn' },
+  { value: 'service', to: '/service', icon: Handshake, label: 'Service' },
 ];

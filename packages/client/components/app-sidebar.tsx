@@ -3,15 +3,15 @@
 import Link from 'next/link';
 import { Tabs, TabsList, TabsTrigger } from '@latoon/ui/components/tabs';
 import { cn } from '@latoon/ui/lib/utils';
-import { TABS_ITEMS } from '@/constants/tabs-and-sidebar';
+import { SIDEBAR_ITEMS } from '@/constants/tabs-and-sidebar';
 import { usePathname } from 'next/navigation';
 
 export function AppSidebar() {
   const pathname = usePathname();
 
   const activeTab =
-    TABS_ITEMS.find((tab) => pathname.split('/').pop() === tab.value)?.value ??
-    '';
+    SIDEBAR_ITEMS.find((tab) => pathname.split('/').pop() === tab.value)
+      ?.value ?? '';
 
   return (
     <Tabs
@@ -22,7 +22,7 @@ export function AppSidebar() {
       orientation="vertical"
     >
       <TabsList variant={'line'} className="flex items-center justify-start">
-        {TABS_ITEMS.map(({ value, to, icon: Icon, label }) => (
+        {SIDEBAR_ITEMS.map(({ value, to, icon: Icon, label }) => (
           <TabsTrigger
             key={value}
             value={value}
@@ -40,17 +40,10 @@ export function AppSidebar() {
               href={to}
               className="group flex flex-col items-center gap-0.5 text-center mx-auto"
             >
-              <Icon
-                className="size-5
-              group-data-[state=active]:fill-black 
-              group-data-[state=active]:stroke-black 
-              dark:group-data-[state=active]:fill-white 
-              dark:group-data-[state=active]:stroke-white
-            "
-              />
+              <Icon className="size-5" />
               <span
                 className="text-[0.57rem] 
-              font-medium"
+              font-medium text-wrap"
               >
                 {label}
               </span>

@@ -20,9 +20,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <AppHeader user={data?.user} />
       <AppTabs pathname={pathname} />
 
-      <div className="flex flex-1 relative">
+      <div className="flex relative overflow-x-clip">
         <AppSidebar />
-        <main className="flex-1 sm:border-l">
+        <main className="flex-1 w-full sm:border-l">
           <Suspense fallback={<PostCardSkeleton />}>{children}</Suspense>
         </main>
       </div>

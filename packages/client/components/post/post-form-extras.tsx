@@ -36,7 +36,7 @@ const PostFormExtras = ({
 
   return (
     <Dialog>
-      <DialogTrigger className="w-min">
+      <DialogTrigger className="w-min" asChild>
         <Button variant="outline" className="flex items-center gap-2">
           <PlusCircle className="w-4 h-4 text-active" />
           <span>Add Details</span>
