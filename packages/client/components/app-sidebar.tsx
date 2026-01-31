@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Tabs, TabsList, TabsTrigger } from '@latoon/ui/components/tabs';
 import { cn } from '@latoon/ui/lib/utils';
-import { SIDEBAR_ITEMS } from '@/constants/tabs-and-sidebar';
+import { SIDEBAR_ITEMS } from '@/constants/tabs-sidebar';
 import { usePathname } from 'next/navigation';
 
 export function AppSidebar() {
@@ -16,7 +16,7 @@ export function AppSidebar() {
   return (
     <Tabs
       className={cn(
-        'hidden sm:block sm:w-auto sm:sticky max-h-screen top-17.5 sm:h-[calc(100vh-4.5rem)]',
+        'hidden sm:block sm:w-auto sm:sticky max-h-screen top-18 sm:h-[calc(100vh-4.5rem)]',
       )}
       value={activeTab}
       orientation="vertical"
@@ -26,7 +26,7 @@ export function AppSidebar() {
           <TabsTrigger
             key={value}
             value={value}
-            className="group px-4 py-4.5
+            className="group px-4 py-3
           data-[state=active]:shadow-2xl 
           dark:data-[state=active]:bg-secondary/0 
           data-[state=active]:bg-secondary/0 

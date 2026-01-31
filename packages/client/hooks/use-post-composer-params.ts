@@ -10,7 +10,7 @@ export type PostComposerParamsType = {
 export function usePostComposerParams() {
   return useQueryStates({
     mode: parseAsString.withDefault('new'),
-    type: parseAsString.withDefault('lost'),
+    type: parseAsString.withDefault(''),
     id: parseAsString.withDefault(''),
   });
 }

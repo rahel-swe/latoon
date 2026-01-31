@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Tabs, TabsList, TabsTrigger } from '@latoon/ui/components/tabs';
 import { cn } from '@latoon/ui/lib/utils';
-import { TABS_ITEMS } from '@/constants/tabs-and-sidebar';
+import { TABS_ITEMS } from '@/constants/tabs-sidebar';
 
 const AppTabs = ({
   pathname,
@@ -41,10 +41,7 @@ const AppTabs = ({
             >
               <Icon
                 className="size-5
-              group-data-[state=active]:fill-black 
-              group-data-[state=active]:stroke-black 
-              dark:group-data-[state=active]:fill-white 
-              dark:group-data-[state=active]:stroke-white
+              
             "
               />
               <span

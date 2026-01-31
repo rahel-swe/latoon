@@ -1,16 +1,21 @@
 'use client';
 
 import { usePostQueryStore } from '@/store/post-query-store';
-import SearchInput from './form/search-input';
 import CategorySelectFilter from './category-select-filter';
 import { postCategoriesSelectItems } from '@/constants/categories';
+import { useQuerySearch } from '@/hooks/use-query-search';
+import { useEffect } from 'react';
 
 export const HomeHeader = () => {
-  const { setSearchText, setCategory, postQuery } = usePostQueryStore();
+  const { setCategory, postQuery, setSearchText } = usePostQueryStore();
+  const [search] = useQuerySearch();
+
+  useEffect(() => {
+    setSearchText(search);
+  }, [search, setSearchText]);
 
   return (
     <div>
-      <SearchInput onSearchChange={(e) => setSearchText(e.target.value)} />
       <CategorySelectFilter
         onCategoryFilter={(v) => {
           if (v === 'all') setCategory('');

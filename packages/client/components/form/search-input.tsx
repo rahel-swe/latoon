@@ -1,51 +1,45 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
 import { Button } from '@latoon/ui/components/button';
 import { Search, X } from 'lucide-react';
-import IconInput from './icon-input';
-import { useAppHeaderStore } from '@/store/app-header-store';
-import type { ChangeEvent } from 'react';
+import { Input } from '@latoon/ui/components/input';
+import { useQuerySearch } from '@/hooks/use-query-search';
+import { usePathname } from 'next/navigation';
 
-const SearchInput = ({
-  onSearchChange,
-}: {
-  onSearchChange: (e: ChangeEvent<HTMLInputElement>) => void;
-}) => {
-  const { setIsSearchVisible, isSearchVisible } = useAppHeaderStore();
+const SearchInput = () => {
+  const [searchValue, setSearchValue] = useQuerySearch();
+  const pathname = usePathname();
+  const targetPathname = pathname.split('/').pop();
+
+  console.log(pathname);
 
   return (
-    <AnimatePresence>
-      {isSearchVisible && (
-        <motion.header
-          initial={{ opacity: 0, y: -5 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -5 }}
-          transition={{ duration: 0.15, ease: 'easeInOut' }}
-          className={'mx-2'}
-        >
-          <div className="w-full px-1 flex items-center justify-between bg-background py-0.5 max-w-xs md:max-w-md border mx-auto md:mr-auto mt-3 rounded-xl">
-            <div className="flex-1">
-              <IconInput
-                type="text"
-                placeholder="Search..."
-                className="border-none bg-transparent dark:bg-transparent focus-visible:ring-0"
-                onChange={onSearchChange}
-                icon={Search}
-              />
-            </div>
+    <div className="flex items-center justify-between max-w-xs md:max-w-md w-full border md:mr-auto pl-1 text-xs bg-background/90 shadow-none mx-auto rounded-xl">
+      <Input
+        type="text"
+        placeholder={`Search ${targetPathname}...`}
+        value={searchValue || ''}
+        className="border-none bg-transparent dark:bg-transparent focus-visible:ring-0 flex-1"
+        autoFocus
+        onChange={(e) => setSearchValue(e.target.value)}
+      />
 
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsSearchVisible(false)}
-            >
-              <X />
-            </Button>
-          </div>
-        </motion.header>
-      )}
-    </AnimatePresence>
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={() => {
+          if (searchValue) setSearchValue('');
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      >
+        {searchValue ? (
+          <X className="text-foreground/90 size-4 lg:size-3.5" />
+        ) : (
+          <Search className="text-foreground/90 size-4 lg:size-3.5" />
+        )}
+      </Button>
+    </div>
   );
 };
 

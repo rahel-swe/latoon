@@ -2,15 +2,12 @@
 
 import CategorySelectFilter from '@/components/category-select-filter';
 import DirectoryCard from '@/components/directory/directory-card';
-import SearchInput from '@/components/form/search-input';
 import { directoryCategoriesSelectItems } from '@/constants/categories';
 import { organizations } from '@/constants/directories';
 
 const DirectoryPage = () => {
   return (
-    <div className="">
-      <SearchInput onSearchChange={() => {}} />
-
+    <div>
       <CategorySelectFilter
         onCategoryFilter={() => {}}
         items={directoryCategoriesSelectItems}
