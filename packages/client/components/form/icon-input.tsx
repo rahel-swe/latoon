@@ -14,9 +14,9 @@ const IconInput = ({
   ...props
 }: IconInputProps) => {
   return (
-    <div className="relative">
-      <Input {...props} className={cn('pl-8 placeholder:text-xs', className)} />
+    <div className="relative w-full">
       <Icon className={cn('absolute size-4 top-2.5 left-2', iconClassName)} />
+      <Input {...props} className={cn('pl-8 placeholder:text-xs', className)} />
     </div>
   );
 };

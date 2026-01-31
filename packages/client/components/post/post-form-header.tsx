@@ -65,7 +65,7 @@ const PostFormHeader = ({
       >
         <ArrowBigRightDash />
         {isSubmiting && (
-          <Spinner className="absolute size-11.5" strokeWidth={4} />
+          <Spinner className="absolute size-12" strokeWidth={4} />
         )}
       </Button>
     </CardHeader>

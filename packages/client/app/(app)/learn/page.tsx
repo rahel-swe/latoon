@@ -1,14 +1,14 @@
 'use client';
 
 import CategorySelectFilter from '@/components/category-select-filter';
-import SearchInput from '@/components/form/search-input';
 import { directoryCategoriesSelectItems } from '@/constants/categories';
 
 const LearnPage = () => {
   return (
     <div className="flex flex-col">
-      <SearchInput onSearchChange={() => {}} />
-
+      <header className="ml-4 mt-4">
+        <h1 className="text-2xl font-semibold">Learn Something New</h1>
+      </header>
       <CategorySelectFilter
         onCategoryFilter={() => {}}
         items={directoryCategoriesSelectItems}
