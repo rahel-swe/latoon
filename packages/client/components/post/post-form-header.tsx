@@ -40,11 +40,11 @@ const PostFormHeader = ({
   if (isPending) return <p>Loading...</p>;
 
   return (
-    <CardHeader className="flex items-center justify-between">
-      <div className="flex items-start gap-4">
-        <UserAvatar className="size-12 ml-4 sm:ml-0" />
+    <CardHeader className="flex items-center justify-between px-2 md:px-4">
+      <div className="flex items-start gap-x-2 md:gap-x-4">
+        <UserAvatar className="md:size-12" />
         <div className="grid gap-2">
-          <p className=" font-semibold">{data?.user.name}</p>
+          <p className=" font-semibol text-sm">{data?.user.name}</p>
           <div className="flex items-center gap-2">
             <PostTypeMenu menuTrigger={<PostTypeBadge postType={type} />} />
             <CategorySelect

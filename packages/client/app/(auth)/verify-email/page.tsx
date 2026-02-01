@@ -9,7 +9,7 @@ import { FieldSeparator } from '@latoon/ui/components/field';
 
 const VerifyEmailPage = () => {
   return (
-    <div className="flex items-center justify-center bg-background px-4 mt-40">
+    <div className="flex items-center justify-center bg-background px-4 mt-40 w-full">
       <Card className="w-full max-w-md border-none rounded-3xl h-full">
         <CardHeader className="text-center">
           <CardTitle className="mt-4 text-2xl font-normal">

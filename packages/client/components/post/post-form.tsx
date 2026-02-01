@@ -32,13 +32,13 @@ export default function PostForm({
 
   return (
     <FormProvider {...form}>
-      <Card className="w-full transition border-border/0 shadow-none">
+      <Card className="w-full border-border/0 shadow-none">
         <PostFormHeader
           type={type as PostType}
           onSubmit={submitPost}
           isSubmiting={isSubmitting}
         />
-        <CardContent className="grid gap-4 flex-1">
+        <CardContent className="grid gap-4 flex-1 px-0 sm:px-2">
           <Textarea
             placeholder="Lost, found, urgent, or helpful — drop the details..."
             {...form.register('content')}

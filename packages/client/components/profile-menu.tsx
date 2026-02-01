@@ -69,7 +69,7 @@ export const ProfileMenu = () => {
           <MenubarItem
             onClick={async () => {
               await authClient.signOut();
-              router.replace('/auth/login');
+              router.replace('/sign-in');
             }}
           >
             <LogOut /> Sign Out

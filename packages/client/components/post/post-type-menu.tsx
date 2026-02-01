@@ -68,7 +68,7 @@ interface PostTypeMenuProps {
 }
 
 export const PostTypeMenu = ({ menuTrigger }: PostTypeMenuProps) => {
-  const [{ id, mode, type }, setParams] = usePostComposerParams();
+  const [, setParams] = usePostComposerParams();
 
   return (
     <Menubar className="border-none">
@@ -85,7 +85,6 @@ export const PostTypeMenu = ({ menuTrigger }: PostTypeMenuProps) => {
             <MenubarItem
               key={type}
               onClick={() => {
-                console.log(mode);
                 setParams({
                   type,
                 });

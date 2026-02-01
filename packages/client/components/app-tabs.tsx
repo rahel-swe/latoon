@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Tabs, TabsList, TabsTrigger } from '@latoon/ui/components/tabs';
 import { cn } from '@latoon/ui/lib/utils';
 import { TABS_ITEMS } from '@/constants/tabs-sidebar';
+import { useMemo } from 'react';
 
 const AppTabs = ({
   pathname,
@@ -12,14 +13,22 @@ const AppTabs = ({
   pathname: string;
   className?: string;
 }) => {
-  const activeTab =
-    TABS_ITEMS.find((tab) => pathname.split('/').pop() === tab.value)?.value ??
-    '';
+  const currentRoute = useMemo(
+    () => pathname.split('/').pop() ?? '',
+    [pathname],
+  );
+  const tabsMap = useMemo(
+    () => Object.fromEntries(TABS_ITEMS.map((tab) => [tab.value, tab])),
+    [],
+  );
+
+  const activeTab = tabsMap[currentRoute] || '';
+  if (!activeTab) return null;
 
   return (
     <Tabs
       className={cn('fixed bottom-0 z-30 sm:hidden w-full', className)}
-      value={activeTab}
+      value={activeTab.value}
     >
       <TabsList className="mx-auto w-full flex border-t border-border py-8 backdrop-blur-xl sm:bg-transparent sm:backdrop-blur-none bg-background/50 pointer-events-auto rounded-none rounded-t-lg sm:flex-col">
         {TABS_ITEMS.map(({ value, to, icon: Icon, label }) => (
@@ -37,6 +46,7 @@ const AppTabs = ({
           >
             <Link
               href={to}
+              prefetch={false}
               className="group flex flex-col items-center gap-0.5 text-center"
             >
               <Icon
