@@ -38,7 +38,7 @@ app.use('/api/directories', directoryRouter);
 
 app.use(errorMiddleware);
 
-const PORT = Bun.env.PORT || 3000;
+const PORT = Bun.env.PORT || 3500;
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running at http://localhost:${PORT}`);
