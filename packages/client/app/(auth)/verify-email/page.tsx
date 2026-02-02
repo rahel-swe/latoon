@@ -1,6 +1,4 @@
-'use client';
-
-import { Button } from '@latoon/ui/components/button';
+import GoToGmailButton from '@/components/go-to-gmail-button';
 import {
   Card,
   CardHeader,
@@ -11,7 +9,7 @@ import { FieldSeparator } from '@latoon/ui/components/field';
 
 const VerifyEmailPage = () => {
   return (
-    <div className="flex items-center justify-center bg-background px-4 mt-40 w-full">
+    <div className="flex items-center justify-center bg-background px-4 w-full">
       <Card className="w-full max-w-md border-none rounded-3xl h-full">
         <CardHeader className="text-center">
           <CardTitle className="mt-4 text-2xl font-normal">
@@ -30,14 +28,7 @@ const VerifyEmailPage = () => {
 
           <FieldSeparator className="mb-4">Or</FieldSeparator>
 
-          <Button
-            className="max-w-40 w-full"
-            size={'lg'}
-            onClick={() => window.open('https://mail.google.com', '_blank')}
-            variant={'outline'}
-          >
-            Go to Gmail
-          </Button>
+          <GoToGmailButton />
         </CardContent>
       </Card>
     </div>
