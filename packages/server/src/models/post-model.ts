@@ -1,4 +1,4 @@
-import mongoose, { Schema, Types } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
 const PostSchema = new Schema(
   {
@@ -61,7 +61,7 @@ const PostSchema = new Schema(
     sharesCount: { type: Number, default: 0 },
 
     author: {
-      type: Types.ObjectId,
+      type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: true,
       index: true,
