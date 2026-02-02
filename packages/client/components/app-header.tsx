@@ -12,7 +12,7 @@ export function AppHeader({ user }: { user?: User }) {
     <header className="sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-xl transition-[width,height] ease-linear h-18 border-b px-3 md:pl-6 bg-background/50 items-center justify-center w-full">
       <div className="flex items-center justify-between w-full gap-2">
         <div className="shrink-0">
-          <AppLogo title="Latoon" showTitle={true} />
+          <AppLogo title="Latoon" />
         </div>
 
         <div className="grow self-center">

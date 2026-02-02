@@ -7,11 +7,9 @@ import { cn } from '@latoon/ui/lib/utils';
 const AppLogo = ({
   title,
   className,
-  showTitle,
 }: {
   title?: string;
   className?: string;
-  showTitle: boolean;
 }) => {
   return (
     <Link
@@ -21,14 +19,12 @@ const AppLogo = ({
       <Image
         src="/latoon_favicon.png"
         alt="Latoon Logo"
-        height={30}
-        width={30}
+        height={36}
+        width={36}
       />
-      {showTitle && (
-        <span className="text-gray-900 dark:text-gray-50 tracking-wide">
-          {title}
-        </span>
-      )}
+      <span className="text-gray-900 dark:text-gray-50 tracking-wide hidden sm:inline-block">
+        {title}
+      </span>
     </Link>
   );
 };

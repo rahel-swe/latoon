@@ -11,7 +11,7 @@ const SearchInput = () => {
   const [searchValue, setSearchValue] = useQuerySearch();
   const pathname = usePathname();
   const targetPathname =
-    ['feed', 'register', 'status', 'learn', 'service'].find(
+    ['feed', 'emergency', 'status', 'learn', 'service'].find(
       (item) => pathname.split('/').pop() === item,
     ) || '';
   const { push } = useRouter();

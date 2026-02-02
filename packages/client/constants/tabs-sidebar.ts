@@ -1,8 +1,8 @@
 import {
-  FilePenLine,
   BookOpenText,
   LifeBuoy,
   EllipsisVertical,
+  Droplets,
 } from 'lucide-react';
 import { HomeIcon } from './home-icon';
 import { StatusIcon } from './status-icon';
@@ -10,10 +10,10 @@ import { StatusIcon } from './status-icon';
 export const SIDEBAR_ITEMS = [
   { value: 'feed', to: '/feed', icon: HomeIcon, label: 'Feed' },
   {
-    value: 'register',
-    to: '/register',
-    icon: FilePenLine,
-    label: 'Register',
+    value: 'emergency',
+    to: '/emergency',
+    icon: Droplets,
+    label: 'Emergency',
   },
   { value: 'status', to: '/status', icon: StatusIcon, label: 'Status' },
   { value: 'learn', to: '/learn', icon: BookOpenText, label: 'Learn' },
@@ -24,10 +24,10 @@ export const SIDEBAR_ITEMS = [
 export const TABS_ITEMS = [
   { value: 'feed', to: '/feed', icon: HomeIcon, label: 'Feed' },
   {
-    value: 'register',
-    to: '/register',
-    icon: FilePenLine,
-    label: 'Register',
+    value: 'emergency',
+    to: '/emergency',
+    icon: Droplets,
+    label: 'Emergency',
   },
   { value: 'status', to: '/status', icon: StatusIcon, label: 'Status' },
   { value: 'learn', to: '/learn', icon: BookOpenText, label: 'Learn' },
