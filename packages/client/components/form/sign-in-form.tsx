@@ -43,7 +43,7 @@ export function SignInForm() {
         {
           onError: (ctx) => {
             if (ctx.error.status === 403) {
-              router.replace('/auth/verify-email');
+              router.replace('/verify-email');
             }
             toast.error(
               ctx.error.status === 403
