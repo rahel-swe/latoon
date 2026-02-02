@@ -1,6 +1,6 @@
 import { generateFileKey, getFileExtension } from '@/lib/file-utils';
 import { supabaseClient } from '@/lib/supabase-client';
-import type { AppFile } from 'contracts';
+import type { AppFile } from '@contracts/shared/types/post-types';
 
 type UploadOptions = {
   files: AppFile[];

@@ -1,5 +1,9 @@
 // utils/post-helpers.ts
-import { type PostFormType, type AppFile, type PostType } from 'contracts';
+import type {
+  PostFormType,
+  AppFile,
+  PostType,
+} from '@contracts/shared/types/post-types';
 
 export const buildPostPayload = async ({
   values,

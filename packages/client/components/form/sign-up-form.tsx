@@ -9,7 +9,6 @@ import {
   FieldSet,
 } from '@latoon/ui/components/field';
 import { authClient } from '@/lib/auth-client';
-import { cn } from '@/lib/utils';
 import { useAuthFormStore } from '@/store/auth-form-store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';

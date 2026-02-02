@@ -1,7 +1,7 @@
 import { fromNodeHeaders } from 'better-auth/node';
 import { auth } from '../utils/auth';
 import type { Request, Response, NextFunction } from 'express';
-import type { UserRole } from 'contracts';
+import type { UserRole } from '@contracts/shared/types/user-types';
 
 export interface AuthenticatedRequest extends Request {
   user?: {

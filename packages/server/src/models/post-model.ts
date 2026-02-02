@@ -1,6 +1,4 @@
 import mongoose, { Schema, Types } from 'mongoose';
-import { type Post } from 'contracts';
-import { required } from 'zod/mini';
 
 const PostSchema = new Schema(
   {

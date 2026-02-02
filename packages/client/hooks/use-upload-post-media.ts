@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { uploadFiles } from '@/services/file/upload-file-service';
 import { usePostDraftStore } from '@/store/post-draft-store';
-import type { AppFile } from 'contracts';
+import type { AppFile } from '@contracts/shared/types/post-types';
 
 export const useUploadPostMedia = () => {
   const [uploading, setUploading] = useState(false);

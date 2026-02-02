@@ -1,3 +1,5 @@
+'use client';
+
 import { Button } from '@latoon/ui/components/button';
 import {
   Card,

@@ -1,4 +1,4 @@
-import type { AppFile, FileType } from 'contracts';
+import type { AppFile, FileType } from '@contracts/shared/types/post-types';
 
 export const previewFiles = (
   filesInput: FileList | File[] | null,

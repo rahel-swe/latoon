@@ -1,4 +1,5 @@
-import type { DirectoryCategoryType, PostCategoryType } from 'contracts';
+import type { DirectoryCategoryType } from '@contracts/shared/types/directory-types';
+import type { PostCategoryType } from '@contracts/shared/types/post-types';
 
 type PostFilterCategoryType = 'all' | PostCategoryType | DirectoryCategoryType;
 

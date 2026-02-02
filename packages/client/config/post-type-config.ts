@@ -1,4 +1,4 @@
-import type { PostStatus } from 'contracts';
+import type { PostStatus } from '@contracts/shared/types/post-types';
 
 export const POST_TYPE_CONFIG = {
   lost: {
