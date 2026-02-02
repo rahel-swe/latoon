@@ -22,7 +22,6 @@ import { Button } from '@latoon/ui/components/button';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useMemo } from 'react';
 
 export function SignUpForm() {
   const {
@@ -37,7 +36,7 @@ export function SignUpForm() {
   const router = useRouter();
   const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
 
-  const passwordValue = useMemo(() => watch('password'), [watch]);
+  const passwordValue = watch('password');
   const isPasswordValid = !formErrors.password && passwordValue?.length >= 8;
 
   const onSubmit = async (formData: signupFormType) => {

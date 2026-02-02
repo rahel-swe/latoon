@@ -1,10 +1,12 @@
-import { transporter } from '../config/node-mailer-config';
+import { Resend } from 'resend';
+
+const resend = new Resend(Bun.env.RESEND_API_KEY);
 
 export const sendEmail = async ({
   to,
   subject,
   html,
-  from = 'Latoon <no-reply@latoon.com>',
+  from = 'Resend Test <onboarding@resend.dev>',
 }: {
   to: string;
   subject: string;
@@ -12,14 +14,14 @@ export const sendEmail = async ({
   from?: string;
 }) => {
   try {
-    const info = await transporter.sendMail({
+    const { data } = await resend.emails.send({
       from,
       to,
       subject,
       html,
     });
 
-    return { success: true, id: info.messageId };
+    return { success: true, id: data?.id };
   } catch (err: any) {
     console.log(err);
 
