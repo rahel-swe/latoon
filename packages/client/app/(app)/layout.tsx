@@ -2,7 +2,7 @@
 
 import { AppHeader } from '@/components/app-header';
 import { Suspense } from 'react';
-import PostCardSkeleton from '@/components/skeletons/post-card-sckeleton';
+import PostsCardsSkeleton from '@/components/skeletons/posts-cards-sckeleton';
 import { authClient } from '@/lib/auth-client';
 import { AppSkeleton } from '@/components/skeletons/app-skeleton';
 import { AppSidebar } from '@/components/app-sidebar';
@@ -23,7 +23,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="flex relative overflow-x-clip">
         <AppSidebar />
         <main className="flex-1 w-full sm:border-l">
-          <Suspense fallback={<PostCardSkeleton />}>{children}</Suspense>
+          <Suspense fallback={<PostsCardsSkeleton />}>{children}</Suspense>
         </main>
       </div>
     </div>

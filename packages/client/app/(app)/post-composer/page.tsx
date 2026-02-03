@@ -1,7 +1,7 @@
 'use client';
 
 import PostForm, { PostMode } from '@/components/post/post-form';
-import PostCardSkeleton from '@/components/skeletons/post-card-sckeleton';
+import PostsCardsSkeleton from '@/components/skeletons/posts-cards-sckeleton';
 import { usePostComposerParams } from '@/hooks/use-post-composer-params';
 import { authClient } from '@/lib/auth-client';
 import { usePostByIdQuery } from '@/queries/posts-queries';
@@ -13,7 +13,7 @@ export default function PostComposerPage() {
   const { isPending, data: userData } = authClient.useSession();
   const { data, isLoading } = usePostByIdQuery(params.id ?? '');
 
-  if (isLoading || isPending) return <PostCardSkeleton />;
+  if (isLoading || isPending) return <PostsCardsSkeleton />;
 
   if (!userData?.user?.id) {
     return (

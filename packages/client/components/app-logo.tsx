@@ -13,11 +13,11 @@ const AppLogo = ({
 }) => {
   return (
     <Link
-      href="#"
+      href="/feed"
       className={cn('flex items-center gap-x-2 text-lg', className)}
     >
       <Image
-        src="/latoon_favicon.png"
+        src="/latoon_logo-512.png"
         alt="Latoon Logo"
         height={36}
         width={36}

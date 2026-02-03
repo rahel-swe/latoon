@@ -1,8 +1,8 @@
-import PostCardSkeleton from './post-card-sckeleton';
+import PostsCardsSkeleton from './posts-cards-sckeleton';
 
 export function AppSkeleton() {
   return (
-    <div className="flex h-screen">
+    <div className="flex max-h-dvh h-full overflow-hidden">
       {/* Main content skeleton */}
       <div className="flex-1 flex flex-col">
         {/* Header skeleton */}
@@ -22,7 +22,7 @@ export function AppSkeleton() {
           </div>
         </header>
 
-        <PostCardSkeleton />
+        <PostsCardsSkeleton length={9} />
       </div>
     </div>
   );

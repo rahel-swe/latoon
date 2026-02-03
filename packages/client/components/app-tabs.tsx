@@ -43,6 +43,7 @@ const AppTabs = ({
           data-[state=active]:border-none
           group-data-[variant=default]/tabs-list:data-[state=active]:shadow-none
           "
+            asChild
           >
             <Link
               href={to}

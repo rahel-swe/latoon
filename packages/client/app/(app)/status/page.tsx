@@ -15,7 +15,7 @@ const NoticePage = () => {
         checkedCategory={'all'}
       />
 
-      <h2 className="mx-auto mt-32 text-xl">Notice Board Page</h2>
+      <h2 className="mx-auto mt-32 text-xl">User Content Status Page</h2>
     </div>
   );
 };

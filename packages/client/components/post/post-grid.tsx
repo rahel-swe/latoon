@@ -3,7 +3,7 @@
 import { useInfinitePostsQuery } from '@/queries/posts-queries';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import type { Post } from '@contracts/shared/types/post-types';
-import PostCardSkeleton from '../skeletons/post-card-sckeleton';
+import PostsCardsSkeleton from '../skeletons/posts-cards-sckeleton';
 import { Spinner } from '@latoon/ui/components/spinner';
 import { PostCard } from './post-card';
 
@@ -11,7 +11,7 @@ const PostGrid = () => {
   const { data, isError, fetchNextPage, error, hasNextPage, isPending } =
     useInfinitePostsQuery();
 
-  if (isPending) return <PostCardSkeleton />;
+  if (isPending) return <PostsCardsSkeleton />;
 
   if (isError)
     return (
