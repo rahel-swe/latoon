@@ -60,7 +60,8 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
-    requireEmailVerification: true,
+    // make the this field true after adding domain to resend
+    requireEmailVerification: false,
     autoSignIn: true,
   },
 
