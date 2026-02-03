@@ -35,7 +35,7 @@ export const CreateMenu = () => (
       <MenubarTrigger className="app_header-menubar-trigger rounded-full p-[0.45rem]">
         <PlusCircle />
       </MenubarTrigger>
-      <MenubarContent className="mr-6 mt-3 flex flex-col gap-1 w-min">
+      <MenubarContent className="mr-6 flex flex-col gap-1 w-min">
         {MENU_ITEMS.map(({ href, icon: Icon, label }) => (
           <Link key={label} href={href} passHref>
             <MenubarItem

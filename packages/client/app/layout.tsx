@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import './app.css';
 import '@latoon/ui/globals.css';
 import { Toaster } from '@latoon/ui/components/sonner';
 import Providers from '@/providers/providers-base';

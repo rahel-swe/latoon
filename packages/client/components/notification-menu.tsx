@@ -21,7 +21,7 @@ const NotificationMenu = () => {
         <MenubarTrigger className="app_header-menubar-trigger rounded-full p-[0.45rem]">
           <Bell />
         </MenubarTrigger>
-        <MenubarContent className="mx-3 max-w-[20rem] md:max-w-96 mt-3">
+        <MenubarContent className="mx-3 max-w-[20rem] md:max-w-96">
           <Tabs className="p-3 pt-2" defaultValue="all">
             <TabsList className="mx-auto bg-transparent flex gap-4">
               <TabsTrigger value="all">All</TabsTrigger>

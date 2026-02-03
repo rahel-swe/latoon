@@ -1,5 +1,5 @@
 import SettingCard from '@/components/settings/settings-card';
-import { Bell, ChevronRight, Lock, Monitor, User } from 'lucide-react';
+import { Bell, Lock, Monitor, User } from 'lucide-react';
 import AppearanceSettings from '@/components/settings/appearance-settings';
 import NotificationSettings from '@/components/settings/notification-settings';
 import PrivacySettings from '@/components/settings/privacy-settings';
@@ -24,10 +24,7 @@ const SettingsPage = () => {
             headerNode={
               <>
                 <User className="text-muted-foreground" />
-                <CardTitle>
-                  Your Account
-                  <ChevronRight className="absolute right-2 top-1/2 -translate-y-1/2 text-foreground/90" />
-                </CardTitle>
+                <CardTitle>Your Account</CardTitle>
               </>
             }
             description="See information about your account, edit your info, or learn about deactivation options."
@@ -38,7 +35,7 @@ const SettingsPage = () => {
         <AccordionItem value="notifications" className="border-0">
           <SettingCard
             headerNode={
-              <AccordionTrigger className="flex items-center">
+              <AccordionTrigger className="gap-2">
                 <CardTitle className="flex items-center gap-2">
                   <Bell className="text-muted-foreground" />
                   Notifications
@@ -57,7 +54,7 @@ const SettingsPage = () => {
         <AccordionItem value="appearance" className="border-0">
           <SettingCard
             headerNode={
-              <AccordionTrigger>
+              <AccordionTrigger className="gap-2">
                 <CardTitle className="flex items-center gap-2">
                   <Monitor className="text-muted-foreground" />
                   Appearance
@@ -76,7 +73,7 @@ const SettingsPage = () => {
         <AccordionItem value="privacy" className="border-0">
           <SettingCard
             headerNode={
-              <AccordionTrigger>
+              <AccordionTrigger className="gap-2">
                 <CardTitle className="flex items-center gap-2">
                   <Lock className="text-muted-foreground" />
                   Privacy

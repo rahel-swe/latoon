@@ -21,10 +21,13 @@ const SettingCard: React.FC<SettingCardProps> = ({
   className,
 }) => {
   return (
-    <Card className={cn('gap-2 relative shadow-none', className)}>
-      <CardHeader className="ml-4 sm:ml-0 flex items-center gap-2">
-        {headerNode}
-      </CardHeader>
+    <Card
+      className={cn(
+        'gap-2 relative shadow-none hover:bg-secondary/30',
+        className,
+      )}
+    >
+      <CardHeader className="flex items-center gap-2">{headerNode}</CardHeader>
       <CardContent>
         {description && <CardDescription>{description}</CardDescription>}
         {children}

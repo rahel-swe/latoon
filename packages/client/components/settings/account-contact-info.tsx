@@ -5,7 +5,7 @@ import { authClient } from '@/lib/auth-client';
 import { RefreshCw } from 'lucide-react';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
+import { toast } from '@latoon/ui/components/sonner';
 import InputField from '../form/input-field';
 import PhoneField from '../form/phone-field';
 import { Badge } from '@latoon/ui/components/badge';
@@ -102,11 +102,11 @@ const AccountContactInfo = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="rounded-lg bg-card px-4 py-0 sm:p-6 md:pt-0 space-y-3"
+      className="rounded-lg bg-card  py-0 sm:p-6 sm:pt-0"
     >
-      <div>
-        <h3 className="text-lg font-semibold">Contact information</h3>
-        <p className="text-sm text-muted-foreground mt-1.5">
+      <div className="ml-4 mb-6 sm:ml-0 ">
+        <h3 className="font-semibold">Contact information</h3>
+        <p className="text-sm text-muted-foreground">
           Update your personal details.
         </p>
       </div>
@@ -146,57 +146,59 @@ const AccountContactInfo = () => {
           })}
         />
 
-        <div className="relative max-w-90 w-full">
-          <InputField
-            type="email"
-            fieldName="email"
-            placeholder="Enter your email address"
-            className="py-5.5"
-            disabled
-            register={register('email')}
-            fieldLabel={'Email'}
-          />
+        <div className="sm:col-span-2 w-full md:flex md:items-center md:gap-4">
+          <div className="relative w-full">
+            <InputField
+              type="email"
+              fieldName="email"
+              placeholder="Enter your email address"
+              className="mb-5 md:mb-0"
+              disabled
+              register={register('email')}
+              fieldLabel={'Email'}
+            />
 
-          <Badge
-            variant="outline"
-            className="absolute right-1.5 top-13 cursor-pointer ml-auto bg-secondary py-2 rounded-sm"
-            onClick={() => toast.info('This feature is coming soon!')}
-          >
-            <RefreshCw />
-            Change email
-          </Badge>
-        </div>
-
-        <div className="relative max-w-90 w-full">
-          <PhoneField
-            control={control}
-            mobileRegister={register('mobile', {
-              minLength: {
-                value: 7,
-                message: 'Phone number is too short',
-              },
-              maxLength: {
-                value: 15,
-                message: 'Phone number is too long',
-              },
-            })}
-            mobileError={errors.mobile}
-            // isPhoneNumberExist={!!data?.user.phoneNumber}
-            defaultCountyCode={
-              splitPhoneNumber(data?.user.phoneNumber ?? '').countryCode
-            }
-          />
-
-          {data?.user.phoneNumber && (
             <Badge
               variant="outline"
-              className="absolute right-1.5 top-7.5 cursor-pointer ml-auto bg-secondary py-2 rounded-sm"
+              className="absolute right-1.5 top-[1.85rem] cursor-pointer ml-auto bg-secondary py-2 rounded-sm"
               onClick={() => toast.info('This feature is coming soon!')}
             >
               <RefreshCw />
-              Verify number
+              Change email
             </Badge>
-          )}
+          </div>
+
+          <div className="relative w-full">
+            <PhoneField
+              control={control}
+              mobileRegister={register('mobile', {
+                minLength: {
+                  value: 7,
+                  message: 'Phone number is too short',
+                },
+                maxLength: {
+                  value: 15,
+                  message: 'Phone number is too long',
+                },
+              })}
+              mobileError={errors.mobile}
+              // isPhoneNumberExist={!!data?.user.phoneNumber}
+              defaultCountyCode={
+                splitPhoneNumber(data?.user.phoneNumber ?? '').countryCode
+              }
+            />
+
+            {data?.user.phoneNumber && (
+              <Badge
+                variant="outline"
+                className="absolute right-1.5 top-7.5 cursor-pointer ml-auto bg-secondary py-2 rounded-sm"
+                onClick={() => toast.info('This feature is coming soon!')}
+              >
+                <RefreshCw />
+                Verify number
+              </Badge>
+            )}
+          </div>
         </div>
       </div>
 
