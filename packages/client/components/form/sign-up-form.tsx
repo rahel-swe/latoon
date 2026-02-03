@@ -52,6 +52,7 @@ export function SignUpForm() {
         },
         {
           onSuccess: (ctx) => {
+            router.replace('/feed');
             // if (ctx.data.user) router.replace('/verify-email');
           },
           onError: (ctx) => {
