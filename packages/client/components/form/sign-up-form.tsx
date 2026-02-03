@@ -52,7 +52,7 @@ export function SignUpForm() {
         },
         {
           onSuccess: (ctx) => {
-            if (ctx.data.user) router.replace('/verify-email');
+            // if (ctx.data.user) router.replace('/verify-email');
           },
           onError: (ctx) => {
             toast.error(
