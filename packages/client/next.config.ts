@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
       // Add other workspace packages
     },
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'durpansvkjzwsxmewlvu.supabase.co',
+        pathname: '/storage/v1/object/public/**',
+      },
+    ],
+  },
 };
 
 export default nextConfig;

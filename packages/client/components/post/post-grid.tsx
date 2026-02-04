@@ -1,22 +1,15 @@
 'use client';
 
-import {
-  InfinitePostsQueryResponse,
-  useInfinitePostsQuery,
-} from '@/queries/posts-queries';
+import { useInfinitePostsQuery } from '@/queries/posts-queries';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import type { Post } from '@contracts/shared/types/post-types';
 import PostsCardsSkeleton from '../skeletons/posts-cards-sckeleton';
 import { Spinner } from '@latoon/ui/components/spinner';
 import PostCard from './post-card';
 
-const PostGrid = ({
-  initialData,
-}: {
-  initialData: InfinitePostsQueryResponse;
-}) => {
+const PostGrid = () => {
   const { data, isError, fetchNextPage, error, hasNextPage, isPending } =
-    useInfinitePostsQuery(initialData);
+    useInfinitePostsQuery();
 
   if (isPending) return <PostsCardsSkeleton />;
 
@@ -25,7 +18,7 @@ const PostGrid = ({
       <p className="text-center text-red-400 py-4 text-lg">{error?.message}</p>
     );
 
-  const posts: Post[] = data?.pages.flatMap((page) => page.data) ?? [];
+  const posts = data?.pages.flatMap((page) => page.data) ?? [];
 
   return (
     <InfiniteScroll

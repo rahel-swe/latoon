@@ -19,9 +19,7 @@ export type InfinitePostsQueryResponse = {
   };
 };
 
-export const useInfinitePostsQuery = (
-  initialData: InfinitePostsQueryResponse,
-) => {
+export const useInfinitePostsQuery = () => {
   const postQuery = usePostQueryStore((s) => s.postQuery);
 
   return useInfiniteQuery<InfinitePostsQueryResponse>({
@@ -37,7 +35,6 @@ export const useInfinitePostsQuery = (
     initialPageParam: null,
     getNextPageParam: (lastPage) =>
       lastPage.pagination?.nextCursor ?? undefined,
-    ...initialData,
   });
 };
 
