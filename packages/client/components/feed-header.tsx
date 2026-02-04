@@ -6,7 +6,7 @@ import { postCategoriesSelectItems } from '@/constants/categories';
 import { useQuerySearch } from '@/hooks/use-query-search';
 import { useEffect } from 'react';
 
-export const HomeHeader = () => {
+export const FeedHeader = () => {
   const { setCategory, postQuery, setSearchText } = usePostQueryStore();
   const [search] = useQuerySearch();
 
@@ -28,4 +28,4 @@ export const HomeHeader = () => {
   );
 };
 
-export default HomeHeader;
+export default FeedHeader;

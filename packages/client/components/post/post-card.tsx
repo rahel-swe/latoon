@@ -9,7 +9,7 @@ export type PostCardProps = {
   post: Post;
 };
 
-export function PostCard({ post }: PostCardProps) {
+const PostCard = ({ post }: PostCardProps) => {
   const { type } = post;
   const { showStatus } = POST_TYPE_CONFIG[type as PostType];
 
@@ -20,4 +20,6 @@ export function PostCard({ post }: PostCardProps) {
       <PostFooter post={post} />
     </Card>
   );
-}
+};
+
+export default PostCard;

@@ -7,34 +7,37 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 import type { Post, PostFormType } from '@contracts/shared/types/post-types';
+import { getPosts } from '@/services/posts-services';
 
-export type PostsFeedResponse = {
+export type InfinitePostsQueryResponse = {
   success: boolean;
   data: Post[];
-  pagination: {
+  pagination?: {
     nextCursor: string | null;
     hasNextPage: boolean;
     limit: number;
   };
 };
 
-export const useInfinitePostsQuery = () => {
+export const useInfinitePostsQuery = (
+  initialData: InfinitePostsQueryResponse,
+) => {
   const postQuery = usePostQueryStore((s) => s.postQuery);
 
-  return useInfiniteQuery<PostsFeedResponse>({
+  return useInfiniteQuery<InfinitePostsQueryResponse>({
     queryKey: ['posts', 'feed', postQuery],
     queryFn: async ({ pageParam = null }) => {
-      const { data } = await apiClient.get('/api/posts', {
-        params: {
-          cursor: pageParam,
-          search: postQuery.searchText,
-          category: postQuery.category,
-        },
+      const { data } = await getPosts({
+        cursor: pageParam,
+        category: postQuery.category,
+        search: postQuery.searchText,
       });
       return data;
     },
     initialPageParam: null,
-    getNextPageParam: (lastPage) => lastPage.pagination.nextCursor ?? undefined,
+    getNextPageParam: (lastPage) =>
+      lastPage.pagination?.nextCursor ?? undefined,
+    ...initialData,
   });
 };
 
