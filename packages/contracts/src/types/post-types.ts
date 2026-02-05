@@ -23,12 +23,14 @@ export type PostCategoryType =
 
 export type FileType = 'image' | 'video' | 'audio' | 'document' | 'unknown';
 
+export type FileState = 'preview' | 'uploading' | 'uploaded' | 'failed';
+
 export type AppFile = {
   key: string;
   url: string;
   type: FileType;
   file?: File;
-  status: 'preview' | 'uploading' | 'uploaded' | 'failed';
+  status: FileState;
 };
 
 export type PostAuthor = {

@@ -1,4 +1,3 @@
-// utils/post-helpers.ts
 import type {
   PostFormType,
   AppFile,

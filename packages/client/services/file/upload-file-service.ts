@@ -1,4 +1,8 @@
-import { generateFileKey, getFileExtension } from '@/lib/file-utils';
+import {
+  APP_BUCKET,
+  generateFileKey,
+  getFileExtension,
+} from '@/lib/file/file-utils';
 import { supabaseClient } from '@/lib/supabase-client';
 import type { AppFile } from '@contracts/shared/types/post-types';
 
@@ -11,7 +15,7 @@ type UploadOptions = {
   onUpdate: (key: string, update: Partial<AppFile>) => void;
 };
 
-export const APP_BUCKET = 'app_files'; // generalized bucket
+// generalized bucket
 
 export const uploadFiles = async ({
   files,

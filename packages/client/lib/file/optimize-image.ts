@@ -1,4 +1,4 @@
-import { getFileExtension } from '@/lib/file-utils';
+import { getFileExtension } from '@/lib/file/file-utils';
 import imageCompression, { type Options } from 'browser-image-compression';
 
 export type ImageRole = 'avatar' | 'post';
@@ -20,7 +20,7 @@ const roleOptions: Record<ImageRole, Options> = {
 
 export const optimizeImage = (
   filesInput: File[] | FileList | null,
-  role: ImageRole
+  role: ImageRole,
 ): Promise<File[]> | [] => {
   if (!filesInput || filesInput.length === 0) return [];
 

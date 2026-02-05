@@ -32,13 +32,13 @@ const PostFormMediaPreview = () => {
             'grid-cols-1 sm:grid-cols-2 md:grid-cols-3',
           )}
         >
-          {images.map((m) => (
+          {images.map((f) => (
             <div
-              key={m.key}
+              key={f.key}
               className="relative group rounded-lg overflow-hidden"
             >
               <img
-                src={m.url}
+                src={f.url}
                 alt="uploaded preview"
                 className="w-full h-48 object-cover rounded-lg"
               />
@@ -46,7 +46,7 @@ const PostFormMediaPreview = () => {
                 size="icon"
                 variant="secondary"
                 aria-label="Remove image"
-                onClick={() => handleRemove(m)}
+                onClick={() => handleRemove(f)}
                 className="absolute bg-secondary/70 top-2 right-2"
                 disabled={isPostSubmiting}
               >

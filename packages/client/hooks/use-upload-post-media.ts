@@ -14,16 +14,18 @@ export const useUploadPostMedia = () => {
       setUploading(true);
       let updatedMedia = [...mediaFiles];
 
+      const handleUpdate = (key: string, update: Partial<AppFile>): void => {
+        updateMedia(key, update);
+
+        updatedMedia = updatedMedia.map((f) =>
+          f.key === key ? { ...f, ...update } : f,
+        );
+      };
+
       try {
         await uploadFiles({
           files: mediaFiles,
-          onUpdate(key, update) {
-            updateMedia(key, update);
-
-            updatedMedia = updatedMedia.map((f) =>
-              f.key === key ? { ...f, ...update } : f,
-            );
-          },
+          onUpdate: handleUpdate,
         });
 
         return updatedMedia;
