@@ -1,6 +1,6 @@
 'use client';
 
-import SingleSelectFilter from '@/components/category-select-filter';
+import SingleSelectFilter from '@/components/single-select-filter';
 import { directoryCategoriesSelectItems } from '@/constants/categories';
 
 const NoticePage = () => {
@@ -12,7 +12,7 @@ const NoticePage = () => {
       <SingleSelectFilter
         onValueChange={() => {}}
         options={directoryCategoriesSelectItems}
-        checkedCategory={'all'}
+        selectedValue={'all'}
       />
 
       <h2 className="mx-auto mt-32 text-xl">User Content Status Page</h2>

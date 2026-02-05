@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import 'leaflet/dist/leaflet.css';
 import { Crosshair, MapPin } from 'lucide-react';
@@ -43,19 +43,6 @@ const LocationInput = ({ isPostSubmiting }: { isPostSubmiting: boolean }) => {
 
   return (
     <div className="flex flex-wrap justify-center items-center gap-4 mx-auto">
-      <Button
-        variant="secondary"
-        onClick={handleUseCurrentLocation}
-        disabled={isPostSubmiting}
-      >
-        {locationLoading ? (
-          <Spinner strokeWidth={3.5} />
-        ) : (
-          <Crosshair className="text-indigo-300" />
-        )}
-        Use Current Location
-      </Button>
-
       <MapDrawer
         markerPos={markerPos}
         onPositionChange={(position) => {
@@ -64,9 +51,23 @@ const LocationInput = ({ isPostSubmiting }: { isPostSubmiting: boolean }) => {
         }}
         drawerDiscription="Click or tap on the map to set your location"
         mapDrawerTrigger={
-          <Button variant="secondary" disabled={isPostSubmiting}>
+          <Button variant="outline" size="icon-lg" disabled={isPostSubmiting}>
             <MapPin className="text-indigo-300" />
-            Pick Location on Map
+          </Button>
+        }
+        footerNode={
+          <Button
+            size={'sm'}
+            onClick={handleUseCurrentLocation}
+            disabled={isPostSubmiting}
+            className="mx-auto font-normal w-min text-xs"
+          >
+            {locationLoading ? (
+              <Spinner strokeWidth={3.5} />
+            ) : (
+              <Crosshair className="text-indigo-300" />
+            )}
+            My Location
           </Button>
         }
       />

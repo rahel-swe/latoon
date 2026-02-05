@@ -43,7 +43,7 @@ const MapContainer = ({
       center={[markerPos.latitude, markerPos.longitude]}
       zoom={13}
       ref={mapRef}
-      className="w-full h-92 rounded-sm md:h-100"
+      className="w-full h-90 rounded-sm md:h-86"
     >
       <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
       <Marker position={[markerPos.latitude, markerPos.longitude]} />

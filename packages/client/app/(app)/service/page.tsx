@@ -1,6 +1,6 @@
 'use client';
 
-import SingleSelectFilter from '@/components/category-select-filter';
+import SingleSelectFilter from '@/components/single-select-filter';
 import DirectoryCard from '@/components/directory/directory-card';
 import { directoryCategoriesSelectItems } from '@/constants/categories';
 import { organizations } from '@/constants/directories';
@@ -11,7 +11,7 @@ const DirectoryPage = () => {
       <SingleSelectFilter
         onValueChange={() => {}}
         options={directoryCategoriesSelectItems}
-        checkedCategory={'all'}
+        selectedValue={'all'}
       />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mx-3 mb-18">
         {organizations.map((org) => (

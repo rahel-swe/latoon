@@ -29,7 +29,7 @@ const PostFormAddMedia = () => {
   };
 
   return (
-    <div className="flex gap-3">
+    <div className="flex gap-3 w-min">
       <input
         ref={imageInputRef}
         type="file"

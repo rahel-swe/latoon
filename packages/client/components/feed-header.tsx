@@ -1,7 +1,7 @@
 'use client';
 
 import { usePostQueryStore } from '@/store/post-query-store';
-import SingleSelectFilter from './category-select-filter';
+import SingleSelectFilter from './single-select-filter';
 import { postTypeOptions } from '@/constants/categories';
 import { useQuerySearch } from '@/hooks/use-query-search';
 import { useEffect } from 'react';

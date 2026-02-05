@@ -129,7 +129,7 @@ export function usePostForm({
   return {
     form,
     submitPost,
-    isSubmitting: uploading || creating || updating,
+    isSubmiting: uploading || creating || updating,
     postTypeConfig: postConfig,
   };
 }

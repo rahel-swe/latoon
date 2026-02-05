@@ -1,6 +1,6 @@
 'use client';
 
-import SingleSelectFilter from '@/components/category-select-filter';
+import SingleSelectFilter from '@/components/single-select-filter';
 import { directoryCategoriesSelectItems } from '@/constants/categories';
 
 const LearnPage = () => {
@@ -12,7 +12,7 @@ const LearnPage = () => {
       <SingleSelectFilter
         onValueChange={() => {}}
         options={directoryCategoriesSelectItems}
-        checkedCategory={'all'}
+        selectedValue={'all'}
       />
 
       <h2 className="mx-auto mt-32 text-xl">Learn Page</h2>

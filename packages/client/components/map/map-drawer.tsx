@@ -21,6 +21,7 @@ type MapDrawerProps = {
   onPositionChange?: PositionChangeFuncType;
   mapDrawerTrigger: ReactNode;
   drawerDiscription: string;
+  footerNode: ReactNode;
 };
 
 const MapContainer = dynamic(() => import('./map-container'), { ssr: false });
@@ -30,6 +31,7 @@ const MapDrawer = ({
   onPositionChange,
   mapDrawerTrigger,
   drawerDiscription,
+  footerNode,
 }: MapDrawerProps) => {
   const [open, setOpen] = useState(false);
   const mapRef = useRef<L.Map | null>(null);
@@ -55,6 +57,7 @@ const MapDrawer = ({
           <DrawerHeader>
             <DrawerTitle className="hidden">Drawer Title</DrawerTitle>
             <DrawerDescription>{drawerDiscription}</DrawerDescription>
+            {footerNode}
           </DrawerHeader>
           {open && (
             <MapContainer
