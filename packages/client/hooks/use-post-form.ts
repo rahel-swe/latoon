@@ -14,7 +14,7 @@ import {
   useUpdatePostMutation,
 } from '@/queries/posts-queries';
 import { usePostDraftStore } from '@/store/post-draft-store';
-import { buildPostPayload } from '@/lib/build-post-payload';
+import { normalizePostPayload } from '@/lib/normalize-post-payload';
 import { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { useEffect, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -32,13 +32,15 @@ export function usePostForm({
   post?: Post;
   type: PostType;
 }) {
-  const { push} = useRouter();
+  const { push } = useRouter();
   const { media, resetDraft } = usePostDraftStore();
   const { uploadPostMedia, uploading } = useUploadPostMedia();
   const { mutate: createPost, isPending: creating } = useCreatePostMutation();
   const { mutate: updatePost, isPending: updating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
   const postConfig = useMemo(() => POST_TYPE_CONFIG[type], [type]);
+  console.log(postConfig.defaultStatus);
+
   const { initialValues } = usePostFormInitialValues({
     authorId,
     media,
@@ -68,19 +70,30 @@ export function usePostForm({
 
   // reset form with media and default data changes
   useEffect(() => {
-    form.reset(
-      {
-        media,
+    form.setValue(
+      'media',
+      media.map(({ key, status, type, url }) => ({
+        key,
+        url,
         type,
-        category: postConfig.defaultCategory,
-        status: postConfig.defaultStatus,
-      },
-      { keepValues: true },
+        status,
+      })),
     );
+    form.setValue('type', type);
+    form.setValue('type', type);
+
+    if (postConfig.defaultStatus)
+      form.setValue('status', postConfig.defaultStatus);
+
+    form.reset({
+      ...form.getValues(),
+      media: form.getValues('media'),
+    });
   }, [form, media, postConfig, type]);
 
   const submitPost = async (values: PostFormType) => {
-    const payload = await buildPostPayload({
+    console.log(values);
+    const payload = await normalizePostPayload({
       values,
       media,
       uploadPostMedia,

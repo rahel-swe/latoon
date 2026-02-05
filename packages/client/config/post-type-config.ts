@@ -3,56 +3,49 @@ import type { PostStatus } from '@contracts/shared/types/post-types';
 export const POST_TYPE_CONFIG = {
   lost: {
     location: true,
-    reward: true,
-    defaultCategory: 'documents',
+
     showStatus: true,
     defaultStatus: 'open' as PostStatus,
     nextStatus: 'resolved' as PostStatus,
   },
   found: {
     location: true,
-    reward: false,
-    defaultCategory: 'documents',
+
     showStatus: true,
-    defaultStatus: 'open' as PostStatus,
-    nextStatus: 'resolved' as PostStatus,
+    defaultStatus: 'open',
+    nextStatus: 'resolved',
   },
   notice: {
     location: true,
-    reward: false,
-    defaultCategory: 'other',
+
     showStatus: true,
-    defaultStatus: 'active' as PostStatus,
-    nextStatus: 'resolved' as PostStatus,
+    defaultStatus: 'active',
+    nextStatus: 'resolved',
   },
   help_request: {
     location: true,
-    reward: true,
-    defaultCategory: 'other',
+
     showStatus: true,
     defaultStatus: 'open' as PostStatus,
     nextStatus: 'resolved' as PostStatus,
   },
   help_offer: {
     location: true,
-    reward: false,
-    defaultCategory: 'other',
+
     showStatus: true,
     defaultStatus: 'active' as PostStatus,
     nextStatus: 'resolved' as PostStatus,
   },
   emergency: {
     location: true,
-    reward: true,
-    defaultCategory: 'people',
+
     showStatus: true,
     defaultStatus: 'open' as PostStatus,
     nextStatus: 'resolved' as PostStatus,
   },
   news: {
     location: false,
-    reward: false,
-    defaultCategory: 'other',
+
     showStatus: false,
     defaultStatus: undefined as PostStatus,
     nextStatus: undefined as PostStatus,

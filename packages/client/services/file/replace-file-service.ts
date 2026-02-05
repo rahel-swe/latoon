@@ -1,10 +1,7 @@
 import { supabaseClient } from '@/lib/supabase-client';
-import {
-  AppFile,
-  FileState,
-  FileType,
-} from '@contracts/shared/types/post-types';
+import { AppFile, FileType } from '@contracts/shared/types/post-types';
 import { APP_BUCKET, cacheBustedUrl } from '@/lib/file/file-utils';
+import { ReturnFileType } from '@/types/file-types';
 
 type ReplaceFileParams = {
   fileKey: string;
@@ -13,21 +10,12 @@ type ReplaceFileParams = {
   incomingFile: AppFile;
 };
 
-type ReplaceFileReturnType = {
-  type: FileType;
-  file: File;
-  incomingFileKey: string;
-  status: FileState;
-  key: string;
-  url: string;
-};
-
 export const replaceFileInBucket = async ({
   bucket,
   fileKey,
   incomingFile,
   type,
-}: ReplaceFileParams): Promise<ReplaceFileReturnType> => {
+}: ReplaceFileParams): Promise<ReturnFileType> => {
   if (!bucket) bucket = APP_BUCKET;
 
   if (!incomingFile?.file) throw new Error(`Missing file for key: ${fileKey}`);

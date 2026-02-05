@@ -23,6 +23,7 @@ const PostFormAddMedia = () => {
       'post',
       type,
     );
+
     addMedia(previews);
     e.target.value = '';
   };

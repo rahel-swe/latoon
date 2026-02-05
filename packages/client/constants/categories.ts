@@ -1,61 +1,72 @@
-import type { CategoriesSelectItem } from '@/types/category-select-item';
+import type { FilterOption } from '@/types/category-select-item';
+import { PostType } from '@contracts/shared/types/post-types';
 import {
+  AlertCircle,
+  Bell,
   Car,
   Circle,
   Cpu,
   DollarSign,
   FileText,
+  HelpCircle,
+  Info,
+  LifeBuoy,
   PawPrint,
   Users,
 } from 'lucide-react';
 
-export const postCategoriesSelectItems: CategoriesSelectItem[] = [
+export const postTypeOptions: FilterOption[] = [
   {
     value: 'all',
     label: 'All',
     icon: FileText,
-    className: 'text-blue-400',
+    className: 'text-gray-500',
   },
   {
-    value: 'documents',
-    label: 'Documents',
-    icon: FileText,
-    className: 'text-blue-400',
-  },
-  {
-    value: 'electronics',
-    label: 'Electronics',
-    icon: Cpu,
-    className: 'text-purple-400',
-  },
-  {
-    value: 'money',
-    label: 'Money',
-    icon: DollarSign,
-    className: 'text-green-400',
-  },
-  { value: 'people', label: 'People', icon: Users, className: 'text-pink-400' },
-  {
-    value: 'animals',
-    label: 'Animals',
-    icon: PawPrint,
-    className: 'text-orange-400',
-  },
-  {
-    value: 'vehicles',
-    label: 'Vehicles',
-    icon: Car,
+    value: 'lost',
+    label: 'Lost',
+    icon: AlertCircle,
     className: 'text-red-400',
   },
   {
-    value: 'other',
-    label: 'Other',
-    icon: Circle,
-    className: 'text-gray-400',
+    value: 'found',
+    label: 'Found',
+    icon: LifeBuoy,
+    className: 'text-green-400',
+  },
+  {
+    value: 'notice',
+    label: 'Notice',
+    icon: Info,
+    className: 'text-blue-400',
+  },
+  {
+    value: 'help_request',
+    label: 'Help Request',
+    icon: HelpCircle,
+    className: 'text-yellow-400',
+  },
+  {
+    value: 'help_offer',
+    label: 'Help Offer',
+    icon: Users,
+    className: 'text-purple-400',
+  },
+  {
+    value: 'emergency',
+    label: 'Emergency',
+    icon: Bell,
+    className: 'text-red-600',
+  },
+  {
+    value: 'news',
+    label: 'News',
+    icon: FileText,
+    className: 'text-blue-600',
   },
 ];
 
-export const directoryCategoriesSelectItems: CategoriesSelectItem[] = [
+export const directoryCategoriesSelectItems: FilterOption[] = [
   {
     label: 'All',
     value: 'all',

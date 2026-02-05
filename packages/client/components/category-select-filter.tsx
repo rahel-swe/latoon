@@ -1,39 +1,39 @@
-import type { CategoriesSelectItem } from '@/types/category-select-item';
+import type { FilterOption } from '@/types/category-select-item';
 import { Label } from '@latoon/ui/components/label';
 import { RadioGroup, RadioGroupItem } from '@latoon/ui/components/radio-group';
 import { cn } from '@latoon/ui/lib/utils';
 
-type CategorySelectFilterProps = {
-  onCategoryFilter: (value: string) => void;
-  items: CategoriesSelectItem[];
-  checkedCategory?: string;
+type SingleSelectFilterProps = {
+  onValueChange: (value: string) => void;
+  options: FilterOption[];
+  selectedValue?: string;
 };
 
-const CategorySelectFilter = ({
-  onCategoryFilter,
-  items,
-  checkedCategory,
-}: CategorySelectFilterProps) => {
+const SingleSelectFilter = ({
+  onValueChange,
+  options,
+  selectedValue,
+}: SingleSelectFilterProps) => {
   return (
     <RadioGroup
       className="flex items-center gap-2 p-4 overflow-x-auto overflow-y-hidden whitespace-nowrap sm:max-w-[calc(100vw-5.9rem)] scroll-auto-hide"
-      defaultValue={checkedCategory || 'all'}
-      onValueChange={onCategoryFilter}
+      defaultValue={selectedValue || 'all'}
+      onValueChange={onValueChange}
     >
-      {items.map((item) => (
-        <div key={item.value}>
+      {options.map((option) => (
+        <div key={option.value}>
           <RadioGroupItem
-            value={item.value}
+            value={option.value}
             className="peer sr-only"
-            id={item.value}
+            id={option.value}
           />
           <Label
-            htmlFor={item.value}
+            htmlFor={option.value}
             className={cn(
               'bg-secondary py-2.5 px-4 w-max text-secondary-foreground dark:peer-data-[state=checked]:bg-white dark:peer-data-[state=checked]:text-background peer-data-[state=checked]:bg-black peer-data-[state=checked]:text-background rounded-sm cursor-pointer',
             )}
           >
-            {item.label}
+            {option.label}
           </Label>
         </div>
       ))}
@@ -41,4 +41,4 @@ const CategorySelectFilter = ({
   );
 };
 
-export default CategorySelectFilter;
+export default SingleSelectFilter;

@@ -1,6 +1,9 @@
 import type { Request, Response, NextFunction } from 'express';
 import { PostModel } from '../models/post-model';
-import { type PostStatus } from '@contracts/shared/types/post-types';
+import {
+  type PostFormType,
+  type PostStatus,
+} from '@contracts/shared/types/post-types';
 import { postSchema } from '@contracts/shared/schemas/post-schemas';
 import type { AuthenticatedRequest } from '../middleware/auth-middleware';
 import { UserModel } from '../models/user-model';
@@ -24,16 +27,14 @@ export const postController = {
       // just for connecting
       new UserModel();
 
-      const { type, content, media, reward, location, category, status } =
-        result.data;
+      const { type, content, media, location, status } =
+        result.data as PostFormType;
 
       const post = await PostModel.create({
         type,
         content,
         media,
-        reward,
         location,
-        category,
         status,
         author: req.user?.id,
       });
@@ -50,20 +51,11 @@ export const postController = {
 
   async getPostsFeed(req: Request, res: Response, next: NextFunction) {
     try {
-      const {
-        type,
-        author,
-        category,
-        status,
-        search,
-        cursor,
-        limit = '9',
-      } = req.query;
+      const { type, author, status, search, cursor, limit = '9' } = req.query;
 
       const filter: Record<string, any> = {
         ...(type && { type }),
         ...(author && { author }),
-        ...(category && { category }),
         ...(status && { status }),
       };
 

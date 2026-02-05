@@ -1,13 +1,14 @@
 'use client';
 
 import { usePostQueryStore } from '@/store/post-query-store';
-import CategorySelectFilter from './category-select-filter';
-import { postCategoriesSelectItems } from '@/constants/categories';
+import SingleSelectFilter from './category-select-filter';
+import { postTypeOptions } from '@/constants/categories';
 import { useQuerySearch } from '@/hooks/use-query-search';
 import { useEffect } from 'react';
+import { PostType } from '@contracts/shared/types/post-types';
 
 export const FeedHeader = () => {
-  const { setCategory, postQuery, setSearchText } = usePostQueryStore();
+  const { postQuery, setSearchText, setType } = usePostQueryStore();
   const [search] = useQuerySearch();
 
   useEffect(() => {
@@ -16,13 +17,13 @@ export const FeedHeader = () => {
 
   return (
     <div>
-      <CategorySelectFilter
-        onCategoryFilter={(v) => {
-          if (v === 'all') setCategory('');
-          else setCategory(v);
+      <SingleSelectFilter
+        selectedValue={postQuery.type || 'all'}
+        options={postTypeOptions}
+        onValueChange={(v: string) => {
+          if (v === 'all') setType('');
+          else setType(v as PostType);
         }}
-        checkedCategory={postQuery.category}
-        items={postCategoriesSelectItems}
       />
     </div>
   );

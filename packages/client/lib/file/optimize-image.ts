@@ -19,13 +19,13 @@ const roleOptions: Record<ImageRole, Options> = {
 };
 
 export const optimizeImage = (
-  filesInput: File[] | FileList | null,
+  incomingFiles: File[] | FileList | null,
   role: ImageRole,
 ): Promise<File[]> | [] => {
-  if (!filesInput || filesInput.length === 0) return [];
+  if (!incomingFiles || incomingFiles.length === 0) return [];
 
   const options = roleOptions[role];
-  const files = Array.from(filesInput);
+  const files = Array.from(incomingFiles);
 
   const compressedFiles = files.map(async (f) => {
     const compressedFile = await imageCompression(f, options);

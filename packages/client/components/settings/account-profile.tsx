@@ -9,7 +9,7 @@ import { cn } from '@latoon/ui/lib/utils';
 
 const AccountProfile = ({ className }: { className?: string }) => {
   const { data, isPending, error } = authClient.useSession();
-  const { uploading, handleUpload } = useUploadAvatar();
+  const { isUploading, handleUpload } = useUploadAvatar();
   const imageInputRef = useRef<HTMLInputElement | null>(null);
 
   if (isPending) return <p className="text-center">Loading profile...</p>;
@@ -44,7 +44,7 @@ const AccountProfile = ({ className }: { className?: string }) => {
               hidden
               onChange={(e) => handleUpload(e.target.files)}
             />
-            {uploading ? 'Uploading...' : 'Change picture'}
+            {isUploading ? 'Uploading...' : 'Change picture'}
           </Badge>
         </div>
       </div>

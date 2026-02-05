@@ -15,8 +15,6 @@ import { Spinner } from '@latoon/ui/components/spinner';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import { useEffect } from 'react';
 import PostTypeMenu from './post-type-menu';
-import CategorySelect from '../form/category-select';
-import { postCategoriesSelectItems } from '@/constants/categories';
 
 type PostCreatorHeaderProps = {
   type: PostType;
@@ -47,12 +45,6 @@ const PostFormHeader = ({
           <p className=" font-semibol text-sm">{data?.user.name}</p>
           <div className="flex items-center gap-2">
             <PostTypeMenu menuTrigger={<PostTypeBadge postType={type} />} />
-            <CategorySelect
-              items={postCategoriesSelectItems.filter(
-                (item) => item.value !== 'all',
-              )}
-              isDisabled={isPostSubmiting}
-            />
           </div>
         </div>
       </div>

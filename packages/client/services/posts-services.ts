@@ -1,9 +1,10 @@
 import apiClient from '@/lib/api-client';
+import { PostType } from '@contracts/shared/types/post-types';
 
 type GetPostsParams = {
   cursor?: unknown;
   search?: string;
-  category?: string;
+  type?: PostType;
 };
 
 export const getPosts = (params: GetPostsParams = {}) =>

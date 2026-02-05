@@ -1,10 +1,9 @@
-import type { DirectoryCategoryType } from '@contracts/shared/types/directory-types';
-import type { PostCategoryType } from '@contracts/shared/types/post-types';
+import type { PostType } from '@contracts/shared/types/post-types';
 
-type PostFilterCategoryType = 'all' | PostCategoryType | DirectoryCategoryType;
+type FilterOptionValue = 'all' | PostType;
 
-export type CategoriesSelectItem = {
-  value: PostFilterCategoryType;
+export type FilterOption = {
+  value: FilterOptionValue;
   label: string;
   icon?: React.ElementType;
   className?: string;

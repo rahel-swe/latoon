@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import { uploadFiles } from '@/services/file/upload-file-service';
 import { usePostDraftStore } from '@/store/post-draft-store';
 import type { AppFile } from '@contracts/shared/types/post-types';
+import { APP_BUCKET } from '@/lib/file/file-utils';
 
 export const useUploadPostMedia = () => {
   const [uploading, setUploading] = useState(false);
@@ -23,10 +24,20 @@ export const useUploadPostMedia = () => {
       };
 
       try {
-        await uploadFiles({
+        const allFiles = await uploadFiles({
           files: mediaFiles,
-          onUpdate: handleUpdate,
+          bucket: APP_BUCKET,
         });
+
+        allFiles?.map((file) =>
+          handleUpdate(file.incomingFileKey, {
+            file: file.file,
+            key: file.key,
+            status: file.status,
+            type: file.type,
+            url: file.url,
+          }),
+        );
 
         return updatedMedia;
       } finally {

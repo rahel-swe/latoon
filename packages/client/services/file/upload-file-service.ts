@@ -4,80 +4,61 @@ import {
   getFileExtension,
 } from '@/lib/file/file-utils';
 import { supabaseClient } from '@/lib/supabase-client';
-import type { AppFile } from '@contracts/shared/types/post-types';
+import { ReturnFileType } from '@/types/file-types';
+import type { AppFile, FileStatus } from '@contracts/shared/types/post-types';
 
 type UploadOptions = {
   files: AppFile[];
-  fileKey?: string | null;
-  overwriteFile?: boolean;
   bucket?: string;
   cacheTime?: string;
-  onUpdate: (key: string, update: Partial<AppFile>) => void;
 };
-
-// generalized bucket
 
 export const uploadFiles = async ({
   files,
-  onUpdate,
-  bucket = APP_BUCKET,
+  bucket,
   cacheTime,
-  fileKey,
-  overwriteFile = false,
-}: UploadOptions) => {
+}: UploadOptions): Promise<ReturnFileType[] | undefined> => {
   if (!files || files.length === 0) return;
 
-  await Promise.all(
-    files.map(async (f) => {
-      if (!f.file) {
-        onUpdate?.(f.key, { status: 'failed' });
-        throw new Error(`File messing for key: ${f.key}`);
-      }
+  if (!bucket) bucket = APP_BUCKET;
 
-      onUpdate(f.key, { status: 'uploading' });
+  const allFiles = files.map(async (incomingFile) => {
+    if (!incomingFile.file)
+      throw new Error(`File messing for key: ${incomingFile.key}`);
 
-      const ext = getFileExtension(f.file?.name);
-      const targetKey = overwriteFile
-        ? (fileKey ??
-          (() => {
-            throw new Error('filePath required when overwriting');
-          })())
-        : generateFileKey(ext);
+    const ext = getFileExtension(incomingFile.file?.name);
+    const targetKey = generateFileKey(ext);
 
-      const { error: uploadError, data: uploadData } =
-        await supabaseClient.storage.from(bucket).upload(targetKey, f.file, {
-          upsert: overwriteFile,
+    const { error: uploadError, data: uploadData } =
+      await supabaseClient.storage
+        .from(bucket)
+        .upload(targetKey, incomingFile.file, {
           cacheControl: cacheTime || '31536000',
         });
 
-      if (uploadError) {
-        onUpdate(f.key, { status: 'failed' });
-        throw uploadError;
-      }
+    if (uploadError) throw uploadError;
 
-      const { data: publicUrlData } = supabaseClient.storage
-        .from(bucket)
-        .getPublicUrl(targetKey);
+    const { data: publicUrlData } = supabaseClient.storage
+      .from(bucket)
+      .getPublicUrl(targetKey);
 
-      if (!publicUrlData.publicUrl) {
-        onUpdate(f.key, { status: 'failed' });
-        throw new Error(
-          `Faild to get public Url for this file path: ${targetKey}`,
-        );
-      }
+    if (!publicUrlData.publicUrl)
+      throw new Error(
+        `Faild to get public Url for this file path: ${targetKey}`,
+      );
 
-      if (f.url.startsWith('blob:')) URL.revokeObjectURL(f.url);
+    if (incomingFile.url.startsWith('blob:'))
+      URL.revokeObjectURL(incomingFile.url);
 
-      const cacheBustedUrl = overwriteFile
-        ? `${publicUrlData?.publicUrl}?v=${Date.now()}`
-        : publicUrlData.publicUrl;
+    return {
+      incomingFileKey: incomingFile.key,
+      url: publicUrlData.publicUrl,
+      key: uploadData.path,
+      status: 'uploaded' as FileStatus,
+      file: undefined,
+      type: incomingFile.type,
+    };
+  });
 
-      onUpdate(f.key, {
-        url: cacheBustedUrl,
-        key: uploadData.path,
-        file: undefined,
-        status: 'uploaded',
-      });
-    }),
-  );
+  return Promise.all(allFiles);
 };

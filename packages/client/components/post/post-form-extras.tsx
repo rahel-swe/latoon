@@ -19,27 +19,22 @@ import {
   DialogHeader,
   DialogTrigger,
 } from '@latoon/ui/components/dialog';
-import { FieldError } from '@latoon/ui/components/field';
 
 const PostFormExtras = ({
   postConfig,
 }: {
   postConfig: (typeof POST_TYPE_CONFIG)[PostType];
 }) => {
-  const {
-    register,
-    formState: { errors },
-  } = useFormContext<PostFormType>();
   const { isPostSubmiting } = usePostDraftStore();
 
-  if (!postConfig.reward && !postConfig.location) return null;
+  if (!postConfig.location) return null;
 
   return (
     <Dialog>
       <DialogTrigger className="w-min" asChild>
         <Button variant="outline" className="flex items-center gap-2">
           <PlusCircle className="w-4 h-4 text-active" />
-          <span>Add Details</span>
+          <span>Add Location</span>
         </Button>
       </DialogTrigger>
 
@@ -53,24 +48,6 @@ const PostFormExtras = ({
         </DialogHeader>
 
         <div className="flex flex-col gap-4 items-start mt-2">
-          <div className="flex flex-col mx-auto">
-            {postConfig.reward && (
-              <IconInput
-                placeholder="Enter reward amount"
-                type="number"
-                {...register('reward')}
-                className="hide-number-icon max-w-46"
-                icon={Coins}
-                iconClassName="text-yellow-300"
-                disabled={isPostSubmiting}
-              />
-            )}
-
-            {errors && (
-              <FieldError className="mt-1">{errors.reward?.message}</FieldError>
-            )}
-          </div>
-
           {postConfig.location && (
             <LocationInput isPostSubmiting={isPostSubmiting} />
           )}

@@ -21,21 +21,6 @@ const PostSchema = new Schema(
       trim: true,
     },
 
-    category: {
-      type: String,
-      enum: [
-        'documents',
-        'electronics',
-        'money',
-        'people',
-        'animals',
-        'vehicles',
-        'other',
-      ],
-      required: true,
-      index: true,
-    },
-
     media: [
       {
         key: { type: String },
@@ -51,10 +36,6 @@ const PostSchema = new Schema(
       },
     ],
 
-    reward: {
-      type: Number,
-      min: 0,
-    },
     commentsCount: { type: Number, default: 0 },
     likesCount: { type: Number, default: 0 },
     savesCount: { type: Number, default: 0 },
@@ -70,13 +51,11 @@ const PostSchema = new Schema(
     location: {
       latitude: {
         type: Number,
-        required: false,
         min: -90,
         max: 90,
       },
       longitude: {
         type: Number,
-        required: false,
         min: -180,
         max: 180,
       },
@@ -86,11 +65,12 @@ const PostSchema = new Schema(
       type: String,
       enum: ['open', 'resolved', 'active'],
       index: true,
+      required: false,
     },
   },
   { timestamps: true },
 );
 
-PostSchema.index({ content: 'text', category: 'text', type: 'text' });
+PostSchema.index({ content: 'text', type: 'text' });
 
 export const PostModel = mongoose.model('Post', PostSchema);

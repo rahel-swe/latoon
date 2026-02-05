@@ -21,15 +21,11 @@ export const usePostFormInitialValues = ({
   media: AppFile[];
 }) => {
   const initialValues = () => {
-    const initialReward =
-      postConfig.reward && mode === 'edit'
-        ? (post?.reward ?? undefined)
-        : undefined;
-
-    const initialLocation =
-      postConfig.location && mode === 'edit'
+    const initialLocation = postConfig.location
+      ? mode === 'edit'
         ? (post?.location ?? undefined)
-        : undefined;
+        : { latitude: 0, longitude: 0 }
+      : undefined;
 
     if (mode === 'edit' && post)
       return {
@@ -37,10 +33,8 @@ export const usePostFormInitialValues = ({
         media: post?.media,
         content: post?.content,
         location: initialLocation,
-        category: post?.category ?? postConfig.defaultCategory,
         status: postConfig?.defaultStatus,
         author: post!.author._id,
-        reward: initialReward,
       };
 
     return {
@@ -48,10 +42,7 @@ export const usePostFormInitialValues = ({
       media,
       content: '',
       author: authorId,
-      location: initialLocation,
-      category: postConfig?.defaultCategory,
       status: postConfig?.defaultStatus,
-      reward: initialReward,
     };
   };
 

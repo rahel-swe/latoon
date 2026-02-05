@@ -23,14 +23,14 @@ export type PostCategoryType =
 
 export type FileType = 'image' | 'video' | 'audio' | 'document' | 'unknown';
 
-export type FileState = 'preview' | 'uploading' | 'uploaded' | 'failed';
+export type FileStatus = 'preview' | 'uploading' | 'uploaded' | 'failed';
 
 export type AppFile = {
   key: string;
   url: string;
   type: FileType;
   file?: File;
-  status: FileState;
+  status: FileStatus;
 };
 
 export type PostAuthor = {
@@ -53,7 +53,6 @@ export type Post = {
   sharesCount?: number;
   savesCount?: number;
   location?: LocationType;
-  category: PostCategoryType;
   status?: PostStatus;
   createdAt?: Date;
   updatedAt?: Date;

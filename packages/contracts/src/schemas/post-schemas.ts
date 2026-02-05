@@ -20,7 +20,6 @@ export const postSchema = z
       })
       .optional(),
 
-    reward: z.coerce.number().min(0, 'Can’t be negative').optional(),
     media: z
       .array(
         z.object({
@@ -31,15 +30,7 @@ export const postSchema = z
         }),
       )
       .optional(),
-    category: z.enum([
-      'documents',
-      'electronics',
-      'money',
-      'people',
-      'animals',
-      'vehicles',
-      'other',
-    ]),
+
     status: z.enum(['open', 'resolved', 'active']).optional(),
   })
   .refine(
@@ -48,6 +39,6 @@ export const postSchema = z
     },
     {
       message: 'Post must have either content or media',
-      path: ['content'],
+      path: ['media'],
     },
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import CategorySelectFilter from '@/components/category-select-filter';
+import SingleSelectFilter from '@/components/category-select-filter';
 import { directoryCategoriesSelectItems } from '@/constants/categories';
 
 const LearnPage = () => {
@@ -9,9 +9,9 @@ const LearnPage = () => {
       <header className="ml-4 mt-4">
         <h1 className="text-2xl font-semibold">Learn Something New</h1>
       </header>
-      <CategorySelectFilter
-        onCategoryFilter={() => {}}
-        items={directoryCategoriesSelectItems}
+      <SingleSelectFilter
+        onValueChange={() => {}}
+        options={directoryCategoriesSelectItems}
         checkedCategory={'all'}
       />
 

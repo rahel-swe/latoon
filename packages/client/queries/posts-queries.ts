@@ -27,7 +27,7 @@ export const useInfinitePostsQuery = () => {
     queryFn: async ({ pageParam = null }) => {
       const { data } = await getPosts({
         cursor: pageParam,
-        category: postQuery.category,
+        type: postQuery.type,
         search: postQuery.searchText,
       });
       return data;
