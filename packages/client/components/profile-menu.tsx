@@ -10,7 +10,6 @@ import {
   CircleQuestionMark,
 } from 'lucide-react';
 import { ModeToggle } from './mode-toggle';
-import AccountProfile from './settings/account-profile';
 import {
   Menubar,
   MenubarContent,
@@ -50,7 +49,6 @@ export const ProfileMenu = () => {
 
         <MenubarContent className="mr-4 min-w-50">
           <div className="text-sm flex flex-col gap-2 px-2 py-1">
-            <AccountProfile className="scale-90" />
             <ModeToggle className="scale-80 md:scale-90" />
           </div>
 

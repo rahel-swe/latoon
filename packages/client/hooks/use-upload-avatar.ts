@@ -7,11 +7,13 @@ import { AVATAR_BUCKET } from '@/lib/file/file-utils';
 
 export const useUploadAvatar = () => {
   const [isUploading, setIsUploading] = useState(false);
+  const [isError, setIsError] = useState(false);
 
   const handleUpload = async (files: FileList | null) => {
     if (!files) return;
 
     setIsUploading(true);
+    setIsError(false);
 
     try {
       const { previews } = await optimizedAndPreview(files, 'avatar', 'image');
@@ -34,12 +36,14 @@ export const useUploadAvatar = () => {
           image: result.file.url,
           imageKey: result.file.key,
         });
-    } catch (err) {
-      console.error('Avatar upload failed', err);
+      else {
+        setIsError(true);
+        console.error(result);
+      }
     } finally {
       setIsUploading(false);
     }
   };
 
-  return { handleUpload, isUploading };
+  return { handleUpload, isUploading, isError };
 };

@@ -2,7 +2,6 @@ import { ShieldCheck } from 'lucide-react';
 import { Separator } from '@latoon/ui/components/separator';
 import AccountContactInfo from './account-contact-info';
 import AccountDangerZone from './account-danger-zone';
-import AccountProfile from './account-profile';
 import SecuritySettings from './security-settings';
 import SettingCard from './settings-card';
 import { CardTitle } from '@latoon/ui/components/card';
@@ -10,7 +9,6 @@ import { CardTitle } from '@latoon/ui/components/card';
 const AccountSettings = () => {
   return (
     <div className="w-full flex flex-col gap-6 px-4 sm:px-12 my-8">
-      <AccountProfile className="ml-6 sm:ml-0" />
       <Separator />
       <AccountContactInfo />
       <Separator />

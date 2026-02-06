@@ -15,6 +15,7 @@ export const overwriteFile = async (
       file_key: incomingFile.key,
       error: `Missing file for key: ${incomingFile.key}`,
     };
+
   try {
     const { data: uploadData, error } = await supabaseClient.storage
       .from(bucket)
@@ -23,13 +24,12 @@ export const overwriteFile = async (
         upsert: true,
       });
 
-    if (error) {
+    if (error)
       return {
         success: false,
         file_key: incomingFile.key,
         error: `Failed to upload file: ${error.message}`,
       };
-    }
 
     const { data: publicUrlData } = supabaseClient.storage
       .from(bucket)
