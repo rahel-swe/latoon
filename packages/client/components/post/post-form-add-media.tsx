@@ -1,6 +1,6 @@
 'use client';
 
-import { usePostDraftStore } from '@/store/post-draft-store';
+import { useFileDraftStore } from '@/store/file-draft-store';
 import { Image, Video } from 'lucide-react';
 import React, { useRef } from 'react';
 import type { FileType } from '@contracts/shared/types/post-types';
@@ -8,11 +8,11 @@ import { Button } from '@latoon/ui/components/button';
 import { optimizedAndPreview } from '@/lib/file/optimized-and-preview';
 import { toast } from '@latoon/ui/components/sonner';
 
-const PostFormAddMedia = () => {
+const PostFormAddMedia = ({ isSubmiting }: { isSubmiting: boolean }) => {
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const videoInputRef = useRef<HTMLInputElement | null>(null);
 
-  const { addMedia, isPostSubmiting } = usePostDraftStore();
+  const { addFiles: addMedia } = useFileDraftStore();
 
   const handleChange = async (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -50,7 +50,7 @@ const PostFormAddMedia = () => {
         variant="outline"
         size="icon-lg"
         onClick={() => imageInputRef.current?.click()}
-        disabled={isPostSubmiting}
+        disabled={isSubmiting}
       >
         <Image className="text-blue-400" />
       </Button>
@@ -58,7 +58,7 @@ const PostFormAddMedia = () => {
         variant="outline"
         size="icon-lg"
         onClick={() => toast.info('Video not allowed yet!')}
-        disabled={isPostSubmiting}
+        disabled={isSubmiting}
       >
         <Video className="text-green-400" />
       </Button>

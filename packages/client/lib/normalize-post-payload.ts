@@ -19,14 +19,18 @@ export const normalizePostPayload = async ({
   const existingMedia = media.filter((m) => !isNewMedia(m));
   const mediaToUpload = media.filter(isNewMedia);
 
+  // Upload new media and get the resolved media list (including any that failed to upload)
   const resolvedMedia =
     mediaToUpload.length > 0
       ? ((await uploadPostMedia(mediaToUpload)) ?? [])
       : [];
 
+  // Filter out any local media that failed to upload (i.e., those that still have blob URLs)
+  const filteredLocalMedia = resolvedMedia.filter((m) => !isNewMedia(m));
+
   return {
     ...values,
-    media: [...existingMedia, ...resolvedMedia],
+    media: [...existingMedia, ...filteredLocalMedia],
     type,
   };
 };

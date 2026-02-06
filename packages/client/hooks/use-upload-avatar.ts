@@ -1,8 +1,8 @@
-import { uploadFiles } from '@/services/file/upload-file-service';
+import { uploadFile } from '@/services/file/upload-file-service';
 import { authClient } from '@/lib/auth-client';
 import { optimizedAndPreview } from '@/lib/file/optimized-and-preview';
 import { useState } from 'react';
-import { replaceFileInBucket } from '@/services/file/replace-file-service';
+import { overwriteFile } from '@/services/file/overwrite-file-service';
 import { AVATAR_BUCKET } from '@/lib/file/file-utils';
 
 export const useUploadAvatar = () => {
@@ -20,20 +20,20 @@ export const useUploadAvatar = () => {
       const avatarFile = previews[0];
       const isImageExist = data?.user.imageKey ? true : false;
 
-      const handleUpdate = async (key: string, url: string) =>
+      const result = isImageExist
+        ? await overwriteFile(
+            data!.user.imageKey!,
+            avatarFile,
+            'image',
+            AVATAR_BUCKET,
+          )
+        : await uploadFile(avatarFile);
+
+      if (result.success)
         await authClient.updateUser({
-          image: url,
-          imageKey: key,
+          image: result.file.url,
+          imageKey: result.file.key,
         });
-
-      const { key, url } = await replaceFileInBucket({
-        incomingFile: avatarFile,
-        bucket: AVATAR_BUCKET,
-        type: 'image',
-        fileKey: data!.user.imageKey!,
-      });
-
-      await handleUpdate(key, url);
     } catch (err) {
       console.error('Avatar upload failed', err);
     } finally {

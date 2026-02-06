@@ -46,13 +46,13 @@ export default function PostForm({
             disabled={isSubmiting}
             maxLength={500}
           />
-          <PostFormMediaPreview />
+          <PostFormMediaPreview isSubmiting={isSubmiting} />
 
           <div className="flex w-min gap-3">
-            <PostFormAddMedia />
+            <PostFormAddMedia isSubmiting={isSubmiting} />
 
             {postTypeConfig.location && (
-              <LocationInput isPostSubmiting={isSubmiting} />
+              <LocationInput isSubmiting={isSubmiting} />
             )}
           </div>
         </CardContent>

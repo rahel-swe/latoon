@@ -1,6 +1,6 @@
 import { FileStatus, FileType } from '@contracts/shared/types/post-types';
 
-export type ReturnFileType = {
+export type FileRecord = {
   type: FileType;
   file: File | undefined;
   incomingFileKey: string;
@@ -8,3 +8,11 @@ export type ReturnFileType = {
   key: string;
   url: string;
 };
+
+export type FileOperationResult =
+  | { success: true; file: FileRecord }
+  | {
+      success: false;
+      file_key: string;
+      error: string;
+    };

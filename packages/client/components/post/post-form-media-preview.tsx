@@ -3,12 +3,12 @@
 import { cn } from '@latoon/ui/lib/utils';
 import { X } from 'lucide-react';
 import { Button } from '@latoon/ui/components/button';
-import { usePostDraftStore } from '@/store/post-draft-store';
+import { useFileDraftStore } from '@/store/file-draft-store';
 import { removeFilesFromSupabase } from '@/services/file/remove-file-service';
 import type { AppFile } from '@contracts/shared/types/post-types';
 
-const PostFormMediaPreview = () => {
-  const { media, removeMedia, isPostSubmiting } = usePostDraftStore();
+const PostFormMediaPreview = ({ isSubmiting }: { isSubmiting: boolean }) => {
+  const { files: media, removeFile: removeMedia } = useFileDraftStore();
 
   if (!media.length) return null;
 
@@ -48,7 +48,7 @@ const PostFormMediaPreview = () => {
                 aria-label="Remove image"
                 onClick={() => handleRemove(f)}
                 className="absolute bg-secondary/70 top-2 right-2"
-                disabled={isPostSubmiting}
+                disabled={isSubmiting}
               >
                 <X />
               </Button>

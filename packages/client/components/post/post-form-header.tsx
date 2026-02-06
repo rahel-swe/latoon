@@ -12,8 +12,6 @@ import type {
 import { ArrowBigRightDash } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
 import { Spinner } from '@latoon/ui/components/spinner';
-import { usePostDraftStore } from '@/store/post-draft-store';
-import { useEffect } from 'react';
 import PostTypeMenu from './post-type-menu';
 
 type PostCreatorHeaderProps = {
@@ -29,11 +27,6 @@ const PostFormHeader = ({
 }: PostCreatorHeaderProps) => {
   const { data, isPending } = authClient.useSession();
   const { handleSubmit, formState } = useFormContext<PostFormType>();
-  const { setIsPostSubmiting, isPostSubmiting } = usePostDraftStore();
-
-  useEffect(() => {
-    setIsPostSubmiting(isSubmiting);
-  }, [isSubmiting, setIsPostSubmiting]);
 
   if (isPending) return <p>Loading...</p>;
 

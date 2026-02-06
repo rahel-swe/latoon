@@ -13,7 +13,7 @@ import {
   useCreatePostMutation,
   useUpdatePostMutation,
 } from '@/queries/posts-queries';
-import { usePostDraftStore } from '@/store/post-draft-store';
+import { useFileDraftStore } from '@/store/file-draft-store';
 import { normalizePostPayload } from '@/lib/normalize-post-payload';
 import { POST_TYPE_CONFIG } from '@/config/post-type-config';
 import { useEffect, useMemo } from 'react';
@@ -33,13 +33,12 @@ export function usePostForm({
   type: PostType;
 }) {
   const { push } = useRouter();
-  const { media, resetDraft } = usePostDraftStore();
+  const { files: media, resetFilesDraft: resetDraft } = useFileDraftStore();
   const { uploadPostMedia, uploading } = useUploadPostMedia();
   const { mutate: createPost, isPending: creating } = useCreatePostMutation();
   const { mutate: updatePost, isPending: updating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
   const postConfig = useMemo(() => POST_TYPE_CONFIG[type], [type]);
-  console.log(postConfig.defaultStatus);
 
   const { initialValues } = usePostFormInitialValues({
     authorId,
@@ -59,40 +58,33 @@ export function usePostForm({
   // reset media in draft store
   useEffect(() => {
     if (mode === 'edit' && post)
-      usePostDraftStore.setState({
-        media: post.media ?? [],
+      useFileDraftStore.setState({
+        files: post.media ?? [],
       });
     else if (mode === 'new')
-      usePostDraftStore.setState({
-        media: [],
+      useFileDraftStore.setState({
+        files: [],
       });
   }, [mode, post]);
 
   // reset form with media and default data changes
   useEffect(() => {
-    form.setValue(
-      'media',
-      media.map(({ key, status, type, url }) => ({
+    if (postConfig.defaultStatus)
+      form.setValue('status', postConfig.defaultStatus);
+
+    form.setValue('type', type);
+    form.reset({
+      ...form.getValues(),
+      media: media.map(({ key, status, type, url }) => ({
         key,
         url,
         type,
         status,
       })),
-    );
-    form.setValue('type', type);
-    form.setValue('type', type);
-
-    if (postConfig.defaultStatus)
-      form.setValue('status', postConfig.defaultStatus);
-
-    form.reset({
-      ...form.getValues(),
-      media: form.getValues('media'),
     });
   }, [form, media, postConfig, type]);
 
   const submitPost = async (values: PostFormType) => {
-    console.log(values);
     const payload = await normalizePostPayload({
       values,
       media,

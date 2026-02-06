@@ -6,7 +6,7 @@ import { Trash } from 'lucide-react';
 import type { AppFile } from '@contracts/shared/types/post-types';
 import { DropdownMenuItem } from '@latoon/ui/components/dropdown-menu';
 import { toast } from 'sonner';
-import { usePostDraftStore } from '@/store/post-draft-store';
+import { useFileDraftStore } from '@/store/file-draft-store';
 
 const PostMenuDeleteItem = ({
   postId,
@@ -16,7 +16,7 @@ const PostMenuDeleteItem = ({
   postId: string;
 }) => {
   const { mutateAsync } = useDeletePostMutation();
-  const removeMedia = usePostDraftStore((store) => store.removeMedia);
+  const removeMedia = useFileDraftStore((store) => store.removeFile);
   const totalMediaKeys: string[] = media!.map((file) => file.key);
 
   const deletePost = async () => {

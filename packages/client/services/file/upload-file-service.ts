@@ -4,61 +4,70 @@ import {
   getFileExtension,
 } from '@/lib/file/file-utils';
 import { supabaseClient } from '@/lib/supabase-client';
-import { ReturnFileType } from '@/types/file-types';
+import { FileOperationResult } from '@/types/file-types';
 import type { AppFile, FileStatus } from '@contracts/shared/types/post-types';
 
-type UploadOptions = {
-  files: AppFile[];
-  bucket?: string;
-  cacheTime?: string;
-};
+export const uploadFile = async (
+  incomingFile: AppFile,
+  cacheTime: string = '31536000',
+  bucket: string = APP_BUCKET,
+): Promise<FileOperationResult> => {
+  if (!incomingFile.file)
+    return {
+      success: false,
+      file_key: incomingFile.key,
+      error: `Missing file for key: ${incomingFile.key}`,
+    };
 
-export const uploadFiles = async ({
-  files,
-  bucket,
-  cacheTime,
-}: UploadOptions): Promise<ReturnFileType[] | undefined> => {
-  if (!files || files.length === 0) return;
-
-  if (!bucket) bucket = APP_BUCKET;
-
-  const allFiles = files.map(async (incomingFile) => {
-    if (!incomingFile.file)
-      throw new Error(`File messing for key: ${incomingFile.key}`);
-
+  try {
     const ext = getFileExtension(incomingFile.file?.name);
     const targetKey = generateFileKey(ext);
 
-    const { error: uploadError, data: uploadData } =
-      await supabaseClient.storage
-        .from(bucket)
-        .upload(targetKey, incomingFile.file, {
-          cacheControl: cacheTime || '31536000',
-        });
+    const { error, data: uploadData } = await supabaseClient.storage
+      .from(bucket)
+      .upload(targetKey, incomingFile.file, {
+        cacheControl: cacheTime,
+      });
 
-    if (uploadError) throw uploadError;
+    if (error)
+      return {
+        success: false,
+        file_key: incomingFile.key,
+        error: `Failed to upload file: ${error.message}`,
+      };
 
     const { data: publicUrlData } = supabaseClient.storage
       .from(bucket)
       .getPublicUrl(targetKey);
 
     if (!publicUrlData.publicUrl)
-      throw new Error(
-        `Faild to get public Url for this file path: ${targetKey}`,
-      );
+      return {
+        success: false,
+        file_key: incomingFile.key,
+        error: `Failed to get public URL for file: ${targetKey}`,
+      };
 
     if (incomingFile.url.startsWith('blob:'))
       URL.revokeObjectURL(incomingFile.url);
 
     return {
-      incomingFileKey: incomingFile.key,
-      url: publicUrlData.publicUrl,
-      key: uploadData.path,
-      status: 'uploaded' as FileStatus,
-      file: undefined,
-      type: incomingFile.type,
+      success: true,
+      file: {
+        incomingFileKey: incomingFile.key,
+        url: publicUrlData.publicUrl,
+        key: uploadData!.path,
+        status: 'uploaded' as FileStatus,
+        file: undefined,
+        type: incomingFile.type,
+      },
     };
-  });
-
-  return Promise.all(allFiles);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } catch (error: any) {
+    return {
+      success: false,
+      file_key: incomingFile.key,
+      error:
+        error.message || 'An unexpected error occurred during file upload.',
+    };
+  }
 };

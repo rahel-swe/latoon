@@ -9,7 +9,7 @@ import MapDrawer from '../map/map-drawer';
 import { Button } from '@latoon/ui/components/button';
 import { Spinner } from '@latoon/ui/components/spinner';
 
-const LocationInput = ({ isPostSubmiting }: { isPostSubmiting: boolean }) => {
+const LocationInput = ({ isSubmiting }: { isSubmiting: boolean }) => {
   const { setValue, register } = useFormContext<PostFormType>();
   const [locationLoading, setLocationLoading] = useState(false);
 
@@ -51,7 +51,7 @@ const LocationInput = ({ isPostSubmiting }: { isPostSubmiting: boolean }) => {
         }}
         drawerDiscription="Click or tap on the map to set your location"
         mapDrawerTrigger={
-          <Button variant="outline" size="icon-lg" disabled={isPostSubmiting}>
+          <Button variant="outline" size="icon-lg" disabled={isSubmiting}>
             <MapPin className="text-indigo-300" />
           </Button>
         }
@@ -59,7 +59,7 @@ const LocationInput = ({ isPostSubmiting }: { isPostSubmiting: boolean }) => {
           <Button
             size={'sm'}
             onClick={handleUseCurrentLocation}
-            disabled={isPostSubmiting}
+            disabled={isSubmiting}
             className="mx-auto font-normal w-min text-xs"
           >
             {locationLoading ? (
