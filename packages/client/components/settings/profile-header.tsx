@@ -1,25 +1,37 @@
 'use client';
 
-import { authClient } from '@/lib/auth-client';
-import UserAvatar from '../user-avatar';
 import { cn } from '@latoon/ui/lib/utils';
+import UserAvatar from '../user-avatar';
 import ChangeAvatar from '../change-avatar';
 
-const ProfileHeader = ({ className }: { className?: string }) => {
-  return (
-    <section className={cn('rounded-lg max-w-150 w-full border', className)}>
-      {/* Cover photo area */}
-      <div className="relative h-32 sm:h-48 w-full">
-        {/* Placeholder for cover image */}
-        <div className="h-full w-full bg-muted" />
+interface ProfileHeaderProps {
+  className?: string;
+}
 
-        {/* Profile avatar positioned over cover */}
-        <div className="absolute -bottom-8 left-4 flex items-center gap-3">
-          <div className="relative rounded-full overflow-hidden">
-            <UserAvatar className="size-16" />
+const ProfileHeader = ({ className }: ProfileHeaderProps) => {
+  return (
+    <section className={cn('w-full bg-background px-5', className)}>
+      {/* Cover photo */}
+      <div className="relative h-28 w-full">
+        <img
+          src="https://copilot.microsoft.com/th/id/BCO.094391ff-c270-46e5-b582-5e2afe4ff58e.png"
+          alt="Cover"
+          className="h-full w-full object-cover rounded-[0.7rem]"
+        />
+        <ChangeAvatar />
+
+        {/* Avatar overlay */}
+        <div className="absolute -bottom-10 left-6 flex items-center gap-4">
+          <div className="relative">
+            <UserAvatar className="size-24 rounded-md" />
             <ChangeAvatar />
           </div>
         </div>
+      </div>
+
+      {/* Identity section */}
+      <div className="pt-14 px-4">
+        <h1 className="text-xl font-semibold">Khatibullah Rahel</h1>
       </div>
     </section>
   );

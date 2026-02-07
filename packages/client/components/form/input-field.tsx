@@ -12,6 +12,7 @@ import {
   Field as ShadcnField,
 } from '@latoon/ui/components/field';
 import { Input } from '@latoon/ui/components/input';
+import InputWithIcon from './input-with-icon';
 
 type FieldProps = {
   fieldName: string;
@@ -24,6 +25,8 @@ type FieldProps = {
   inputClassName?: string;
   className?: string;
   disabled?: boolean;
+  iconClassName?: string;
+  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
 };
 
 const InputField = ({
@@ -35,22 +38,38 @@ const InputField = ({
   register,
   className,
   inputClassName,
+  iconClassName,
   showPasswordIcon,
   disabled,
+  icon,
 }: FieldProps) => {
   return (
     <ShadcnField className={cn('mx-auto gap-1', className)}>
       <FieldLabel htmlFor={fieldName}>{fieldLabel}</FieldLabel>
       <div className="relative">
-        <Input
-          type={type}
-          id={fieldName}
-          placeholder={placeholder}
-          aria-invalid={!!fieldError}
-          {...register}
-          disabled={disabled}
-          className={cn('py-5.5 w-full', inputClassName)}
-        />
+        {icon ? (
+          <InputWithIcon
+            icon={icon}
+            iconClassName={iconClassName}
+            type={type}
+            id={fieldName}
+            placeholder={placeholder}
+            aria-invalid={!!fieldError}
+            {...register}
+            disabled={disabled}
+            inputClassName={cn('py-5.5 w-full', inputClassName)}
+          />
+        ) : (
+          <Input
+            type={type}
+            id={fieldName}
+            placeholder={placeholder}
+            aria-invalid={!!fieldError}
+            {...register}
+            disabled={disabled}
+            className={cn('py-5.5 w-full', inputClassName)}
+          />
+        )}
         {showPasswordIcon && <ShowPasswordButton />}
       </div>
       {fieldError && <FieldError errors={[fieldError]} />}

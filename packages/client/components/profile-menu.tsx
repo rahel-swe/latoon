@@ -23,7 +23,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 const menuItems = [
-  { title: 'View Profile', url: '/profile', icon: User },
+  { title: 'Your Profile', url: '/users', icon: User },
   { title: 'Saved', url: '/saved-items', icon: BookmarkCheck },
   { title: 'Dashboard', url: '/dashboard', icon: CircleGauge },
   { title: 'Settings', url: '/settings', icon: Settings },
@@ -36,6 +36,9 @@ const menuItems = [
 
 export const ProfileMenu = () => {
   const router = useRouter();
+  const { data, isPending } = authClient.useSession();
+
+  if (isPending) return <p>Pending...</p>;
 
   return (
     <Menubar className="border-none p-0 shadow-none">
@@ -55,7 +58,10 @@ export const ProfileMenu = () => {
           <MenubarSeparator />
 
           {menuItems.map(({ title, url, icon: Icon }) => (
-            <Link key={title} href={url}>
+            <Link
+              key={title}
+              href={url === '/users' ? url + `/${data?.user.id}` : url}
+            >
               <MenubarItem>
                 <Icon className="" /> {title}
               </MenubarItem>

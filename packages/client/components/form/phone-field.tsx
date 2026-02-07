@@ -14,12 +14,12 @@ import {
   SelectValue,
 } from '@latoon/ui/components/select';
 
-import type { ContactFormType } from '../settings/account-contact-info';
 import { Input } from '@latoon/ui/components/input';
 import { countryCodes } from '@/constants/country-codes';
+import { AccountFormType } from '../settings/account-access';
 
 type PhoneFieldProps = {
-  control: Control<ContactFormType>;
+  control: Control<AccountFormType>;
   mobileRegister?: UseFormRegisterReturn;
   mobileError?: Error;
   defaultCountyCode?: string;

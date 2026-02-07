@@ -1,5 +1,5 @@
 import SettingCard from '@/components/settings/settings-card';
-import { Bell, Lock, Monitor, User } from 'lucide-react';
+import { Bell, Lock, Monitor, Settings2, User } from 'lucide-react';
 import AppearanceSettings from '@/components/settings/appearance-settings';
 import NotificationSettings from '@/components/settings/notification-settings';
 import PrivacySettings from '@/components/settings/privacy-settings';
@@ -14,22 +14,42 @@ import Link from 'next/link';
 
 const SettingsPage = () => {
   return (
-    <div className="p-4 mx-auto md:px-6 mb-16 md:mb-0">
+    <div className="p-4 mx-auto md:px-6">
       <header className="mb-4">
         <h1 className="text-2xl font-semibold">Settings</h1>
       </header>
       <Accordion type="single" collapsible className="grid gap-4">
-        <Link href="/user-account">
-          <SettingCard
-            headerNode={
-              <>
-                <User className="text-muted-foreground" />
-                <CardTitle>Your Account</CardTitle>
-              </>
-            }
-            description="See information about your account, edit your info, or learn about deactivation options."
-          />
-        </Link>
+        <AccordionItem value="" className="border-0">
+          <Link href="/settings/profile">
+            <SettingCard
+              headerNode={
+                // <AccordionTrigger className="border-0 ">
+                <CardTitle className="flex items-center gap-2">
+                  <User className="text-muted-foreground" />
+                  Profile Details
+                </CardTitle>
+                // </AccordionTrigger>
+              }
+              description="Manage your personal details, update your name, photo, and other profile information."
+            />
+          </Link>
+        </AccordionItem>
+
+        <AccordionItem value="" className="border-0">
+          <Link href="/settings/account">
+            <SettingCard
+              headerNode={
+                // <AccordionTrigger value="" className="border-0">
+                <CardTitle className="flex items-center gap-2">
+                  <Settings2 className="text-muted-foreground" />
+                  Account Settings
+                </CardTitle>
+                // </AccordionTrigger>
+              }
+              description="Control your login, security, and account preferences such as password or two-factor authentication."
+            />
+          </Link>
+        </AccordionItem>
 
         {/* Notifications */}
         <AccordionItem value="notifications" className="border-0">

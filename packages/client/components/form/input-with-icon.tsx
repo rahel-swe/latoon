@@ -5,20 +5,27 @@ type IconInputProps = React.ComponentProps<typeof Input> & {
   icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   iconClassName?: string;
   className?: string;
+  inputClassName?: string;
 };
 
-const IconInput = ({
+const InputWithIcon = ({
   className,
   icon: Icon,
   iconClassName,
+  inputClassName,
   ...props
 }: IconInputProps) => {
   return (
-    <div className="relative w-full">
-      <Icon className={cn('absolute size-4 top-2.5 left-2', iconClassName)} />
-      <Input {...props} className={cn('pl-8 placeholder:text-xs', className)} />
+    <div className={cn('relative w-full', className)}>
+      <Icon
+        className={cn(
+          'absolute top-3 left-3.5 size-5 text-muted-foreground',
+          iconClassName,
+        )}
+      />
+      <Input {...props} className={cn('pl-10.5 py-5.5', inputClassName)} />
     </div>
   );
 };
 
-export default IconInput;
+export default InputWithIcon;
