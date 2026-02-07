@@ -3,36 +3,38 @@
 import { cn } from '@latoon/ui/lib/utils';
 import UserAvatar from '../user-avatar';
 import ChangeAvatar from '../change-avatar';
+import { authClient } from '@/lib/auth-client';
 
 interface ProfileHeaderProps {
   className?: string;
 }
 
 const ProfileHeader = ({ className }: ProfileHeaderProps) => {
+  const { data, isPending } = authClient.useSession();
+
+  if (isPending) return <div>Pending...</div>;
+
   return (
-    <section className={cn('w-full bg-background px-5', className)}>
+    <section className={cn('w-full bg-background px-5 mb-12', className)}>
       {/* Cover photo */}
       <div className="relative h-28 w-full">
         <img
-          src="https://copilot.microsoft.com/th/id/BCO.094391ff-c270-46e5-b582-5e2afe4ff58e.png"
+          src={data?.user.image ?? ''}
           alt="Cover"
-          className="h-full w-full object-cover rounded-[0.7rem]"
+          className="h-full w-full object-cover rounded-xl"
         />
-        <ChangeAvatar />
+        <ChangeAvatar className="translate-x-25" />
 
         {/* Avatar overlay */}
-        <div className="absolute -bottom-10 left-6 flex items-center gap-4">
+        <div className="absolute -bottom-14 left-10 flex items-center gap-4">
           <div className="relative">
-            <UserAvatar className="size-24 rounded-md" />
+            <UserAvatar className="size-28 rounded-xl" />
             <ChangeAvatar />
           </div>
         </div>
       </div>
 
       {/* Identity section */}
-      <div className="pt-14 px-4">
-        <h1 className="text-xl font-semibold">Khatibullah Rahel</h1>
-      </div>
     </section>
   );
 };

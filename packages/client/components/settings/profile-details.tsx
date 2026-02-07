@@ -3,12 +3,13 @@
 import { useForm } from 'react-hook-form';
 import InputField from '../form/input-field';
 import { toast } from '@latoon/ui/components/sonner';
-import SaveBar from './account-save-bar';
+import SettingsSectionHeader from './account-save-bar';
 import { authClient } from '@/lib/auth-client';
-import { Mail, User, LocateIcon, MapPinned } from 'lucide-react';
+import { User, MapPin, UserRound } from 'lucide-react';
 
 export type ProfileFormype = {
   name: string;
+  username: string;
   location: string;
 };
 
@@ -23,6 +24,7 @@ const ProfileDetails = () => {
   } = useForm<ProfileFormype>({
     defaultValues: {
       name: data?.user?.name ?? '',
+      username: '',
       location: data?.user?.location ?? '',
     },
   });
@@ -36,9 +38,12 @@ const ProfileDetails = () => {
   const onSave = () => {};
 
   return (
-    <form onSubmit={handleSubmit(onSave)} className="px-5 sm:px-6">
+    <form
+      onSubmit={handleSubmit(onSave)}
+      className="px-5 sm:px-6 flex flex-col gap-6"
+    >
       <InputField
-        placeholder="Enter your full name"
+        placeholder="enter your full name"
         type="text"
         icon={User}
         fieldName="name"
@@ -47,7 +52,7 @@ const ProfileDetails = () => {
         register={register('name', {
           minLength: {
             value: 3,
-            message: 'Name must be at least 3 characters',
+            message: 'Name must be at least 2 characters',
           },
           maxLength: 30,
           required: { value: true, message: "Name shouldn't be empty" },
@@ -55,12 +60,29 @@ const ProfileDetails = () => {
       />
 
       <InputField
+        placeholder="enter your user name"
         type="text"
-        icon={MapPinned}
+        icon={UserRound}
+        fieldName="username"
+        fieldLabel="User Name"
+        fieldError={errors.name}
+        register={register('username', {
+          minLength: {
+            value: 3,
+            message: 'username must be at least 4 characters',
+          },
+          maxLength: 30,
+          required: { value: true, message: "username shouldn't be empty" },
+        })}
+      />
+
+      <InputField
+        type="text"
+        icon={MapPin}
         fieldName="location"
         fieldLabel="Location"
         fieldError={errors.location}
-        placeholder="Enter your location"
+        placeholder="enter your location"
         register={register('location', {
           minLength: {
             value: 2,

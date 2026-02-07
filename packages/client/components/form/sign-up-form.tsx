@@ -78,10 +78,7 @@ export function SignUpForm() {
             <h1 className="text-2xl font-semibold">Welcome to Latoon</h1>
           </Field>
 
-          <FieldSet
-            className="grid gap-4 sm:grid-cols-2"
-            disabled={isSubmitting}
-          >
+          <FieldSet className="grid gap-4" disabled={isSubmitting}>
             <OAuthButton provider="Facebook" Icon={Facebook} />
             <OAuthButton provider="Google" Icon={Chrome} />
           </FieldSet>

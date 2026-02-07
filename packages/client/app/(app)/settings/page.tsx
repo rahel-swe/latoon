@@ -14,7 +14,7 @@ import Link from 'next/link';
 
 const SettingsPage = () => {
   return (
-    <div className="p-4 mx-auto md:px-6">
+    <div className="p-4 mx-auto md:px-6 max-w-200 w-full">
       <header className="mb-4">
         <h1 className="text-2xl font-semibold">Settings</h1>
       </header>

@@ -68,7 +68,7 @@ export function SignInForm() {
           </Field>
 
           <FieldSet
-            className="grid gap-4 md:grid-cols-2 mx-auto w-full"
+            className="grid gap-4  mx-auto w-full"
             disabled={isSubmitting}
           >
             <OAuthButton provider="Facebook" Icon={Facebook} />

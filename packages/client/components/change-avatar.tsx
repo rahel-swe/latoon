@@ -34,7 +34,7 @@ const ChangeAvatar = ({ className }: { className?: string }) => {
           onChange={(e) => handleUpload(e.target.files)}
         />
 
-        <Camera className="size-4.5" />
+        <Camera className="size-4.5" strokeWidth={2.5} />
       </Button>
 
       <Button
@@ -51,7 +51,7 @@ const ChangeAvatar = ({ className }: { className?: string }) => {
           onChange={(e) => handleUpload(e.target.files)}
         />
 
-        <X className="size-4.5" />
+        <X className="size-4.5" strokeWidth={2.5} />
       </Button>
     </div>
   );
