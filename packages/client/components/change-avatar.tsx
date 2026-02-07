@@ -6,7 +6,8 @@ import { Camera, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
 const ChangeAvatar = ({ className }: { className?: string }) => {
-  const { isUploading, handleUpload, isError } = useUploadAvatar();
+  const { isUploading, handleUpload, isError, handleRemove } =
+    useUploadAvatar();
   const imageInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -40,17 +41,9 @@ const ChangeAvatar = ({ className }: { className?: string }) => {
       <Button
         variant={'ghost'}
         className="cursor-pointer flex items-center justify-center bg-secondary/60 h-7 w-7 p-1 rounded-[0.5rem]"
-        onClick={() => imageInputRef.current?.click()}
+        onClick={handleRemove}
         disabled={isUploading}
       >
-        <input
-          ref={imageInputRef}
-          type="file"
-          accept="image/*"
-          hidden
-          onChange={(e) => handleUpload(e.target.files)}
-        />
-
         <X className="size-4.5" strokeWidth={2.5} />
       </Button>
     </div>

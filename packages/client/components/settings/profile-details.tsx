@@ -2,26 +2,28 @@
 
 import { useForm } from 'react-hook-form';
 import InputField from '../form/input-field';
-import { toast } from '@latoon/ui/components/sonner';
-import SettingsSectionHeader from './account-save-bar';
 import { authClient } from '@/lib/auth-client';
-import { User, MapPin, UserRound } from 'lucide-react';
+import { MapPin, UserRound, AtSign } from 'lucide-react';
+import { useEffect } from 'react';
 
-export type ProfileFormype = {
+export type ProfileFormType = {
   name: string;
   username: string;
   location: string;
 };
 
-const ProfileDetails = () => {
-  const { data, isPending } = authClient.useSession();
-
+const ProfileDetails = ({
+  handleDetailsChange,
+}: {
+  handleDetailsChange: (isChanged: boolean, isSubmitting: boolean) => void;
+}) => {
+  const { data, isPending, refetch, isRefetching } = authClient.useSession();
   const {
     register,
-    handleSubmit,
     reset,
+    handleSubmit,
     formState: { isDirty, errors, isSubmitting },
-  } = useForm<ProfileFormype>({
+  } = useForm<ProfileFormType>({
     defaultValues: {
       name: data?.user?.name ?? '',
       username: '',
@@ -29,50 +31,70 @@ const ProfileDetails = () => {
     },
   });
 
-  const handleCancel = () => {
-    // ********
-    reset({});
-    toast.info('Profile changes discarded');
+  useEffect(() => {
+    handleDetailsChange(isDirty, isSubmitting);
+  }, [handleDetailsChange, isDirty, isSubmitting]);
+
+  useEffect(() => {
+    if (data?.user) {
+      reset({
+        name: data.user.name ?? '',
+        username: '',
+        location: data.user.location ?? '',
+      });
+    }
+  }, [data?.user, isRefetching, reset]);
+
+  const onSave = async (values: ProfileFormType) => {
+    await authClient.updateUser({
+      name: values.name,
+      // username: values.username,
+      location: values.location,
+    });
+    await refetch();
   };
 
-  const onSave = () => {};
+  if (isPending) return <p>Pending...</p>;
 
   return (
     <form
       onSubmit={handleSubmit(onSave)}
+      id="profile-form"
       className="px-5 sm:px-6 flex flex-col gap-6"
     >
       <InputField
-        placeholder="enter your full name"
+        placeholder="Enter your full name"
         type="text"
-        icon={User}
+        icon={UserRound}
         fieldName="name"
         fieldLabel="Name"
         fieldError={errors.name}
         register={register('name', {
           minLength: {
             value: 3,
-            message: 'Name must be at least 2 characters',
+            message: 'Name must be at least 3 characters',
           },
-          maxLength: 30,
+          maxLength: { value: 30, message: 'Name must be under 30 characters' },
           required: { value: true, message: "Name shouldn't be empty" },
         })}
       />
 
       <InputField
-        placeholder="enter your user name"
+        placeholder="Enter your username"
         type="text"
-        icon={UserRound}
+        icon={AtSign}
         fieldName="username"
-        fieldLabel="User Name"
-        fieldError={errors.name}
+        fieldLabel="Username"
+        fieldError={errors.username}
         register={register('username', {
           minLength: {
-            value: 3,
-            message: 'username must be at least 4 characters',
+            value: 4,
+            message: 'Username must be at least 4 characters',
           },
-          maxLength: 30,
-          required: { value: true, message: "username shouldn't be empty" },
+          maxLength: {
+            value: 16,
+            message: 'Username must be under 16 characters',
+          },
         })}
       />
 
@@ -82,13 +104,16 @@ const ProfileDetails = () => {
         fieldName="location"
         fieldLabel="Location"
         fieldError={errors.location}
-        placeholder="enter your location"
+        placeholder="Enter your location"
         register={register('location', {
           minLength: {
             value: 2,
             message: 'Location must be at least 2 characters',
           },
-          maxLength: 30,
+          maxLength: {
+            value: 30,
+            message: 'Location must be under 30 characters',
+          },
         })}
       />
     </form>

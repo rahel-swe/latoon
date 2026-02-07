@@ -4,6 +4,7 @@ import { optimizedAndPreview } from '@/lib/file/optimized-and-preview';
 import { useState } from 'react';
 import { overwriteFile } from '@/services/file/overwrite-file-service';
 import { AVATAR_BUCKET } from '@/lib/file/file-utils';
+import { removeFilesFromSupabase } from '@/services/file/remove-file-service';
 
 export const useUploadAvatar = () => {
   const [isUploading, setIsUploading] = useState(false);
@@ -45,5 +46,16 @@ export const useUploadAvatar = () => {
     }
   };
 
-  return { handleUpload, isUploading, isError };
+  const handleRemove = async () => {
+    const { data } = await authClient.getSession();
+    await authClient.updateUser({
+      image: '',
+      imageKey: '',
+    });
+
+    if (data?.user.imageKey)
+      removeFilesFromSupabase(AVATAR_BUCKET, [data.user.imageKey]);
+  };
+
+  return { handleUpload, isUploading, isError, handleRemove };
 };

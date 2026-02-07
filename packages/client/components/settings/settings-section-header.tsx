@@ -10,13 +10,13 @@ const SettingsSectionHeader = ({
   isSubmitting,
   rightComponent,
 }: {
-  isSubmitting: boolean;
+  isSubmitting?: boolean;
   rightComponent?: ReactNode;
 }) => {
   const router = useRouter();
 
   return (
-    <>
+    <div>
       <div className="flex items-center justify-between px-4 pt-4.5">
         <Button
           type="button"
@@ -30,8 +30,8 @@ const SettingsSectionHeader = ({
         </Button>
         {rightComponent}
       </div>
-      <Separator className="-mt-4" />
-    </>
+      <Separator className="mt-4" />
+    </div>
   );
 };
 
