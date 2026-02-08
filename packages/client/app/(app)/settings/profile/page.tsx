@@ -1,7 +1,7 @@
 'use client';
 
 import SectionHeader from '@/components/settings/section-header';
-import ProfileDetails from '@/components/settings/profile-details';
+import ProfileDetails from '@/components/settings/profile-details-form';
 import ProfileHeader from '@/components/settings/profile-header';
 import { Button } from '@latoon/ui/components/button';
 import { useState } from 'react';

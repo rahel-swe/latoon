@@ -7,7 +7,7 @@ import {
 } from '@latoon/ui/components/avatar';
 import { authClient } from '@/lib/auth-client';
 import { cn } from '@latoon/ui/lib/utils';
-import { UserRound } from 'lucide-react';
+import { User } from 'lucide-react';
 import { Spinner } from '@latoon/ui/components/spinner';
 
 type UserAvatarProps = {
@@ -21,11 +21,11 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
     return (
       <Avatar
         className={cn(
-          'size-10 border relavtive grid place-items-center',
+          'size-10 border relative grid place-items-center rounded-sm',
           className,
         )}
       >
-        <Spinner className="size-9" strokeWidth={1} />
+        <Spinner className="size-6" strokeWidth={1} />
       </Avatar>
     );
 
@@ -33,20 +33,23 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
     return (
       <Avatar
         className={cn(
-          'size-10 border relavtive grid place-items-center',
+          'size-10 border relative grid place-items-center rounded-sm',
           className,
         )}
       >
-        <UserRound className="opacity-85" />
+        <User className="opacity-85" />
       </Avatar>
     );
 
+  const initials = data.user.name?.slice(0, 2).toUpperCase() ?? '??';
+
   return (
-    <Avatar className={cn('size-10', className)}>
-      <AvatarImage src={`${data.user.image}`} alt="User avatar" />
-      <AvatarFallback className="font-semibold">
-        {data.user.name.slice(0, 2).toUpperCase()}
-      </AvatarFallback>
+    <Avatar className={cn('size-10 rounded-sm', className)}>
+      <AvatarImage
+        src={data.user.image ?? ''}
+        alt={data.user.name ?? 'User avatar'}
+      />
+      <AvatarFallback className="font-semibold">{initials}</AvatarFallback>
     </Avatar>
   );
 };

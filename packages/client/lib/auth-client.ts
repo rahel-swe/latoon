@@ -24,10 +24,7 @@ export const authClient = createAuthClient({
           type: 'string',
           required: false,
         },
-        language: {
-          type: 'string',
-          required: false,
-        },
+
         location: {
           type: 'string',
           required: false,

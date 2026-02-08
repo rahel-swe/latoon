@@ -18,8 +18,8 @@ const NotificationMenu = () => {
   return (
     <Menubar className="border-none bg-transparent shadow-none">
       <MenubarMenu>
-        <MenubarTrigger className="app_header-menubar-trigger rounded-full p-[0.45rem]">
-          <Bell />
+        <MenubarTrigger className="rounded-sm p-2 bg-secondary">
+          <Bell className="size-5" />
         </MenubarTrigger>
         <MenubarContent className="mx-3 max-w-[20rem] md:max-w-96">
           <Tabs className="p-3 pt-2" defaultValue="all">

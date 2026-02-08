@@ -74,6 +74,10 @@ export const auth = betterAuth({
         input: false,
         required: false,
       },
+      username: {
+        type: 'string',
+        required: false,
+      },
       phoneNumber: {
         type: 'string',
         required: false,

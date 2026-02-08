@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@latoon/ui/lib/utils';
@@ -19,8 +17,8 @@ const AppLogo = ({
       <Image
         src="/latoon_logo-512.png"
         alt="Latoon Logo"
-        height={36}
-        width={36}
+        height={40}
+        width={40}
       />
       <span className="text-gray-900 dark:text-gray-50 tracking-wide hidden sm:inline-block">
         {title}

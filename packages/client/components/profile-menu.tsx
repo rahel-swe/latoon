@@ -45,7 +45,7 @@ export const ProfileMenu = () => {
       <MenubarMenu>
         <MenubarTrigger
           aria-label="Profile menu"
-          className="rounded-full border-none focus:bg-transparent data-[state=open]:bg-transparent cursor-pointer px-0"
+          className="rounded-sm border-none focus:bg-transparent data-[state=open]:bg-transparent cursor-pointer px-0"
         >
           <UserAvatar />
         </MenubarTrigger>

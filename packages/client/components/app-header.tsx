@@ -1,11 +1,10 @@
-'use client';
-
 import { Button } from '@latoon/ui/components/button';
 import type { User } from 'better-auth';
 import Link from 'next/link';
-import AppHeaderRight from './app-header-right';
 import AppLogo from './app-logo';
 import SearchInput from './form/search-input';
+import NotificationMenu from './notification-menu';
+import ProfileMenu from './profile-menu';
 
 export function AppHeader({ user }: { user?: User }) {
   return (
@@ -30,7 +29,10 @@ export function AppHeader({ user }: { user?: User }) {
               </Button>
             </div>
           ) : (
-            <AppHeaderRight />
+            <div className="flex items-center gap-2">
+              <NotificationMenu />
+              <ProfileMenu />
+            </div>
           )}
         </div>
       </div>
