@@ -61,7 +61,7 @@ const AccountAccess = () => {
 
   return (
     <form onSubmit={handleSubmit(submitHandler)} className="">
-      <div className="grid gap-6">
+      <div className="grid gap-6 px-3 sm:px-0">
         <div className="relative w-full">
           <InputField
             type="email"

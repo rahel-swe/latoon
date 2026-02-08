@@ -1,6 +1,6 @@
 'use client';
 
-import SettingsSectionHeader from '@/components/settings/settings-section-header';
+import SectionHeader from '@/components/settings/section-header';
 import ProfileDetails from '@/components/settings/profile-details';
 import ProfileHeader from '@/components/settings/profile-header';
 import { Button } from '@latoon/ui/components/button';
@@ -12,8 +12,8 @@ const ProfilePage = () => {
 
   return (
     <div className="w-full max-w-200 sm:border rounded-xl pb-6">
-      <SettingsSectionHeader
-        isSubmitting={isSubmitting}
+      <SectionHeader
+        isDisabled={isSubmitting}
         rightComponent={
           isDirty && (
             <Button

@@ -4,12 +4,30 @@ import React, { useState } from 'react';
 import { Switch } from '@latoon/ui/components/switch';
 import { ShieldCheck, ShieldOff, KeyRound } from 'lucide-react';
 import { Button } from '@latoon/ui/components/button';
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@latoon/ui/components/card';
 
 const SecuritySettings: React.FC = () => {
   const [twoFA, setTwoFA] = useState(false);
 
   return (
-    <section className="rounded-lg p-6 space-y-4">
+    <Card className="rounded-none sm:px-0 p-6 border-0 border-t">
+      <CardHeader className="px-0 gap-y-3">
+        <div className="flex items-center gap-x-2">
+          <ShieldCheck className="text-muted-foreground" />
+          <CardTitle>Security</CardTitle>
+        </div>
+
+        <CardDescription>
+          Manage your account’s protection with two‑factor authentication and
+          password controls to keep your data safe.
+        </CardDescription>
+      </CardHeader>
+
       <div className="flex items-center justify-between py-3">
         <div>
           <div className="text-sm font-medium">Two-factor authentication</div>
@@ -42,7 +60,7 @@ const SecuritySettings: React.FC = () => {
           Change
         </Button>
       </div>
-    </section>
+    </Card>
   );
 };
 

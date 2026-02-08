@@ -4,12 +4,13 @@ import { getClient } from '../database/db';
 import { sendEmail } from './email';
 import { loadTemplate } from './load-templates';
 import { nextCookies } from 'better-auth/next-js';
+import { username } from 'better-auth/plugins';
 
 const client = await getClient();
 
 export const auth = betterAuth({
   database: mongodbAdapter(client),
-  Plugin: [nextCookies()],
+  Plugin: [nextCookies(), username()],
   session: {
     cookieCache: {
       enabled: true,

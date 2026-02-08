@@ -26,7 +26,7 @@ const ProfileDetails = ({
   } = useForm<ProfileFormType>({
     defaultValues: {
       name: data?.user?.name ?? '',
-      username: '',
+      username: data?.user.username ?? '',
       location: data?.user?.location ?? '',
     },
   });
@@ -39,7 +39,7 @@ const ProfileDetails = ({
     if (data?.user) {
       reset({
         name: data.user.name ?? '',
-        username: '',
+        username: data.user.username ?? '',
         location: data.user.location ?? '',
       });
     }
@@ -48,7 +48,7 @@ const ProfileDetails = ({
   const onSave = async (values: ProfileFormType) => {
     await authClient.updateUser({
       name: values.name,
-      // username: values.username,
+      username: values.username,
       location: values.location,
     });
     await refetch();

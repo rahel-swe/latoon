@@ -1,5 +1,8 @@
 import { createAuthClient } from 'better-auth/react';
-import { inferAdditionalFields } from 'better-auth/client/plugins';
+import {
+  inferAdditionalFields,
+  usernameClient,
+} from 'better-auth/client/plugins';
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -10,6 +13,7 @@ export const authClient = createAuthClient({
     credentials: 'include',
   },
   plugins: [
+    usernameClient(),
     inferAdditionalFields({
       user: {
         imageKey: {
