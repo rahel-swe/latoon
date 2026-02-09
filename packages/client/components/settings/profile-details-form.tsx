@@ -5,6 +5,7 @@ import InputField from '../form/input-field';
 import { authClient } from '@/lib/auth-client';
 import { MapPin, UserRound, AtSign } from 'lucide-react';
 import { useEffect } from 'react';
+import { Button } from '@latoon/ui/components/button';
 
 export type ProfileFormType = {
   name: string;
@@ -12,11 +13,7 @@ export type ProfileFormType = {
   location: string;
 };
 
-const ProfileDetails = ({
-  handleDetailsChange,
-}: {
-  handleDetailsChange: (isChanged: boolean, isSubmitting: boolean) => void;
-}) => {
+const ProfileDetails = () => {
   const { data, isPending, refetch, isRefetching } = authClient.useSession();
   const {
     register,
@@ -30,10 +27,6 @@ const ProfileDetails = ({
       location: data?.user?.location ?? '',
     },
   });
-
-  useEffect(() => {
-    handleDetailsChange(isDirty, isSubmitting);
-  }, [handleDetailsChange, isDirty, isSubmitting]);
 
   useEffect(() => {
     if (data?.user) {
@@ -116,6 +109,16 @@ const ProfileDetails = ({
           },
         })}
       />
+      {isDirty && (
+        <Button
+          type="submit"
+          form="profile-form"
+          className="cursor-pointer absolute top-3 right-4"
+          disabled={isSubmitting}
+        >
+          Save
+        </Button>
+      )}
     </form>
   );
 };

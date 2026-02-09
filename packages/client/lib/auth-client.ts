@@ -20,6 +20,14 @@ export const authClient = createAuthClient({
           type: 'string',
           required: false,
         },
+        coverIamge: {
+          type: 'string',
+          required: false,
+        },
+        coverIamgeKey: {
+          type: 'string',
+          required: false,
+        },
         phoneNumber: {
           type: 'string',
           required: false,

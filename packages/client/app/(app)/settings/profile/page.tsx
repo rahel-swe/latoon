@@ -1,43 +1,15 @@
-'use client';
-
+import ProfileDetailsHeader from '@/components/settings/profile-details-header';
 import SectionHeader from '@/components/settings/section-header';
 import ProfileDetails from '@/components/settings/profile-details-form';
-import ProfileHeader from '@/components/settings/profile-header';
-import { Button } from '@latoon/ui/components/button';
-import { useState } from 'react';
 
-const ProfilePage = () => {
-  const [isDirty, setIsDiry] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
+export default function Page() {
   return (
-    <div className="w-full max-w-200 sm:border rounded-xl pb-6">
-      <SectionHeader
-        isDisabled={isSubmitting}
-        rightComponent={
-          isDirty && (
-            <Button
-              type="submit"
-              form="profile-form"
-              className="cursor-pointer"
-              disabled={isSubmitting}
-            >
-              Save
-            </Button>
-          )
-        }
-      />
-      <div className="flex flex-col gap-10 mt-8">
-        <ProfileHeader />
-        <ProfileDetails
-          handleDetailsChange={(isDirty, isSubmitting) => {
-            setIsDiry(isDirty);
-            setIsSubmitting(isSubmitting);
-          }}
-        />
+    <div className="w-full max-w-225 sm:border-x min-h-[calc(100dvh-4.5rem)] pb-6 relative">
+      <SectionHeader title={'Profile'} />
+      <div className="flex flex-col gap-10">
+        <ProfileDetailsHeader />
+        <ProfileDetails />
       </div>
     </div>
   );
-};
-
-export default ProfilePage;
+}

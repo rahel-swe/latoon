@@ -6,7 +6,7 @@ import {
   MenubarMenu,
   MenubarTrigger,
 } from '@latoon/ui/components/menubar';
-import { Bell } from 'lucide-react';
+import { Bell, LucideIcon } from 'lucide-react';
 import {
   Tabs,
   TabsContent,
@@ -14,13 +14,14 @@ import {
   TabsTrigger,
 } from '@latoon/ui/components/tabs';
 
-const NotificationMenu = () => {
+const NotificationMenu = ({ icon: Icon }: { icon?: LucideIcon }) => {
   return (
     <Menubar className="border-none bg-transparent shadow-none">
       <MenubarMenu>
         <MenubarTrigger className="rounded-sm p-2 bg-secondary">
-          <Bell className="size-5" />
+          {Icon ? <Icon className="size-5" /> : <Bell className="size-5" />}
         </MenubarTrigger>
+
         <MenubarContent className="mx-3 max-w-[20rem] md:max-w-96">
           <Tabs className="p-3 pt-2" defaultValue="all">
             <TabsList className="mx-auto bg-transparent flex gap-4">

@@ -1,19 +1,11 @@
-import { Bell, Lock, Monitor, Settings2, User } from 'lucide-react';
 import AppearanceSettings from '@/components/settings/appearance-settings';
 import NotificationSettings from '@/components/settings/notification-settings';
 import PrivacySettings from '@/components/settings/privacy-settings';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@latoon/ui/components/accordion';
-import { CardDescription, CardTitle } from '@latoon/ui/components/card';
-import Link from 'next/link';
-import type { ReactNode } from 'react';
 import SettingAccordionItem, {
   SettingConfig,
 } from '@/components/settings/setting-accordion-item';
+import { Accordion } from '@latoon/ui/components/accordion';
+import { Bell, Lock, Monitor, Settings2, User } from 'lucide-react';
 
 const settingsConfig: SettingConfig[] = [
   {
@@ -60,8 +52,8 @@ const settingsConfig: SettingConfig[] = [
 
 const SettingsPage = () => {
   return (
-    <div className="p-4 mx-auto md:px-6 max-w-200 w-full">
-      <header className="mb-4">
+    <div className="px-4 py-4 mx-auto sm:border-x md:px-6 max-w-225 w-full">
+      <header className="mb-5 ml-2">
         <h1 className="text-2xl font-semibold">Settings</h1>
       </header>
 

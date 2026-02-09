@@ -1,73 +1,74 @@
 'use client';
 
 import Link from 'next/link';
-import { Tabs, TabsList, TabsTrigger } from '@latoon/ui/components/tabs';
-import { cn } from '@latoon/ui/lib/utils';
-import { TABS_ITEMS } from '@/constants/tabs-sidebar';
+import { usePathname } from 'next/navigation';
 import { useMemo } from 'react';
+import { TABS_ITEMS } from '@/constants/tabs-sidebar';
+import { cn } from '@latoon/ui/lib/utils';
 
-const AppTabs = ({
-  pathname,
-  className,
-}: {
-  pathname: string;
-  className?: string;
-}) => {
+const AppTabs = ({ className }: { className?: string }) => {
+  const pathname = usePathname();
+
   const currentRoute = useMemo(
     () => pathname.split('/').pop() ?? '',
     [pathname],
   );
+
   const tabsMap = useMemo(
     () => Object.fromEntries(TABS_ITEMS.map((tab) => [tab.value, tab])),
     [],
   );
 
-  const activeTab = tabsMap[currentRoute] || '';
+  const activeTab = tabsMap[currentRoute];
   if (!activeTab) return null;
 
   return (
-    <Tabs
-      className={cn('fixed bottom-0 z-30 sm:hidden w-full', className)}
-      value={activeTab.value}
+    <nav
+      className={cn(
+        'fixed inset-x-0 bottom-0 z-30 sm:hidden',
+        'border-t border-border/60 bg-background/90 backdrop-blur-md',
+        'pb-[calc(env(safe-area-inset-bottom,0)+0.25rem)] pt-1.5 rounded-t-4xl',
+        className,
+      )}
+      aria-label="Main navigation"
     >
-      <TabsList className="mx-auto w-full flex border-t border-border py-8 backdrop-blur-xl sm:bg-transparent sm:backdrop-blur-none bg-background/50 pointer-events-auto rounded-none rounded-t-lg sm:flex-col">
-        {TABS_ITEMS.map(({ value, to, icon: Icon, label }) => (
-          <TabsTrigger
-            key={value}
-            value={value}
-            className="group px-4 py-4.5
-          data-[state=active]:shadow-2xl 
-          dark:data-[state=active]:bg-secondary/0 
-          data-[state=active]:bg-secondary/0 
-          dark:text-foreground 
-          data-[state=active]:border-none
-          group-data-[variant=default]/tabs-list:data-[state=active]:shadow-none
-          "
-            asChild
-          >
-            <Link
-              href={to}
-              prefetch={false}
-              className="group flex flex-col items-center gap-0.5 text-center"
-            >
-              <Icon
-                className="size-5
-              
-            "
-              />
-              <span
-                className="hidden sm:block 
-              group-data-[state=active]:block 
-              text-[0.57rem] 
-              group-data-[state=active]:sm:border-b border-border"
+      <ul className="mx-auto flex items-stretch justify-between px-2">
+        {TABS_ITEMS.map(({ value, to, icon: Icon, label }) => {
+          const isActive = activeTab.value === value;
+
+          return (
+            <li key={value} className="flex-1">
+              <Link
+                href={to}
+                prefetch={false}
+                className={cn(
+                  'group flex h-14 flex-col items-center justify-center',
+                  'text-[0.65rem] font-medium tracking-[0.02em]',
+                  isActive ? 'text-primary' : 'text-muted-foreground',
+                )}
               >
-                {label}
-              </span>
-            </Link>
-          </TabsTrigger>
-        ))}
-      </TabsList>
-    </Tabs>
+                <div className="flex flex-col items-center justify-center gap-1">
+                  <Icon
+                    className={cn(
+                      'h-5.5 w-5.5',
+                      isActive ? 'text-primary' : 'text-muted-foreground',
+                    )}
+                  />
+                  <span>{label}</span>
+                  <span
+                    className={cn(
+                      'mt-0.5 h-1 w-4 rounded-full transition-colors duration-150',
+                      isActive ? 'bg-primary' : 'bg-transparent',
+                    )}
+                    aria-hidden="true"
+                  />
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 };
 

@@ -50,7 +50,6 @@ export const CreateDrawer = ({ triggerSlot }: { triggerSlot: ReactNode }) => {
     <Drawer>
       <DrawerTrigger asChild>{triggerSlot}</DrawerTrigger>
 
-      {/* If your DrawerContent supports position/side prop, omit or keep as bottom (default) */}
       <DrawerContent className="mx-auto">
         <DrawerHeader className="pb-2">
           <DrawerTitle>Create something new</DrawerTitle>
@@ -60,7 +59,7 @@ export const CreateDrawer = ({ triggerSlot }: { triggerSlot: ReactNode }) => {
           </DrawerDescription>
         </DrawerHeader>
 
-        <div className="px-4 pb-4 space-y-3">
+        <div className="px-4 pb-4 gap-3 flex flex-wrap">
           {MENU_ITEMS.map(({ href, icon: Icon, label, description, badge }) => {
             const isSoon = href === '#';
 
@@ -79,7 +78,7 @@ export const CreateDrawer = ({ triggerSlot }: { triggerSlot: ReactNode }) => {
                 <ItemWrapper
                   {...(itemProps as any)}
                   className={[
-                    'flex w-full items-start gap-3 rounded-xl border bg-secondary/40 px-3 py-3 text-left transition-colors',
+                    'flex flex-1 items-start gap-3 rounded-xl border bg-secondary/40 px-3 py-3 text-left transition-colors',
                     'hover:bg-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                     isSoon ? 'cursor-not-allowed opacity-80' : '',
                   ]

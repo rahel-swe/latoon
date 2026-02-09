@@ -20,7 +20,7 @@ const AppLogo = ({
         height={40}
         width={40}
       />
-      <span className="text-gray-900 dark:text-gray-50 tracking-wide hidden sm:inline-block">
+      <span className="text-gray-900 dark:text-gray-50 tracking-wide text-xl font-semibold self-end">
         {title}
       </span>
     </Link>

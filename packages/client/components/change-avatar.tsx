@@ -1,13 +1,21 @@
-import { useUploadAvatar } from '@/hooks/use-upload-avatar';
+'use client';
+
+import { TargetImage, useUploadProfileImage } from '@/hooks/use-upload-avatar';
 import { Button } from '@latoon/ui/components/button';
 import { toast } from '@latoon/ui/components/sonner';
 import { cn } from '@latoon/ui/lib/utils';
 import { Camera, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
-const ChangeAvatar = ({ className }: { className?: string }) => {
+const ChangeImage = ({
+  className,
+  target,
+}: {
+  className?: string;
+  target: TargetImage;
+}) => {
   const { isUploading, handleUpload, isError, handleRemove } =
-    useUploadAvatar();
+    useUploadProfileImage();
   const imageInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -23,7 +31,7 @@ const ChangeAvatar = ({ className }: { className?: string }) => {
     >
       <Button
         variant={'ghost'}
-        className="cursor-pointer flex items-center justify-center bg-secondary/60 h-7 w-7 p-1 rounded-[0.5rem]"
+        className="cursor-pointer flex items-center justify-center bg-secondary/60 h-7 w-7 p-1 rounded-xl"
         onClick={() => imageInputRef.current?.click()}
         disabled={isUploading}
       >
@@ -32,7 +40,7 @@ const ChangeAvatar = ({ className }: { className?: string }) => {
           type="file"
           accept="image/*"
           hidden
-          onChange={(e) => handleUpload(e.target.files)}
+          onChange={(e) => handleUpload(e.target.files, target)}
         />
 
         <Camera className="size-4.5" strokeWidth={2.5} />
@@ -41,7 +49,7 @@ const ChangeAvatar = ({ className }: { className?: string }) => {
       <Button
         variant={'ghost'}
         className="cursor-pointer flex items-center justify-center bg-secondary/60 h-7 w-7 p-1 rounded-[0.5rem]"
-        onClick={handleRemove}
+        onClick={() => handleRemove(target)}
         disabled={isUploading}
       >
         <X className="size-4.5" strokeWidth={2.5} />
@@ -49,4 +57,4 @@ const ChangeAvatar = ({ className }: { className?: string }) => {
     </div>
   );
 };
-export default ChangeAvatar;
+export default ChangeImage;

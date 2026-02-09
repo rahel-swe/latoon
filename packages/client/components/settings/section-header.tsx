@@ -1,20 +1,25 @@
 import { Separator } from '@latoon/ui/components/separator';
-import { ReactNode } from 'react';
-import BackButton from '../back-button';
+import { cn } from '@latoon/ui/lib/utils';
 
 const SectionHeader = ({
-  isDisabled,
-  rightComponent,
+  title,
+  className,
+  titleClassName,
 }: {
-  isDisabled?: boolean;
-  rightComponent?: ReactNode;
+  title: string;
+  className?: string;
+  titleClassName?: string;
 }) => {
   return (
-    <div>
-      <div className="flex items-center justify-between px-4 pt-4.5">
-        <BackButton title={'Back'} isDisabled={isDisabled} />
-        {rightComponent}
-      </div>
+    <div className={cn('mb-8', className)}>
+      <p
+        className={cn(
+          'px-4 pt-4 text-xl font-semibold font-sans',
+          titleClassName,
+        )}
+      >
+        {title}{' '}
+      </p>
       <Separator className="mt-4" />
     </div>
   );

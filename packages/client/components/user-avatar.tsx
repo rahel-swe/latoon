@@ -43,13 +43,14 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
 
   const initials = data.user.name?.slice(0, 2).toUpperCase() ?? '??';
 
+  const image = data?.user?.image;
+
   return (
     <Avatar className={cn('size-10 rounded-sm', className)}>
-      <AvatarImage
-        src={data.user.image ?? ''}
-        alt={data.user.name ?? 'User avatar'}
-      />
-      <AvatarFallback className="font-semibold">{initials}</AvatarFallback>
+      {image && <AvatarImage src={image} alt={'user avatar'} />}
+      <AvatarFallback className="font-semibold rounded-sm">
+        {initials}
+      </AvatarFallback>
     </Avatar>
   );
 };
