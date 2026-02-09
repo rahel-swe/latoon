@@ -3,7 +3,5 @@ export default function SettingsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <div className="flex items-center justify-center sm:px-4">{children}</div>
-  );
+  return <div className="flex items-center justify-center">{children}</div>;
 }

@@ -7,7 +7,7 @@ interface ProfileHeaderProps {
   className?: string;
 }
 
-const ProfileDetailsHeader = async ({ className }: ProfileHeaderProps) => {
+const ProfileDetailsHeader = ({ className }: ProfileHeaderProps) => {
   return (
     <section className={cn('w-full px-5 mb-12', className)}>
       <div className="relative bg-secondary rounded-md max-w-160 w-full">

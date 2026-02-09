@@ -52,7 +52,7 @@ const settingsConfig: SettingConfig[] = [
 
 const SettingsPage = () => {
   return (
-    <div className="px-4 py-4 mx-auto sm:border-x md:px-6 max-w-225 w-full">
+    <div className="px-4 py-4 mx-auto [@media(min-width:calc(62.6rem))]:border-x md:px-6 max-w-225 w-full">
       <header className="mb-5 ml-2">
         <h1 className="text-2xl font-semibold">Settings</h1>
       </header>

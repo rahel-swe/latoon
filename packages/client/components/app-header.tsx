@@ -3,17 +3,16 @@ import type { User } from 'better-auth';
 import Link from 'next/link';
 import AppLogo from './app-logo';
 import SearchInput from './form/search-input';
-import NotificationMenu from './notification-menu';
 import ProfileMenu from './profile-menu';
-import { MenubarTrigger } from '@latoon/ui/components/menubar';
-import { Search } from 'lucide-react';
+import { Search, Bell } from 'lucide-react';
 
 export function AppHeader({ user }: { user?: User }) {
   return (
     <header className="sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-2xl transition-[width,height] ease-linear h-18 border-b px-3 md:pl-6 bg-background/70 items-center justify-center w-full">
       <div className="flex items-center justify-between w-full gap-2">
-        <div className="shrink-0">
+        <div className="flex items-center gap-x-2 sm:gap-x-4">
           <AppLogo title="Latoon" />
+          <SearchInput className="hidden sm:block" />
         </div>
 
         <div className="shrink-0">
@@ -28,9 +27,17 @@ export function AppHeader({ user }: { user?: User }) {
             </div>
           ) : (
             <div className="flex items-center gap-2 px-2">
-              <NotificationMenu icon={Search} />
+              <Link href={'/search'}>
+                <Button variant={'secondary'} size="icon-lg">
+                  <Search className="size-5" />
+                </Button>
+              </Link>
 
-              <NotificationMenu />
+              <Link href={'/notifications'}>
+                <Button variant={'secondary'} size="icon-lg">
+                  <Bell className="size-5" />
+                </Button>
+              </Link>
               <ProfileMenu />
             </div>
           )}

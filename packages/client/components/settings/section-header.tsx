@@ -1,26 +1,26 @@
-import { Separator } from '@latoon/ui/components/separator';
 import { cn } from '@latoon/ui/lib/utils';
+
+export interface SectionHeaderProps {
+  title: string;
+  className?: string;
+  titleClassName?: string;
+}
 
 const SectionHeader = ({
   title,
   className,
   titleClassName,
-}: {
-  title: string;
-  className?: string;
-  titleClassName?: string;
-}) => {
+}: SectionHeaderProps) => {
   return (
-    <div className={cn('mb-8', className)}>
+    <div className={cn('border-b', className)}>
       <p
         className={cn(
-          'px-4 pt-4 text-xl font-semibold font-sans',
+          'px-4 py-4 text-xl font-semibold font-sans',
           titleClassName,
         )}
       >
-        {title}{' '}
+        {title}
       </p>
-      <Separator className="mt-4" />
     </div>
   );
 };
