@@ -22,14 +22,14 @@ export default function QueryProvider({
 
       {showDevtoolsButton && (
         <>
-          <Button
+          {/* <Button
             size="icon-lg"
             variant="outline"
             className="fixed bottom-15 left-5.5 z-50 bg-background h-9 w-9 backdrop-blur-lg"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X /> : <Settings />}
-          </Button>
+          </Button> */}
 
           {isOpen && (
             <ReactQueryDevtoolsPanel

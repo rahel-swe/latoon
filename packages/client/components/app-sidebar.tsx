@@ -5,52 +5,69 @@ import { Tabs, TabsList, TabsTrigger } from '@latoon/ui/components/tabs';
 import { cn } from '@latoon/ui/lib/utils';
 import { SIDEBAR_ITEMS } from '@/constants/tabs-sidebar';
 import { usePathname } from 'next/navigation';
+import CreateOverlay from './create-overlay';
+import { Button } from '@latoon/ui/components/button';
+import { Plus } from 'lucide-react';
+import { useMediaQuery } from '@/hooks/use-media-query';
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const isDesktop = useMediaQuery('(min-width: 640px)');
 
   const activeTab =
     SIDEBAR_ITEMS.find((tab) => pathname.split('/').pop() === tab.value)
       ?.value ?? '';
 
-  return (
-    <Tabs
-      className={cn(
-        'hidden sm:block sm:w-auto sm:sticky max-h-screen top-18 sm:h-[calc(100vh-4.5rem)]',
-      )}
-      value={activeTab}
-      orientation="vertical"
-    >
-      <TabsList variant={'line'} className="flex items-center justify-start">
-        {SIDEBAR_ITEMS.map(({ value, to, icon: Icon, label }) => (
-          <TabsTrigger
-            key={value}
-            value={value}
-            className="group px-4 py-3
-          data-[state=active]:shadow-2xl 
-          dark:data-[state=active]:bg-secondary/0 
-          data-[state=active]:bg-secondary/0 
-          dark:text-foreground 
-          data-[state=active]:border-none
-          group-data-[variant=default]/tabs-list:data-[state=active]:shadow-none
-          
-          "
+  if (!isDesktop)
+    return (
+      <CreateOverlay
+        triggerSlot={
+          <Button
+            size="icon-lg"
+            className="fixed bottom-22 right-6 z-40 rounded-sm"
           >
-            <Link
-              href={to}
-              className="group flex flex-col items-center gap-0.5 text-center mx-auto"
-            >
-              <Icon className="size-5" />
-              <span
-                className="text-[0.57rem] 
-              font-medium text-wrap"
+            <Plus className="size-6" />
+          </Button>
+        }
+      />
+    );
+  else
+    return (
+      <Tabs
+        className={cn(
+          'sm:w-auto sm:sticky max-h-screen top-18 sm:h-[calc(100vh-4.5rem)]',
+        )}
+        value={activeTab}
+        orientation="vertical"
+      >
+        <TabsList
+          variant={'line'}
+          className="flex items-center justify-start mt-3 gap-4"
+        >
+          <CreateOverlay
+            triggerSlot={
+              <Button size="icon" className="rounded-sm">
+                <Plus className="size-4.5" />
+              </Button>
+            }
+          />
+          {SIDEBAR_ITEMS.map(({ value, to, icon: Icon, label }) => (
+            <TabsTrigger key={value} value={value} className="group px-4">
+              <Link
+                href={to}
+                className="group flex flex-col items-center gap-0.5 text-center mx-auto"
               >
-                {label}
-              </span>
-            </Link>
-          </TabsTrigger>
-        ))}
-      </TabsList>
-    </Tabs>
-  );
+                <Icon className="size-5" />
+                <span
+                  className="text-[0.57rem] 
+                font-medium text-wrap"
+                >
+                  {label}
+                </span>
+              </Link>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
+    );
 }

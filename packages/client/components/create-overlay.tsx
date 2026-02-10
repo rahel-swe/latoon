@@ -1,3 +1,5 @@
+'use client';
+
 import { toast } from '@latoon/ui/components/sonner';
 import { useMediaQuery } from '@/hooks/use-media-query';
 

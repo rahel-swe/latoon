@@ -1,30 +1,22 @@
-// src/hooks/use-media-query.ts
 'use client';
 
-import * as React from 'react';
+import { useEffect, useState } from 'react';
 
-export const useMediaQuery =(query: string) => {
-  const getMatches = (q: string): boolean => {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia(q).matches;
-  };
+export function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState<boolean | null>(null);
 
-  const [matches, setMatches] = React.useState<boolean>(() => getMatches(query));
-
-  React.useEffect(() => {
+  useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    const mediaQueryList = window.matchMedia(query);
+    const mql = window.matchMedia(query);
+    const onChange = (event: MediaQueryListEvent) => setMatches(event.matches);
 
-    const listener = (event: MediaQueryListEvent) => {
-      setMatches(event.matches);
-    };
+    queueMicrotask(() => {
+      setMatches(mql.matches);
+    });
+    mql.addEventListener('change', onChange);
 
-    // Set initial value in case it changed before effect ran
-    setMatches(mediaQueryList.matches);
-
-    mediaQueryList.addEventListener('change', listener);
-    return () => mediaQueryList.removeEventListener('change', listener);
+    return () => mql.removeEventListener('change', onChange);
   }, [query]);
 
   return matches;
