@@ -7,7 +7,6 @@ import { useCallback, useState } from 'react';
 
 export type CreateOverlayProps = {
   triggerSlot: React.ReactNode;
-  onItemClick: (label: string) => void;
 };
 
 export const CreateOverlay = ({ triggerSlot }: CreateOverlayProps) => {

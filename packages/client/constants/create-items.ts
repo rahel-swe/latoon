@@ -1,5 +1,3 @@
-'use client';
-
 import {
   Edit3,
   ShieldCheck,
@@ -14,6 +12,7 @@ export type MenuItem = {
   title: string;
   description: string;
   label: string;
+  color: string;
 };
 
 export const CREATE_ITEMS: MenuItem[] = [
@@ -23,6 +22,7 @@ export const CREATE_ITEMS: MenuItem[] = [
     title: 'Create post',
     description: 'Share updates or announcements.',
     label: 'Recommended',
+    color: 'emerald', // success / positive action [web:6]
   },
   {
     href: '/verify?mode=new',
@@ -30,6 +30,7 @@ export const CREATE_ITEMS: MenuItem[] = [
     title: 'Verify item',
     description: 'Submit docs or report lost / found.',
     label: 'Trusted',
+    color: 'sky', // trust / verification, cooler blue-green [web:7]
   },
   {
     href: '/directory?mode=new',
@@ -37,6 +38,7 @@ export const CREATE_ITEMS: MenuItem[] = [
     title: 'Directory entry',
     description: 'Add or update a public listing.',
     label: 'Org / Admin',
+    color: 'indigo', // structure, admin, institutional [web:7]
   },
   {
     href: '#',
@@ -44,5 +46,6 @@ export const CREATE_ITEMS: MenuItem[] = [
     title: 'Quick emergency',
     description: 'One-tap urgent help (coming soon).',
     label: 'Soon',
+    color: 'amber', // warning / urgency without full error red [web:6]
   },
 ] as const;

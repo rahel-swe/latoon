@@ -9,13 +9,14 @@ import {
 import Link from 'next/link';
 
 import { ItemGroup } from '@latoon/ui/components/item';
-import { CREATE_ITEMS } from '../types/create-types';
+import { CREATE_ITEMS } from '@/constants/create-items';
 import CreateItem from './create-item';
 import { CreateOverlayProps } from './create-overlay';
 
 type CreateDialogProps = CreateOverlayProps & {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onItemClick: (title: string) => void;
 };
 
 export const CreateDialog = ({
@@ -27,31 +28,28 @@ export const CreateDialog = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>{triggerSlot}</DialogTrigger>
-      <DialogContent className="sm:max-w-md rounded-3xl border bg-background/90 backdrop-blur-xl">
+      <DialogContent className="">
         <DialogHeader>
-          <DialogTitle className="text-base font-semibold tracking-tight">
-            Create
-          </DialogTitle>
-          <DialogDescription className="text-xs text-muted-foreground">
+          <DialogTitle>Create</DialogTitle>
+          <DialogDescription>
             Start something new in just a few clicks.
           </DialogDescription>
         </DialogHeader>
 
-        <ItemGroup className="p-4 pt-1 space-y-2.5 grid">
-          {CREATE_ITEMS.map(({ icon, title, description, href, label }) => (
-            <Link
-              href={'#'}
-              key={href}
-              onClick={() => onItemClick(label ?? '')}
-            >
-              <CreateItem
-                icon={icon}
-                title={title}
-                description={description}
-                label={label}
-              />
-            </Link>
-          ))}
+        <ItemGroup className="p-4 gap-3 grid grid-cols-2">
+          {CREATE_ITEMS.map(
+            ({ icon, title, description, href, label, color }) => (
+              <Link href={'#'} key={href} onClick={() => onItemClick(title)}>
+                <CreateItem
+                  icon={icon}
+                  title={title}
+                  color={color}
+                  description={description}
+                  label={label}
+                />
+              </Link>
+            ),
+          )}
         </ItemGroup>
       </DialogContent>
     </Dialog>
