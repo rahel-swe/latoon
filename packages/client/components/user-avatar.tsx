@@ -21,7 +21,7 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
     return (
       <Avatar
         className={cn(
-          'size-12 border relative grid place-items-center rounded-sm',
+          'size-10 border relative grid place-items-center rounded-sm',
           className,
         )}
       >

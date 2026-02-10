@@ -8,12 +8,10 @@ import { Search, Bell } from 'lucide-react';
 
 export function AppHeader({ user }: { user?: User }) {
   return (
-    <header className="sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-2xl transition-[width,height] ease-linear h-18 border-b px-3 md:pl-6 bg-background/70 items-center justify-center w-full">
+    <header className="sticky top-0 z-40 flex flex-col gap-3 backdrop-blur-2xl transition-[width,height] ease-linear h-18 border-b px-4 sm:pl-6 pr-5 md:pr-5 bg-background/70 items-center justify-center w-full">
       <div className="flex items-center justify-between w-full gap-2">
-        <div className="flex items-center gap-x-2 sm:gap-x-4">
-          <AppLogo title="Latoon" />
-          <SearchInput className="hidden sm:block" />
-        </div>
+        <AppLogo title="Latoon" />
+        <SearchInput className="hidden sm:flex sm:ml-6 mr-auto" />
 
         <div className="shrink-0">
           {!user ? (
@@ -26,7 +24,7 @@ export function AppHeader({ user }: { user?: User }) {
               </Button>
             </div>
           ) : (
-            <div className="flex items-center gap-2 px-2">
+            <div className="flex items-center gap-x-3">
               <Link href={'/search'}>
                 <Button variant={'secondary'} size="icon-lg">
                   <Search className="size-4.5" />

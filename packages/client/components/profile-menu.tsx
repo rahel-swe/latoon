@@ -47,7 +47,7 @@ export const ProfileMenu = () => {
           aria-label="Profile menu"
           className="rounded-sm border-none focus:bg-transparent data-[state=open]:bg-transparent cursor-pointer px-0"
         >
-          <UserAvatar />
+          <UserAvatar className="size-10.5" />
         </MenubarTrigger>
 
         <MenubarContent className="mr-4 min-w-50">

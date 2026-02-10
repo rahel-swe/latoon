@@ -6,6 +6,8 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from '@latoon/ui/components/input-group';
+import { Kbd } from '@latoon/ui/components/kbd';
+import { cn } from '@latoon/ui/lib/utils';
 import { SearchIcon } from 'lucide-react';
 
 interface SearchInputProps {
@@ -14,7 +16,7 @@ interface SearchInputProps {
 }
 
 const SearchInput = ({
-  placeholder = 'posts',
+  placeholder = 'Search posts...',
   className,
 }: SearchInputProps) => {
   const [searchValue, setSearchValue] = useQuerySearch();
@@ -22,7 +24,10 @@ const SearchInput = ({
   return (
     <InputGroup
       onFocus={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className={className}
+      className={cn(
+        'border-none focus-visible:ring-0 py-6 pr-3 sm:max-w-80 md:max-w-100 w-full',
+        className,
+      )}
     >
       <InputGroupInput
         placeholder={placeholder}
@@ -30,7 +35,10 @@ const SearchInput = ({
         onChange={(e) => setSearchValue(e.target.value)}
       />
       <InputGroupAddon>
-        <SearchIcon />
+        <SearchIcon className={'size-5'} />
+      </InputGroupAddon>
+      <InputGroupAddon align={'inline-end'}>
+        <Kbd>Crl+K</Kbd>
       </InputGroupAddon>
     </InputGroup>
   );
