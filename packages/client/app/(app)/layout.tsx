@@ -6,25 +6,23 @@ import PostsCardsSkeleton from '@/components/skeletons/posts-cards-sckeleton';
 import { authClient } from '@/lib/auth-client';
 import { AppSkeleton } from '@/components/skeletons/app-skeleton';
 import { AppSidebar } from '@/components/app-sidebar';
-import { usePathname } from 'next/navigation';
 import AppTabs from '@/components/app-tabs';
 import { Plus } from 'lucide-react';
-import CreateDrawer from '@/components/create-drawer';
 import { Button } from '@latoon/ui/components/button';
+import CreateOverlay from '@/components/create-overlay';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { isPending, data } = authClient.useSession();
-  const pathname = usePathname();
 
   if (isPending) return <AppSkeleton />;
 
   return (
     <div className="flex flex-col">
       <AppHeader user={data?.user} />
-      <AppTabs pathname={pathname} />
+      <AppTabs />
 
       {data?.user && (
-        <CreateDrawer
+        <CreateOverlay
           triggerSlot={
             <Button
               size="icon-lg"

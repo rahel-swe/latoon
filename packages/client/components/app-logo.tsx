@@ -12,18 +12,20 @@ const AppLogo = ({
   return (
     <Link
       href="/feed"
-      className={cn('flex items-center gap-x-2 text-lg', className)}
+      
     >
+    <div className={cn('flex gap-x-2 text-lg', className)}>
       <Image
         src="/latoon_logo-512.png"
         alt="Latoon Logo"
         height={40}
         width={40}
-      />
+        />
       <span className="text-gray-900 dark:text-gray-50 tracking-wide text-xl font-semibold self-end">
         {title}
       </span>
-    </Link>
+      </div>
+        </Link>
   );
 };
 

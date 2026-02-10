@@ -29,13 +29,13 @@ export function AppHeader({ user }: { user?: User }) {
             <div className="flex items-center gap-2 px-2">
               <Link href={'/search'}>
                 <Button variant={'secondary'} size="icon-lg">
-                  <Search className="size-5" />
+                  <Search className="size-4.5" />
                 </Button>
               </Link>
 
               <Link href={'/notifications'}>
                 <Button variant={'secondary'} size="icon-lg">
-                  <Bell className="size-5" />
+                  <Bell className="size-4.5" />
                 </Button>
               </Link>
               <ProfileMenu />

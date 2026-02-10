@@ -1,132 +1,58 @@
-'use client';
-
-import { Edit3, Landmark, Notebook } from 'lucide-react';
 import Link from 'next/link';
-import { toast } from '@latoon/ui/components/sonner';
-
 import {
   Drawer,
-  DrawerClose,
   DrawerContent,
   DrawerDescription,
-  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from '@latoon/ui/components/drawer';
-import { Button } from '@latoon/ui/components/button';
-import { ReactNode } from 'react';
 
-const MENU_ITEMS = [
-  {
-    href: '/post-composer?mode=new&type=lost',
-    icon: Edit3,
-    label: 'Post',
-    description: 'Share a new lost or found item with the community.',
-    badge: 'Recommended',
-  },
-  {
-    href: '#',
-    icon: Landmark,
-    label: 'Organization',
-    description: 'Create an organization profile for your team or group.',
-    badge: 'Soon',
-  },
-  {
-    href: '#',
-    icon: Notebook,
-    label: 'Service',
-    description: 'Offer services or help to people around you.',
-    badge: 'Soon',
-  },
-] as const;
+import { CREATE_ITEMS } from '../types/create-types';
+import { CreateOverlayProps } from './create-overlay';
+import CreateItem from './create-item';
+import { ItemGroup } from '@latoon/ui/components/item';
 
-export const CreateDrawer = ({ triggerSlot }: { triggerSlot: ReactNode }) => {
-  const handleComingSoon = (label: string) => {
-    toast.info(`${label} creation is coming soon!`);
-  };
+type CreateDrawerProps = CreateOverlayProps & {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+};
 
+export function CreateDrawer({
+  triggerSlot,
+  open,
+  onItemClick,
+  onOpenChange,
+}: CreateDrawerProps) {
   return (
-    <Drawer>
+    <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerTrigger asChild>{triggerSlot}</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Create</DrawerTitle>
 
-      <DrawerContent className="mx-auto">
-        <DrawerHeader className="pb-2">
-          <DrawerTitle>Create something new</DrawerTitle>
-          <DrawerDescription>
-            Start a quick post now, and prepare organizations and services for
-            later.
+          <DrawerDescription className="">
+            Start something new in just a few taps.
           </DrawerDescription>
         </DrawerHeader>
 
-        <div className="px-4 pb-4 gap-3 flex flex-wrap">
-          {MENU_ITEMS.map(({ href, icon: Icon, label, description, badge }) => {
-            const isSoon = href === '#';
-
-            const ItemWrapper = isSoon ? 'button' : Link;
-            const itemProps = isSoon
-              ? {
-                  type: 'button',
-                  onClick: () => handleComingSoon(label),
-                }
-              : {
-                  href,
-                };
-
-            return (
-              <DrawerClose asChild key={label}>
-                <ItemWrapper
-                  {...(itemProps as any)}
-                  className={[
-                    'flex flex-1 items-start gap-3 rounded-xl border bg-secondary/40 px-3 py-3 text-left transition-colors',
-                    'hover:bg-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    isSoon ? 'cursor-not-allowed opacity-80' : '',
-                  ]
-                    .join(' ')
-                    .trim()}
-                >
-                  <div className="mt-0.5 flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <Icon className="size-4" />
-                  </div>
-
-                  <div className="flex flex-1 flex-col">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium">{label}</span>
-                      {badge && (
-                        <span
-                          className={[
-                            'rounded-full px-2 py-0.5 text-[0.65rem] font-medium',
-                            badge === 'Soon'
-                              ? 'bg-muted text-muted-foreground'
-                              : 'bg-primary/10 text-primary',
-                          ]
-                            .join(' ')
-                            .trim()}
-                        >
-                          {badge}
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      {description}
-                    </p>
-                  </div>
-                </ItemWrapper>
-              </DrawerClose>
-            );
-          })}
-        </div>
-
-        <DrawerFooter>
-          <DrawerClose asChild>
-            <Button variant={'outline'} className="max-w-25 mx-auto">
-              Cancel
-            </Button>
-          </DrawerClose>
-        </DrawerFooter>
+        <ItemGroup className="p-4 pt-1 space-y-2.5 grid">
+          {CREATE_ITEMS.map(({ icon, title, description, href, label }) => (
+            <Link
+              href={'#'}
+              key={href}
+              onClick={() => onItemClick(label ?? '')}
+            >
+              <CreateItem
+                icon={icon}
+                title={title}
+                description={description}
+                label={label}
+              />
+            </Link>
+          ))}
+        </ItemGroup>
       </DrawerContent>
     </Drawer>
   );
-};
-
-export default CreateDrawer;
+}
