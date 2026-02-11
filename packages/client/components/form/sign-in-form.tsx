@@ -62,7 +62,7 @@ export function SignInForm() {
   return (
     <div className={'w-full max-w-md'}>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <FieldGroup className="mx-auto pb-6">
+        <FieldGroup className="mx-auto pb-6 max-w-85">
           <Field className="text-center">
             <h1 className="text-2xl font-semibold">Welcome Back to Latoon</h1>
           </Field>
@@ -77,7 +77,7 @@ export function SignInForm() {
 
           <FieldSeparator>Or</FieldSeparator>
 
-          <FieldGroup className="max-w-85 mx-auto">
+          <FieldGroup className="mx-auto">
             <FieldSet disabled={isSubmitting}>
               <InputField
                 fieldName="email"

@@ -6,7 +6,11 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
-import type { Post, PostFormType } from '@contracts/shared/types/post-types';
+import type {
+  Post,
+  PostFormType,
+  PostType,
+} from '@contracts/shared/types/post-types';
 import { getPosts } from '@/services/posts-services';
 
 export type InfinitePostsQueryResponse = {
@@ -27,7 +31,7 @@ export const useInfinitePostsQuery = () => {
     queryFn: async ({ pageParam = null }) => {
       const { data } = await getPosts({
         cursor: pageParam,
-        type: postQuery.type,
+        type: postQuery.type as PostType,
         search: postQuery.searchText,
       });
       return data;

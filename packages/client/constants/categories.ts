@@ -1,17 +1,11 @@
 import type { FilterOption } from '@/types/category-select-item';
-import { PostType } from '@contracts/shared/types/post-types';
 import {
   AlertCircle,
   Bell,
-  Car,
-  Circle,
-  Cpu,
-  DollarSign,
   FileText,
   HelpCircle,
   Info,
   LifeBuoy,
-  PawPrint,
   Users,
 } from 'lucide-react';
 

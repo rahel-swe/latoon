@@ -1,3 +1,4 @@
+import { colorClasses } from '@/constants/create-items';
 import { Badge } from '@latoon/ui/components/badge';
 import {
   Item,
@@ -28,13 +29,15 @@ const CreateItem = ({
     <Item
       variant={'muted'}
       size={'sm'}
-      className="flex-col items-center justify-center rounded-4xl"
+      className="flex-col items-center justify-center rounded-4xl hover:bg-muted/20 hover:border-border/30"
     >
-      <Badge className={`text-[0.63rem] py-[0.5px] bg-${color}-300`}>
+      <Badge
+        className={`text-[0.63rem] py-[0.5px] ${colorClasses[color].badge} text-foreground dark:text-black`}
+      >
         {label}
       </Badge>
       <ItemMedia className="size-9.5 mx-auto" variant={'icon'}>
-        <Icon className={`size-5.5 text-${color}-400`} />
+        <Icon className={`size-5.5 ${colorClasses[color].icon}`} />
       </ItemMedia>
       <ItemContent className="items-center justify-center">
         <ItemTitle>{title}</ItemTitle>

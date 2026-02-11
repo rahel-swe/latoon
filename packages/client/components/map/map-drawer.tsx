@@ -21,7 +21,7 @@ type MapDrawerProps = {
   onPositionChange?: PositionChangeFuncType;
   mapDrawerTrigger: ReactNode;
   drawerDiscription: string;
-  footerNode: ReactNode;
+  footerNode?: ReactNode;
 };
 
 const MapContainer = dynamic(() => import('./map-container'), { ssr: false });

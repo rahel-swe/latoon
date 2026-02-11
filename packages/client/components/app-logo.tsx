@@ -3,29 +3,40 @@ import Image from 'next/image';
 import { cn } from '@latoon/ui/lib/utils';
 
 const AppLogo = ({
-  title,
+  title = true,
+  titleClassnName,
   className,
+  imageHeight,
+  imageWidth,
 }: {
-  title?: string;
+  title?: boolean;
+  titleClassnName?: string;
   className?: string;
+  imageHeight?: number;
+  imageWidth?: number;
 }) => {
   return (
-    <Link
-      href="/feed"
-      
-    >
-    <div className={cn('flex gap-x-2 text-lg', className)}>
-      <Image
-        src="/latoon_logo-512.png"
-        alt="Latoon Logo"
-        height={40}
-        width={40}
+    <Link href="/">
+      <div className={cn('flex gap-x-2 text-lg', className)}>
+        <Image
+          src="/latoon_logo-512.png"
+          alt="Latoon Logo"
+          height={imageHeight ?? 40}
+          width={imageWidth ?? 40}
+          unoptimized
         />
-      <span className="text-gray-900 dark:text-gray-50 tracking-wide text-xl font-semibold self-end">
-        {title}
-      </span>
+        {title && (
+          <span
+            className={cn(
+              'text-gray-900 dark:text-gray-50 tracking-wide text-xl font-semibold self-end',
+              titleClassnName,
+            )}
+          >
+            Latoon
+          </span>
+        )}
       </div>
-        </Link>
+    </Link>
   );
 };
 
