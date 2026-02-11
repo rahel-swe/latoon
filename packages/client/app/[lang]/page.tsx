@@ -7,8 +7,9 @@ import {
 } from '@latoon/ui/components/field';
 import { Chrome, Facebook, Mail } from 'lucide-react';
 import Link from 'next/link';
+import { use } from 'react';
 
-const WelcomePage = () => {
+const WelcomePage = ({ params }: { params: { lang: 'en' | 'ps' | 'fa' } }) => {
   return (
     <div className="min-h-dvh welcome-bg grid md:grid-cols-2">
       <div className="bg-linear-to-t md:bg-linear-to-r from-background via-backdround via-backdround via-backdround to-background/0 w-full h-full md:h-full self-end grid place-items-center md:items-start md:justify-start py-6 md:pl-6">
