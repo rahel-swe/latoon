@@ -17,5 +17,7 @@
     "lib": "@latoon/ui/lib",
     "ui": "@latoon/ui/components"
   },
-  "iconLibrary": "lucide"
+  "iconLibrary": "lucide",
+  "registries": {},
+  "rtl": true
 }

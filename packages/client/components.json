@@ -18,5 +18,6 @@
     "utils": "@latoon/ui/lib/utils",
     "ui": "@latoon/ui/components"
   },
-  "registries": {}
+  "registries": {},
+  "rtl": true
 }

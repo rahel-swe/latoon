@@ -4,6 +4,7 @@ import './app.css';
 import '@latoon/ui/globals.css';
 import { Toaster } from '@latoon/ui/components/sonner';
 import Providers from '@/providers/providers-base';
+import { DirectionProvider } from '@latoon/ui/components/direction';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -24,7 +25,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      dir="rtl"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body className={`${inter.variable} font-sans antialiased`}>
         <Providers>{children}</Providers>
         <Toaster />
