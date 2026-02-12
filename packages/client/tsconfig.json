@@ -21,6 +21,7 @@
 
     "paths": {
       "@/*": ["./*"],
+      "@/src/*": ["./src/*"],
       "@latoon/ui/*": ["../ui/src/*"],
       "@contracts/shared/*": ["../contracts/src/*"]
     }
