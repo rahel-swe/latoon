@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import './app.css';
 import '@latoon/ui/globals.css';
-import Providers from '@/providers/providers-base';
 
 export const metadata: Metadata = {
   title: 'Latoon Social App',
@@ -15,10 +14,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body>
-        <Providers>{children}</Providers>
-      </body>
+    <html data-scroll-behavior="smooth">
+      <body>{children}</body>
     </html>
   );
 }

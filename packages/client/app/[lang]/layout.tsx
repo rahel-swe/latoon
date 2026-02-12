@@ -1,7 +1,11 @@
 import React from 'react';
 import { DirectionProvider } from '@latoon/ui/components/direction';
-import { Inter, Noto_Naskh_Arabic } from 'next/font/google';
+import { Noto_Sans_Arabic, Inter } from 'next/font/google';
 import { Toaster } from '@latoon/ui/components/sonner';
+import Providers from '@/providers/providers-base';
+import { getDirection } from '@/lib/direction';
+
+export type LanguageParamsType = { lang: 'en' | 'ps' | 'fa' };
 
 // English (Latin)
 const inter = Inter({
@@ -12,7 +16,7 @@ const inter = Inter({
 });
 
 // Pashto | Farsi
-const notoNaskh = Noto_Naskh_Arabic({
+const notoNaskh = Noto_Sans_Arabic({
   subsets: ['arabic'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
@@ -24,11 +28,10 @@ export default async function LocaleLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: { lang: 'en' | 'ps' | 'fa' };
+  params: LanguageParamsType;
 }) {
-  const par = await params;
-
-  const isRtl = ['ps', 'fa'].includes(par.lang);
+  const { lang } = await params;
+  const { direction } = getDirection(lang);
 
   const fonts = {
     en: inter,
@@ -37,10 +40,10 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={par.lang} dir={isRtl ? 'rtl' : 'ltr'}>
-      <body className={`${fonts[par.lang].className}`}>
-        <DirectionProvider dir={isRtl ? 'rtl' : 'ltr'}>
-          {children}
+    <html lang={lang} dir={direction} className={fonts[lang].className}>
+      <body cz-shortcut-listen="true">
+        <DirectionProvider dir={direction}>
+          <Providers>{children}</Providers>
           <Toaster />
         </DirectionProvider>
       </body>

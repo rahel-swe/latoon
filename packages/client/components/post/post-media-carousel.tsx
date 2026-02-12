@@ -12,10 +12,12 @@ import {
 import { cn } from '@latoon/ui/lib/utils';
 import type { Post } from '@contracts/shared/types/post-types';
 import { useEffect, useState } from 'react';
+import { useDirection } from '@latoon/ui/components/direction';
 
 const PostMediaCarousel = ({ media }: { media: Post['media'] }) => {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
+  const direction = useDirection();
 
   useEffect(() => {
     if (!api) return;
@@ -32,7 +34,14 @@ const PostMediaCarousel = ({ media }: { media: Post['media'] }) => {
 
   return (
     <div className="mx-auto w-full rounded-md relative">
-      <Carousel setApi={setApi} className="w-full">
+      <Carousel
+        setApi={setApi}
+        className="w-full"
+        opts={{
+          axis: 'x',
+          direction: direction === 'rtl' ? 'rtl' : 'ltr',
+        }}
+      >
         <CarouselContent>
           {visibleMedia.map((file) => (
             <CarouselItem key={file.key} className="basis-full">

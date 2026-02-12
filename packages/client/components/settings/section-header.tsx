@@ -13,12 +13,7 @@ const SectionHeader = ({
 }: SectionHeaderProps) => {
   return (
     <div className={cn('border-b', className)}>
-      <p
-        className={cn(
-          'px-4 py-4 text-xl font-semibold font-sans',
-          titleClassName,
-        )}
-      >
+      <p className={cn('px-4 py-4 text-xl font-semibold', titleClassName)}>
         {title}
       </p>
     </div>
