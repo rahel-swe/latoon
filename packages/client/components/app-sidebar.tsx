@@ -24,7 +24,7 @@ export function AppSidebar() {
         triggerSlot={
           <Button
             size="icon-lg"
-            className="fixed bottom-22 right-6 z-40 rounded-sm"
+            className="fixed bottom-22 en-6 z-40 rounded-sm"
           >
             <Plus className="size-6" />
           </Button>

@@ -7,18 +7,24 @@ import { getDirection } from '@/lib/direction';
 
 export type LanguageParamsType = { lang: 'en' | 'ps' | 'fa' };
 
-// English (Latin)
-const inter = Inter({
+const eng = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-sans',
+  variable: '--font-eng',
   preload: false,
 });
 
-// Pashto | Farsi
-const notoNaskh = Noto_Sans_Arabic({
+const arb = Noto_Sans_Arabic({
   subsets: ['arabic'],
   weight: ['400', '500', '600', '700'],
+  variable: '--font-arb',
+  preload: false,
+});
+
+// optional: a default fallback
+const sans = Inter({
+  subsets: ['latin'],
+  weight: ['400'],
   variable: '--font-sans',
   preload: false,
 });
@@ -34,14 +40,17 @@ export default async function LocaleLayout({
   const { direction } = getDirection(lang);
 
   const fonts = {
-    en: inter,
-    ps: notoNaskh,
-    fa: notoNaskh,
+    en: eng,
+    ps: arb,
+    fa: arb,
   };
 
   return (
-    <html lang={lang} dir={direction} className={fonts[lang].className}>
-      <body cz-shortcut-listen="true">
+    <html lang={lang} dir={direction}>
+      <body
+        cz-shortcut-listen="true"
+        className={`${eng.variable} ${arb.variable} ${sans.variable} ${fonts[lang].className}`}
+      >
         <DirectionProvider dir={direction}>
           <Providers>{children}</Providers>
           <Toaster />
