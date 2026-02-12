@@ -5,7 +5,7 @@ import { Toaster } from '@latoon/ui/components/sonner';
 import Providers from '@/providers/providers-base';
 import { getDirection } from '@/lib/direction';
 
-export type LanguageParamsType = { lang: 'en' | 'ps' | 'fa' };
+export type LocaleParamsType = { lang: 'en' | 'ps' | 'fa' };
 
 const eng = Inter({
   subsets: ['latin'],
@@ -34,7 +34,7 @@ export default async function LocaleLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: LanguageParamsType;
+  params: LocaleParamsType;
 }) {
   const { lang } = await params;
   const { direction } = getDirection(lang);

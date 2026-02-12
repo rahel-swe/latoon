@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Badge } from '@latoon/ui/components/badge';
+import { isArabicScript } from '@/lib/language-detector';
 
 interface PostContentProps {
   text: string;
@@ -14,12 +15,16 @@ export const PostContent = ({ text, maxChars = 180 }: PostContentProps) => {
 
   const isTruncated = text.length > maxChars;
 
+  const isArabic = isArabicScript(text);
+
   return (
     <div className="text-sm leading-relaxed">
       <p
         className={`transition-all duration-500 ease-in-out ${
           expanded ? 'line-clamp-none' : 'line-clamp-2'
-        }`}
+        }
+          ${isArabic ? 'font-arb' : 'font-sans'}`}
+        dir={isArabic ? 'rtl' : 'ltr'}
       >
         {text}
       </p>

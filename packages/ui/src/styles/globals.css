@@ -2,8 +2,8 @@
 @import 'tw-animate-css';
 
 @source "../../../client/**/*.{ts,tsx}";
-@source "../../../client/app/**/*.{ts,tsx}";
-@source "../components/**/*.{ts,tsx}";
+@source "../../../client/src/app/**/*.{ts,tsx}";
+@source "../src/components/**/*.{ts,tsx}";
 @source "../../**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
 
