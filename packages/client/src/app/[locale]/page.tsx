@@ -6,51 +6,86 @@ import {
   FieldSeparator,
 } from '@latoon/ui/components/field';
 import { Chrome, Facebook, Mail } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { use } from 'react';
 
-const WelcomePage = ({ params }: { params: { lang: 'en' | 'ps' | 'fa' } }) => {
+const WelcomePage = () => {
+  const t = useTranslations('WelcomePage');
+  const providerT = useTranslations('WelcomePage.providers');
+
   return (
-    <div className="min-h-dvh welcome-bg grid md:grid-cols-2">
-      <div className="bg-linear-to-t md:bg-linear-to-r from-background via-backdround via-backdround via-backdround to-background/0 w-full h-full md:h-full self-end grid place-items-center md:items-start md:justify-start py-6 md:pl-6">
-        <div className="max-w-90 flex flex-col items-start justify-center gap-6 h-full mt-10 md:mt-0">
+    <div className="min-h-dvh welcome-bg grid">
+      <div
+        className="
+    bg-linear-to-t
+    md:ltr:bg-linear-to-r
+    md:rtl:bg-linear-to-l
+    from-background
+    via-background/85
+    to-background/0
+    w-full h-full
+    self-end
+    grid
+    place-items-center
+    md:place-items-start
+    py-6
+    md:ps-8 md:max-w-130"
+      >
+        <div className="max-w-90 md:rtl:max-w-120 md:ltr:max-w-100 flex flex-col items-start justify-center gap-6 h-full mt-10 md:mt-0">
           <AppLogo
             imageHeight={60}
             imageWidth={60}
             titleClassnName="text-3xl text-white"
           />
+
           <div className="mb-6 md:mb-0">
-            <h1 className="font-bold text-3xl max-w-90 ">
-              Where communities find What matters.
+            <h1 className="font-bold text-3xl rtl:leading-relaxed">
+              {t('title')}
             </h1>
-            <p className="text-sm hidden md:block mt-3">
-              We know how hard it is to navigate public life in Afghanistan.
-              Latoon simplifies everything—find lost items, access public
-              services, get emergency help, post notices, and learn—all in one
-              spot.
-            </p>
+
+            <p className="text-sm hidden md:block mt-3">{t('description')}</p>
           </div>
 
-          <FieldGroup className="mx-auto gap-4">
-            <OAuthButton provider="Facebook" Icon={Facebook} />
-            <OAuthButton provider="Google" Icon={Chrome} />
-            <FieldSeparator>OR</FieldSeparator>
-            <Link href="/sign-up">
+          <FieldGroup className="mx-auto md:ml-auto gap-4 max-w-90 md:m-0">
+            <OAuthButton provider={providerT('facebook')} Icon={Facebook} />
+
+            <OAuthButton provider={providerT('google')} Icon={Chrome} />
+
+            <FieldSeparator>{t('or')}</FieldSeparator>
+
+            <Link href="/sign-up" className="w-full">
               <OAuthButton
-                variant={'secondary'}
+                variant="outline"
                 Icon={Mail}
-                provider="Email"
-                className="w-full"
+                provider={providerT('email')}
+                className="w-full backdrop-blur-sm"
               />
             </Link>
+
+            {/* Legal section using rich translation */}
             <FieldDescription className="text-center">
-              By continuing, you agree to our
-              <Link href="/terms">Terms of Service</Link> and{' '}
-              <Link href="/privacy">Privacy Policy</Link>.
+              {t.rich('legal.full', {
+                terms: (chunks) => (
+                  <Link href="/terms" className="underline">
+                    {chunks}
+                  </Link>
+                ),
+                privacy: (chunks) => (
+                  <Link href="/privacy" className="underline">
+                    {chunks}
+                  </Link>
+                ),
+              })}
             </FieldDescription>
 
             <FieldDescription className="text-center">
-              Already have an account? <Link href={'/sign-in'}>Sign In</Link>
+              {t.rich('auth.signInPrompt', {
+                signIn: (chunks) => (
+                  <Link href="/sign-in" className="underline">
+                    {chunks}
+                  </Link>
+                ),
+              })}
             </FieldDescription>
           </FieldGroup>
         </div>

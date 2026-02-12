@@ -3,7 +3,7 @@
 import { usePostQueryStore } from '@/src/store/post-query-store';
 import SingleSelectFilter from './single-select-filter';
 import { postTypeOptions } from '@/src/constants/categories';
-import { useQuerySearch } from '@/hooks/use-query-search';
+import { useQuerySearch } from '@/src/hooks/use-query-search';
 import { useEffect } from 'react';
 import { PostType } from '@contracts/shared/types/post-types';
 

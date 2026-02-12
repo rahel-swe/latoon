@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
 import './app.css';
 import '@latoon/ui/globals.css';
 
@@ -15,7 +16,9 @@ export default function RootLayout({
 }>) {
   return (
     <html data-scroll-behavior="smooth">
-      <body>{children}</body>
+      <body>
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      </body>
     </html>
   );
 }

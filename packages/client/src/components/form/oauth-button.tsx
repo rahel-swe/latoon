@@ -2,6 +2,7 @@ import { Button, buttonVariants } from '@latoon/ui/components/button';
 import { cn } from '@latoon/ui/lib/utils';
 import { VariantProps } from 'class-variance-authority';
 import type { LucideIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 type OAuthButtonProps = {
   Icon: LucideIcon;
@@ -17,6 +18,8 @@ const OAuthButton = ({
   className,
   ...props
 }: OAuthButtonProps) => {
+  const t = useTranslations('WelcomePage.providers');
+
   return (
     <Button
       type="button"
@@ -25,7 +28,7 @@ const OAuthButton = ({
       onClick={onClick}
     >
       <Icon />
-      Continue with {provider}
+      {t('continueWith', { provider })}
     </Button>
   );
 };

@@ -8,17 +8,17 @@ import type {
   PostType,
 } from '@contracts/shared/types/post-types';
 import { postSchema } from '@contracts/shared/schemas/post-schemas';
-import { useUploadPostMedia } from '@/hooks/use-upload-post-media';
+import { useUploadPostMedia } from '@/src/hooks/use-upload-post-media';
 import {
   useCreatePostMutation,
   useUpdatePostMutation,
 } from '@/src/queries/posts-queries';
 import { useFileDraftStore } from '@/src/store/file-draft-store';
-import { normalizePostPayload } from '@/lib/normalize-post-payload';
+import { normalizePostPayload } from '@/src/lib/normalize-post-payload';
 import { POST_TYPE_CONFIG } from '@/src/config/post-type-config';
 import { useEffect, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { usePostFormInitialValues } from '@/hooks/use-post-form-initial-values';
+import { usePostFormInitialValues } from '@/src/hooks/use-post-form-initial-values';
 import { useRouter } from 'next/navigation';
 
 export function usePostForm({

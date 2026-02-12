@@ -4,8 +4,17 @@ import { Noto_Sans_Arabic, Inter } from 'next/font/google';
 import { Toaster } from '@latoon/ui/components/sonner';
 import Providers from '@/src/providers/providers-base';
 import { getDirection } from '@/src/lib/direction';
+import { hasLocale } from 'next-intl';
+import { routing } from '@/src/i18n/routing';
+import { notFound } from 'next/navigation';
 
-export type LocaleParamsType = { locale: 'en' | 'ps' | 'fa' };
+export type Locales = 'en' | 'ps' | 'fa';
+export type LocaleParams = Promise<{ locale: Locales }>;
+
+type Props = {
+  children: React.ReactNode;
+  params: LocaleParams;
+};
 
 const eng = Inter({
   subsets: ['latin'],
@@ -29,16 +38,11 @@ const sans = Inter({
   preload: false,
 });
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: LocaleParamsType;
-}) {
+export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
-  const { direction } = getDirection(locale);
+  if (!hasLocale(routing.locales, locale)) notFound();
 
+  const { direction } = getDirection(locale);
   const fonts = {
     en: eng,
     ps: arb,

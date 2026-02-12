@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from '@latoon/ui/components/card';
 import { Textarea } from '@latoon/ui/components/textarea';
-import { usePostForm } from '@/hooks/use-post-form';
+import { usePostForm } from '@/src/hooks/use-post-form';
 import { FormProvider } from 'react-hook-form';
 import type { Post, PostType } from '@contracts/shared/types/post-types';
 import PostFormAddMedia from './post-form-add-media';

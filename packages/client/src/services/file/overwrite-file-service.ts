@@ -1,6 +1,6 @@
-import { supabaseClient } from '@/lib/supabase-client';
+import { supabaseClient } from '@/src/lib/supabase-client';
 import { AppFile, FileType } from '@contracts/shared/types/post-types';
-import { APP_BUCKET, cacheBustedUrl } from '@/lib/file/file-utils';
+import { APP_BUCKET, cacheBustedUrl } from '@/src/lib/file/file-utils';
 import { FileOperationResult } from '@/src/types/file-types';
 
 export const overwriteFile = async (

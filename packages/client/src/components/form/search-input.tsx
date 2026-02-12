@@ -1,6 +1,6 @@
 'use client';
 
-import { useQuerySearch } from '@/hooks/use-query-search';
+import { useQuerySearch } from '@/src/hooks/use-query-search';
 import {
   InputGroup,
   InputGroupAddon,

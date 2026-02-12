@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@latoon/ui/lib/utils';
+import { useTranslations } from 'next-intl';
 
 const AppLogo = ({
   title = true,
@@ -15,6 +16,7 @@ const AppLogo = ({
   imageHeight?: number;
   imageWidth?: number;
 }) => {
+  const t = useTranslations('App');
   return (
     <Link href="/">
       <div className={cn('flex gap-x-2 text-lg', className)}>
@@ -32,7 +34,7 @@ const AppLogo = ({
               titleClassnName,
             )}
           >
-            Latoon
+            {t('name')}
           </span>
         )}
       </div>

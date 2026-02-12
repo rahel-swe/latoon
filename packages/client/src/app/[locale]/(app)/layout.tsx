@@ -3,7 +3,7 @@ import { AppSidebar } from '@/src/components/app-sidebar';
 import AppTabs from '@/src/components/app-tabs';
 import PostsCardsSkeleton from '@/src/components/skeletons/posts-cards-sckeleton';
 import { Suspense } from 'react';
-import { LocaleParamsType } from '../layout';
+import { LocaleParams } from '../layout';
 import { cn } from '@latoon/ui/lib/utils';
 
 export default async function AppLayout({
@@ -11,7 +11,7 @@ export default async function AppLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: LocaleParamsType;
+  params: LocaleParams;
 }) {
   return (
     <div className="flex flex-col">

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Badge } from '@latoon/ui/components/badge';
-import { isArabicScript } from '@/lib/language-detector';
+import { isArabicScript } from '@/src/lib/language-detector';
 
 interface PostContentProps {
   text: string;

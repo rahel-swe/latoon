@@ -1,9 +1,9 @@
 import { uploadFile } from '@/src/services/file/upload-file-service';
 import { authClient } from '@/src/lib/auth-client';
-import { optimizedAndPreview } from '@/lib/file/optimized-and-preview';
+import { optimizedAndPreview } from '@/src/lib/file/optimized-and-preview';
 import { useCallback, useState } from 'react';
 import { overwriteFile } from '@/src/services/file/overwrite-file-service';
-import { AVATAR_BUCKET } from '@/lib/file/file-utils';
+import { AVATAR_BUCKET } from '@/src/lib/file/file-utils';
 import { removeFilesFromSupabase } from '@/src/services/file/remove-file-service';
 
 export type TargetImage = 'avatar' | 'cover';

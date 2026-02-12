@@ -1,4 +1,4 @@
-import apiClient from '@/lib/api-client';
+import apiClient from '@/src/lib/api-client';
 import { usePostQueryStore } from '@/src/store/post-query-store';
 import {
   useInfiniteQuery,

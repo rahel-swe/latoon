@@ -1,6 +1,9 @@
 'use client';
 
-import { TargetImage, useUploadProfileImage } from '@/hooks/use-upload-avatar';
+import {
+  TargetImage,
+  useUploadProfileImage,
+} from '@/src/hooks/use-upload-avatar';
 import { Button } from '@latoon/ui/components/button';
 import { toast } from '@latoon/ui/components/sonner';
 import { cn } from '@latoon/ui/lib/utils';

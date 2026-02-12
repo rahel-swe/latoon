@@ -1,7 +1,7 @@
 'use client';
 
 import { toast } from '@latoon/ui/components/sonner';
-import { useMediaQuery } from '@/hooks/use-media-query';
+import { useMediaQuery } from '@/src/hooks/use-media-query';
 
 import { CreateDrawer } from './create-drawer';
 import CreateDialog from './create-dialog';

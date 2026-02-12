@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation';
 import CreateOverlay from './create-overlay';
 import { Button } from '@latoon/ui/components/button';
 import { Plus } from 'lucide-react';
-import { useMediaQuery } from '@/hooks/use-media-query';
+import { useMediaQuery } from '@/src/hooks/use-media-query';
 
 export function AppSidebar() {
   const pathname = usePathname();

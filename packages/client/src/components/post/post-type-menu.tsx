@@ -1,6 +1,6 @@
 'use client';
 
-import { usePostComposerParams } from '@/hooks/use-post-composer-params';
+import { usePostComposerParams } from '@/src/hooks/use-post-composer-params';
 import {
   Menubar,
   MenubarContent,

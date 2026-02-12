@@ -1,4 +1,4 @@
-import { getFileExtension } from '@/lib/file/file-utils';
+import { getFileExtension } from '@/src/lib/file/file-utils';
 import imageCompression, { type Options } from 'browser-image-compression';
 
 export type ImageRole = 'avatar' | 'post';

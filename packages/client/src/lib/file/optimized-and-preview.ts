@@ -1,5 +1,5 @@
-import { previewFiles } from '@/lib/file/preview-file';
-import { optimizeImage, type ImageRole } from '@/lib/file/optimize-image';
+import { previewFiles } from '@/src/lib/file/preview-file';
+import { optimizeImage, type ImageRole } from '@/src/lib/file/optimize-image';
 import type { AppFile, FileType } from '@contracts/shared/types/post-types';
 
 export const optimizedAndPreview = async (
