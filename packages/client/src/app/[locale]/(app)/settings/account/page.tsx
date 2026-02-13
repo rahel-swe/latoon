@@ -1,7 +1,7 @@
 import AccountAccess from '@/src/components/settings/account-access';
 import AccountDangerZone from '@/src/components/settings/account-danger-zone';
 import SecuritySettings from '@/src/components/settings/security-settings';
-import SectionLayout from '@/layouts/section-layout';
+import SectionLayout from '@/src/layouts/section-layout';
 
 const AccountPage = () => {
   return (

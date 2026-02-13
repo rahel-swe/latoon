@@ -1,6 +1,6 @@
 import ProfileDetailsHeader from '@/src/components/settings/profile-details-header';
 import ProfileDetails from '@/src/components/settings/profile-details-form';
-import SectionLayout from '@/layouts/section-layout';
+import SectionLayout from '@/src/layouts/section-layout';
 
 export default function ProfilePage() {
   return (

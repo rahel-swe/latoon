@@ -1,5 +1,5 @@
 import SearchInput from '@/src/components/form/search-input';
-import SectionLayout from '@/layouts/section-layout';
+import SectionLayout from '@/src/layouts/section-layout';
 
 const SearchPage = () => {
   return (

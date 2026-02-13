@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { Tabs, TabsList, TabsTrigger } from '@latoon/ui/components/tabs';
 import { cn } from '@latoon/ui/lib/utils';
 import { SIDEBAR_ITEMS } from '@/src/constants/tabs-sidebar';
@@ -9,6 +8,7 @@ import CreateOverlay from './create-overlay';
 import { Button } from '@latoon/ui/components/button';
 import { Plus } from 'lucide-react';
 import { useMediaQuery } from '@/src/hooks/use-media-query';
+import { Link } from '../i18n/navigation';
 
 export function AppSidebar() {
   const pathname = usePathname();
@@ -24,7 +24,7 @@ export function AppSidebar() {
         triggerSlot={
           <Button
             size="icon-lg"
-            className="fixed bottom-22 en-6 z-40 rounded-sm"
+            className="fixed bottom-22 end-6 z-40 rounded-sm"
           >
             <Plus className="size-6" />
           </Button>

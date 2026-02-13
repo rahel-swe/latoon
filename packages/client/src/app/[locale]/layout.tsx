@@ -2,14 +2,14 @@ import React from 'react';
 import { DirectionProvider } from '@latoon/ui/components/direction';
 import { Noto_Sans_Arabic, Inter } from 'next/font/google';
 import { Toaster } from '@latoon/ui/components/sonner';
-import Providers from '@/src/providers/providers-base';
 import { getDirection } from '@/src/lib/direction';
 import { hasLocale } from 'next-intl';
 import { routing } from '@/src/i18n/routing';
 import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
 
-export type Locales = 'en' | 'ps' | 'fa';
-export type LocaleParams = Promise<{ locale: Locales }>;
+export type LocaleType = 'en' | 'ps' | 'fa';
+export type LocaleParams = Promise<{ locale: LocaleType }>;
 
 type Props = {
   children: React.ReactNode;
@@ -49,17 +49,20 @@ export default async function LocaleLayout({ children, params }: Props) {
     fa: arb,
   };
 
+  setRequestLocale(locale);
+
   return (
-    <html lang={locale} dir={direction}>
-      <body
-        cz-shortcut-listen="true"
-        className={`${eng.variable} ${arb.variable} ${sans.variable} ${fonts[locale].className}`}
-      >
-        <DirectionProvider dir={direction}>
-          <Providers>{children}</Providers>
-          <Toaster />
-        </DirectionProvider>
-      </body>
-    </html>
+    <main
+      lang={locale}
+      dir={direction}
+      className={`${eng.variable} ${arb.variable} ${sans.variable} ${fonts[locale].className}`}
+      suppressHydrationWarning
+    >
+      <DirectionProvider dir={direction}>
+        {children}
+
+        <Toaster />
+      </DirectionProvider>
+    </main>
   );
 }

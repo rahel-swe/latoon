@@ -1,4 +1,4 @@
-import SectionLayout from '@/layouts/section-layout';
+import SectionLayout from '@/src/layouts/section-layout';
 
 const NotificationsPage = () => {
   return (

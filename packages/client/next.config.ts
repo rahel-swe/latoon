@@ -16,7 +16,8 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'durpansvkjzwsxmewlvu.supabase.co',
-        pathname: '/storage/v1/object/public/**',
+        port: '',
+        pathname: '**',
       },
     ],
   },

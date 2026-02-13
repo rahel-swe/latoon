@@ -53,6 +53,8 @@ const PostMediaCarousel = ({ media }: { media: Post['media'] }) => {
                       alt="post media"
                       width={1200}
                       height={800}
+                      style={{ objectFit: 'contain' }}
+                      placeholder="empty"
                       className="w-full h-auto object-cover"
                       sizes="(max-width: 768px) 100vw, 600px"
                       priority={false}
