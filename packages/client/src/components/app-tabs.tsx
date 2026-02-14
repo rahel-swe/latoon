@@ -26,7 +26,7 @@ const AppTabs = ({ className }: { className?: string }) => {
     <nav
       className={cn(
         'fixed inset-x-0 bottom-0 z-30 sm:hidden',
-        'border-t border-border/60 bg-background/90 backdrop-blur-md',
+        'border-t border-border/60 bg-background/90 backdrop-blur-lg',
         'pb-[calc(env(safe-area-inset-bottom,0)+0.25rem)] pt-1.5 rounded-t-4xl',
         className,
       )}
@@ -43,14 +43,14 @@ const AppTabs = ({ className }: { className?: string }) => {
                 prefetch={false}
                 className={cn(
                   'group flex h-14 flex-col items-center justify-center',
-                  'text-[0.65rem] font-medium tracking-[0.02em]',
+                  'text-[0.7rem] font-medium tracking-[0.02em]',
                   isActive ? 'text-primary' : 'text-muted-foreground',
                 )}
               >
                 <div className="flex flex-col items-center justify-center gap-1">
                   <Icon
                     className={cn(
-                      'h-5.5 w-5.5',
+                      'h-6 w-6',
                       isActive ? 'text-primary' : 'text-muted-foreground',
                     )}
                   />

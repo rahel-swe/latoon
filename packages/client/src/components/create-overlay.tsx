@@ -6,6 +6,7 @@ import { useMediaQuery } from '@/src/hooks/use-media-query';
 import { CreateDrawer } from './create-drawer';
 import CreateDialog from './create-dialog';
 import { useCallback, useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 export type CreateOverlayProps = {
   triggerSlot: React.ReactNode;
@@ -14,11 +15,12 @@ export type CreateOverlayProps = {
 export const CreateOverlay = ({ triggerSlot }: CreateOverlayProps) => {
   const [open, setOpen] = useState(false);
   const isDesktop = useMediaQuery('(min-width: 768px)');
+  const t = useTranslations('Common');
 
-  const handleItemClick = useCallback((label: string) => {
-    toast.info(`${label} flow is coming soon!`);
+  const handleItemClick = useCallback(() => {
+    toast.info(t('toast.comingSoon'));
     setOpen(false);
-  }, []);
+  }, [t]);
 
   return isDesktop ? (
     <CreateDialog

@@ -13,6 +13,7 @@ export const SIDEBAR_ITEMS = [
   { value: 'status', to: '/status', icon: StatusIcon, label: 'Status' },
   { value: 'learn', to: '/learn', icon: BookOpenText, label: 'Learn' },
   { value: 'service', to: '/service', icon: LifeBuoy, label: 'Service' },
+  { value: 'admin', to: '/admin', icon: LifeBuoy, label: 'Admin' },
 ];
 
 export const TABS_ITEMS = [

@@ -2,17 +2,21 @@ import { AppHeader } from '@/src/components/app-header';
 import { AppSidebar } from '@/src/components/app-sidebar';
 import AppTabs from '@/src/components/app-tabs';
 import PostsCardsSkeleton from '@/src/components/skeletons/posts-cards-sckeleton';
-import { Suspense } from 'react';
+import { Suspense, use } from 'react';
 import { LocaleParams } from '../layout';
 import { cn } from '@latoon/ui/lib/utils';
+import { setRequestLocale } from 'next-intl/server';
 
-export default async function AppLayout({
+export default function AppLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
   params: LocaleParams;
 }) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+
   return (
     <div className="flex flex-col">
       <AppHeader />

@@ -16,7 +16,7 @@ import { CreateOverlayProps } from './create-overlay';
 type CreateDialogProps = CreateOverlayProps & {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onItemClick: (title: string) => void;
+  onItemClick: () => void;
 };
 
 export const CreateDialog = ({
@@ -39,7 +39,7 @@ export const CreateDialog = ({
         <ItemGroup className="p-4 gap-3 grid grid-cols-2">
           {CREATE_ITEMS.map(
             ({ icon, title, description, href, label, color }) => (
-              <Link href={href} key={title} onClick={() => onItemClick(title)}>
+              <Link href={href} key={title} onClick={() => onItemClick()}>
                 <CreateItem
                   icon={icon}
                   title={title}
