@@ -5,10 +5,11 @@ import { usePathname } from 'next/navigation';
 import { useMemo } from 'react';
 import { TABS_ITEMS } from '@/src/constants/tabs-sidebar';
 import { cn } from '@latoon/ui/lib/utils';
+import { useTranslations } from 'next-intl';
 
 const AppTabs = ({ className }: { className?: string }) => {
   const pathname = usePathname();
-
+  const t = useTranslations('Navigation');
   const currentRoute = useMemo(
     () => pathname.split('/').pop() ?? '',
     [pathname],
@@ -33,7 +34,7 @@ const AppTabs = ({ className }: { className?: string }) => {
       aria-label="Main navigation"
     >
       <ul className="mx-auto flex items-stretch justify-between px-2">
-        {TABS_ITEMS.map(({ value, to, icon: Icon, label }) => {
+        {TABS_ITEMS.map(({ value, to, icon: Icon }) => {
           const isActive = activeTab.value === value;
 
           return (
@@ -54,7 +55,7 @@ const AppTabs = ({ className }: { className?: string }) => {
                       isActive ? 'text-primary' : 'text-muted-foreground',
                     )}
                   />
-                  <span>{label}</span>
+                  <span>{t(value)}</span>
                   <span
                     className={cn(
                       'mt-0.5 h-1 w-4 rounded-full transition-colors duration-150',

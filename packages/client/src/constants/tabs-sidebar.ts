@@ -3,28 +3,26 @@ import { HomeIcon } from './home-icon';
 import { StatusIcon } from './status-icon';
 
 export const SIDEBAR_ITEMS = [
-  { value: 'feed', to: '/feed', icon: HomeIcon, label: 'Feed' },
+  { value: 'feed', to: '/feed', icon: HomeIcon },
   {
-    value: 'emergency',
-    to: '/emergency',
+    value: 'help',
+    to: '/help',
     icon: Droplets,
-    label: 'Emergency',
   },
-  { value: 'status', to: '/status', icon: StatusIcon, label: 'Status' },
-  { value: 'learn', to: '/learn', icon: BookOpenText, label: 'Learn' },
-  { value: 'service', to: '/service', icon: LifeBuoy, label: 'Service' },
-  { value: 'admin', to: '/admin', icon: LifeBuoy, label: 'Admin' },
+  { value: 'status', to: '/status', icon: StatusIcon },
+  { value: 'learn', to: '/learn', icon: BookOpenText },
+  { value: 'service', to: '/service', icon: LifeBuoy },
+  { value: 'admin', to: '/admin', icon: LifeBuoy },
 ];
 
 export const TABS_ITEMS = [
-  { value: 'feed', to: '/feed', icon: HomeIcon, label: 'Feed' },
+  { value: 'feed', to: '/feed', icon: HomeIcon },
   {
-    value: 'emergency',
-    to: '/emergency',
+    value: 'help',
+    to: '/help',
     icon: Droplets,
-    label: 'Emergency',
   },
-  { value: 'status', to: '/status', icon: StatusIcon, label: 'Status' },
-  { value: 'learn', to: '/learn', icon: BookOpenText, label: 'Learn' },
-  { value: 'service', to: '/service', icon: LifeBuoy, label: 'Service' },
+  { value: 'status', to: '/status', icon: StatusIcon },
+  { value: 'learn', to: '/learn', icon: BookOpenText },
+  { value: 'service', to: '/service', icon: LifeBuoy },
 ];

@@ -9,8 +9,10 @@ import { Button } from '@latoon/ui/components/button';
 import { Plus } from 'lucide-react';
 import { useMediaQuery } from '@/src/hooks/use-media-query';
 import { Link } from '../i18n/navigation';
+import { useTranslations } from 'next-intl';
 
 export function AppSidebar() {
+  const t = useTranslations('Navigation');
   const pathname = usePathname();
   const isDesktop = useMediaQuery('(min-width: 640px)');
 
@@ -51,7 +53,7 @@ export function AppSidebar() {
               </Button>
             }
           />
-          {SIDEBAR_ITEMS.map(({ value, to, icon: Icon, label }) => (
+          {SIDEBAR_ITEMS.map(({ value, to, icon: Icon }) => (
             <TabsTrigger key={value} value={value} className="group px-4">
               <Link
                 href={to}
@@ -62,7 +64,7 @@ export function AppSidebar() {
                   className="text-[0.57rem] 
                 font-medium text-wrap"
                 >
-                  {label}
+                  {t(value)}
                 </span>
               </Link>
             </TabsTrigger>

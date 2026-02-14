@@ -111,4 +111,14 @@
   .scroll-auto-hide {
     scrollbar-width: none; /* Firefox */
   }
+
+  .my-masonry-grid {
+    display: -webkit-box; /* Not needed if autoprefixing */
+    display: -ms-flexbox; /* Not needed if autoprefixing */
+    display: flex;
+    width: auto;
+  }
+  .my-masonry-grid_column {
+    background-clip: padding-box;
+  }
 }
