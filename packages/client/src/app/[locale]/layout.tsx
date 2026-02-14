@@ -60,7 +60,6 @@ export default async function LocaleLayout({ children, params }: Props) {
     >
       <DirectionProvider dir={direction}>
         {children}
-
         <Toaster />
       </DirectionProvider>
     </main>

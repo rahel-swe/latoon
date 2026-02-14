@@ -18,7 +18,7 @@ const OAuthButton = ({
   className,
   ...props
 }: OAuthButtonProps) => {
-  const t = useTranslations('WelcomePage.providers');
+  const t = useTranslations('Auth.providers');
 
   return (
     <Button

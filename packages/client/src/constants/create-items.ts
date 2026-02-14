@@ -24,7 +24,7 @@ export const colorClasses: Record<string, { badge: string; icon: string }> = {
 
 export const CREATE_ITEMS: MenuItem[] = [
   {
-    href: '/post-composer?mode=new&type=feed',
+    href: '#',
     icon: Edit3,
     title: 'Create post',
     description: 'Share updates or announcements.',
@@ -32,7 +32,7 @@ export const CREATE_ITEMS: MenuItem[] = [
     color: 'emerald', // success / positive action [web:6]
   },
   {
-    href: '/verify?mode=new',
+    href: '#',
     icon: ShieldCheck,
     title: 'Verify item',
     description: 'Submit docs or report lost / found.',
@@ -40,7 +40,7 @@ export const CREATE_ITEMS: MenuItem[] = [
     color: 'sky', // trust / verification, cooler blue-green [web:7]
   },
   {
-    href: '/directory?mode=new',
+    href: '#',
     icon: Landmark,
     title: 'Directory entry',
     description: 'Add or update a public listing.',

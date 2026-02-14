@@ -50,8 +50,8 @@ export const ProfileMenu = () => {
           <UserAvatar className="size-10.5" />
         </MenubarTrigger>
 
-        <MenubarContent className="mr-4 min-w-50">
-          <div className="text-sm flex flex-col gap-2 px-2 py-1">
+        <MenubarContent className="me-2 min-w-50">
+          <div>
             <ModeToggle className="scale-80 md:scale-90" />
           </div>
 

@@ -1,26 +1,45 @@
 {
   "App": {
     "name": "Latoon",
-    "logoAlt": "Latoon Logo"
+    "logoAlt": "Latoon logo"
   },
+
+  "Common": {
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "loading": "Loading...",
+    "retry": "Retry",
+
+    "toast": {
+      "comingSoon": "This feature is coming soon.",
+      "notAvailable": "This action is not available yet.",
+      "saved": "Your changes have been saved.",
+      "error": "Something went wrong. Please try again."
+    }
+  },
+
   "WelcomePage": {
     "title": "Where communities find what matters.",
     "description": "We know how hard it is to navigate public life in Afghanistan. Latoon simplifies everything — find lost items, access public services, get emergency help, post notices, and learn — all in one place.",
+    "or": "OR"
+  },
 
-    "or": "OR",
-
+  "Auth": {
     "providers": {
       "continueWith": "Continue with {provider}",
       "facebook": "Facebook",
       "google": "Google",
       "email": "Email"
     },
-
     "legal": {
       "full": "By continuing, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
     },
-    "auth": {
-      "signInPrompt": "Already have an account? <signIn>Sign In</signIn>"
-    }
+    "signInPrompt": "Already have an account? <signIn>Sign in</signIn>"
   }
 }

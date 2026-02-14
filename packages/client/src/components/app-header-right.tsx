@@ -5,7 +5,7 @@ import { Button } from '@latoon/ui/components/button';
 import { Search, Bell } from 'lucide-react';
 import Link from 'next/link';
 import ProfileMenu from './profile-menu';
-import LanguageSwitcher from './language-switcher';
+import LocaleSwitcher from './locale-switcher';
 
 const AppHeaderRight = () => {
   const { isPending, data } = authClient.useSession();
@@ -25,7 +25,7 @@ const AppHeaderRight = () => {
         </div>
       ) : (
         <div className="flex items-center gap-x-3">
-          <LanguageSwitcher triggerClassName="" />
+          <LocaleSwitcher triggerClassName="dark:border-0 hidden sm:flex" />
           <Link href={'/search'} className="sm:hidden">
             <Button variant={'secondary'} size="icon-lg">
               <Search className="size-4.5" />
