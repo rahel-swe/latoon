@@ -9,17 +9,16 @@ import {
 import { Kbd } from '@latoon/ui/components/kbd';
 import { cn } from '@latoon/ui/lib/utils';
 import { SearchIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 interface SearchInputProps {
   className?: string;
   placeholder?: string;
 }
 
-const SearchInput = ({
-  placeholder = 'Search posts...',
-  className,
-}: SearchInputProps) => {
+const SearchInput = ({ placeholder, className }: SearchInputProps) => {
   const [searchValue, setSearchValue] = useQuerySearch();
+  const t = useTranslations('App.Header');
 
   return (
     <InputGroup
@@ -30,7 +29,7 @@ const SearchInput = ({
       )}
     >
       <InputGroupInput
-        placeholder={placeholder}
+        placeholder={placeholder ?? t('searchPlaceholder')}
         value={searchValue || ''}
         onChange={(e) => setSearchValue(e.target.value)}
       />

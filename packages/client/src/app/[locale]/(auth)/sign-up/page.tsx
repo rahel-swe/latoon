@@ -4,7 +4,7 @@ import { SignUpForm } from '@/src/components/form/sign-up-form';
 const SignUpPage = () => {
   return (
     <div className="grid gap-10 place-items-center w-full">
-      <AuthHeader />
+      <AuthHeader className="absolute top-6 px-6" />
       <SignUpForm />
     </div>
   );

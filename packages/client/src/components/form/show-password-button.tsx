@@ -8,7 +8,7 @@ const ShowPasswordButton = () => {
 
   return (
     <Button
-      className="absolute top-1.5 right-2 hover:bg-transparent cursor-pointer"
+      className="absolute top-1.5 end-2 hover:bg-transparent cursor-pointer"
       variant="ghost"
       size="icon"
       type="button"

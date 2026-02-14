@@ -3,8 +3,8 @@ import { SignInForm } from '@/src/components/form/sign-in-form';
 
 export default function SignInPage() {
   return (
-    <div className="grid gap-10 place-items-center w-full">
-      <AuthHeader />
+    <div className="flex flex-col items-center justify-between w-full">
+      <AuthHeader className="absolute top-6 px-6" />
       <SignInForm />
     </div>
   );

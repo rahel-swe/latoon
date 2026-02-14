@@ -4,7 +4,11 @@
 declare const messages: {
   "App": {
     "name": "Latoon",
-    "logoAlt": "Latoon logo"
+    "logoAlt": "Latoon logo",
+
+    "Header": {
+      "searchPlaceholder": "Search posts..."
+    }
   },
 
   "Common": {
@@ -51,7 +55,7 @@ declare const messages: {
     "legal": {
       "full": "By continuing, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
     },
-    "signInPrompt": "Already have an account? <signIn>Sign in</signIn>"
+    "signInPrompt": "Already have an account? <signIn>Sign In</signIn>"
   }
 };
 export default messages;

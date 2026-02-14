@@ -1,11 +1,11 @@
 import { AppHeader } from '@/src/components/app-header';
-import { AppSidebar } from '@/src/components/app-sidebar';
+import AppSidebar from '@/src/components/app-sidebar';
 import AppTabs from '@/src/components/app-tabs';
 import PostsCardsSkeleton from '@/src/components/skeletons/posts-cards-sckeleton';
 import { Suspense, use } from 'react';
-import { LocaleParams } from '../layout';
 import { cn } from '@latoon/ui/lib/utils';
 import { setRequestLocale } from 'next-intl/server';
+import { LocaleParams } from '@/src/types/locale-type';
 
 export default function AppLayout({
   children,

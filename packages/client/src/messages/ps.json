@@ -1,7 +1,11 @@
 {
   "App": {
     "name": "لټون",
-    "logoAlt": "د لټون لوګو"
+    "logoAlt": "د لټون لوګو",
+
+    "Header": {
+      "searchPlaceholder": "پوسټونه ولټوئ..."
+    }
   },
 
   "Common": {

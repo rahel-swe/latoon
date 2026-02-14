@@ -1,31 +1,14 @@
-import Link from 'next/link';
-import { ArrowRightCircle } from 'lucide-react';
 import ModeToggle from './toggle-mode';
-import Image from 'next/image';
-import { Button } from '@latoon/ui/components/button';
+import { cn } from '@latoon/ui/lib/utils';
+import AppLogo from './app-logo';
 
-const AuthHeader = () => {
+const AuthHeader = ({ className }: { className?: string }) => {
   return (
-    <div className="grid place-items-center gap-4 w-full">
+    <div className={cn('grid place-items-center gap-4 w-full', className)}>
       <div className="flex items-center justify-between w-full">
-        <Link href="/feed">
-          <Button
-            variant="outline"
-            className="w-max md:ml-10 shadow-none cursor-pointer"
-          >
-            Skip
-            <ArrowRightCircle />
-          </Button>
-        </Link>
+        <AppLogo />
         <ModeToggle className="scale-90" />
       </div>
-
-      <Image
-        src="/latoon_logo-512.png"
-        alt="Latoon Logo"
-        width={65}
-        height={65}
-      />
     </div>
   );
 };

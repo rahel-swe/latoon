@@ -1,7 +1,11 @@
 {
   "App": {
     "name": "لتون",
-    "logoAlt": "لوگوی لتون"
+    "logoAlt": "لوگوی لتون",
+
+    "Header": {
+      "searchPlaceholder": "جستجوی پست‌ها..."
+    }
   },
 
   "Common": {

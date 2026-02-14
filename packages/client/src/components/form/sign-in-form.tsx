@@ -1,6 +1,5 @@
 'use client';
 
-import { Chrome, Facebook } from 'lucide-react';
 import {
   Field,
   FieldDescription,
@@ -18,9 +17,10 @@ import { loginFormSchema } from '@contracts/shared/schemas/auth-schemas';
 import type { loginFormType } from '@contracts/shared/types/auth-types';
 import { toast } from 'sonner';
 import InputField from './input-field';
-import OAuthButton from './oauth-button';
 import { Button } from '@latoon/ui/components/button';
 import { Spinner } from '@latoon/ui/components/spinner';
+import { LogIn } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 export function SignInForm() {
   const {
@@ -30,6 +30,8 @@ export function SignInForm() {
   } = useForm<loginFormType>({
     resolver: zodResolver(loginFormSchema),
   });
+  const tAuth = useTranslations('Auth.providers');
+  const tWelcome = useTranslations('WelcomePage');
 
   const router = useRouter();
   const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
@@ -62,20 +64,22 @@ export function SignInForm() {
   return (
     <div className={'w-full max-w-md'}>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <FieldGroup className="mx-auto pb-6 max-w-85">
-          <Field className="text-center">
-            <h1 className="text-2xl font-semibold">Welcome Back to Latoon</h1>
+        <FieldGroup className="mx-auto pb-6 max-w-85 gap-6">
+          <Field className="text-center mt-20">
+            <h1 className="text-4xl font-semibold">Welcome Back to Latoon!</h1>
           </Field>
 
-          <FieldSet
-            className="grid gap-4  mx-auto w-full"
-            disabled={isSubmitting}
-          >
-            <OAuthButton provider="Facebook" Icon={Facebook} />
-            <OAuthButton provider="Google" Icon={Chrome} />
-          </FieldSet>
+          <Link href={'/providers'}>
+            <Button
+              variant={'outline'}
+              className="py-5.5 w-full mx-auto cursor-pointer tracking-wider mb-4"
+              disabled={isSubmitting}
+            >
+              {tAuth('continueWith', { provider: 'Providers' })} <LogIn />
+            </Button>
+          </Link>
 
-          <FieldSeparator>Or</FieldSeparator>
+          <FieldSeparator>{tWelcome('or')}</FieldSeparator>
 
           <FieldGroup className="mx-auto">
             <FieldSet disabled={isSubmitting}>
@@ -101,7 +105,7 @@ export function SignInForm() {
                 <Button
                   variant="ghost"
                   disabled={isSubmitting}
-                  className="text-xs text  absolute -top-3 text-foreground right-0 dark:hover:bg-transparent"
+                  className="text-xs text  absolute -top-3 text-foreground end-0 dark:hover:bg-transparent"
                 >
                   <Link
                     href="#"
@@ -117,7 +121,6 @@ export function SignInForm() {
                 type="submit"
                 className="py-6 max-w-50 w-full mx-auto rounded-full cursor-pointer tracking-wider mt-2"
                 disabled={isSubmitting}
-                size="sm"
               >
                 {isSubmitting && <Spinner strokeWidth={5} />}
                 Sign In

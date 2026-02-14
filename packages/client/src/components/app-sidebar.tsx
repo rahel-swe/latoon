@@ -11,7 +11,7 @@ import { useMediaQuery } from '@/src/hooks/use-media-query';
 import { Link } from '../i18n/navigation';
 import { useTranslations } from 'next-intl';
 
-export function AppSidebar() {
+const AppSidebar = () => {
   const t = useTranslations('Navigation');
   const pathname = usePathname();
   const isDesktop = useMediaQuery('(min-width: 640px)');
@@ -59,9 +59,9 @@ export function AppSidebar() {
                 href={to}
                 className="group flex flex-col items-center gap-0.5 text-center mx-auto"
               >
-                <Icon className="size-5" />
+                <Icon className="size-6" />
                 <span
-                  className="text-[0.57rem] 
+                  className="text-[0.7rem] 
                 font-medium text-wrap"
                 >
                   {t(value)}
@@ -72,4 +72,6 @@ export function AppSidebar() {
         </TabsList>
       </Tabs>
     );
-}
+};
+
+export default AppSidebar;

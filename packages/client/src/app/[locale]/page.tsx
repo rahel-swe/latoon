@@ -1,21 +1,18 @@
 import AppLogo from '@/src/components/app-logo';
+import AuthFooter from '@/src/components/auth-footer';
 import OAuthButton from '@/src/components/form/oauth-button';
 import LocaleSwitcher from '@/src/components/locale-switcher';
-import {
-  FieldDescription,
-  FieldGroup,
-  FieldSeparator,
-} from '@latoon/ui/components/field';
-import { Chrome, Facebook, Mail } from 'lucide-react';
+import OAuthProviders from '@/src/components/oauth-providers';
+import { Link } from '@/src/i18n/navigation';
+import { LocaleParams } from '@/src/types/locale-type';
+import { FieldGroup, FieldSeparator } from '@latoon/ui/components/field';
+import { Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
-import { LocaleParams } from './layout';
 import { setRequestLocale } from 'next-intl/server';
 import { use } from 'react';
 
 const WelcomePage = ({ params }: { params: LocaleParams }) => {
   const { locale } = use(params);
-
   setRequestLocale(locale);
 
   const tWelcome = useTranslations('WelcomePage');
@@ -33,60 +30,17 @@ const WelcomePage = ({ params }: { params: LocaleParams }) => {
 
           <LocaleSwitcher triggerClassName="fixed top-10 md:top-12 end-10 md:end-12" />
 
-          <div className="mb-6 md:mb-0">
+          <div className="mb-8 md:mb-0 flex flex-col gap-5">
             <h1 className="font-bold text-3xl rtl:leading-relaxed">
               {tWelcome('title')}
             </h1>
 
-            <p className="text-sm hidden md:block mt-3">
-              {tWelcome('description')}
-            </p>
+            <p className="text-sm hidden md:block">{tWelcome('description')}</p>
           </div>
 
-          <FieldGroup className="mx-auto md:ml-auto gap-4 max-w-90 md:m-0">
-            <OAuthButton
-              provider={tAuth('providers.facebook')}
-              Icon={Facebook}
-            />
+          <OAuthProviders className="mx-auto md:ml-auto   md:m-0" />
 
-            <OAuthButton provider={tAuth('providers.google')} Icon={Chrome} />
-
-            <FieldSeparator>{tWelcome('or')}</FieldSeparator>
-
-            <Link href="/sign-up" className="w-full">
-              <OAuthButton
-                variant="outline"
-                Icon={Mail}
-                provider={tAuth('providers.email')}
-                className="w-full backdrop-blur-sm"
-              />
-            </Link>
-
-            <FieldDescription className="text-center">
-              {tAuth.rich('legal.full', {
-                terms: (chunks) => (
-                  <Link href="#" className="underline">
-                    {chunks}
-                  </Link>
-                ),
-                privacy: (chunks) => (
-                  <Link href="#" className="underline">
-                    {chunks}
-                  </Link>
-                ),
-              })}
-            </FieldDescription>
-
-            <FieldDescription className="text-center">
-              {tAuth.rich('signInPrompt', {
-                signIn: (chunks) => (
-                  <Link href="/sign-in" className="underline">
-                    {chunks}
-                  </Link>
-                ),
-              })}
-            </FieldDescription>
-          </FieldGroup>
+          <AuthFooter className="mx-auto md:ml-auto md:m-0" />
         </div>
       </div>
     </div>
