@@ -1,4 +1,4 @@
-import type { FilterOption } from '@/src/types/category-select-item';
+import type { SingleSelectFilterOption } from '@/src/types/filter-types';
 import {
   AlertCircle,
   Bell,
@@ -9,7 +9,7 @@ import {
   Users,
 } from 'lucide-react';
 
-export const postTypeOptions: FilterOption[] = [
+export const postTypeOptions: SingleSelectFilterOption[] = [
   {
     value: 'all',
     label: 'All',
@@ -60,7 +60,7 @@ export const postTypeOptions: FilterOption[] = [
   },
 ];
 
-export const directoryCategoriesSelectItems: FilterOption[] = [
+export const directoryCategoriesSelectItems: SingleSelectFilterOption[] = [
   {
     label: 'All',
     value: 'all',

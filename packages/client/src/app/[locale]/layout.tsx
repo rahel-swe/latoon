@@ -7,9 +7,7 @@ import { hasLocale } from 'next-intl';
 import { routing } from '@/src/i18n/routing';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
-
-export type LocaleType = 'en' | 'ps' | 'fa';
-export type LocaleParams = Promise<{ locale: LocaleType }>;
+import { LocaleParams } from '@/src/types/locale-type';
 
 type Props = {
   children: React.ReactNode;

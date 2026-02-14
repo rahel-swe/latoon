@@ -51,13 +51,11 @@ const PostStatusBadge = ({
   return (
     <Badge
       className={cn(
-        targetClassName + ' -rotate-45 ',
-        isImage
-          ? 'absolute bottom-6 right-2 backdrop-blur-xs'
-          : ' mt-2 ml-auto',
+        isImage ? 'absolute bottom-6 end-10 backdrop-blur-xs' : ' mt-2 ms-auto',
+        targetClassName,
       )}
     >
-      <Icon className="h-4 w-4 mr-1" />
+      <Icon className="h-4 w-4" />
       {status}
     </Badge>
   );

@@ -1,11 +1,11 @@
-import type { FilterOption } from '@/src/types/category-select-item';
+import type { SingleSelectFilterOption } from '@/src/types/filter-types';
 import { Label } from '@latoon/ui/components/label';
 import { RadioGroup, RadioGroupItem } from '@latoon/ui/components/radio-group';
 import { cn } from '@latoon/ui/lib/utils';
 
 type SingleSelectFilterProps = {
   onValueChange: (value: string) => void;
-  options: FilterOption[];
+  options: SingleSelectFilterOption[];
   selectedValue?: string;
 };
 

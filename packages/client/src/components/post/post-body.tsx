@@ -21,7 +21,7 @@ const PostBody = ({ post, showStatus }: PostBodyProps) => {
       {hasMedia && <PostMediaCarousel media={media} />}
 
       <div className={`flex items-center ${!hasMedia && 'my-2'}`}>
-        <PostRewardBadge reward={post.reward} isImage={hasMedia} />
+        {/* <PostRewardBadge reward={post.reward} isImage={hasMedia} /> */}
 
         {showStatus && <PostStatusBadge status={status} isImage={hasMedia} />}
       </div>

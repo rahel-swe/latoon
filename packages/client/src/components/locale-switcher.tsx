@@ -14,10 +14,10 @@ import {
 import { useEffect, useState, useTransition } from 'react';
 import { usePathname, useRouter } from '../i18n/navigation';
 import { useParams } from 'next/navigation';
-import { LocaleType } from '../app/[locale]/layout';
 import { cn } from '@latoon/ui/lib/utils';
 import { Spinner } from '@latoon/ui/components/spinner';
 import { AnimatePresence, motion } from 'framer-motion';
+import { LocaleType } from '../types/locale-type';
 
 const labels: Record<
   LocaleType,

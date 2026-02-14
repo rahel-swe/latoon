@@ -14,10 +14,10 @@ const PostRewardBadge = ({
   return (
     <Badge
       className={cn(
-        'flex items-center justify-center left-20 -translate-x-1/2 text-black/75 absolute',
+        'flex items-center justify-center start-20 -translate-x-1/2 text-black/75 absolute',
         isImage
           ? ' bottom-6 bg-emerald-500/50 text-white/90 backdrop-blur-xl'
-          : 'bottom-0 bg-emerald-400 left-1/2',
+          : 'bottom-0 bg-emerald-400 end-1/2',
       )}
     >
       <Gift className="" />

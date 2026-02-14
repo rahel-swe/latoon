@@ -23,7 +23,7 @@ const WelcomePage = ({ params }: { params: LocaleParams }) => {
 
   return (
     <div className="min-h-dvh welcome-bg grid">
-      <div className="bg-linear-to-t md:ltr:bg-linear-to-r md:rtl:bg-linear-to-l from-background via-background/85 to-background/0 w-full h-full self-end grid place-items-center md:place-items-start py-6 md:ps-8 md:max-w-130">
+      <div className="bg-linear-to-t md:ltr:bg-linear-to-r  md:rtl:bg-linear-to-l from-background via-background/85 to-background/0 w-full h-full self-end grid place-items-center md:place-items-start py-6 md:ps-8 md:max-w-150">
         <div className="max-w-90 md:rtl:max-w-120 md:ltr:max-w-100 flex flex-col items-start justify-center gap-6 h-full mt-10 md:mt-0">
           <AppLogo
             imageHeight={60}

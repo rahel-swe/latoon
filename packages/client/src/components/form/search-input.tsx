@@ -25,7 +25,7 @@ const SearchInput = ({
     <InputGroup
       onFocus={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       className={cn(
-        'border-none focus-visible:ring-0 py-6 pr-3 sm:max-w-80 md:max-w-100 w-full',
+        'focus-visible:ring-0 py-6 pe-3 sm:max-w-80 md:max-w-100 w-full',
         className,
       )}
     >
