@@ -1,38 +1,38 @@
 import z from 'zod';
 
-export const loginFormSchema = z.object({
+export const signInFormSchema = z.object({
   email: z
     .string()
     .trim()
-    .nonempty('Please enter your email')
-    .email('Invalid email address.'),
+    .nonempty('errors.email.required')
+    .email('errors.email.invalid'),
   password: z
     .string()
-    .min(1, 'Please enter your password')
-    .max(20, 'Password must be at most 20 characters.'),
+    .min(1, 'errors.password.required')
+    .max(20, 'errors.password.max'),
 });
 
-export const signupFormSchema = z
+export const signUpFormSchema = z
   .object({
     name: z
       .string()
       .trim()
-      .nonempty('Please enter your full name')
-      .min(2, ' Full Name must be at least 2 charecters.')
-      .max(27, 'full name must be at most 27 charecters.'),
+      .nonempty('errors.name.required')
+      .min(2, 'errors.name.min')
+      .max(27, 'errors.name.max'),
     email: z
       .string()
       .trim()
-      .nonempty('Please enter your email')
-      .email('Invalid email address.'),
+      .nonempty('errors.email.required')
+      .email('errors.email.invalid'),
     password: z
       .string()
-      .nonempty('Please enter your password')
-      .min(8, 'Password must be at least 8 charecters.')
-      .max(20, 'Password must be at most 20 characters.'),
+      .nonempty('errors.password.required')
+      .min(8, 'errors.password.min')
+      .max(20, 'errors.password.max'),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
+    message: 'errors.passwords.mismatch',
     path: ['confirmPassword'],
   });

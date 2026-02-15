@@ -1,9 +1,9 @@
 import type z from 'zod';
 import type {
-  loginFormSchema,
-  signupFormSchema,
+  signInFormSchema,
+  signUpFormSchema,
 } from '../schemas/auth-schemas';
 
-export type loginFormType = z.infer<typeof loginFormSchema>;
+export type signInFormType = z.infer<typeof signInFormSchema>;
 
-export type signupFormType = z.infer<typeof signupFormSchema>;
+export type signUpFormType = z.infer<typeof signUpFormSchema>;

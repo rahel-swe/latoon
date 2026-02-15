@@ -7,13 +7,12 @@ import { Link } from '../i18n/navigation';
 
 const OAuthProviders = ({ className }: { className?: string }) => {
   const tAuth = useTranslations('Auth');
-  const tWelcome = useTranslations('WelcomePage');
 
   return (
     <FieldGroup className={cn('gap-4', className)}>
       <OAuthButton provider={tAuth('providers.facebook')} Icon={Facebook} />
       <OAuthButton provider={tAuth('providers.google')} Icon={Chrome} />
-      <FieldSeparator>{tWelcome('or')}</FieldSeparator>
+      <FieldSeparator>{tAuth('or')}</FieldSeparator>
 
       <Link href="/sign-up" className="w-full">
         <OAuthButton

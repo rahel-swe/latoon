@@ -3,37 +3,46 @@ import { Link } from '../i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { cn } from '@latoon/ui/lib/utils';
 
-const AuthFooter = ({
-  isSignIn = true,
-  className,
-}: {
-  isSignIn?: boolean;
+interface AuthFooterProps {
+  showSignUp?: boolean;
   className?: string;
-}) => {
-  const tAuth = useTranslations('Auth');
+}
+
+const AuthFooter = ({ showSignUp = true, className }: AuthFooterProps) => {
+  const tSignIn = useTranslations('Auth.signIn');
+  const tSignUp = useTranslations('Auth.signUp');
+  const tLegal = useTranslations('Auth.legal');
 
   return (
     <FieldGroup className={cn('gap-5 max-w-90', className)}>
+      {/* Page Switch Prompt */}
       <FieldDescription className="text-center">
-        {isSignIn &&
-          tAuth.rich('signInPrompt', {
-            signIn: (chunks) => (
-              <Link href="/sign-in" className="underline">
-                {chunks}
-              </Link>
-            ),
-          })}
+        {showSignUp ? (
+          <>
+            {tSignIn('noAccount')}{' '}
+            <Link href="/sign-up" className="underline">
+              {tSignIn('signUpLink')}
+            </Link>
+          </>
+        ) : (
+          <>
+            {tSignUp('haveAccount')}{' '}
+            <Link href="/sign-in" className="underline">
+              {tSignUp('signInLink')}
+            </Link>
+          </>
+        )}
       </FieldDescription>
 
       <FieldDescription className="text-center">
-        {tAuth.rich('legal.full', {
+        {tLegal.rich('agreement', {
           terms: (chunks) => (
-            <Link href="#" className="underline">
+            <Link href="/terms" className="underline">
               {chunks}
             </Link>
           ),
           privacy: (chunks) => (
-            <Link href="#" className="underline">
+            <Link href="/privacy" className="underline">
               {chunks}
             </Link>
           ),

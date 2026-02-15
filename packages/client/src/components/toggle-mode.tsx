@@ -14,15 +14,17 @@ const options = [
 
 export default function ModeToggle({
   shouldLabelShow,
+  iconSize = 'size-4',
   className,
 }: {
   shouldLabelShow?: boolean;
   className?: string;
+  iconSize?: string;
 }) {
   const { setTheme, theme } = useTheme();
 
   return (
-    <section className="rounded-lg p-4">
+    <section className="rounded-lg">
       <RadioGroup
         value={theme}
         onValueChange={(v) => setTheme(v as 'light' | 'dark' | 'system')}
@@ -45,7 +47,7 @@ export default function ModeToggle({
                   'peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/10 peer-data-[state=checked]:text-primary',
                 )}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className={iconSize} />
                 {shouldLabelShow && <span>{option.label}</span>}
               </Label>
             </div>

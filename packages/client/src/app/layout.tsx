@@ -2,6 +2,29 @@ import type { Metadata } from 'next';
 import './app.css';
 import '@latoon/ui/globals.css';
 import Providers from '../providers/providers-base';
+import { Inter, Vazirmatn } from 'next/font/google';
+
+export const eng = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-eng',
+  preload: false,
+});
+
+export const arb = Vazirmatn({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-arb',
+  preload: false,
+});
+
+// optional: a default fallback
+export const sans = Inter({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-sans',
+  preload: false,
+});
 
 export const metadata: Metadata = {
   title: 'Latoon Social App',
@@ -15,7 +38,11 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html suppressHydrationWarning data-scroll-behavior="smooth">
+    <html
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${eng.variable} ${arb.variable} ${sans.variable}`}
+    >
       <body suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>

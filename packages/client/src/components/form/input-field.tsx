@@ -13,6 +13,8 @@ import {
 } from '@latoon/ui/components/field';
 import { Input } from '@latoon/ui/components/input';
 import InputWithIcon from './input-with-icon';
+import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 type FieldProps = {
   fieldName: string;
@@ -43,6 +45,9 @@ const InputField = ({
   disabled,
   icon,
 }: FieldProps) => {
+  const tAuth = useTranslations('Auth');
+  const translatedError = fieldError?.message ? tAuth(fieldError.message) : '';
+
   return (
     <ShadcnField className={cn('mx-auto gap-1', className)}>
       <FieldLabel htmlFor={fieldName}>{fieldLabel}</FieldLabel>
@@ -72,7 +77,9 @@ const InputField = ({
         )}
         {showPasswordIcon && <ShowPasswordButton />}
       </div>
-      {fieldError && <FieldError errors={[fieldError]} />}
+      {fieldError && (
+        <FieldError errors={[{ ...fieldError, message: translatedError }]} />
+      )}
     </ShadcnField>
   );
 };

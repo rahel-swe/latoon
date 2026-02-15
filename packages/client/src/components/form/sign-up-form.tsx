@@ -1,29 +1,27 @@
 'use client';
 
-import { Chrome, Facebook, LogIn } from 'lucide-react';
+import { authClient } from '@/src/lib/auth-client';
+import { useAuthFormStore } from '@/src/store/auth-form-store';
+import { signUpFormSchema } from '@contracts/shared/schemas/auth-schemas';
+import { signUpFormType } from '@contracts/shared/types/auth-types';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '@latoon/ui/components/button';
 import {
   Field,
-  FieldDescription,
   FieldGroup,
   FieldSeparator,
   FieldSet,
 } from '@latoon/ui/components/field';
-import { authClient } from '@/src/lib/auth-client';
-import { useAuthFormStore } from '@/src/store/auth-form-store';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { signupFormSchema } from '@contracts/shared/schemas/auth-schemas';
-import { signupFormType } from '@contracts/shared/types/auth-types';
-import { toast } from 'sonner';
 import { Spinner } from '@latoon/ui/components/spinner';
-import InputField from './input-field';
-import OAuthButton from './oauth-button';
-import { Button } from '@latoon/ui/components/button';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import AuthFooter from '../auth-footer';
+import { LogIn } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useForm } from 'react-hook-form';
+import AuthFooter from '../auth-footer';
+import InputField from './input-field';
+import { toast } from '@latoon/ui/components/sonner';
 
 export function SignUpForm() {
   const {
@@ -31,19 +29,18 @@ export function SignUpForm() {
     watch,
     register,
     formState: { errors: formErrors, isSubmitting },
-  } = useForm<signupFormType>({
-    resolver: zodResolver(signupFormSchema),
+  } = useForm<signUpFormType>({
+    resolver: zodResolver(signUpFormSchema),
     mode: 'onChange',
   });
   const router = useRouter();
   const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
-  const tAuth = useTranslations('Auth.providers');
-  const tWelcome = useTranslations('WelcomePage');
+  const tAuth = useTranslations('Auth');
 
   const passwordValue = watch('password');
   const isPasswordValid = !formErrors.password && passwordValue?.length >= 8;
 
-  const onSubmit = async (formData: signupFormType) => {
+  const onSubmit = async (formData: signUpFormType) => {
     const callbackURL = process.env.NEXT_PUBLIC_CLIENT_URL;
 
     await authClient.signUp
@@ -60,11 +57,15 @@ export function SignUpForm() {
             // if (ctx.data.user) router.replace('/verify-email');
           },
           onError: (ctx) => {
-            toast.error(
-              ctx.error.status === 403
-                ? 'Please verify your email address'
-                : ctx.error.message,
-            );
+            const errorKeys: Record<number, string> = {
+              422: tAuth('messages.userAlreadyExists'),
+              403: tAuth('messages.verifyEmail'),
+            };
+
+            const messageKey = errorKeys[ctx.error.status];
+            const errorMessage = messageKey && ctx.error.message;
+
+            toast.error(errorMessage);
           },
         },
       )
@@ -78,48 +79,52 @@ export function SignUpForm() {
     <div className={'w-full max-w-md'}>
       <form onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup className="mx-auto pb-6 max-w-85 gap-6">
-          <Field className="text-center mt-20">
-            <h1 className="text-4xl font-semibold">Welcome to Latoon!</h1>
+          <Field className="text-center mt-26 mb-6">
+            <h1 className="text-4xl font-semibold">{tAuth('signUp.title')}</h1>
           </Field>
 
           <Link href={'/providers'}>
             <Button
               variant={'outline'}
+              type="button"
               className="py-5.5 w-full mx-auto cursor-pointer tracking-wider mb-4"
               disabled={isSubmitting}
             >
-              {tAuth('continueWith', { provider: 'Providers' })} <LogIn />
+              {tAuth('providers.continueWith', {
+                provider: tAuth('providers.provider'),
+              })}
+              <LogIn className="rtl:rotate-180" />
             </Button>
           </Link>
 
-          <FieldSeparator>{tWelcome('or')}</FieldSeparator>
+          <FieldSeparator>{tAuth('or')}</FieldSeparator>
 
           <FieldSet disabled={isSubmitting} className="gap-5">
             <InputField
               fieldName={'name'}
-              fieldLabel={'Full Name'}
+              fieldLabel={tAuth('fields.name')}
               type={'text'}
-              placeholder={'John Doe'}
+              placeholder={tAuth('placeholders.name')}
               fieldError={formErrors.name}
               register={register('name')}
             />
 
             <InputField
               fieldName={'email'}
-              fieldLabel={'Email'}
+              fieldLabel={tAuth('fields.email')}
               register={register('email')}
               type={'email'}
-              placeholder={'m@example.com'}
+              placeholder={tAuth('placeholders.email')}
               fieldError={formErrors.email}
             />
 
             <div className="flex gap-6 flex-col">
               <InputField
                 fieldName={'password'}
-                fieldLabel={'Password'}
+                fieldLabel={tAuth('fields.password')}
                 register={register('password')}
                 type={!isShowPassword ? 'password' : 'text'}
-                placeholder={'**********'}
+                placeholder={tAuth('placeholders.password')}
                 fieldError={formErrors.password}
                 showPasswordIcon={true}
               />
@@ -129,14 +134,13 @@ export function SignUpForm() {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
-                    // transition={{ duration: 0.3 }}
                   >
                     <InputField
                       fieldName={'confirmPassword'}
-                      fieldLabel={'Confirm'}
+                      fieldLabel={tAuth('fields.confirmPassword')}
                       register={register('confirmPassword')}
                       type={!isShowPassword ? 'password' : 'text'}
-                      placeholder={'**********'}
+                      placeholder={tAuth('placeholders.password')}
                       showPasswordIcon={true}
                       fieldError={formErrors.confirmPassword}
                     />
@@ -152,9 +156,9 @@ export function SignUpForm() {
             size={'sm'}
           >
             {isSubmitting && <Spinner strokeWidth={5} />}
-            Sign Up
+            {tAuth('signUp.submit')}
           </Button>
-          <AuthFooter className="mt-2" />
+          <AuthFooter showSignUp={false} className="mt-2" />
         </FieldGroup>
       </form>
     </div>

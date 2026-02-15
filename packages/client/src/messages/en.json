@@ -36,22 +36,81 @@
     "service": "Service",
     "admin": "Admin"
   },
+
   "WelcomePage": {
     "title": "Where communities find what matters.",
-    "description": "We know how hard it is to navigate public life in Afghanistan. Latoon simplifies everything — find lost items, access public services, get emergency help, post notices, and learn — all in one place.",
-    "or": "OR"
+    "description": "We know how hard it is to navigate public life in Afghanistan. Latoon simplifies everything — find lost items, access public services, get emergency help, post notices, and learn — all in one place."
   },
 
   "Auth": {
     "providers": {
+      "title": "Choose How to Sign In!",
       "continueWith": "Continue with {provider}",
       "facebook": "Facebook",
       "google": "Google",
-      "email": "Email"
+      "email": "Email",
+      "provider": "Provider"
     },
+
+    "signIn": {
+      "title": "Welcome Back to Latoon!",
+      "submit": "Sign In",
+      "forgotPassword": "Forgot Password",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign up"
+    },
+
+    "signUp": {
+      "title": "Welcome to Latoon!",
+      "submit": "Sign Up",
+      "haveAccount": "Already have an account?",
+      "signInLink": "Sign In"
+    },
+
+    "fields": {
+      "name": "Full Name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm"
+    },
+
+    "placeholders": {
+      "name": "John Doe",
+      "email": "m@example.com",
+      "password": "**********"
+    },
+
+    "errors": {
+      "email": {
+        "required": "Please enter your email",
+        "invalid": "Invalid email address"
+      },
+      "password": {
+        "required": "Please enter your password",
+        "min": "Password must be at least 8 characters",
+        "max": "Password must be at most 20 characters"
+      },
+      "name": {
+        "required": "Please enter your full name",
+        "min": "Full Name must be at least 2 characters",
+        "max": "Full Name must be at most 27 characters"
+      },
+      "passwords": {
+        "mismatch": "Passwords do not match"
+      }
+    },
+
+    "messages": {
+      "verifyEmail": "Please verify your email address",
+      "userAlreadyExists": "User already exists. Please use another email.",
+      "userNotFound": "No user found with this email.",
+      "invalidEmailOrPassword": "Invalid email or password."
+    },
+
     "legal": {
-      "full": "By continuing, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
+      "agreement": "By continuing, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
     },
-    "signInPrompt": "Already have an account? <signIn>Sign In</signIn>"
+
+    "or": "OR"
   }
 }

@@ -1,9 +1,7 @@
 import { franc } from 'franc';
 
-/**
- * Returns true if the text is Arabic-script (Arabic, Pashto, Farsi/Dari, Urdu).
- * Otherwise returns false.
- */
+// * Returns true if the text is Arabic-script
+
 export const isArabicScript = (text: string): boolean => {
   if (!text) return false;
 

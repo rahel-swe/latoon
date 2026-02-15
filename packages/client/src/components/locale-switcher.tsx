@@ -1,7 +1,7 @@
 'use client';
 
-import { Locale, useLocale } from 'next-intl';
-import { routing } from '@/src/i18n/routing';
+import { useLocale } from 'next-intl';
+import { locales, routing } from '@/src/i18n/routing';
 import {
   Select,
   SelectContent,
@@ -17,45 +17,36 @@ import { useParams } from 'next/navigation';
 import { cn } from '@latoon/ui/lib/utils';
 import { Spinner } from '@latoon/ui/components/spinner';
 import { AnimatePresence, motion } from 'framer-motion';
-import { LocaleType } from '../types/locale-type';
+import { Locale } from '../types/locale-type';
+import { isArabicScript } from '../lib/language-detector';
 
 const labels: Record<
-  LocaleType,
+  Locale,
   {
     groupLabel: string;
     itemLabel: string;
-    dir: 'ltr' | 'rtl';
   }
 > = {
   en: {
     groupLabel: 'Select your app language',
     itemLabel: 'English',
-    dir: 'ltr',
   },
   ps: {
     groupLabel: 'د اپلیکیشن ژبه وټاکئ',
     itemLabel: 'پښتو',
-    dir: 'rtl',
   },
   fa: {
     groupLabel: 'زبان برنامه را انتخاب کنید',
     itemLabel: 'فارسی',
-    dir: 'rtl',
   },
 };
 
-const locales: LocaleType[] = ['en', 'ps', 'fa'];
-
-const LocaleSwitcher = ({
-  triggerClassName,
-}: {
-  triggerClassName?: string;
-}) => {
+const LocaleSwitcher = ({ className }: { className?: string }) => {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const pathname = usePathname();
   const params = useParams();
-  const locale = useLocale() as LocaleType;
+  const locale = useLocale() as Locale;
   const [groupLabel, setGroupLabel] = useState(labels[locale].groupLabel);
 
   useEffect(() => {
@@ -75,7 +66,7 @@ const LocaleSwitcher = ({
     return () => clearInterval(interval);
   }, [locale]);
 
-  const onLocaleChange = (selectedLocale: LocaleType) => {
+  const onLocaleChange = (selectedLocale: Locale) => {
     startTransition(() => {
       router.replace(
         // @ts-expect-error route params are consistent
@@ -90,11 +81,11 @@ const LocaleSwitcher = ({
     <Select onValueChange={onLocaleChange} value={locale}>
       <SelectTrigger
         disabled={isPending}
-        className={cn('backdrop-blur-xl py-5', triggerClassName)}
+        className={cn('backdrop-blur-xl py-5', className)}
       >
         <SelectValue>
           {isPending && <Spinner className="size-5" strokeWidth={3} />}
-          {labels[locale as LocaleType].itemLabel}
+          {labels[locale as Locale].itemLabel}
         </SelectValue>
       </SelectTrigger>
       <SelectContent className={cn('bg-background/10 backdrop-blur-xl')}>
@@ -110,7 +101,12 @@ const LocaleSwitcher = ({
                 ease: 'easeInOut',
               }}
             >
-              <SelectLabel className="min-w-40 text-center">
+              <SelectLabel
+                className={cn(
+                  'min-w-40 text-center',
+                  isArabicScript(groupLabel) ? 'font-arb' : 'font-sans',
+                )}
+              >
                 {groupLabel}
               </SelectLabel>
             </motion.div>
@@ -119,7 +115,9 @@ const LocaleSwitcher = ({
             <SelectItem
               value={cur}
               key={cur}
-              className={labels[cur].dir === 'rtl' ? 'font-arb' : 'font-sans'}
+              className={
+                isArabicScript(labels[cur].itemLabel) ? 'font-arb' : 'font-sans'
+              }
             >
               {labels[cur].itemLabel}
             </SelectItem>
