@@ -2,7 +2,6 @@
 
 import {
   Field,
-  FieldDescription,
   FieldGroup,
   FieldSeparator,
   FieldSet,

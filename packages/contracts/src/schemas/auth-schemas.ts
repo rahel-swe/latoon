@@ -1,15 +1,16 @@
 import z from 'zod';
+import { authErrorKeys } from '../types/auth-types';
 
 export const signInFormSchema = z.object({
   email: z
     .string()
     .trim()
-    .nonempty('errors.email.required')
-    .email('errors.email.invalid'),
+    .nonempty(authErrorKeys.emailRequired)
+    .email(authErrorKeys.emailInvalid),
   password: z
     .string()
-    .min(1, 'errors.password.required')
-    .max(20, 'errors.password.max'),
+    .min(1, authErrorKeys.passwordRequired)
+    .max(20, authErrorKeys.passwordMax),
 });
 
 export const signUpFormSchema = z
@@ -17,22 +18,22 @@ export const signUpFormSchema = z
     name: z
       .string()
       .trim()
-      .nonempty('errors.name.required')
-      .min(2, 'errors.name.min')
-      .max(27, 'errors.name.max'),
+      .nonempty(authErrorKeys.nameRequired)
+      .min(2, authErrorKeys.nameMin)
+      .max(27, authErrorKeys.nameMax),
     email: z
       .string()
       .trim()
-      .nonempty('errors.email.required')
-      .email('errors.email.invalid'),
+      .nonempty(authErrorKeys.emailRequired)
+      .email(authErrorKeys.emailInvalid),
     password: z
       .string()
-      .nonempty('errors.password.required')
-      .min(8, 'errors.password.min')
-      .max(20, 'errors.password.max'),
+      .nonempty(authErrorKeys.passwordRequired)
+      .min(8, authErrorKeys.passwordMin)
+      .max(20, authErrorKeys.passwordMax),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'errors.passwords.mismatch',
+    message: authErrorKeys.passwordsMismatch,
     path: ['confirmPassword'],
   });

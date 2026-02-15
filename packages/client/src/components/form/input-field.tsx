@@ -13,8 +13,8 @@ import {
 } from '@latoon/ui/components/field';
 import { Input } from '@latoon/ui/components/input';
 import InputWithIcon from './input-with-icon';
-import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import type { AuthErrorKeys } from '@contracts/shared/types/auth-types';
 
 type FieldProps = {
   fieldName: string;
@@ -46,7 +46,9 @@ const InputField = ({
   icon,
 }: FieldProps) => {
   const tAuth = useTranslations('Auth');
-  const translatedError = fieldError?.message ? tAuth(fieldError.message) : '';
+  const translatedError = fieldError?.message
+    ? tAuth(fieldError.message as AuthErrorKeys)
+    : '';
 
   return (
     <ShadcnField className={cn('mx-auto gap-1', className)}>
