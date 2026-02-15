@@ -47,6 +47,8 @@ export function SignInForm() {
             //   router.replace('/verify-email');
             // }
 
+            console.log(callbackURL);
+
             const errorKeys: Record<number, string> = {
               401: tAuth('messages.invalidEmailOrPassword'),
               403: tAuth('messages.verifyEmail'),
@@ -57,7 +59,6 @@ export function SignInForm() {
             const errorMessage = messageKey && ctx.error.message;
 
             toast.error(errorMessage);
-            toast.error(`${ctx.error.message}${ctx.error.status}`);
           },
         },
       )
