@@ -5,7 +5,7 @@ import PostsCardsSkeleton from '@/src/components/skeletons/posts-cards-sckeleton
 import { Suspense, use } from 'react';
 import { cn } from '@latoon/ui/lib/utils';
 import { setRequestLocale } from 'next-intl/server';
-import { LocaleParams } from '@/src/types/locale-type';
+import { Locale, LocaleParams } from '@/src/types/locale-type';
 
 export default function AppLayout({
   children,
@@ -15,7 +15,7 @@ export default function AppLayout({
   params: LocaleParams;
 }) {
   const { locale } = use(params);
-  setRequestLocale(locale);
+  setRequestLocale(locale as Locale);
 
   return (
     <div className="flex flex-col">

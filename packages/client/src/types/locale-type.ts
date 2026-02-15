@@ -4,4 +4,4 @@ export type Messages = typeof en;
 
 export type Locale = 'en' | 'ps' | 'fa';
 
-export type LocaleParams = Promise<{ locale: Locale }>;
+export type LocaleParams = Promise<{ locale: string }>;

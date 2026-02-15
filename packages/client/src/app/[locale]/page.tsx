@@ -2,14 +2,14 @@ import AppLogo from '@/src/components/app-logo';
 import AuthFooter from '@/src/components/auth-footer';
 import LocaleSwitcher from '@/src/components/locale-switcher';
 import OAuthProviders from '@/src/components/oauth-providers';
-import { LocaleParams } from '@/src/types/locale-type';
+import { Locale, LocaleParams } from '@/src/types/locale-type';
 import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { use } from 'react';
 
 const WelcomePage = ({ params }: { params: LocaleParams }) => {
   const { locale } = use(params);
-  setRequestLocale(locale);
+  setRequestLocale(locale as Locale);
 
   const tWelcome = useTranslations('WelcomePage');
 

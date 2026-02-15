@@ -3,7 +3,6 @@ import AuthHeader from '@/src/components/auth-header';
 import OAuthProviders from '@/src/components/oauth-providers';
 import { Field } from '@latoon/ui/components/field';
 import { useTranslations } from 'next-intl';
-import React from 'react';
 
 const ProvidersPage = () => {
   const t = useTranslations('Auth');
@@ -15,7 +14,7 @@ const ProvidersPage = () => {
           <h1 className="text-4xl font-semibold">{t('providers.title')}</h1>
         </Field>
         <OAuthProviders className="gap-7" />
-        <AuthFooter showSingIn={false} className="mt-8" />
+        <AuthFooter showSignUp={false} className="mt-8" />
       </div>
     </div>
   );

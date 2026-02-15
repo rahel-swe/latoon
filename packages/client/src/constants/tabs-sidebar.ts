@@ -22,7 +22,11 @@ export const SIDEBAR_ITEMS: {
   { value: 'admin', to: '/admin', icon: UserKey },
 ];
 
-export const TABS_ITEMS = [
+export const TABS_ITEMS: {
+  value: Tabs;
+  to: string;
+  icon: LucideIcon;
+}[] = [
   { value: 'feed', to: '/feed', icon: HomeIcon },
   {
     value: 'help',
