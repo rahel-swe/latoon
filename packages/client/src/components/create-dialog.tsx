@@ -36,7 +36,7 @@ export const CreateDialog = ({
           </DialogDescription>
         </DialogHeader>
 
-        <ItemGroup className="p-4 gap-3 grid grid-cols-2">
+        <ItemGroup className="px-4 gap-3 grid grid-cols-2 grid-rows-2">
           {CREATE_ITEMS.map(
             ({ icon, title, description, href, label, color }) => (
               <Link href={href} key={title} onClick={() => onItemClick()}>

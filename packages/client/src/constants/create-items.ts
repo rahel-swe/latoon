@@ -45,14 +45,14 @@ export const CREATE_ITEMS: MenuItem[] = [
     title: 'Directory entry',
     description: 'Add or update a public listing.',
     label: 'Org / Admin',
-    color: 'indigo', // structure, admin, institutional [web:7]
+    color: 'indigo',
   },
   {
     href: '#',
     icon: AlertTriangle,
     title: 'Quick emergency',
-    description: 'One-tap urgent help (coming soon).',
+    description: 'One-tap urgent help.',
     label: 'Soon',
-    color: 'amber', // warning / urgency without full error red [web:6]
+    color: 'amber',
   },
 ] as const;

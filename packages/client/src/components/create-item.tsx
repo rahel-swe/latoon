@@ -39,7 +39,7 @@ const CreateItem = ({
       <ItemMedia className="size-9.5 mx-auto" variant={'icon'}>
         <Icon className={`size-5.5 ${colorClasses[color].icon}`} />
       </ItemMedia>
-      <ItemContent className="items-center justify-center">
+      <ItemContent className="items-center justify-center text-center">
         <ItemTitle>{title}</ItemTitle>
         <ItemDescription className="text-xs">{description}</ItemDescription>
       </ItemContent>

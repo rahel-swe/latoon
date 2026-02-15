@@ -14,12 +14,13 @@ import type {
   PostStatus,
   PostType,
 } from '@contracts/shared/types/post-types';
-import { toast } from 'sonner';
 import PostMenuDeleteItem from './post-menu-delete-item';
 import PostMenuEditItem from './post-menu-edit-item';
 import PostMenuMarkItem from './post-menu-mark-item';
 import { POST_TYPE_CONFIG } from '@/src/config/post-type-config';
 import PostMenuLocationItem from './post-menu-location-item';
+import { useTranslations } from 'next-intl';
+import { toast } from '@latoon/ui/components/sonner';
 
 type PostDropdownMenuProps = {
   media?: AppFile[];
@@ -40,6 +41,7 @@ const PostMenuDropdown = ({
 }: PostDropdownMenuProps) => {
   const { data, isPending } = authClient.useSession();
   const { showStatus, defaultStatus, nextStatus } = POST_TYPE_CONFIG[postType];
+  const t = useTranslations('Common.toast');
 
   if (isPending) return;
 
@@ -50,9 +52,7 @@ const PostMenuDropdown = ({
       </DropdownMenuTrigger>
       <DropdownMenuContent className="mr-6 sm:mr-12 lg:mr-20">
         {data?.user.id !== authorId && (
-          <DropdownMenuItem
-            onClick={() => toast.info('This feature is comming soone!')}
-          >
+          <DropdownMenuItem onClick={() => toast.info(t('comingSoon'))}>
             <Flag /> Report
           </DropdownMenuItem>
         )}

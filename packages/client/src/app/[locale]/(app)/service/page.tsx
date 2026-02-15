@@ -7,13 +7,13 @@ import { organizations } from '@/src/constants/directories';
 
 const DirectoryPage = () => {
   return (
-    <div>
+    <div className="w-full h-[calc(100vh-4.5rem)] overflow-y-auto">
       <SingleSelectFilter
         onValueChange={() => {}}
         options={directoryCategoriesSelectItems}
         selectedValue={'all'}
       />
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mx-3 mb-18">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mx-4 mb-18 sm:mb-4">
         {organizations.map((org) => (
           <DirectoryCard key={org._id} org={org} />
         ))}
