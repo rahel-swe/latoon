@@ -63,7 +63,7 @@ export function SignUpForm() {
             };
 
             const messageKey = errorKeys[ctx.error.status];
-            const errorMessage = messageKey && ctx.error.message;
+            const errorMessage = messageKey ?? ctx.error.message;
 
             toast.error(errorMessage);
           },
@@ -83,19 +83,18 @@ export function SignUpForm() {
             <h1 className="text-4xl font-semibold">{tAuth('signUp.title')}</h1>
           </Field>
 
-          <Link href={'/providers'}>
-            <Button
-              variant={'outline'}
-              type="button"
-              className="py-5.5 w-full mx-auto cursor-pointer tracking-wider mb-4"
-              disabled={isSubmitting}
-            >
-              {tAuth('providers.continueWith', {
-                provider: tAuth('providers.provider'),
-              })}
-              <LogIn className="rtl:rotate-180" />
-            </Button>
-          </Link>
+          <Button
+            variant={'secondary'}
+            type="button"
+            className="py-6 rounded-full text-xs cursor-pointer w-55 mx-auto mb-4"
+            disabled={isSubmitting}
+            onClick={() => router.push('/providers')}
+          >
+            {tAuth('providers.continueWith', {
+              provider: tAuth('providers.provider'),
+            })}
+            <LogIn className="rtl:rotate-180" />
+          </Button>
 
           <FieldSeparator>{tAuth('or')}</FieldSeparator>
 

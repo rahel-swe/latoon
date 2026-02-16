@@ -20,7 +20,7 @@ export const signUpFormSchema = z
       .trim()
       .nonempty(authErrorKeys.nameRequired)
       .min(2, authErrorKeys.nameMin)
-      .max(27, authErrorKeys.nameMax),
+      .max(16, authErrorKeys.nameMax),
     email: z
       .string()
       .trim()

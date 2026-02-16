@@ -43,22 +43,23 @@ const AppTabs = ({ className }: { className?: string }) => {
                 href={to}
                 prefetch={false}
                 className={cn(
-                  'group flex h-14 flex-col items-center justify-center',
-                  'text-[0.7rem] font-medium tracking-[0.02em]',
+                  'group flex h-15 flex-col items-center justify-center',
+
                   isActive ? 'text-primary' : 'text-muted-foreground',
                 )}
               >
-                <div className="flex flex-col items-center justify-center gap-1">
+                <div className="flex flex-col items-center justify-center">
                   <Icon
                     className={cn(
-                      'h-6 w-6',
+                      'h-6.5 w-6.5',
                       isActive ? 'text-primary' : 'text-muted-foreground',
                     )}
+                    strokeWidth={2}
                   />
-                  <span>{t(value)}</span>
+                  <span className="text-[0.7rem] font-bold">{t(value)}</span>
                   <span
                     className={cn(
-                      'mt-0.5 h-1 w-4 rounded-full transition-colors duration-150',
+                      'mb-0.5 h-1 w-4 rounded-full transition-colors duration-150',
                       isActive ? 'bg-primary' : 'bg-transparent',
                     )}
                     aria-hidden="true"

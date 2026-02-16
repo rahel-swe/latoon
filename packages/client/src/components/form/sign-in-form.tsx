@@ -47,8 +47,6 @@ export function SignInForm() {
             //   router.replace('/verify-email');
             // }
 
-            console.log(callbackURL);
-
             const errorKeys: Record<number, string> = {
               401: tAuth('messages.invalidEmailOrPassword'),
               403: tAuth('messages.verifyEmail'),
@@ -56,7 +54,7 @@ export function SignInForm() {
             };
 
             const messageKey = errorKeys[ctx.error.status];
-            const errorMessage = messageKey && ctx.error.message;
+            const errorMessage = messageKey ?? ctx.error.message;
 
             toast.error(errorMessage);
           },
@@ -76,19 +74,18 @@ export function SignInForm() {
             <h1 className="text-4xl font-semibold">{tAuth('signIn.title')}</h1>
           </Field>
 
-          <Link href={'/providers'}>
-            <Button
-              variant={'outline'}
-              type="button"
-              className="py-5.5 w-full mx-auto cursor-pointer tracking-wider mb-4"
-              disabled={isSubmitting}
-            >
-              {tAuth('providers.continueWith', {
-                provider: tAuth('providers.provider'),
-              })}
-              <LogIn className="rtl:rotate-180" />
-            </Button>
-          </Link>
+          <Button
+            variant={'secondary'}
+            type="button"
+            className="py-6 rounded-full text-xs cursor-pointer w-55 mx-auto mb-4"
+            disabled={isSubmitting}
+            onClick={() => router.push('/providers')}
+          >
+            {tAuth('providers.continueWith', {
+              provider: tAuth('providers.provider'),
+            })}
+            <LogIn className="rtl:rotate-180" />
+          </Button>
 
           <FieldSeparator>{tAuth('or')}</FieldSeparator>
 
@@ -133,8 +130,8 @@ export function SignInForm() {
                 className="py-6 max-w-50 w-full mx-auto rounded-full cursor-pointer tracking-wider mt-2"
                 disabled={isSubmitting}
               >
-                {isSubmitting && <Spinner strokeWidth={5} />}
                 {tAuth('signIn.submit')}
+                {isSubmitting && <Spinner strokeWidth={5} />}
               </Button>
             </FieldSet>
           </FieldGroup>

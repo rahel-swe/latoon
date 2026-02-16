@@ -37,19 +37,19 @@ const AppSidebar = () => {
     return (
       <Tabs
         className={cn(
-          'sm:w-auto sm:sticky max-h-screen top-18 sm:h-[calc(100vh-4.5rem)]',
+          'sm:sticky max-h-screen top-18 sm:h-[calc(100vh-4.5rem)] ',
         )}
         value={activeTab}
         orientation="vertical"
       >
         <TabsList
           variant={'line'}
-          className="flex items-center justify-start mt-3 gap-4"
+          className="flex items-center justify-start mt-4 gap-3 w-22"
         >
           <CreateOverlay
             triggerSlot={
-              <Button size="icon" className="rounded-sm">
-                <Plus className="size-4.5" />
+              <Button size="icon-lg" className="rounded-sm">
+                <Plus className="size-5" />
               </Button>
             }
           />
@@ -59,10 +59,10 @@ const AppSidebar = () => {
                 href={to}
                 className="group flex flex-col items-center gap-0.5 text-center mx-auto"
               >
-                <Icon className="size-6" />
+                <Icon className="size-7" />
                 <span
-                  className="text-[0.7rem] 
-                font-medium text-wrap"
+                  className="text-[0.73rem] rtl:text-sm 
+                font-semibold text-wrap"
                 >
                   {t(value)}
                 </span>

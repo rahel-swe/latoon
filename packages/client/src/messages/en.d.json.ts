@@ -96,7 +96,7 @@ declare const messages: {
       "name": {
         "required": "Please enter your full name",
         "min": "Full Name must be at least 2 characters",
-        "max": "Full Name must be at most 27 characters"
+        "max": "Full Name must be at most 16 characters"
       },
       "passwords": {
         "mismatch": "Passwords do not match"
