@@ -1,7 +1,7 @@
 import { AppHeader } from '@/src/components/app-header';
 import AppSidebar from '@/src/components/app-sidebar';
 import AppTabs from '@/src/components/app-tabs';
-import PostsCardsSkeleton from '@/src/components/skeletons/posts-cards-sckeleton';
+import PostsCardsSkeleton from '@/src/components/skeletons/posts-cards-skeleton';
 import { Suspense, use } from 'react';
 import { cn } from '@latoon/ui/lib/utils';
 import { setRequestLocale } from 'next-intl/server';

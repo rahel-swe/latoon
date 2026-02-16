@@ -64,7 +64,7 @@ const InputField = ({
             aria-invalid={!!fieldError}
             {...register}
             disabled={disabled}
-            inputClassName={cn('py-5.5 w-full', inputClassName)}
+            inputClassName={cn(inputClassName)}
           />
         ) : (
           <Input
@@ -74,7 +74,7 @@ const InputField = ({
             aria-invalid={!!fieldError}
             {...register}
             disabled={disabled}
-            className={cn('py-5.5 w-full', inputClassName)}
+            className={cn(inputClassName)}
           />
         )}
         {showPasswordIcon && <ShowPasswordButton />}

@@ -6,11 +6,12 @@ import { Search, Bell } from 'lucide-react';
 import Link from 'next/link';
 import ProfileMenu from './profile-menu';
 import LocaleSwitcher from './locale-switcher';
+import AppHeaderRightSkeleton from './skeletons/app-header-right-skeleton';
 
 const AppHeaderRight = () => {
   const { isPending, data } = authClient.useSession();
 
-  if (isPending) return <p>App header loading...</p>;
+  if (isPending) return <AppHeaderRightSkeleton />;
 
   return (
     <div>

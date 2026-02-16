@@ -1,5 +1,4 @@
-import { colorClasses } from '@/src/constants/create-items';
-import { Badge } from '@latoon/ui/components/badge';
+import { colorClasses, IconColor } from '@/src/constants/create-items';
 import {
   Item,
   ItemContent,
@@ -14,34 +13,31 @@ type CreateItemProps = {
   icon: LucideIcon;
   title: string;
   description: string;
-  label: string;
-  color: string;
+  color: IconColor;
 };
 
 const CreateItem = ({
   icon: Icon,
   title,
   description,
-  label,
   color,
 }: CreateItemProps) => {
   return (
     <Item
-      variant={'muted'}
       size={'sm'}
-      className="flex-col items-center justify-center rounded-4xl hover:bg-muted/20 hover:border-border/30"
+      className="flex-col items-center justify-center md:bg-secondary sm:rounded-4xl"
     >
-      <Badge
-        className={`text-[0.63rem] py-[0.5px] ${colorClasses[color].badge} text-foreground dark:text-black`}
+      <ItemMedia
+        className="mx-auto bg-secondary md:bg-transparent size-10 md:size-11.5"
+        variant={'image'}
       >
-        {label}
-      </Badge>
-      <ItemMedia className="size-9.5 mx-auto" variant={'icon'}>
-        <Icon className={`size-5.5 ${colorClasses[color].icon}`} />
+        <Icon className={`md:size-8 ${colorClasses[color]}`} />
       </ItemMedia>
       <ItemContent className="items-center justify-center text-center">
-        <ItemTitle>{title}</ItemTitle>
-        <ItemDescription className="text-xs">{description}</ItemDescription>
+        <ItemTitle className="text-[0.7rem] sm:text-sm">{title}</ItemTitle>
+        <ItemDescription className="text-xs hidden md:block">
+          {description}
+        </ItemDescription>
       </ItemContent>
     </Item>
   );

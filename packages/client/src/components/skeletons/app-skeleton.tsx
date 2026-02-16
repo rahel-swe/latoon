@@ -1,4 +1,4 @@
-import PostsCardsSkeleton from './posts-cards-sckeleton';
+import PostsCardsSkeleton from './posts-cards-skeleton';
 
 export function AppSkeleton() {
   return (

@@ -45,7 +45,7 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
       className={`${eng.variable} ${arb.variable} ${sans.variable}`}
     >
-      <body suppressHydrationWarning>
+      <body suppressHydrationWarning={false}>
         <Providers>{children}</Providers>
         <Analytics />
         <SpeedInsights />

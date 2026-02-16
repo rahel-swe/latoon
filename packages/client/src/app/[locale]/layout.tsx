@@ -28,7 +28,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <main
+    <body
       lang={locale}
       dir={direction}
       className={fonts[locale].className}
@@ -38,6 +38,6 @@ export default async function LocaleLayout({ children, params }: Props) {
         {children}
         <Toaster />
       </DirectionProvider>
-    </main>
+    </body>
   );
 }

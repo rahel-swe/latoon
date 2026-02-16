@@ -1,7 +1,7 @@
 'use client';
 
 import PostForm, { PostMode } from '@/src/components/post/post-form';
-import PostsCardsSkeleton from '@/src/components/skeletons/posts-cards-sckeleton';
+import PostsCardsSkeleton from '@/src/components/skeletons/posts-cards-skeleton';
 import { usePostComposerParams } from '@/src/hooks/use-post-composer-params';
 import { authClient } from '@/src/lib/auth-client';
 import { usePostByIdQuery } from '@/src/queries/posts-queries';

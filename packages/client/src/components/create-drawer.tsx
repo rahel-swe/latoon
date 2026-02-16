@@ -15,6 +15,7 @@ import { CreateOverlayProps } from './create-overlay';
 import CreateItem from './create-item';
 import { ItemGroup } from '@latoon/ui/components/item';
 import { Button } from '@latoon/ui/components/button';
+import { useTranslations } from 'next-intl';
 
 type CreateDrawerProps = CreateOverlayProps & {
   open: boolean;
@@ -28,6 +29,7 @@ export function CreateDrawer({
   onItemClick,
   onOpenChange,
 }: CreateDrawerProps) {
+  const tCommon = useTranslations('Common');
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerTrigger asChild>{triggerSlot}</DrawerTrigger>
@@ -35,29 +37,28 @@ export function CreateDrawer({
         <DrawerHeader>
           <DrawerTitle>Create</DrawerTitle>
 
-          <DrawerDescription className="">
+          <DrawerDescription>
             Start something new in just a few taps.
           </DrawerDescription>
         </DrawerHeader>
 
-        <ItemGroup className="p-4 gap-3 grid grid-cols-2">
-          {CREATE_ITEMS.map(
-            ({ icon, title, description, href, label, color }) => (
-              <Link href={href} key={title} onClick={() => onItemClick()}>
-                <CreateItem
-                  icon={icon}
-                  color={color}
-                  title={title}
-                  description={description}
-                  label={label}
-                />
-              </Link>
-            ),
-          )}
+        <ItemGroup className="flex  flex-row justify-around ">
+          {CREATE_ITEMS.map(({ icon, title, description, href, color }) => (
+            <Link href={href} key={title} onClick={() => onItemClick()}>
+              <CreateItem
+                icon={icon}
+                color={color}
+                title={title}
+                description={description}
+              />
+            </Link>
+          ))}
         </ItemGroup>
         <DrawerFooter>
           <DrawerClose className="w-min mx-auto" asChild>
-            <Button variant={'secondary'}>Close</Button>
+            <Button variant={'secondary'} className={'rtl:font-arb'}>
+              {tCommon('close')}
+            </Button>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
