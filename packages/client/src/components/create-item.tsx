@@ -1,4 +1,3 @@
-import { colorClasses, IconColor } from '@/src/constants/create-items';
 import {
   Item,
   ItemContent,
@@ -13,25 +12,19 @@ type CreateItemProps = {
   icon: LucideIcon;
   title: string;
   description: string;
-  color: IconColor;
 };
 
-const CreateItem = ({
-  icon: Icon,
-  title,
-  description,
-  color,
-}: CreateItemProps) => {
+const CreateItem = ({ icon: Icon, title, description }: CreateItemProps) => {
   return (
     <Item
       size={'sm'}
       className="flex-col items-center justify-center md:bg-secondary sm:rounded-4xl"
     >
       <ItemMedia
-        className="mx-auto bg-secondary md:bg-transparent size-10 md:size-11.5"
+        className="mx-auto bg-secondary md:bg-transparent size-11 md:size-11.5"
         variant={'image'}
       >
-        <Icon className={`md:size-8 ${colorClasses[color]}`} />
+        <Icon className={'text-muted-foreground md:size-8'} />
       </ItemMedia>
       <ItemContent className="items-center justify-center text-center">
         <ItemTitle className="text-[0.7rem] sm:text-sm">{title}</ItemTitle>

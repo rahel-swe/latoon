@@ -7,9 +7,11 @@ import Link from 'next/link';
 import ProfileMenu from './profile-menu';
 import LocaleSwitcher from './locale-switcher';
 import AppHeaderRightSkeleton from './skeletons/app-header-right-skeleton';
+import { useTranslations } from 'next-intl';
 
 const AppHeaderRight = () => {
   const { isPending, data } = authClient.useSession();
+  const t = useTranslations('Auth');
 
   if (isPending) return <AppHeaderRightSkeleton />;
 
@@ -18,10 +20,10 @@ const AppHeaderRight = () => {
       {!data?.user ? (
         <div className="flex items-center gap-2">
           <Button asChild variant="outline" className="px-5">
-            <Link href="/sign-in">Login</Link>
+            <Link href="/sign-in">{t('signIn.submit')}</Link>
           </Button>
           <Button asChild variant="outline" className="px-4">
-            <Link href="/sign-up">Sign Up</Link>
+            <Link href="/sign-up">{t('signUp.submit')}</Link>
           </Button>
         </div>
       ) : (

@@ -1,5 +1,3 @@
-'use client'
-
 import { Button } from '@latoon/ui/components/button';
 import { IterationCw } from 'lucide-react';
 import Link from 'next/link';

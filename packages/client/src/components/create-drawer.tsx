@@ -43,14 +43,9 @@ export function CreateDrawer({
         </DrawerHeader>
 
         <ItemGroup className="flex  flex-row justify-around ">
-          {CREATE_ITEMS.map(({ icon, title, description, href, color }) => (
+          {CREATE_ITEMS.map(({ icon, title, description, href }) => (
             <Link href={href} key={title} onClick={() => onItemClick()}>
-              <CreateItem
-                icon={icon}
-                color={color}
-                title={title}
-                description={description}
-              />
+              <CreateItem icon={icon} title={title} description={description} />
             </Link>
           ))}
         </ItemGroup>
