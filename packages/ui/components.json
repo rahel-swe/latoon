@@ -10,14 +10,16 @@
     "cssVariables": true,
     "prefix": ""
   },
+  "iconLibrary": "lucide",
+  "rtl": true,
   "aliases": {
     "components": "@latoon/ui/components",
     "utils": "@latoon/ui/lib/utils",
-    "hooks": "@latoon/ui/hooks",
+    "ui": "@latoon/ui/components",
     "lib": "@latoon/ui/lib",
-    "ui": "@latoon/ui/components"
+    "hooks": "@latoon/ui/hooks"
   },
-  "iconLibrary": "lucide",
-  "registries": {},
-  "rtl": true
+  "registries": {
+    "@mapcn": "https://mapcn.dev/r/{name}.json"
+  }
 }

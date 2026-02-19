@@ -15,13 +15,14 @@ import {
   InputGroupTextarea,
 } from '@latoon/ui/components/input-group';
 import { toast } from '@latoon/ui/components/sonner';
-import { AtSignIcon } from 'lucide-react';
+import { AtSignIcon, ScanFace, Smile } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { FormProvider } from 'react-hook-form';
 import LocationInput from '../form/location-input';
 import AddMedia from './add-media';
 import MediaPreview from './media-preview';
 import PostTypeSelect from './post-type-select';
+import EmojiPicker from '../emoji-picker';
 
 export default function PostForm() {
   const [params] = useCreateParams();
@@ -56,16 +57,14 @@ export default function PostForm() {
             align="block-end"
             className="border rounded-xl py-2 w-min"
           >
-            <InputGroupButton variant="outline" size="icon-sm">
-              <AtSignIcon />
-            </InputGroupButton>
+            <EmojiPicker />
             <AddMedia isSubmiting={isSubmiting} />
             <LocationInput isSubmiting={isSubmiting} />
           </InputGroupAddon>
 
           <InputGroupTextarea
             id="textarea-code-32"
-            className="min-h-45 max-h-[calc(100dvh-14rem)] scroll-auto-hide"
+            className="min-h-60 max-h-[calc(100dvh-14rem)] scroll-auto-hide"
             placeholder="Share your update with the community..."
             {...form.register('content')}
             disabled={isSubmiting}

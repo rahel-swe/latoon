@@ -28,7 +28,7 @@ export const POST_TYPES_ITEMS: {
     label: 'Traffic',
     desc: 'Road closures, jams, accidents',
     icon: Car,
-    bgColor: 'bg-red-400',
+    bgColor: 'bg-red-300',
     textColor: 'text-red-400',
     classHover: 'hover:bg-red-400',
   },

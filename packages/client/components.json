@@ -11,13 +11,15 @@
     "prefix": ""
   },
   "iconLibrary": "lucide",
+  "rtl": true,
   "aliases": {
     "components": "@/components",
-    "hooks": "@/hooks",
-    "lib": "@/lib",
     "utils": "@latoon/ui/lib/utils",
-    "ui": "@latoon/ui/components"
+    "ui": "@latoon/ui/components",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
   },
-  "registries": {},
-  "rtl": true
+  "registries": {
+    "@mapcn": "https://mapcn.dev/r/{name}.json"
+  }
 }
