@@ -8,6 +8,7 @@ import { type PostFormType } from '@contracts/shared/types/post-types';
 import MapDrawer from '../map/map-drawer';
 import { Button } from '@latoon/ui/components/button';
 import { Spinner } from '@latoon/ui/components/spinner';
+import { InputGroupButton } from '@latoon/ui/components/input-group';
 
 const LocationInput = ({ isSubmiting }: { isSubmiting: boolean }) => {
   const { setValue, register } = useFormContext<PostFormType>();
@@ -42,7 +43,7 @@ const LocationInput = ({ isSubmiting }: { isSubmiting: boolean }) => {
   };
 
   return (
-    <div className="flex flex-wrap justify-center items-center gap-4 mx-auto">
+    <div className="flex flex-wrap justify-center items-center gap-4">
       <MapDrawer
         markerPos={markerPos}
         onPositionChange={(position) => {
@@ -51,9 +52,13 @@ const LocationInput = ({ isSubmiting }: { isSubmiting: boolean }) => {
         }}
         drawerDiscription="Click or tap on the map to set your location"
         mapDrawerTrigger={
-          <Button variant="outline" size="icon-lg" disabled={isSubmiting}>
-            <MapPin className="text-indigo-300" />
-          </Button>
+          <InputGroupButton
+            variant="outline"
+            size="icon-sm"
+            disabled={isSubmiting}
+          >
+            <MapPin />
+          </InputGroupButton>
         }
         footerNode={
           <Button

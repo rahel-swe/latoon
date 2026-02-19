@@ -7,7 +7,8 @@ export const optimizedAndPreview = async (
   role: ImageRole,
   type: FileType,
 ): Promise<{ previews: AppFile[] }> => {
-  const optimizedFiles = await optimizeImage(files, role);
+  const optimizedFiles =
+    type === 'image' ? await optimizeImage(files, role) : files;
   const previewAndOptimized = previewFiles(optimizedFiles, type);
 
   return previewAndOptimized;

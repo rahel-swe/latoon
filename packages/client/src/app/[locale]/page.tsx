@@ -23,7 +23,7 @@ const WelcomePage = ({ params }: { params: LocaleParams }) => {
             titleClassnName="text-3xl text-white"
           />
 
-          <LocaleSwitcher className="fixed top-10 md:top-12 end-10 md:end-12" />
+          <LocaleSwitcher className="fixed top-10 md:top-12 end-10 md:end-12 text-white border-border/30" />
 
           <div className="mb-8 md:mb-0 flex flex-col gap-5">
             <h1 className="font-bold text-3xl rtl:leading-relaxed">

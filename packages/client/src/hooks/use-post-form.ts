@@ -15,7 +15,6 @@ import {
 } from '@/src/queries/posts-queries';
 import { useFileDraftStore } from '@/src/store/file-draft-store';
 import { normalizePostPayload } from '@/src/lib/normalize-post-payload';
-import { POST_TYPE_CONFIG } from '@/src/config/post-type-config';
 import { useEffect, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { usePostFormInitialValues } from '@/src/hooks/use-post-form-initial-values';
@@ -24,8 +23,8 @@ import { useRouter } from 'next/navigation';
 export function usePostForm({
   mode,
   post,
-  type,
   authorId,
+  type,
 }: {
   authorId: string;
   mode: 'new' | 'edit';
@@ -38,14 +37,12 @@ export function usePostForm({
   const { mutate: createPost, isPending: creating } = useCreatePostMutation();
   const { mutate: updatePost, isPending: updating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
-  const postConfig = useMemo(() => POST_TYPE_CONFIG[type], [type]);
 
   const { initialValues } = usePostFormInitialValues({
     authorId,
     media,
     mode,
     post,
-    postConfig,
     type,
   });
 
@@ -69,9 +66,6 @@ export function usePostForm({
 
   // reset form with media and default data changes
   useEffect(() => {
-    if (postConfig.defaultStatus)
-      form.setValue('status', postConfig.defaultStatus);
-
     form.setValue('type', type);
     form.reset({
       ...form.getValues(),
@@ -82,9 +76,10 @@ export function usePostForm({
         status,
       })),
     });
-  }, [form, media, postConfig, type]);
+  }, [form, media, type]);
 
-  const submitPost = async (values: PostFormType) => {
+  const submitPost = async () => {
+    const values = form.getValues();
     const payload = await normalizePostPayload({
       values,
       media,
@@ -122,6 +117,5 @@ export function usePostForm({
     form,
     submitPost,
     isSubmiting: uploading || creating || updating,
-    postTypeConfig: postConfig,
   };
 }

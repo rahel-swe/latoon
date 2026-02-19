@@ -1,13 +1,13 @@
 import { PostType } from '@contracts/shared/types/post-types';
 import { parseAsString, useQueryStates } from 'nuqs';
 
-export type PostComposerParamsType = {
+export type CreateParamsType = {
   mode: 'new' | 'edit';
   type?: PostType;
   id?: string;
 };
 
-export function usePostComposerParams() {
+export function useCreateParams() {
   return useQueryStates({
     mode: parseAsString.withDefault('new'),
     type: parseAsString.withDefault(''),

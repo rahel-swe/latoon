@@ -81,14 +81,18 @@ const LocaleSwitcher = ({ className }: { className?: string }) => {
     <Select onValueChange={onLocaleChange} value={locale}>
       <SelectTrigger
         disabled={isPending}
-        className={cn('backdrop-blur-xl py-5', className)}
+        className={cn('backdrop-blur-xl py-5 dark:border-border ', className)}
       >
         <SelectValue>
           {isPending && <Spinner className="size-5" strokeWidth={3} />}
           {labels[locale as Locale].itemLabel}
         </SelectValue>
       </SelectTrigger>
-      <SelectContent className={cn('bg-background/10 backdrop-blur-xl')}>
+      <SelectContent
+        className={cn(
+          'bg-background/10 backdrop-blur-xl border-border/50 dark:border-border',
+        )}
+      >
         <SelectGroup>
           <AnimatePresence mode="wait">
             <motion.div
@@ -103,7 +107,7 @@ const LocaleSwitcher = ({ className }: { className?: string }) => {
             >
               <SelectLabel
                 className={cn(
-                  'min-w-40 text-center',
+                  'text-foreground/70 dark:text-muted-foreground min-w-40 text-center',
                   isArabicScript(groupLabel) ? 'font-arb' : 'font-sans',
                 )}
               >

@@ -1,15 +1,15 @@
 import {
-  Edit3,
   ShieldCheck,
   Landmark,
   AlertTriangle,
   LucideIcon,
-  PencilLine,
   Pencil,
 } from 'lucide-react';
 
+export type CreateType = 'post' | 'verify' | 'directory' | 'help';
+
 export type MenuItem = {
-  href: string;
+  href: `/create/${CreateType}`;
   icon: LucideIcon;
   title: string;
   description: string;
@@ -17,25 +17,25 @@ export type MenuItem = {
 
 export const CREATE_ITEMS: MenuItem[] = [
   {
-    href: '#',
+    href: '/create/post',
     icon: Pencil,
     title: 'Create Post',
     description: 'Share updates or announcements.',
   },
   {
-    href: '#',
+    href: '/create/verify',
     icon: ShieldCheck,
     title: 'Verify Item',
     description: 'Submit docs or report lost / found.',
   },
   {
-    href: '#',
+    href: '/create/directory',
     icon: Landmark,
     title: 'Add Directory',
     description: 'Add or update a public listing.',
   },
   {
-    href: '#',
+    href: '/create/help',
     icon: AlertTriangle,
     title: 'Quick Help',
     description: 'One-tap urgent help.',

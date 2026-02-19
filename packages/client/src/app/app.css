@@ -43,32 +43,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-
-  --color-found: var(--found);
-  --color-found-foreground: var(--found-foreground);
-  --color-lost: var(--lost);
-  --color-lost-foreground: var(--lost-foreground);
-  --color-notice: var(--notice);
-  --color-notice-foreground: var(--notice-foreground);
-  --color-help_request: var(--help_request);
-  --color-help_request-foreground: var(--help_request-foreground);
-  --color-help_offer: var(--help_offer);
-  --color-help_offer-foreground: var(--help_offer-foreground);
-  --color-emergency: var(--emergency);
-  --color-emergency-foreground: var(--emergency-foreground);
-  --color-news: var(--news);
-  --color-news-foreground: var(--news-foreground);
-
-  --color-open: var(--status-open);
-  --color-open-foreground: var(--status-open-foreground);
-  --color-resolved: var(--status-resolved);
-  --color-resolved-foreground: var(--status-resolved-foreground);
-  --color-active: var(--status-active);
-  --color-active-foreground: var(--status-active-foreground);
-  --color-reported: var(--status-reported);
-  --color-reported-foreground: var(--status-reported-foreground);
-  --color-removed: var(--status-removed);
-  --color-removed-foreground: var(--status-removed-foreground);
 }
 
 @layer base {

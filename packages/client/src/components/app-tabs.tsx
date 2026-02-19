@@ -1,26 +1,15 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useMemo } from 'react';
 import { TABS_ITEMS } from '@/src/constants/tabs-sidebar';
 import { cn } from '@latoon/ui/lib/utils';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useActiveTab } from '../hooks/use-active-tab';
 
 const AppTabs = ({ className }: { className?: string }) => {
-  const pathname = usePathname();
   const t = useTranslations('Navigation');
-  const currentRoute = useMemo(
-    () => pathname.split('/').pop() ?? '',
-    [pathname],
-  );
+  const { activeTab } = useActiveTab();
 
-  const tabsMap = useMemo(
-    () => Object.fromEntries(TABS_ITEMS.map((tab) => [tab.value, tab])),
-    [],
-  );
-
-  const activeTab = tabsMap[currentRoute];
   if (!activeTab) return null;
 
   return (

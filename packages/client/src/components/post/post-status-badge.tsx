@@ -18,18 +18,18 @@ const STATUS_BADGE_CONFIG: Record<
 > = {
   resolved: {
     icon: BadgeCheck,
-    baseClass: 'bg-resolved/70 text-resolved-foreground',
-    overlayClass: 'bg-resolved text-resolved-foreground',
+    baseClass: 'bg-emerald-300/30',
+    overlayClass: 'bg-emerald-300',
   },
   active: {
     icon: BadgeHelp,
-    baseClass: 'bg-active/70 text-active-foreground',
-    overlayClass: 'bg-active text-active-foreground',
+    baseClass: 'bg-blue-300/50',
+    overlayClass: 'bg-blue-300',
   },
-  open: {
+  archived: {
     icon: BadgeAlert,
-    baseClass: 'bg-open/70 text-open-foreground',
-    overlayClass: 'bg-open text-open-foreground',
+    baseClass: 'bg-gray-500/70',
+    overlayClass: 'bg-gray-500',
   },
 };
 
@@ -40,8 +40,6 @@ const PostStatusBadge = ({
   status: PostStatus;
   isImage: boolean;
 }) => {
-  if (!status) return;
-
   const config = STATUS_BADGE_CONFIG[status];
   if (!config) return null;
 
@@ -49,15 +47,32 @@ const PostStatusBadge = ({
   const targetClassName = isImage ? baseClass : overlayClass;
 
   return (
-    <Badge
+    <div
       className={cn(
-        isImage ? 'absolute bottom-6 end-10 backdrop-blur-xs' : ' mt-2 ms-auto',
-        targetClassName,
+        isImage ? 'absolute bottom-6 end-10' : ' mt-2 ms-auto',
+        'flex items-center gap-1 capitalize',
       )}
     >
-      <Icon className="h-4 w-4" />
-      {status}
-    </Badge>
+      <Badge
+        className={cn(
+          isImage && 'backdrop-blur-sm',
+          targetClassName,
+          'text-black/80 dark:text-black/90',
+        )}
+      >
+        <Icon className="" />
+        {status}
+      </Badge>
+      <Badge
+        variant={'secondary'}
+        className={cn(
+          isImage &&
+            'backdrop-blur-2xl dark:text-[#181818] bg-secondary/30 border border-border',
+        )}
+      >
+        {status === 'active' ? 'for 7h' : '7h ago'}
+      </Badge>
+    </div>
   );
 };
 export default PostStatusBadge;

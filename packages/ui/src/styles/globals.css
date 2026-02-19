@@ -49,32 +49,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-
-  --color-found: var(--found);
-  --color-found-foreground: var(--found-foreground);
-  --color-lost: var(--lost);
-  --color-lost-foreground: var(--lost-foreground);
-  --color-notice: var(--notice);
-  --color-notice-foreground: var(--notice-foreground);
-  --color-help_request: var(--help_request);
-  --color-help_request-foreground: var(--help_request-foreground);
-  --color-help_offer: var(--help_offer);
-  --color-help_offer-foreground: var(--help_offer-foreground);
-  --color-emergency: var(--emergency);
-  --color-emergency-foreground: var(--emergency-foreground);
-  --color-news: var(--news);
-  --color-news-foreground: var(--news-foreground);
-
-  --color-open: var(--status-open);
-  --color-open-foreground: var(--status-open-foreground);
-  --color-resolved: var(--status-resolved);
-  --color-resolved-foreground: var(--status-resolved-foreground);
-  --color-active: var(--status-active);
-  --color-active-foreground: var(--status-active-foreground);
-  --color-reported: var(--status-reported);
-  --color-reported-foreground: var(--status-reported-foreground);
-  --color-removed: var(--status-removed);
-  --color-removed-foreground: var(--status-removed-foreground);
 }
 
 :root {
@@ -110,36 +84,6 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-
-  /* Post Types Colors */
-
-  --lost: oklch(93% 0.14 80);
-  --lost-foreground: oklch(24% 0.06 80);
-  --found: oklch(82% 0.11 200);
-  --found-foreground: oklch(24% 0.06 200);
-  --notice: oklch(90% 0.13 140);
-  --notice-foreground: oklch(24% 0.06 140);
-  --help_request: oklch(78.653% 0.09047 286.977);
-  --help_request-foreground: oklch(24% 0.06 285);
-  --help_offer: oklch(88% 0.1 165);
-  --help_offer-foreground: oklch(24% 0.06 165);
-  --emergency: oklch(80% 0.15 20);
-  --emergency-foreground: oklch(22% 0.06 20);
-  --news: oklch(85.189% 0.07342 245.675);
-  --news-foreground: oklch(24% 0.06 250);
-
-  /* Post Status Colors */
-
-  --status-open: oklch(90.656% 0.10244 135.038);
-  --status-open-foreground: oklch(17.564% 0.03843 132.185);
-  --status-resolved: oklch(88% 0.1 100);
-  --status-resolved-foreground: oklch(24% 0.06 100);
-  --status-active: oklch(85% 0.13 230);
-  --status-active-foreground: oklch(24% 0.06 230);
-  --status-reported: oklch(82% 0.14 35);
-  --status-reported-foreground: oklch(22% 0.06 35);
-  --status-removed: oklch(92% 0.02 260);
-  --status-removed-foreground: oklch(30% 0.03 260);
 }
 
 .dark {
@@ -174,23 +118,6 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-
-  /* Post Types Colors */
-
-  --lost: oklch(93% 0.14 80);
-  --lost-foreground: oklch(24% 0.06 80);
-  --found: oklch(83.465% 0.11897 199.893);
-  --found-foreground: oklch(24% 0.06 200);
-  --notice: oklch(90% 0.13 140);
-  --notice-foreground: oklch(24% 0.06 140);
-  --help_request: oklch(80.329% 0.104 286.275);
-  --help_request-foreground: oklch(24% 0.06 285);
-  --help_offer: oklch(86.052% 0.13044 163.33);
-  --help_offer-foreground: oklch(24% 0.06 165);
-  --emergency: oklch(80% 0.15 20);
-  --emergency-foreground: oklch(22% 0.06 20);
-  --news: oklch(79.621% 0.09004 245.163);
-  --news-foreground: oklch(24% 0.06 250);
 }
 
 @layer base {

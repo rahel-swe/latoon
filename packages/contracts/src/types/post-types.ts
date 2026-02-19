@@ -2,15 +2,19 @@ import type z from 'zod';
 import type { postSchema } from '../schemas/post-schemas';
 
 export type PostType =
-  | 'lost'
-  | 'found'
-  | 'notice'
-  | 'help_request'
-  | 'help_offer'
-  | 'emergency'
-  | 'news';
+  | 'traffic'
+  | 'announcement'
+  | 'news'
+  | 'event'
+  | 'service_update'
+  | 'safety_notice'
+  | 'question'
+  | 'offer_help'
+  | 'market'
+  | 'community_report'
+  | 'info';
 
-export type PostStatus = 'open' | 'resolved' | 'active' | undefined;
+export type PostStatus = 'active' | 'resolved' | 'archived';
 
 export type PostCategoryType =
   | 'documents'
@@ -53,7 +57,7 @@ export type Post = {
   sharesCount?: number;
   savesCount?: number;
   location?: LocationType;
-  status?: PostStatus;
+  status: PostStatus;
   createdAt?: Date;
   updatedAt?: Date;
 };

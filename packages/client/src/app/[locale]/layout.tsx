@@ -1,14 +1,18 @@
-import { routing } from '@/src/i18n/routing';
-import { getDirection } from '@/src/lib/direction';
-import { LocaleParams } from '@/src/types/locale-type';
+import React from 'react';
 import { DirectionProvider } from '@latoon/ui/components/direction';
 import { Toaster } from '@latoon/ui/components/sonner';
+import { getDirection } from '@/src/lib/direction';
+import { hasLocale, NextIntlClientProvider } from 'next-intl';
+import { routing } from '@/src/i18n/routing';
+import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { hasLocale } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
-import { notFound } from 'next/navigation';
-import React from 'react';
+import { LocaleParams } from '@/src/types/locale-type';
+import { arb, eng, sans } from '../layout';
+import NuqsProvider from '@/src/providers/nuqs-provider';
+import QueryProvider from '@/src/providers/query-provider';
+import ThemeProvider from '@/src/providers/theme-provider';
 
 type Props = {
   children: React.ReactNode;
@@ -20,14 +24,41 @@ export default async function LocaleLayout({ children, params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
 
   const { direction } = getDirection(locale);
+  const fonts = {
+    en: eng,
+    ps: arb,
+    fa: arb,
+  };
+
   setRequestLocale(locale);
 
   return (
-    <DirectionProvider dir={direction}>
-      {children}
-      <Toaster />
-      <Analytics />
-      <SpeedInsights />
-    </DirectionProvider>
+    <html
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${eng.variable} ${arb.variable} ${sans.variable}`}
+    >
+      <body
+        suppressHydrationWarning
+        lang={locale}
+        dir={direction}
+        className={fonts[locale].className}
+      >
+        <NextIntlClientProvider>
+          <ThemeProvider>
+            <NuqsProvider>
+              <QueryProvider>
+                <DirectionProvider dir={direction}>
+                  {children}
+                  <Toaster />
+                  <Analytics />
+                  <SpeedInsights />
+                </DirectionProvider>
+              </QueryProvider>
+            </NuqsProvider>
+          </ThemeProvider>
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }

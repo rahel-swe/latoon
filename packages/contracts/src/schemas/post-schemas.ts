@@ -3,13 +3,17 @@ import z from 'zod';
 export const postSchema = z
   .object({
     type: z.enum([
-      'lost',
-      'found',
-      'notice',
-      'help_request',
-      'help_offer',
-      'emergency',
+      'traffic',
+      'announcement',
       'news',
+      'event',
+      'service_update',
+      'safety_notice',
+      'question',
+      'offer_help',
+      'market',
+      'community_report',
+      'info',
     ]),
     author: z.string(),
     content: z.string().optional(),
@@ -30,8 +34,7 @@ export const postSchema = z
         }),
       )
       .optional(),
-
-    status: z.enum(['open', 'resolved', 'active']).optional(),
+    status: z.enum(['active', 'resolved', 'archived']),
   })
   .refine(
     (data) => {

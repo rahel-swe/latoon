@@ -1,26 +1,25 @@
 'use client';
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@latoon/ui/components/dropdown-menu';
 import { authClient } from '@/src/lib/auth-client';
-import { Flag, MoreVertical } from 'lucide-react';
 import type {
   AppFile,
   LocationType,
   PostStatus,
   PostType,
 } from '@contracts/shared/types/post-types';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@latoon/ui/components/dropdown-menu';
+import { toast } from '@latoon/ui/components/sonner';
+import { Flag, MoreVertical } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import PostMenuDeleteItem from './post-menu-delete-item';
 import PostMenuEditItem from './post-menu-edit-item';
-import PostMenuMarkItem from './post-menu-mark-item';
-import { POST_TYPE_CONFIG } from '@/src/config/post-type-config';
 import PostMenuLocationItem from './post-menu-location-item';
-import { useTranslations } from 'next-intl';
-import { toast } from '@latoon/ui/components/sonner';
+import PostMenuMarkItem from './post-menu-mark-item';
 
 type PostDropdownMenuProps = {
   media?: AppFile[];
@@ -40,7 +39,6 @@ const PostMenuDropdown = ({
   location,
 }: PostDropdownMenuProps) => {
   const { data, isPending } = authClient.useSession();
-  const { showStatus, defaultStatus, nextStatus } = POST_TYPE_CONFIG[postType];
   const t = useTranslations('Common.toast');
 
   if (isPending) return;
@@ -59,13 +57,7 @@ const PostMenuDropdown = ({
 
         {data?.user.id === authorId && (
           <div>
-            <PostMenuMarkItem
-              postId={postId}
-              currentStatus={currentStatus}
-              defaultStatus={defaultStatus}
-              nextStatus={nextStatus}
-              showStatus={showStatus}
-            />
+            <PostMenuMarkItem postId={postId} currentStatus={currentStatus} />
             <PostMenuEditItem postType={postType} postId={postId} />
             <PostMenuDeleteItem postId={postId} media={media} />
           </div>
