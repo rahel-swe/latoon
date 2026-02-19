@@ -1,4 +1,4 @@
-import type { AppFile } from '@contracts/shared/types/post-types';
+import type { AppFile } from '@contracts/shared/types/file-types';
 import { create } from 'zustand';
 
 type FileDraftState = {

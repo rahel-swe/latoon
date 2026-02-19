@@ -2,11 +2,11 @@
 
 import { authClient } from '@/src/lib/auth-client';
 import type {
-  AppFile,
   LocationType,
   PostStatus,
   PostType,
 } from '@contracts/shared/types/post-types';
+import type { AppFile } from '@contracts/shared/types/file-types';
 import {
   DropdownMenu,
   DropdownMenuContent,

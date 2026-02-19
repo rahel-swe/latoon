@@ -3,7 +3,7 @@
 import { useFileDraftStore } from '@/src/store/file-draft-store';
 import { ImageIcon, Video } from 'lucide-react';
 import React, { useRef } from 'react';
-import type { FileType } from '@contracts/shared/types/post-types';
+import type { FileType } from '@contracts/shared/types/file-types';
 import { optimizedAndPreview } from '@/src/lib/file/optimized-and-preview';
 import { toast } from '@latoon/ui/components/sonner';
 import { InputGroupButton } from '@latoon/ui/components/input-group';

@@ -3,7 +3,7 @@
 import { useDeletePostMutation } from '@/src/queries/posts-queries';
 import { removeFilesFromSupabase } from '@/src/services/file/remove-file-service';
 import { Trash } from 'lucide-react';
-import type { AppFile } from '@contracts/shared/types/post-types';
+import type { AppFile } from '@contracts/shared/types/file-types';
 import { DropdownMenuItem } from '@latoon/ui/components/dropdown-menu';
 import { toast } from 'sonner';
 import { useFileDraftStore } from '@/src/store/file-draft-store';

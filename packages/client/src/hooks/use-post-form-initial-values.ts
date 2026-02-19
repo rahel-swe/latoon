@@ -1,5 +1,5 @@
+import { AppFile } from '@contracts/shared/types/file-types';
 import type {
-  AppFile,
   Post,
   PostStatus,
   PostType,

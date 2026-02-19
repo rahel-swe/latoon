@@ -5,7 +5,7 @@ import {
 } from '@/src/lib/file/file-utils';
 import { supabaseClient } from '@/src/lib/supabase-client';
 import { FileOperationResult } from '@/src/types/file-types';
-import type { AppFile, FileStatus } from '@contracts/shared/types/post-types';
+import type { AppFile, FileStatus } from '@contracts/shared/types/file-types';
 
 export const uploadFile = async (
   incomingFile: AppFile,

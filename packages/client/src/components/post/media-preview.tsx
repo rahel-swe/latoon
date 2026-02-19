@@ -4,7 +4,7 @@ import { X } from 'lucide-react';
 import { Button } from '@latoon/ui/components/button';
 import { useFileDraftStore } from '@/src/store/file-draft-store';
 import { removeFilesFromSupabase } from '@/src/services/file/remove-file-service';
-import type { AppFile } from '@contracts/shared/types/post-types';
+import type { AppFile } from '@contracts/shared/types/file-types';
 
 const MediaPreview = ({ isSubmiting }: { isSubmiting: boolean }) => {
   const { files: media, removeFile: removeMedia } = useFileDraftStore();

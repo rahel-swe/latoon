@@ -1,5 +1,5 @@
 import { supabaseClient } from '@/src/lib/supabase-client';
-import { AppFile, FileType } from '@contracts/shared/types/post-types';
+import { AppFile, FileType } from '@contracts/shared/types/file-types';
 import { APP_BUCKET, cacheBustedUrl } from '@/src/lib/file/file-utils';
 import { FileOperationResult } from '@/src/types/file-types';
 

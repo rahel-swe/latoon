@@ -1,8 +1,8 @@
 import type {
   PostFormType,
-  AppFile,
   PostType,
 } from '@contracts/shared/types/post-types';
+import type { AppFile } from '@contracts/shared/types/file-types';
 
 export const normalizePostPayload = async ({
   values,
