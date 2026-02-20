@@ -1,14 +1,19 @@
 import { Map } from 'lucide-react';
 import { DropdownMenuItem } from '@latoon/ui/components/dropdown-menu';
-import type { LocationType } from '@contracts/shared/types/post-types';
-import MapDrawer from '../map/map-drawer';
+import MapDrawer from '../map-drawer';
+import { Location, PostType } from '@contracts/shared/types/post-types';
 
-const PostMenuLocationItem = ({ location }: { location?: LocationType }) => {
+const PostMenuLocationItem = ({
+  location,
+  postType,
+}: {
+  location?: Location;
+  postType: PostType;
+}) => {
   if (!location) return null;
 
   return (
     <MapDrawer
-      markerPos={location}
       drawerDiscription="Explore the exact location on the map"
       mapDrawerTrigger={
         <DropdownMenuItem
@@ -18,6 +23,9 @@ const PostMenuLocationItem = ({ location }: { location?: LocationType }) => {
           <Map /> Open Location
         </DropdownMenuItem>
       }
+      draggable={false}
+      eventLocation={[location.longitude, location.latitude]}
+      type={postType}
     />
   );
 };

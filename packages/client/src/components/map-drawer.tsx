@@ -11,43 +11,23 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@latoon/ui/components/drawer';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import 'leaflet/dist/leaflet.css';
-import type { PositionChangeFuncType } from './map-container';
-import dynamic from 'next/dynamic';
+import MapContainer, { MapContainerProps } from './map-container';
 
 type MapDrawerProps = {
-  markerPos: { latitude: number; longitude: number };
-  onPositionChange?: PositionChangeFuncType;
   mapDrawerTrigger: ReactNode;
   drawerDiscription: string;
-  footerNode?: ReactNode;
-};
-
-const MapContainer = dynamic(() => import('./map-container'), { ssr: false });
+} & MapContainerProps;
 
 const MapDrawer = ({
-  markerPos,
-  onPositionChange,
   mapDrawerTrigger,
   drawerDiscription,
-  footerNode,
+  draggable,
+  eventLocation,
+  type,
 }: MapDrawerProps) => {
   const [open, setOpen] = useState(false);
-  const mapRef = useRef<L.Map | null>(null);
-
-  useEffect(() => {
-    if (open && mapRef.current) {
-      const timer = setTimeout(() => {
-        mapRef.current?.invalidateSize();
-        mapRef.current?.setView([markerPos.latitude, markerPos.longitude], 13, {
-          animate: true,
-        });
-      }, 300);
-
-      return () => clearTimeout(timer);
-    }
-  }, [open, markerPos]);
 
   return (
     <Drawer open={open} onOpenChange={setOpen}>
@@ -57,13 +37,12 @@ const MapDrawer = ({
           <DrawerHeader>
             <DrawerTitle className="hidden">Drawer Title</DrawerTitle>
             <DrawerDescription>{drawerDiscription}</DrawerDescription>
-            {footerNode}
           </DrawerHeader>
           {open && (
             <MapContainer
-              mapRef={mapRef}
-              markerPos={markerPos}
-              onPositionChange={onPositionChange}
+              draggable={draggable}
+              eventLocation={eventLocation}
+              type={type}
             />
           )}
           <DrawerFooter>

@@ -27,32 +27,28 @@ import EmojiPicker from '../emoji-picker';
 export default function PostForm() {
   const [params] = useCreateParams();
   const { data, isLoading } = usePostByIdQuery(params.id);
-  const [post, setPost] = useState<Post>();
   const [authorId, setAuthorId] = useState('');
   const { form, isSubmiting, submitPost } = usePostForm({
     authorId,
     mode: (params.mode as CreateMode) ?? 'new',
     type: params.type as PostType,
-    post,
+    post: data?.data,
   });
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPost(data?.data);
-
     const fetchAuthor = async () => {
       const { data } = await authClient.getSession();
       setAuthorId(data!.user!.id);
     };
     fetchAuthor();
-  }, [data?.data, setAuthorId]);
+  }, [setAuthorId]);
 
   if (isLoading) return <div>Post loading...</div>;
 
   return (
     <FormProvider {...form}>
       <div className="pt-2">
-        <InputGroup className="has-[[data-slot=input-group-control]:focus-visible]:ring-0 dark:bg-transparent has-[[data-slot=input-group-control]:focus-visible]:border-ring-none border-0">
+        <InputGroup className="has-[[data-slot=input-group-control]:focus-visible]:ring-0 dark:bg-transparent has-[[data-slot=input-group-control]:focus-visible]:border-ring-none border-0 mt-2 gap-0">
           <InputGroupAddon
             align="block-end"
             className="border rounded-xl py-2 w-min"
@@ -64,7 +60,7 @@ export default function PostForm() {
 
           <InputGroupTextarea
             id="textarea-code-32"
-            className="min-h-60 max-h-[calc(100dvh-14rem)] scroll-auto-hide"
+            className="min-h-60 max-h-[calc(100dvh-14rem)] pt-0 overflow-auto rounded-4xl"
             placeholder="Share your update with the community..."
             {...form.register('content')}
             disabled={isSubmiting}
@@ -77,7 +73,7 @@ export default function PostForm() {
 
           <MediaPreview isSubmiting={isSubmiting} />
         </InputGroup>
-        <PostTypeSelect className="absolute top-20 right-7" />
+        <PostTypeSelect className="absolute top-18 end-7" />
         <Button
           className="absolute top-4 end-4"
           disabled={!form.formState.isValid}

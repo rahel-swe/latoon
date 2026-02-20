@@ -2,7 +2,7 @@
 
 import { authClient } from '@/src/lib/auth-client';
 import type {
-  LocationType,
+  Location,
   PostStatus,
   PostType,
 } from '@contracts/shared/types/post-types';
@@ -27,7 +27,7 @@ type PostDropdownMenuProps = {
   postId: string;
   postType: PostType;
   currentStatus: PostStatus;
-  location?: LocationType;
+  location?: Location;
 };
 
 const PostMenuDropdown = ({
@@ -63,7 +63,7 @@ const PostMenuDropdown = ({
           </div>
         )}
 
-        <PostMenuLocationItem location={location} />
+        <PostMenuLocationItem location={location} postType={postType} />
       </DropdownMenuContent>
     </DropdownMenu>
   );
