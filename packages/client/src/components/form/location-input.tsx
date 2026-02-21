@@ -1,41 +1,66 @@
 'use client';
 
-import { type PostFormType } from '@contracts/shared/types/post-types';
-import { InputGroupButton } from '@latoon/ui/components/input-group';
-import 'leaflet/dist/leaflet.css';
-import { MapPin } from 'lucide-react';
 import { useEffect } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { MapPin } from 'lucide-react';
+
+import type {
+  Location,
+  PostFormType,
+} from '@contracts/shared/types/post-types';
+import { InputGroupButton } from '@latoon/ui/components/input-group';
 import MapDrawer from '../map-drawer';
-import { useLocationStore } from '@/src/store/location-store';
+import { useLocationQuery } from '@/src/hooks/use-location-query';
 
-const LocationInput = ({ isSubmiting }: { isSubmiting: boolean }) => {
-  const { setValue, register } = useFormContext<PostFormType>();
-  const { userCoordinates } = useLocationStore();
+type Props = {
+  isSubmitting: boolean;
+};
 
+const LocationInput = ({ isSubmitting }: Props) => {
+  const { register, setValue, getValues } = useFormContext<PostFormType>();
+  const [coords, setCoords] = useLocationQuery();
+
+  // register once
   useEffect(() => {
     register('location');
-    if (userCoordinates)
-      setValue('location', {
-        longitude: userCoordinates[0],
-        latitude: userCoordinates[1],
-      });
-  }, [register, setValue, userCoordinates]);
+  }, [register]);
+
+  useEffect(() => {
+    const location = getValues('location');
+
+    if (!location) return;
+
+    setCoords({ longitude: location.longitude, latitude: location.latitude });
+  }, [getValues, setCoords]);
+
+  // sync store -> form when coords change
+  useEffect(() => {
+    if (!coords) return;
+
+    setValue(
+      'location',
+      {
+        longitude: coords.longitude as number,
+        latitude: coords.latitude as number,
+      },
+      { shouldDirty: true },
+    );
+  }, [coords, setValue]);
 
   return (
-    <div className="flex flex-wrap justify-center items-center gap-4">
+    <div className="flex flex-wrap items-center justify-center gap-4">
       <MapDrawer
         drawerDiscription="Click or tap on the map to set your location"
+        draggable
         mapDrawerTrigger={
           <InputGroupButton
             variant="outline"
             size="icon-sm"
-            disabled={isSubmiting}
+            disabled={isSubmitting}
           >
             <MapPin />
           </InputGroupButton>
         }
-        draggable={true}
       />
     </div>
   );

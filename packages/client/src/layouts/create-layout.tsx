@@ -5,20 +5,36 @@ import { Button } from '@latoon/ui/components/button';
 import { Link } from '../i18n/navigation';
 import { getTranslations } from 'next-intl/server';
 
+export type CreateMode = 'new' | 'edit';
+
 const createHeaderTitles = {
-  post: 'New Post',
-  verify: 'Verify Item',
-  directory: 'New Directory',
-  help: 'Offer/Request Help',
+  post: {
+    new: 'New Post',
+    edit: 'Edit Post',
+  },
+  verify: {
+    new: 'Verify Item',
+    edit: 'Edit Item',
+  },
+  directory: {
+    new: 'New Directory',
+    edit: 'Edit Directory',
+  },
+  help: {
+    new: 'Offer/Request Help',
+    edit: 'Edit Help Request',
+  },
 } as const;
 
 const CreateLayout = async ({
   children,
   type,
+  mode,
   className,
 }: {
   children: React.ReactNode;
   type: CreateType;
+  mode: CreateMode;
   className?: string;
 }) => {
   const t = await getTranslations('Common');
@@ -33,7 +49,9 @@ const CreateLayout = async ({
         <Link href={'/feed'}>
           <Button variant={'secondary'}>{t('cancel')}</Button>
         </Link>
-        <h2 className="text-2xl font-bold mt-3">{createHeaderTitles[type]}</h2>
+        <h2 className="text-2xl font-bold whitespace-nowrap w-min mx-auto">
+          {createHeaderTitles[type][mode]}
+        </h2>
       </div>
       {children}
     </div>

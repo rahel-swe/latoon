@@ -12,8 +12,10 @@ import {
 } from '@latoon/ui/components/map';
 import { POST_TYPE_BY_KEY } from '../constants/post-types-items';
 import { useMapRoute } from '../hooks/use-map-route';
-import { Coordinates, useLocationStore } from '../store/location-store';
 import LocationMarker from './location-marker';
+import { useLocationQuery } from '../hooks/use-location-query';
+
+export type Coordinates = [longitude: number, latitude: number];
 
 export type MapContainerProps = {
   draggable: boolean;
@@ -26,8 +28,13 @@ const MapContainer = ({
   eventCoodinates,
   type,
 }: MapContainerProps) => {
-  const { setLocation, userCoordinates } = useLocationStore();
+  const [coords, setCoords] = useLocationQuery();
+  const userCoordinates: Coordinates | undefined =
+    coords.longitude && coords.latitude
+      ? [coords.longitude, coords.latitude]
+      : undefined;
   const { routeCoords } = useMapRoute(userCoordinates, eventCoodinates);
+
   const label = type ? POST_TYPE_BY_KEY[type as PostType].label : undefined;
 
   return (
@@ -44,14 +51,16 @@ const MapContainer = ({
         showZoom
         showCompass
         onLocate={({ longitude, latitude }) =>
-          setLocation([longitude, latitude])
+          setCoords({ longitude, latitude })
         }
       />
 
       {!userCoordinates && !eventCoodinates && (
         <MapMarker
           draggable={draggable}
-          onDrag={({ lng, lat }) => setLocation([lng, lat])}
+          onDrag={({ lng, lat }) =>
+            setCoords({ longitude: lng, latitude: lat })
+          }
           longitude={69.1723}
           latitude={34.5281}
         >
@@ -68,7 +77,9 @@ const MapContainer = ({
           draggable={draggable}
           longitude={userCoordinates[0]}
           latitude={userCoordinates[1]}
-          onDrag={({ lng, lat }) => setLocation([lng, lat])}
+          onDrag={({ lng, lat }) =>
+            setCoords({ longitude: lng, latitude: lat })
+          }
         >
           <MarkerContent />
           <MarkerTooltip>You are here</MarkerTooltip>

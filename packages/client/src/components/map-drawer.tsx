@@ -12,7 +12,6 @@ import {
   DrawerTrigger,
 } from '@latoon/ui/components/drawer';
 import { useState, type ReactNode } from 'react';
-import 'leaflet/dist/leaflet.css';
 import MapContainer, { MapContainerProps } from './map-container';
 
 type MapDrawerProps = {

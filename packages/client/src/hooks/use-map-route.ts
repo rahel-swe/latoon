@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Coordinates } from '../store/location-store';
+import { Coordinates } from '../components/map-container';
 
 export const useMapRoute = (
   eventCoordinates: Coordinates | undefined,

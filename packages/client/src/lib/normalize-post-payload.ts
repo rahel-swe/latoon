@@ -1,19 +1,14 @@
-import type {
-  PostFormType,
-  PostType,
-} from '@contracts/shared/types/post-types';
+import type { PostFormType } from '@contracts/shared/types/post-types';
 import type { AppFile } from '@contracts/shared/types/file-types';
 
 export const normalizePostPayload = async ({
   values,
   media,
   uploadPostMedia,
-  type,
 }: {
   values: PostFormType;
   media: AppFile[];
   uploadPostMedia: (files: AppFile[]) => Promise<AppFile[] | null>;
-  type: PostType;
 }): Promise<PostFormType> => {
   const isNewMedia = (m: AppFile) => m.url.startsWith('blob');
   const existingMedia = media.filter((m) => !isNewMedia(m));
@@ -31,6 +26,5 @@ export const normalizePostPayload = async ({
   return {
     ...values,
     media: [...existingMedia, ...filteredLocalMedia],
-    type,
   };
 };

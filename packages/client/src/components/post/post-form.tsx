@@ -1,37 +1,34 @@
 'use client';
 
-import { CreateMode } from '@/src/app/[locale]/(app)/create/[type]/page';
 import { useCreateParams } from '@/src/hooks/use-create-params';
 import { usePostForm } from '@/src/hooks/use-post-form';
+import { CreateMode } from '@/src/layouts/create-layout';
 import { authClient } from '@/src/lib/auth-client';
 import { usePostByIdQuery } from '@/src/queries/posts-queries';
-import type { Post, PostType } from '@contracts/shared/types/post-types';
+import type { PostType } from '@contracts/shared/types/post-types';
 import { Button } from '@latoon/ui/components/button';
 import {
   InputGroup,
   InputGroupAddon,
-  InputGroupButton,
   InputGroupText,
   InputGroupTextarea,
 } from '@latoon/ui/components/input-group';
 import { toast } from '@latoon/ui/components/sonner';
-import { AtSignIcon, ScanFace, Smile } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { FormProvider } from 'react-hook-form';
+import EmojiPicker from '../emoji-picker';
 import LocationInput from '../form/location-input';
 import AddMedia from './add-media';
 import MediaPreview from './media-preview';
 import PostTypeSelect from './post-type-select';
-import EmojiPicker from '../emoji-picker';
 
-export default function PostForm() {
+export default function PostForm({ mode }: { mode: CreateMode }) {
   const [params] = useCreateParams();
   const { data, isLoading } = usePostByIdQuery(params.id);
   const [authorId, setAuthorId] = useState('');
   const { form, isSubmiting, submitPost } = usePostForm({
     authorId,
-    mode: (params.mode as CreateMode) ?? 'new',
-    type: params.type as PostType,
+    mode,
     post: data?.data,
   });
 
@@ -47,20 +44,21 @@ export default function PostForm() {
 
   return (
     <FormProvider {...form}>
-      <div className="pt-2">
+      <div>
         <InputGroup className="has-[[data-slot=input-group-control]:focus-visible]:ring-0 dark:bg-transparent has-[[data-slot=input-group-control]:focus-visible]:border-ring-none border-0 mt-2 gap-0">
           <InputGroupAddon
-            align="block-end"
+            align="block-start"
             className="border rounded-xl py-2 w-min"
           >
             <EmojiPicker />
             <AddMedia isSubmiting={isSubmiting} />
             <LocationInput isSubmiting={isSubmiting} />
+            <PostTypeSelect />
           </InputGroupAddon>
 
           <InputGroupTextarea
             id="textarea-code-32"
-            className="min-h-60 max-h-[calc(100dvh-14rem)] pt-0 overflow-auto rounded-4xl"
+            className="h-full overflow-auto rounded-4xl"
             placeholder="Share your update with the community..."
             {...form.register('content')}
             disabled={isSubmiting}
@@ -73,10 +71,10 @@ export default function PostForm() {
 
           <MediaPreview isSubmiting={isSubmiting} />
         </InputGroup>
-        <PostTypeSelect className="absolute top-18 end-7" />
+
         <Button
           className="absolute top-4 end-4"
-          disabled={!form.formState.isValid}
+          disabled={!form.formState.isValid || isSubmiting}
           onClick={() => {
             if (form.formState.isValid) submitPost();
             else toast.warning('Post form is invalid');

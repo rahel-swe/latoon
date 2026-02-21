@@ -58,7 +58,7 @@ const PostMenuDropdown = ({
         {data?.user.id === authorId && (
           <div>
             <PostMenuMarkItem postId={postId} currentStatus={currentStatus} />
-            <PostMenuEditItem postType={postType} postId={postId} />
+            <PostMenuEditItem postId={postId} />
             <PostMenuDeleteItem postId={postId} media={media} />
           </div>
         )}

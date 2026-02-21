@@ -19,18 +19,15 @@ import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { usePostFormInitialValues } from '@/src/hooks/use-post-form-initial-values';
 import { useRouter } from 'next/navigation';
-import { useLocationStore } from '../store/location-store';
 
 export const usePostForm = ({
   mode,
   post,
   authorId,
-  type,
 }: {
   authorId: string;
   mode: 'new' | 'edit';
   post?: Post;
-  type: PostType;
 }) => {
   const { push } = useRouter();
   const { files: media, clearDraft, addFiles } = useFileDraftStore();
@@ -39,14 +36,12 @@ export const usePostForm = ({
     useCreatePostMutation();
   const { mutate: updatePost, isPending: updating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
-  const { clearCoordinates } = useLocationStore();
 
   const { initialValues } = usePostFormInitialValues({
     authorId,
     media,
     mode,
     post,
-    type,
   });
 
   const form = useForm<PostFormType>({
@@ -62,13 +57,11 @@ export const usePostForm = ({
   useEffect(() => {
     if (mode === 'edit' && post?.media) {
       clearDraft();
-      clearCoordinates();
       addFiles(post.media);
     } else if (mode === 'new') clearDraft();
-  }, [addFiles, clearCoordinates, clearDraft, mode, post]);
+  }, [addFiles, clearDraft, mode, post]);
 
   useEffect(() => {
-    form.setValue('type', type);
     form.setValue(
       'media',
       media.map(({ key, status, type, url }) => ({
@@ -81,14 +74,13 @@ export const usePostForm = ({
         shouldDirty: true,
       },
     );
-  }, [form, media, type]);
+  }, [form, media]);
 
   const submitPost = form.handleSubmit(async (values) => {
     const payload = await normalizePostPayload({
       values,
       media,
       uploadPostMedia,
-      type,
     });
 
     if (mode === 'new') {
@@ -109,7 +101,6 @@ export const usePostForm = ({
         },
       );
 
-    clearCoordinates();
     form.reset();
   });
 
