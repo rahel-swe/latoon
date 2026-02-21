@@ -24,7 +24,7 @@ const PostMenuLocationItem = ({
         </DropdownMenuItem>
       }
       draggable={false}
-      eventLocation={[location.longitude, location.latitude]}
+      eventCoodinates={[location.longitude, location.latitude]}
       type={postType}
     />
   );

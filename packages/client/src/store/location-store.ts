@@ -3,13 +3,13 @@ import { create } from 'zustand';
 export type Coordinates = [longitude: number, latitude: number];
 
 type LocationState = {
-  userCoordinates: Coordinates | null;
+  userCoordinates?: Coordinates;
   setLocation: (coords: Coordinates) => void;
-  removeLocation: () => void;
+  clearCoordinates: () => void;
 };
 
 export const useLocationStore = create<LocationState>((set) => ({
-  userCoordinates: null,
+  userCoordinates: undefined,
   setLocation: (coords) => set({ userCoordinates: coords }),
-  removeLocation: () => set({ userCoordinates: null }),
+  clearCoordinates: () => set({ userCoordinates: undefined }),
 }));

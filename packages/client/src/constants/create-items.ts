@@ -8,7 +8,7 @@ import {
 
 export type CreateType = 'post' | 'verify' | 'directory' | 'help';
 
-export type MenuItem = {
+type MenuItem = {
   href: `/create/${CreateType}`;
   icon: LucideIcon;
   title: string;

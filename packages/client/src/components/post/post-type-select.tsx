@@ -1,17 +1,8 @@
 'use client';
 
 import { useCreateParams } from '@/src/hooks/use-create-params';
-import { PostType } from '@contracts/shared/types/post-types';
-import {
-  Menubar,
-  MenubarContent,
-  MenubarItem,
-  MenubarMenu,
-  MenubarTrigger,
-} from '@latoon/ui/components/menubar';
 import { cn } from '@latoon/ui/lib/utils';
 
-import PostTypeBadge from './post-type-badge';
 import { POST_TYPES_ITEMS } from '@/src/constants/post-types-items';
 import {
   Select,
@@ -27,7 +18,7 @@ interface PostTypeMenuProps {
   className?: string;
 }
 
-export const PostTypeSelect = ({ className }: PostTypeMenuProps) => {
+const PostTypeSelect = ({ className }: PostTypeMenuProps) => {
   const [params, setParams] = useCreateParams();
 
   return (

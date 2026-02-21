@@ -7,7 +7,7 @@ import { useQuerySearch } from '@/src/hooks/use-query-search';
 import { useEffect } from 'react';
 import { PostType } from '@contracts/shared/types/post-types';
 
-export const FeedHeader = () => {
+const FeedHeader = () => {
   const { postQuery, setSearchText, setType } = usePostQueryStore();
   const [search] = useQuerySearch();
 

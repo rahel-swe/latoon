@@ -4,6 +4,7 @@ import type {
   PostStatus,
   PostType,
 } from '@contracts/shared/types/post-types';
+import { useMemo } from 'react';
 
 export const usePostFormInitialValues = ({
   mode,
@@ -18,7 +19,7 @@ export const usePostFormInitialValues = ({
   type: PostType;
   media: AppFile[];
 }) => {
-  const initialValues = () => {
+  const initialValues = useMemo(() => {
     if (mode === 'edit' && post)
       return {
         type,
@@ -36,7 +37,7 @@ export const usePostFormInitialValues = ({
       author: authorId,
       status: 'active' as PostStatus,
     };
-  };
+  }, [mode, post, authorId, type, media]);
 
   return { initialValues };
 };

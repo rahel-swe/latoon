@@ -15,12 +15,13 @@ import {
 } from '@/src/queries/posts-queries';
 import { useFileDraftStore } from '@/src/store/file-draft-store';
 import { normalizePostPayload } from '@/src/lib/normalize-post-payload';
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { usePostFormInitialValues } from '@/src/hooks/use-post-form-initial-values';
 import { useRouter } from 'next/navigation';
+import { useLocationStore } from '../store/location-store';
 
-export function usePostForm({
+export const usePostForm = ({
   mode,
   post,
   authorId,
@@ -30,13 +31,15 @@ export function usePostForm({
   mode: 'new' | 'edit';
   post?: Post;
   type: PostType;
-}) {
+}) => {
   const { push } = useRouter();
-  const { files: media, resetFilesDraft: resetDraft } = useFileDraftStore();
+  const { files: media, clearDraft, addFiles } = useFileDraftStore();
   const { uploadPostMedia, uploading } = useUploadPostMedia();
-  const { mutate: createPost, isPending: creating } = useCreatePostMutation();
+  const { mutateAsync: createPost, isPending: creating } =
+    useCreatePostMutation();
   const { mutate: updatePost, isPending: updating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
+  const { clearCoordinates } = useLocationStore();
 
   const { initialValues } = usePostFormInitialValues({
     authorId,
@@ -48,38 +51,39 @@ export function usePostForm({
 
   const form = useForm<PostFormType>({
     resolver: zodResolver(postSchema) as Resolver<PostFormType>,
-    defaultValues: initialValues(),
     mode: 'onChange',
   });
 
-  // reset media in draft store
   useEffect(() => {
-    if (mode === 'edit' && post)
-      useFileDraftStore.setState({
-        files: post.media ?? [],
-      });
-    else if (mode === 'new')
-      useFileDraftStore.setState({
-        files: [],
-      });
-  }, [mode, post]);
+    form.reset(initialValues);
+  }, [initialValues, form]);
 
-  // reset form with media and default data changes
+  // Update media in draft store
+  useEffect(() => {
+    if (mode === 'edit' && post?.media) {
+      clearDraft();
+      clearCoordinates();
+      addFiles(post.media);
+    } else if (mode === 'new') clearDraft();
+  }, [addFiles, clearCoordinates, clearDraft, mode, post]);
+
   useEffect(() => {
     form.setValue('type', type);
-    form.reset({
-      ...form.getValues(),
-      media: media.map(({ key, status, type, url }) => ({
+    form.setValue(
+      'media',
+      media.map(({ key, status, type, url }) => ({
         key,
         url,
         type,
         status,
       })),
-    });
+      {
+        shouldDirty: true,
+      },
+    );
   }, [form, media, type]);
 
-  const submitPost = async () => {
-    const values = form.getValues();
+  const submitPost = form.handleSubmit(async (values) => {
     const payload = await normalizePostPayload({
       values,
       media,
@@ -88,16 +92,9 @@ export function usePostForm({
     });
 
     if (mode === 'new') {
-      createPost(
-        { ...payload, location: payload.location },
-        {
-          onSuccess: () => {
-            push('/feed');
-            resetDraft();
-          },
-        },
-      );
-      return;
+      await createPost(payload);
+      push('/feed');
+      clearDraft();
     } else if (mode === 'edit' && post?._id)
       updatePost(
         { id: post?._id, ...payload },
@@ -107,15 +104,18 @@ export function usePostForm({
               queryKey: ['posts', 'detail', post?._id],
             });
             push('/feed');
-            resetDraft();
+            clearDraft();
           },
         },
       );
-  };
+
+    clearCoordinates();
+    form.reset();
+  });
 
   return {
     form,
     submitPost,
     isSubmiting: uploading || creating || updating,
   };
-}
+};

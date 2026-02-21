@@ -34,7 +34,7 @@ const menuItems = [
   },
 ];
 
-export const ProfileMenu = () => {
+const ProfileMenu = () => {
   const router = useRouter();
   const { data, isPending } = authClient.useSession();
 

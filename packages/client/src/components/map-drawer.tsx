@@ -24,7 +24,7 @@ const MapDrawer = ({
   mapDrawerTrigger,
   drawerDiscription,
   draggable,
-  eventLocation,
+  eventCoodinates: eventLocation,
   type,
 }: MapDrawerProps) => {
   const [open, setOpen] = useState(false);
@@ -32,30 +32,34 @@ const MapDrawer = ({
   return (
     <Drawer open={open} onOpenChange={setOpen}>
       <DrawerTrigger asChild>{mapDrawerTrigger}</DrawerTrigger>
-      <DrawerContent className="flex flex-col items-center">
-        <div className="w-full  max-w-md px-4 md:max-w-4xl">
-          <DrawerHeader>
-            <DrawerTitle className="hidden">Drawer Title</DrawerTitle>
-            <DrawerDescription>{drawerDiscription}</DrawerDescription>
-          </DrawerHeader>
+      <DrawerContent className="flex flex-col items-center h-full border px-4">
+        <DrawerHeader className="shrink">
+          <DrawerTitle className="hidden">Drawer Title</DrawerTitle>
+          <DrawerDescription>{drawerDiscription}</DrawerDescription>
+        </DrawerHeader>
+        <div
+          className="h-full w-full"
+          onPointerDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+        >
           {open && (
             <MapContainer
               draggable={draggable}
-              eventLocation={eventLocation}
+              eventCoodinates={eventLocation}
               type={type}
             />
           )}
-          <DrawerFooter>
-            <DrawerClose asChild>
-              <Button
-                variant="outline"
-                className=" mx-auto font-normal max-w-52 w-full"
-              >
-                Close
-              </Button>
-            </DrawerClose>
-          </DrawerFooter>
         </div>
+        <DrawerFooter className="shrink">
+          <DrawerClose asChild>
+            <Button
+              variant="outline"
+              className=" mx-auto font-normal max-w-52 w-full"
+            >
+              Close
+            </Button>
+          </DrawerClose>
+        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   );

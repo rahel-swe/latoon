@@ -19,7 +19,7 @@ type CreateDialogProps = CreateOverlayProps & {
   onItemClick: () => void;
 };
 
-export const CreateDialog = ({
+const CreateDialog = ({
   triggerSlot,
   open,
   onOpenChange,

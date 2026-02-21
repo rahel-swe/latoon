@@ -123,3 +123,7 @@ export const POST_TYPES_ITEMS: {
     classHover: 'hover:bg-yellow-300',
   },
 ] as const;
+
+export const POST_TYPE_BY_KEY = Object.fromEntries(
+    POST_TYPES_ITEMS.map((item) => [item.key, item]),
+  );

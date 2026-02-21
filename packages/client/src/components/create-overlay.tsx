@@ -13,7 +13,7 @@ export type CreateOverlayProps = {
   triggerSlot: React.ReactNode;
 };
 
-export const CreateOverlay = ({ triggerSlot }: CreateOverlayProps) => {
+const CreateOverlay = ({ triggerSlot }: CreateOverlayProps) => {
   const [open, setOpen] = useState(false);
   const isDesktop = useMediaQuery('(min-width: 768px)');
   const { activeTab } = useActiveTab();

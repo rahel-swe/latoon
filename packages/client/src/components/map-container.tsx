@@ -1,54 +1,40 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { PostType } from '@contracts/shared/types/post-types';
 import {
   Map,
   MapControls,
   MapMarker,
   MapRoute,
   MarkerContent,
+  MarkerPopup,
+  MarkerTooltip,
 } from '@latoon/ui/components/map';
-import { useLocationStore } from '../store/location-store';
-import { PostType } from '@contracts/shared/types/post-types';
+import { POST_TYPE_BY_KEY } from '../constants/post-types-items';
+import { useMapRoute } from '../hooks/use-map-route';
+import { Coordinates, useLocationStore } from '../store/location-store';
 import LocationMarker from './location-marker';
 
 export type MapContainerProps = {
   draggable: boolean;
   type?: PostType;
-  eventLocation?: [number, number];
+  eventCoodinates?: Coordinates;
 };
 
 const MapContainer = ({
   draggable = true,
-  eventLocation,
+  eventCoodinates,
   type,
 }: MapContainerProps) => {
   const { setLocation, userCoordinates } = useLocationStore();
-  const [routeCoords, setRouteCoords] = useState<[number, number][]>([]);
-
-  useEffect(() => {
-    async function fetchRoute() {
-      if (!userCoordinates || !eventLocation) return;
-      try {
-        const res = await fetch(
-          `https://router.project-osrm.org/route/v1/driving/${userCoordinates[0]},${userCoordinates[1]};${eventLocation[0]},${eventLocation[1]}?overview=full&geometries=geojson`,
-        );
-        const data = await res.json();
-        if (data.routes?.[0]) {
-          setRouteCoords(data.routes[0].geometry.coordinates);
-        }
-      } catch (err) {
-        console.error('Route fetch failed', err);
-      }
-    }
-    fetchRoute();
-  }, [userCoordinates, eventLocation]);
+  const { routeCoords } = useMapRoute(userCoordinates, eventCoodinates);
+  const label = type ? POST_TYPE_BY_KEY[type as PostType].label : undefined;
 
   return (
     <Map
-      center={userCoordinates ?? eventLocation ?? [69.1723, 34.5281]}
+      center={userCoordinates ?? eventCoodinates ?? [69.1723, 34.5281]}
       zoom={13}
-      className="w-full h-92 rounded-lg md:h-86"
+      className="rounded-lg grow overflow-hidden"
     >
       {routeCoords.length > 0 && <MapRoute coordinates={routeCoords} />}
 
@@ -62,7 +48,7 @@ const MapContainer = ({
         }
       />
 
-      {!userCoordinates && !eventLocation && (
+      {!userCoordinates && !eventCoodinates && (
         <MapMarker
           draggable={draggable}
           onDrag={({ lng, lat }) => setLocation([lng, lat])}
@@ -70,6 +56,10 @@ const MapContainer = ({
           latitude={34.5281}
         >
           <MarkerContent />
+          <MarkerTooltip>Set your starting point</MarkerTooltip>
+          <MarkerPopup>
+            Drag this marker to set where your journey begins.
+          </MarkerPopup>
         </MapMarker>
       )}
 
@@ -81,14 +71,23 @@ const MapContainer = ({
           onDrag={({ lng, lat }) => setLocation([lng, lat])}
         >
           <MarkerContent />
+          <MarkerTooltip>You are here</MarkerTooltip>
+          <MarkerPopup>This marker shows your detected position.</MarkerPopup>
         </MapMarker>
       )}
 
-      {eventLocation && (
-        <MapMarker longitude={eventLocation[0]} latitude={eventLocation[1]}>
+      {eventCoodinates && (
+        <MapMarker longitude={eventCoodinates[0]} latitude={eventCoodinates[1]}>
           <MarkerContent>
             {type && <LocationMarker type={type} />}
           </MarkerContent>
+          <MarkerTooltip>
+            {type ? `${label} location` : 'Event location'}
+          </MarkerTooltip>
+          <MarkerPopup>
+            This is the destination for your route. Click for details or
+            directions.
+          </MarkerPopup>
         </MapMarker>
       )}
     </Map>

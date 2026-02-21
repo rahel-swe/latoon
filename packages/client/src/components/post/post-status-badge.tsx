@@ -57,7 +57,7 @@ const PostStatusBadge = ({
         className={cn(
           isImage && 'backdrop-blur-sm',
           targetClassName,
-          'text-black/80 dark:text-black/90',
+          'text-black/90 dark:text-black/90',
         )}
       >
         <Icon className="" />
@@ -67,7 +67,7 @@ const PostStatusBadge = ({
         variant={'secondary'}
         className={cn(
           isImage &&
-            'backdrop-blur-2xl dark:text-[#181818] bg-secondary/30 border border-border',
+            'backdrop-blur-3xl bg-secondary/70 dark:text-secondary-foreground/80  border border-border',
         )}
       >
         {status === 'active' ? 'for 7h' : '7h ago'}

@@ -10,7 +10,7 @@ interface PostContentProps {
   maxChars?: number;
 }
 
-export const PostContent = ({ text, maxChars = 180 }: PostContentProps) => {
+const PostContent = ({ text, maxChars = 180 }: PostContentProps) => {
   const [expanded, setExpanded] = useState(false);
 
   const isTruncated = text.length > maxChars;

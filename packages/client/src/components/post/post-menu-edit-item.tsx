@@ -17,20 +17,19 @@ const PostMenuEditItem = ({
 }) => {
   const queryClient = useQueryClient();
   const router = useRouter();
-  const t = useTranslations('Common.toast');
+  const t = useTranslations('Common');
 
   return (
     <DropdownMenuItem
       onClick={() => {
-        toast.info(t('comingSoon'));
-        // queryClient.invalidateQueries({
-        //   queryKey: ['posts', 'detail', postId],
-        // });
-        // router.push(`/post-composer?mode=edit&type=${postType}&id=${postId}`);
+        queryClient.invalidateQueries({
+          queryKey: ['posts', 'detail', postId],
+        });
+        router.push(`/create/post?mode=edit&type=${postType}&id=${postId}`);
       }}
     >
       <Pencil />
-      Edit
+      {t('edit')}
     </DropdownMenuItem>
   );
 };

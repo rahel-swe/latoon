@@ -1,12 +1,10 @@
 import { PostType } from '@contracts/shared/types/post-types';
 import { cn } from '@latoon/ui/lib/utils';
-import { POST_TYPES_ITEMS } from '../constants/post-types-items';
+import {  POST_TYPE_BY_KEY } from '../constants/post-types-items';
 
 const LocationMarker = ({ type }: { type: PostType }) => {
-  const postTypeItems = Object.fromEntries(
-    POST_TYPES_ITEMS.map((item) => [item.key, item]),
-  );
-  const { icon: Icon, textColor } = postTypeItems[type];
+ 
+  const { icon: Icon, textColor } = POST_TYPE_BY_KEY[type];
 
   return (
     <div className="relative flex items-center justify-center">

@@ -1,5 +1,6 @@
 import type { AppFile } from '@contracts/shared/types/file-types';
 import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
 
 type FileDraftState = {
   files: AppFile[];
@@ -7,21 +8,29 @@ type FileDraftState = {
   updateFile: (key: string, update: Partial<AppFile>) => void;
   removeFile: (key: string) => void;
   getFileByKey?: (key: string) => AppFile | undefined;
-  resetFilesDraft: () => void;
+  clearDraft: () => void;
 };
 
-export const useFileDraftStore = create<FileDraftState>((set) => ({
-  files: [],
-  addFiles: (m) => set((s) => ({ files: [...s.files, ...m] })),
-  updateFile: (key, update) =>
-    set((s) => ({
-      files: s.files.map((m) => (m.key === key ? { ...m, ...update } : m)),
-    })),
-  removeFile: (key) =>
-    set((s) => ({ files: s.files.filter((m) => m.key !== key) })),
-
-  resetFilesDraft: () =>
-    set(() => ({
-      files: [],
-    })),
-}));
+export const useFileDraftStore = create<FileDraftState>()(
+  immer((set, get) => ({
+    files: [],
+    addFiles: (m) =>
+      set((state) => {
+        state.files.push(...m);
+      }),
+    updateFile: (key, update) =>
+      set((state) => {
+        const f = state.files.find((f: AppFile) => f.key === key);
+        if (f) Object.assign(f, update);
+      }),
+    removeFile: (key) =>
+      set((state) => {
+        state.files = state.files.filter((f: AppFile) => f.key !== key);
+      }),
+    clearDraft: () =>
+      set((state) => {
+        state.files = [];
+      }),
+    getFileByKey: (key) => get().files.find((f) => f.key === key),
+  })),
+);
