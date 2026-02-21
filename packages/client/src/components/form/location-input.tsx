@@ -4,10 +4,7 @@ import { useEffect } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { MapPin } from 'lucide-react';
 
-import type {
-  Location,
-  PostFormType,
-} from '@contracts/shared/types/post-types';
+import type { PostFormType } from '@contracts/shared/types/post-types';
 import { InputGroupButton } from '@latoon/ui/components/input-group';
 import MapDrawer from '../map-drawer';
 import { useLocationQuery } from '@/src/hooks/use-location-query';

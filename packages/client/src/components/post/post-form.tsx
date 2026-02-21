@@ -5,7 +5,6 @@ import { usePostForm } from '@/src/hooks/use-post-form';
 import { CreateMode } from '@/src/layouts/create-layout';
 import { authClient } from '@/src/lib/auth-client';
 import { usePostByIdQuery } from '@/src/queries/posts-queries';
-import type { PostType } from '@contracts/shared/types/post-types';
 import { Button } from '@latoon/ui/components/button';
 import {
   InputGroup,
@@ -52,7 +51,7 @@ export default function PostForm({ mode }: { mode: CreateMode }) {
           >
             <EmojiPicker />
             <AddMedia isSubmiting={isSubmiting} />
-            <LocationInput isSubmiting={isSubmiting} />
+            <LocationInput isSubmitting={isSubmiting} />
             <PostTypeSelect />
           </InputGroupAddon>
 
@@ -73,7 +72,7 @@ export default function PostForm({ mode }: { mode: CreateMode }) {
         </InputGroup>
 
         <Button
-          className="absolute top-4 end-4"
+          className="absolute top-4 inset-e-4"
           disabled={!form.formState.isValid || isSubmiting}
           onClick={() => {
             if (form.formState.isValid) submitPost();
