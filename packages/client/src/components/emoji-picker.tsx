@@ -16,14 +16,18 @@ import { useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { PostFormType } from '@contracts/shared/types/post-types';
 
-const EmojiPicker = () => {
+const EmojiPicker = ({ isSubmitting }: { isSubmitting: boolean }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { getValues, setValue } = useFormContext<PostFormType>();
 
   return (
     <Popover onOpenChange={setIsOpen} open={isOpen}>
       <PopoverTrigger asChild>
-        <InputGroupButton variant="outline" size="icon-sm">
+        <InputGroupButton
+          variant="outline"
+          size="icon-sm"
+          disabled={isSubmitting}
+        >
           <Smile />
         </InputGroupButton>
       </PopoverTrigger>

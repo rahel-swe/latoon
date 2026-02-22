@@ -14,7 +14,7 @@ import { normalizePostPayload } from '@/src/lib/normalize-post-payload';
 import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { usePostFormInitialValues } from '@/src/hooks/use-post-form-initial-values';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '../i18n/navigation';
 
 export const usePostForm = ({
   mode,
@@ -25,12 +25,11 @@ export const usePostForm = ({
   mode: 'new' | 'edit';
   post?: Post;
 }) => {
-  const { push } = useRouter();
+  const router = useRouter();
   const { files: media, clearDraft, addFiles } = useFileDraftStore();
-  const { uploadPostMedia, uploading } = useUploadPostMedia();
-  const { mutateAsync: createPost, isPending: creating } =
-    useCreatePostMutation();
-  const { mutate: updatePost, isPending: updating } = useUpdatePostMutation();
+  const { uploadPostMedia, isUploading } = useUploadPostMedia();
+  const { mutate: createPost, isPending: isCreating } = useCreatePostMutation();
+  const { mutate: updatePost, isPending: isUpdating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
 
   const { initialValues } = usePostFormInitialValues({
@@ -47,7 +46,7 @@ export const usePostForm = ({
 
   useEffect(() => {
     form.reset(initialValues);
-  }, [initialValues, form]);
+  }, [post?._id]);
 
   // Update media in draft store
   useEffect(() => {
@@ -72,37 +71,36 @@ export const usePostForm = ({
     );
   }, [form, media]);
 
-  const submitPost = form.handleSubmit(async (values) => {
+  const commitPostChanges = async () => {
+    const values = form.getValues();
+
     const payload = await normalizePostPayload({
       values,
       media,
       uploadPostMedia,
     });
 
-    if (mode === 'new') {
-      await createPost(payload);
-      push('/feed');
+    const handleSuccess = () => {
+      router.replace('/feed');
       clearDraft();
-    } else if (mode === 'edit' && post?._id)
-      updatePost(
-        { id: post?._id, ...payload },
-        {
-          onSuccess: () => {
-            queryClient.invalidateQueries({
-              queryKey: ['posts', 'detail', post?._id],
-            });
-            push('/feed');
-            clearDraft();
-          },
-        },
-      );
+      form.reset();
+    };
 
-    form.reset();
-  });
+    if (mode === 'new') createPost(payload, { onSuccess: handleSuccess });
+    else if (mode === 'edit' && post?._id) {
+      updatePost({ id: post._id, ...payload });
+      queryClient.invalidateQueries({
+        queryKey: ['posts', 'detail', post._id],
+      });
+      handleSuccess();
+    }
+  };
 
   return {
     form,
-    submitPost,
-    isSubmiting: uploading || creating || updating,
+    commitPostChanges,
+    isUploading,
+    isCreating,
+    isUpdating,
   };
 };

@@ -16,9 +16,6 @@ export const useMapRoute = (
       try {
         const res = await fetch(
           `https://router.project-osrm.org/route/v1/driving/${userCoordinates[0]},${userCoordinates[1]};${eventCoordinates[0]},${eventCoordinates[1]}?overview=full&geometries=geojson`,
-          {
-            signal: controller.signal,
-          },
         );
         const data = await res.json();
         if (data.routes?.[0]) {
@@ -29,8 +26,6 @@ export const useMapRoute = (
       }
     }
     fetchRoute();
-
-    return () => controller.abort();
   }, [userCoordinates, eventCoordinates]);
 
   return { routeCoords };

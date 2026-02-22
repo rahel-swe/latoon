@@ -41,7 +41,7 @@ const CreateLayout = async ({
   return (
     <div
       className={cn(
-        'w-full max-w-160 [@media(min-width:calc(45.5rem))]:border-x h-full pb-6 relative mx-auto p-2',
+        'w-full max-w-142 [@media(min-width:calc(45.5rem))]:max-w-156  [@media(min-width:calc(45.5rem))]:border-x h-full pb-6 relative mx-auto p-2',
         className,
       )}
     >

@@ -732,7 +732,7 @@ type MapControlsProps = {
   /** Additional CSS classes for the controls container */
   className?: string;
   /** Callback with user coordinates when located */
-  onLocate?: (coords: { longitude: number; latitude: number }) => void;
+  onLocate?: (coords: { lng: number; lat: number }) => void;
 };
 
 const positionClasses = {
@@ -807,11 +807,11 @@ function MapControls({
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const coords = {
-            longitude: pos.coords.longitude,
-            latitude: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            lat: pos.coords.latitude,
           };
           map?.flyTo({
-            center: [coords.longitude, coords.latitude],
+            center: [coords.lng, coords.lat],
             zoom: 14,
             duration: 1500,
           });
@@ -1421,7 +1421,7 @@ function MapClusterLayer<
 
       const feature = e.features[0];
       const coordinates = (
-        feature.geometry as GeoJSON.Point
+        feature!.geometry as GeoJSON.Point
       ).coordinates.slice() as [number, number];
 
       // Handle world copies

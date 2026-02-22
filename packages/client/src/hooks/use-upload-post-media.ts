@@ -4,14 +4,14 @@ import { useFileDraftStore } from '@/src/store/file-draft-store';
 import type { AppFile } from '@contracts/shared/types/file-types';
 
 export const useUploadPostMedia = () => {
-  const [uploading, setUploading] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
   const { updateFile } = useFileDraftStore();
 
   const uploadPostMedia = useCallback(
     async (mediaFiles: AppFile[]): Promise<AppFile[] | null> => {
       if (!mediaFiles?.length) return null;
 
-      setUploading(true);
+      setIsUploading(true);
 
       try {
         const results = await Promise.allSettled(
@@ -54,11 +54,11 @@ export const useUploadPostMedia = () => {
           }
         });
       } finally {
-        setUploading(false);
+        setIsUploading(false);
       }
     },
     [updateFile],
   );
 
-  return { uploadPostMedia, uploading };
+  return { uploadPostMedia, isUploading };
 };

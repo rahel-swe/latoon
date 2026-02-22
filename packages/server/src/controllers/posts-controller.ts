@@ -124,8 +124,8 @@ export const postController = {
   async updatePost(req: Request, res: Response, next: NextFunction) {
     try {
       const post = await PostModel.findByIdAndUpdate(req.params.id, req.body, {
-        new: true,
-        runValidators: true,
+        returnDocument: 'after',
+        // runValidators: true,
       });
 
       if (!post) {

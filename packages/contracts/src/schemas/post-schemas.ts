@@ -19,8 +19,8 @@ export const postSchema = z
     content: z.string().optional(),
     location: z
       .object({
-        latitude: z.number().min(-90).max(90),
-        longitude: z.number().min(-180).max(180),
+        latitude: z.number().nullable(),
+        longitude: z.number().nullable(),
       })
       .optional(),
 

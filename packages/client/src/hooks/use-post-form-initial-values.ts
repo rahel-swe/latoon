@@ -14,21 +14,22 @@ export const usePostFormInitialValues = ({
   media: AppFile[];
 }) => {
   const initialValues = useMemo(() => {
-    if (mode === 'edit' && post)
+    if (mode === 'edit' && post) {
       return {
         type: post.type,
-        media: post?.media,
-        content: post?.content,
-        location: post.location ?? { latitude: 0, longitude: 0 },
+        media: post.media,
+        content: post.content,
+        location: post.location ?? { longitude: null, latitude: null },
         status: post.status,
-        author: post!.author._id,
+        author: post.author._id,
       };
+    }
 
     return {
       media,
-      content: '',
       author: authorId,
       status: 'active' as PostStatus,
+      location: { longitude: null, latitude: null },
     };
   }, [mode, post, authorId, media]);
 

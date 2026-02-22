@@ -13,7 +13,6 @@ import {
 import { POST_TYPE_BY_KEY } from '../constants/post-types-items';
 import { useMapRoute } from '../hooks/use-map-route';
 import LocationMarker from './location-marker';
-import { useLocationQuery } from '../hooks/use-location-query';
 
 export type Coordinates = [longitude: number, latitude: number];
 
@@ -21,18 +20,17 @@ export type MapContainerProps = {
   draggable: boolean;
   type?: PostType;
   eventCoodinates?: Coordinates;
+  userCoordinates?: Coordinates;
+  onCoordsChange: (coords: { lng: number; lat: number }) => void;
 };
 
 const MapContainer = ({
-  draggable = true,
+  draggable,
   eventCoodinates,
+  userCoordinates,
   type,
+  onCoordsChange,
 }: MapContainerProps) => {
-  const [coords, setCoords] = useLocationQuery();
-  const userCoordinates: Coordinates | undefined =
-    coords.longitude && coords.latitude
-      ? [coords.longitude, coords.latitude]
-      : undefined;
   const { routeCoords } = useMapRoute(userCoordinates, eventCoodinates);
 
   const label = type ? POST_TYPE_BY_KEY[type as PostType].label : undefined;
@@ -50,17 +48,13 @@ const MapContainer = ({
         showLocate
         showZoom
         showCompass
-        onLocate={({ longitude, latitude }) =>
-          setCoords({ longitude, latitude })
-        }
+        onLocate={onCoordsChange}
       />
 
       {!userCoordinates && !eventCoodinates && (
         <MapMarker
           draggable={draggable}
-          onDrag={({ lng, lat }) =>
-            setCoords({ longitude: lng, latitude: lat })
-          }
+          onDrag={onCoordsChange}
           longitude={69.1723}
           latitude={34.5281}
         >
@@ -77,28 +71,27 @@ const MapContainer = ({
           draggable={draggable}
           longitude={userCoordinates[0]}
           latitude={userCoordinates[1]}
-          onDrag={({ lng, lat }) =>
-            setCoords({ longitude: lng, latitude: lat })
-          }
+          onDrag={onCoordsChange}
         >
           <MarkerContent />
-          <MarkerTooltip>You are here</MarkerTooltip>
+          <MarkerTooltip>Your selected postion</MarkerTooltip>
           <MarkerPopup>This marker shows your detected position.</MarkerPopup>
         </MapMarker>
       )}
 
       {eventCoodinates && (
-        <MapMarker longitude={eventCoodinates[0]} latitude={eventCoodinates[1]}>
+        <MapMarker
+          draggable={draggable}
+          longitude={eventCoodinates[0]}
+          latitude={eventCoodinates[1]}
+        >
           <MarkerContent>
             {type && <LocationMarker type={type} />}
           </MarkerContent>
           <MarkerTooltip>
             {type ? `${label} location` : 'Event location'}
           </MarkerTooltip>
-          <MarkerPopup>
-            This is the destination for your route. Click for details or
-            directions.
-          </MarkerPopup>
+          <MarkerPopup>This is the destination for {label}.</MarkerPopup>
         </MapMarker>
       )}
     </Map>
