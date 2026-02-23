@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Badge } from '@latoon/ui/components/badge';
-import { isArabicScript } from '@/src/lib/language-detector';
+import { isArabicFirstWords } from '@/src/lib/language-detector';
 
 interface PostContentProps {
   text: string;
@@ -15,7 +15,7 @@ const PostContent = ({ text, maxChars = 180 }: PostContentProps) => {
 
   const isTruncated = text.length > maxChars;
 
-  const isArabic = isArabicScript(text);
+  const isArabic = isArabicFirstWords(text);
 
   return (
     <div className="text-sm leading-relaxed">

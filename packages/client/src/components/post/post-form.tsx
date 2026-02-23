@@ -21,6 +21,8 @@ import { Spinner } from '@latoon/ui/components/spinner';
 import PostFormSkeleton from '../skeletons/post-form-skeleton';
 import { authClient } from '@/src/lib/auth-client';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { cn } from '@latoon/ui/lib/utils';
+import { isArabicFirstWords } from '@/src/lib/language-detector';
 
 const PostForm = ({ mode }: { mode: CreateMode }) => {
   const tCreate = useTranslations('Create');
@@ -52,7 +54,8 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
 
   const isSubmitting = isUploading || isCreating || isUpdating;
 
-  const contentLength = form.watch('content')?.length ?? 0;
+  const content = form.watch('content');
+  const contentLength = content?.length ?? 0;
   const numberOptions =
     locale === 'ps' ? { numberingSystem: 'arab' } : undefined;
 
@@ -71,7 +74,12 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
           </InputGroupAddon>
 
           <InputGroupTextarea
-            className="max-h-[calc(100vh-24rem)] sm:max-h-[calc(100vh-28.5rem)] overflow-x-auto rounded-4xl mt-1"
+            className={cn(
+              'max-h-[calc(100vh-24rem)] sm:max-h-[calc(100vh-28.5rem)] overflow-x-auto rounded-4xl mt-1 placeholder:font-sans rtl:placeholder:font-arb',
+              content && isArabicFirstWords(content)
+                ? 'font-arb text-start'
+                : 'font-eng text-start',
+            )}
             placeholder={tCreate('PostForm.placeholder')}
             {...form.register('content')}
             disabled={isSubmitting}

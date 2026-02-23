@@ -18,7 +18,7 @@ import { cn } from '@latoon/ui/lib/utils';
 import { Spinner } from '@latoon/ui/components/spinner';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Locale } from '../types/locale-type';
-import { isArabicScript } from '../lib/language-detector';
+import { isArabicFirstWords } from '../lib/language-detector';
 
 const labels: Record<
   Locale,
@@ -108,7 +108,7 @@ const LocaleSwitcher = ({ className }: { className?: string }) => {
               <SelectLabel
                 className={cn(
                   'text-foreground/70 dark:text-muted-foreground min-w-40 text-center',
-                  isArabicScript(groupLabel) ? 'font-arb' : 'font-sans',
+                  isArabicFirstWords(groupLabel) ? 'font-arb' : 'font-sans',
                 )}
               >
                 {groupLabel}
@@ -120,7 +120,9 @@ const LocaleSwitcher = ({ className }: { className?: string }) => {
               value={cur}
               key={cur}
               className={
-                isArabicScript(labels[cur].itemLabel) ? 'font-arb' : 'font-sans'
+                isArabicFirstWords(labels[cur].itemLabel)
+                  ? 'font-arb'
+                  : 'font-sans'
               }
             >
               {labels[cur].itemLabel}
