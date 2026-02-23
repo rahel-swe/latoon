@@ -29,7 +29,9 @@ const CreatePage = async ({
 
   return (
     <CreateLayout type={type} mode={mode}>
-      {type === 'post' && <PostForm mode={mode} authorId={data?.user.id} />}
+      {type === 'post' && (
+        <PostForm mode={mode} authorId={data?.user.id as string} />
+      )}
       {type === 'verify' && <div>Verify Item Form</div>}
       {type === 'help' && <div>Directory Form</div>}
       {type === 'directory' && <div>Quick Help UI</div>}
