@@ -7,6 +7,7 @@ import type { AppFile } from '@contracts/shared/types/file-types';
 import { DropdownMenuItem } from '@latoon/ui/components/dropdown-menu';
 import { useFileDraftStore } from '@/src/store/file-draft-store';
 import { toast } from '@latoon/ui/components/sonner';
+import { useTranslations } from 'next-intl';
 
 const PostMenuDeleteItem = ({
   postId,
@@ -18,6 +19,7 @@ const PostMenuDeleteItem = ({
   const { mutateAsync } = useDeletePostMutation();
   const removeMedia = useFileDraftStore((store) => store.removeFile);
   const totalMediaKeys: string[] = media!.map((file) => file.key);
+  const t = useTranslations('Common');
 
   const deletePost = async () => {
     try {
@@ -33,7 +35,7 @@ const PostMenuDeleteItem = ({
 
   return (
     <DropdownMenuItem onClick={deletePost}>
-      <Trash /> Delete
+      <Trash /> {t('delete')}
     </DropdownMenuItem>
   );
 };

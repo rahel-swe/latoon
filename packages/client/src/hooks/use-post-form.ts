@@ -46,7 +46,7 @@ export const usePostForm = ({
 
   useEffect(() => {
     form.reset(initialValues);
-  }, [post?._id]);
+  }, [post?._id, authorId]);
 
   // Update media in draft store
   useEffect(() => {

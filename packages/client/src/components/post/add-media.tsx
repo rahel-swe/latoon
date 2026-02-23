@@ -8,7 +8,7 @@ import { optimizedAndPreview } from '@/src/lib/file/optimized-and-preview';
 import { toast } from '@latoon/ui/components/sonner';
 import { InputGroupButton } from '@latoon/ui/components/input-group';
 
-const AddMedia = ({ isSubmiting }: { isSubmiting: boolean }) => {
+const AddMedia = ({ isSubmitting: isSubmiting }: { isSubmitting: boolean }) => {
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const videoInputRef = useRef<HTMLInputElement | null>(null);
 

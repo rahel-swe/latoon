@@ -9,8 +9,8 @@ import type { AppFile, FileStatus } from '@contracts/shared/types/file-types';
 
 export const uploadFile = async (
   incomingFile: AppFile,
-  cacheTime: string = '31536000',
   bucket: string = APP_BUCKET,
+  cacheTime: string = '31536000',
 ): Promise<FileOperationResult> => {
   if (!incomingFile.file)
     return {

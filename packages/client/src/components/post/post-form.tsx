@@ -19,30 +19,53 @@ import MediaPreview from './media-preview';
 import PostTypeSelect from './post-type-select';
 import { Spinner } from '@latoon/ui/components/spinner';
 import PostFormSkeleton from '../skeletons/post-form-skeleton';
+import { authClient } from '@/src/lib/auth-client';
 
-export default function PostForm({
-  mode,
-  authorId,
-}: {
-  mode: CreateMode;
-  authorId: string;
-}) {
+const buttonLabel = {
+  isUploading: 'Uploading',
+  isCreating: 'Creating',
+  isUpdating: 'Updating',
+};
+
+export default function PostForm({ mode }: { mode: CreateMode }) {
   const [params] = useCreateParams();
-  const { data, isLoading } = usePostByIdQuery(params.id);
-
+  const {
+    data: postData,
+    isLoading,
+    error: postError,
+  } = usePostByIdQuery(params.id);
+  const {
+    data: userData,
+    error: userError,
+    isPending,
+  } = authClient.useSession();
   const { form, commitPostChanges, isUploading, isCreating, isUpdating } =
     usePostForm({
-      authorId,
+      authorId: userData?.user.id as string,
       mode,
-      post: data?.data,
+      post: postData?.data,
     });
   const {
     formState: { isDirty, isValid },
   } = form;
 
-  if (isLoading) return <PostFormSkeleton />;
+  if (isLoading || isPending) return <PostFormSkeleton />;
+  if (userError || postError)
+    return (
+      <p>
+        We couldn’t load your post. Please try reloading the page or check your
+        connection.
+      </p>
+    );
 
   const isSubmitting = isUploading || isCreating || isUpdating;
+
+  const getButtonLabel = () => {
+    if (isUploading) return 'Uploading...';
+    if (isCreating) return 'Creating...';
+    if (isUpdating) return 'Updating...';
+    return 'Post';
+  };
 
   return (
     <FormProvider {...form}>
@@ -53,7 +76,7 @@ export default function PostForm({
             className="border rounded-xl py-2 w-min"
           >
             <EmojiPicker isSubmitting={isSubmitting} />
-            <AddMedia isSubmiting={isSubmitting} />
+            <AddMedia isSubmitting={isSubmitting} />
             <LocationInput isSubmitting={isSubmitting} />
             <PostTypeSelect />
           </InputGroupAddon>
@@ -70,7 +93,7 @@ export default function PostForm({
             <span>{form.watch('content')?.length}</span>/1500
           </InputGroupText>
 
-          <MediaPreview isSubmiting={isSubmitting} />
+          <MediaPreview isSubmitting={isSubmitting} />
         </InputGroup>
 
         <Button
@@ -78,10 +101,7 @@ export default function PostForm({
           disabled={!isValid || isSubmitting || !isDirty}
           onClick={commitPostChanges}
         >
-          {isUploading && 'Uploading...'}
-          {isCreating && 'Creating...'}
-          {isUpdating && 'Updating...'}
-          {!isSubmitting && 'Post'}
+          {getButtonLabel()}
           {isSubmitting && <Spinner strokeWidth={3} />}
         </Button>
       </div>

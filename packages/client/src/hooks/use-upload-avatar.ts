@@ -3,7 +3,7 @@ import { authClient } from '@/src/lib/auth-client';
 import { optimizedAndPreview } from '@/src/lib/file/optimized-and-preview';
 import { useCallback, useState } from 'react';
 import { overwriteFile } from '@/src/services/file/overwrite-file-service';
-import { AVATAR_BUCKET } from '@/src/lib/file/file-utils';
+import { APP_BUCKET, AVATAR_BUCKET } from '@/src/lib/file/file-utils';
 import { removeFilesFromSupabase } from '@/src/services/file/remove-file-service';
 
 export type TargetImage = 'avatar' | 'cover';
@@ -39,8 +39,13 @@ export const useUploadProfileImage = () => {
           target === 'avatar' ? data.user.imageKey : data.user.coverIamgeKey;
 
         const result = currentKey
-          ? await overwriteFile(currentKey, file, 'image', AVATAR_BUCKET)
-          : await uploadFile(file);
+          ? await overwriteFile(
+              currentKey,
+              file,
+              'image',
+              APP_BUCKET + '/avatars',
+            )
+          : await uploadFile(file, APP_BUCKET + '/avatars');
 
         if (!result.success) {
           setHasError(true);
