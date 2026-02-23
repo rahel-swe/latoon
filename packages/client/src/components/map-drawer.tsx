@@ -11,6 +11,7 @@ import {
   DrawerTitle,
 } from '@latoon/ui/components/drawer';
 import MapContainer, { MapContainerProps } from './map-container';
+import { useTranslations } from 'next-intl';
 
 type MapDrawerProps = {
   drawerDescription: string;
@@ -28,6 +29,8 @@ const MapDrawer = ({
   onCoordsChange,
   userCoordinates,
 }: MapDrawerProps) => {
+  const tCommon = useTranslations('Common');
+
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="flex flex-col items-center h-full border px-4">
@@ -57,7 +60,7 @@ const MapDrawer = ({
               variant="outline"
               className="mx-auto font-normal max-w-52 w-full"
             >
-              Close
+              {tCommon('close')}
             </Button>
           </DrawerClose>
         </DrawerFooter>

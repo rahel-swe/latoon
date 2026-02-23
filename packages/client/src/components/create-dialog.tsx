@@ -12,6 +12,7 @@ import { ItemGroup } from '@latoon/ui/components/item';
 import { CREATE_ITEMS } from '@/src/constants/create-items';
 import CreateItem from './create-item';
 import { CreateOverlayProps } from './create-overlay';
+import { useTranslations } from 'next-intl';
 
 type CreateDialogProps = CreateOverlayProps & {
   open: boolean;
@@ -25,21 +26,22 @@ const CreateDialog = ({
   onOpenChange,
   onItemClick,
 }: CreateDialogProps) => {
+  const tCommon = useTranslations('Common');
+  const tCreate = useTranslations('Create.CreateItem');
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>{triggerSlot}</DialogTrigger>
       <DialogContent className="">
         <DialogHeader>
-          <DialogTitle>Create</DialogTitle>
-          <DialogDescription>
-            Start something new in just a few clicks.
-          </DialogDescription>
+          <DialogTitle>{tCommon('create')}</DialogTitle>
+          <DialogDescription>{tCreate('description')}</DialogDescription>
         </DialogHeader>
 
         <ItemGroup className="px-4 gap-3 grid grid-cols-2 grid-rows-2">
-          {CREATE_ITEMS.map(({ icon, title, description, href }) => (
-            <Link href={href} key={title} onClick={() => onItemClick()}>
-              <CreateItem icon={icon} title={title} description={description} />
+          {CREATE_ITEMS.map(({ icon, href, type }) => (
+            <Link href={href} key={type} onClick={() => onItemClick()}>
+              <CreateItem icon={icon} type={type} />
             </Link>
           ))}
         </ItemGroup>

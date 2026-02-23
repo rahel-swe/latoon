@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import type { PostStatus } from '@contracts/shared/types/post-types';
 import { Badge } from '@latoon/ui/components/badge';
+import { useTranslations } from 'next-intl';
 
 const STATUS_BADGE_CONFIG: Record<
   Exclude<PostStatus, undefined>,
@@ -40,7 +41,9 @@ const PostStatusBadge = ({
   status: PostStatus;
   isImage: boolean;
 }) => {
+  const tCommon = useTranslations('Common');
   const config = STATUS_BADGE_CONFIG[status];
+
   if (!config) return null;
 
   const { icon: Icon, baseClass, overlayClass } = config;
@@ -61,9 +64,10 @@ const PostStatusBadge = ({
         )}
       >
         <Icon className="" />
-        {status}
+        {status === 'active' && tCommon('active')}
+        {status === 'resolved' && tCommon('resolved')}
       </Badge>
-      <Badge
+      {/* <Badge
         variant={'secondary'}
         className={cn(
           isImage &&
@@ -71,7 +75,7 @@ const PostStatusBadge = ({
         )}
       >
         {status === 'active' ? 'for 7h' : '7h ago'}
-      </Badge>
+      </Badge> */}
     </div>
   );
 };

@@ -37,7 +37,8 @@ const CreateLayout = async ({
   mode: CreateMode;
   className?: string;
 }) => {
-  const t = await getTranslations('Common');
+  const tCommon = await getTranslations('Common');
+  const tCreate = await getTranslations('Create.titles');
   return (
     <div
       className={cn(
@@ -47,10 +48,10 @@ const CreateLayout = async ({
     >
       <div className="px-2 pt-2">
         <Link href={'/feed'}>
-          <Button variant={'secondary'}>{t('cancel')}</Button>
+          <Button variant={'secondary'}>{tCommon('cancel')}</Button>
         </Link>
         <h2 className="text-2xl font-bold whitespace-nowrap w-min mx-auto">
-          {createHeaderTitles[type][mode]}
+          {tCreate(`${type}.${mode}`)}
         </h2>
       </div>
       {children}

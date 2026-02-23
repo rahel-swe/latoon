@@ -4,6 +4,7 @@ import { useUpdatePostMutation } from '@/src/queries/posts-queries';
 import { Check } from 'lucide-react';
 import type { PostStatus } from '@contracts/shared/types/post-types';
 import { DropdownMenuItem } from '@latoon/ui/components/dropdown-menu';
+import { useTranslations } from 'next-intl';
 
 const PostMenuMarkItem = ({
   postId,
@@ -13,6 +14,7 @@ const PostMenuMarkItem = ({
   currentStatus: PostStatus;
 }) => {
   const { mutate } = useUpdatePostMutation();
+  const tPostMenu = useTranslations('Feed.postMenu');
 
   const handleStatus = () => {
     const nextStatus = currentStatus === 'resolved' ? 'active' : 'resolved';
@@ -25,7 +27,10 @@ const PostMenuMarkItem = ({
 
   return (
     <DropdownMenuItem onClick={handleStatus} className="capitalize">
-      <Check /> Mark {currentStatus === 'resolved' ? 'active' : 'resolved'}
+      <Check />
+      {currentStatus === 'resolved'
+        ? tPostMenu('statusAction.markActive')
+        : tPostMenu('statusAction.markResolved')}
     </DropdownMenuItem>
   );
 };

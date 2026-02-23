@@ -10,6 +10,7 @@ import MapDrawer from '../map-drawer';
 import { cn } from '@latoon/ui/lib/utils';
 import LocationDialog from '../location-dialog';
 import { Coordinates } from '../map-container';
+import { useTranslations } from 'next-intl';
 
 type Props = {
   isSubmitting: boolean;
@@ -20,6 +21,7 @@ const LocationInput = ({ isSubmitting }: Props) => {
   const [openDrawer, setOpenDrawer] = useState(false);
   const [openDialog, setOpenDialog] = useState(false);
   const location = watch('location');
+  const tMap = useTranslations('Map.description');
 
   return (
     <Controller
@@ -39,7 +41,7 @@ const LocationInput = ({ isSubmitting }: Props) => {
               disabled={isSubmitting}
               className={cn(
                 userCoords &&
-                  'text-purple-500 hover:text-purple-500 bg-purple-500/7 border border-border',
+                  'text-purple-400 bg-purple-400/10 hover:bg-purple-400/15',
               )}
               onClick={() =>
                 userCoords ? setOpenDialog(true) : setOpenDrawer(true)
@@ -60,7 +62,7 @@ const LocationInput = ({ isSubmitting }: Props) => {
               onUpdate={() => setOpenDrawer(true)}
             />
             <MapDrawer
-              drawerDescription="Click or tap on the map to set your location"
+              drawerDescription={tMap('formInstruction')}
               draggable={true}
               onOpenChange={setOpenDrawer}
               open={openDrawer}

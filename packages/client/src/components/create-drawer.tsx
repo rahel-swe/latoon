@@ -30,22 +30,22 @@ export function CreateDrawer({
   onOpenChange,
 }: CreateDrawerProps) {
   const tCommon = useTranslations('Common');
+  const tCreate = useTranslations('Create.CreateItem');
+
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerTrigger asChild>{triggerSlot}</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>Create</DrawerTitle>
+          <DrawerTitle>{tCommon('create')}</DrawerTitle>
 
-          <DrawerDescription>
-            Start something new in just a few taps.
-          </DrawerDescription>
+          <DrawerDescription>{tCreate('description')}</DrawerDescription>
         </DrawerHeader>
 
         <ItemGroup className="flex  flex-row justify-around ">
-          {CREATE_ITEMS.map(({ icon, title, description, href }) => (
-            <Link href={href} key={title} onClick={() => onItemClick()}>
-              <CreateItem icon={icon} title={title} description={description} />
+          {CREATE_ITEMS.map(({ icon, href, type }) => (
+            <Link href={href} key={type} onClick={() => onItemClick()}>
+              <CreateItem icon={icon} type={type} />
             </Link>
           ))}
         </ItemGroup>

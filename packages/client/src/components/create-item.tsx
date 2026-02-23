@@ -7,14 +7,17 @@ import {
 } from '@latoon/ui/components/item';
 
 import { LucideIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { CreateType } from '../constants/create-items';
 
 type CreateItemProps = {
   icon: LucideIcon;
-  title: string;
-  description: string;
+  type: CreateType;
 };
 
-const CreateItem = ({ icon: Icon, title, description }: CreateItemProps) => {
+const CreateItem = ({ icon: Icon, type }: CreateItemProps) => {
+  const tCreate = useTranslations('Create.CreateItem');
+
   return (
     <Item
       size={'sm'}
@@ -27,9 +30,11 @@ const CreateItem = ({ icon: Icon, title, description }: CreateItemProps) => {
         <Icon className={'text-muted-foreground md:size-8'} />
       </ItemMedia>
       <ItemContent className="items-center justify-center text-center">
-        <ItemTitle className="text-[0.7rem] sm:text-sm">{title}</ItemTitle>
+        <ItemTitle className="text-[0.7rem] sm:text-sm">
+          {tCreate(`${type}.title`)}
+        </ItemTitle>
         <ItemDescription className="text-xs hidden md:block">
-          {description}
+          {tCreate(`${type}.description`)}
         </ItemDescription>
       </ItemContent>
     </Item>

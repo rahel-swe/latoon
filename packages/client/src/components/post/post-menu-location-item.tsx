@@ -5,6 +5,7 @@ import { Location, PostType } from '@contracts/shared/types/post-types';
 import { useState } from 'react';
 import { Coordinates } from '../map-container';
 import { useLocationQuery } from '@/src/hooks/use-location-query';
+import { useTranslations } from 'next-intl';
 
 const PostMenuLocationItem = ({
   location,
@@ -15,6 +16,8 @@ const PostMenuLocationItem = ({
 }) => {
   const [open, setOpen] = useState(false);
   const [coords, setCoords] = useLocationQuery();
+  const tMap = useTranslations('Map.description');
+  const tPost = useTranslations('Feed.postMenu');
 
   if (!location?.longitude || !location?.latitude) return null;
 
@@ -33,10 +36,10 @@ const PostMenuLocationItem = ({
           setOpen(true);
         }}
       >
-        <Map /> Open Location
+        <Map /> {tPost('locationAction.open')}
       </DropdownMenuItem>
       <MapDrawer
-        drawerDescription="Explore the exact location on the map"
+        drawerDescription={tMap('viewDescription')}
         draggable={false}
         eventCoodinates={eventCoords}
         type={postType}

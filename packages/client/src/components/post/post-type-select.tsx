@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from '@latoon/ui/components/select';
 import { Controller, useFormContext } from 'react-hook-form';
+import { useTranslations } from 'next-intl';
 
 interface PostTypeMenuProps {
   className?: string;
@@ -20,6 +21,8 @@ interface PostTypeMenuProps {
 
 const PostTypeSelect = ({ className }: PostTypeMenuProps) => {
   const { control } = useFormContext<PostFormType>();
+  const tCreate = useTranslations('Feed.postTypes');
+  const tPostForm = useTranslations('Create.PostForm');
 
   return (
     <Controller
@@ -32,15 +35,15 @@ const PostTypeSelect = ({ className }: PostTypeMenuProps) => {
             size="sm"
             className={cn('border-0 gap-1 px-2', className)}
           >
-            <SelectValue className="" placeholder="Select post type" />
+            <SelectValue placeholder={tPostForm('postTypePlaceHolder')} />
           </SelectTrigger>
           <SelectContent position="popper" className="z-50">
             <SelectGroup>
-              <SelectLabel>Select post type</SelectLabel>
-              {POST_TYPES_ITEMS.map(({ key, label, icon: Icon, textColor }) => (
+              <SelectLabel>{tPostForm('postTypePlaceHolder')}</SelectLabel>
+              {POST_TYPES_ITEMS.map(({ key, icon: Icon, textColor }) => (
                 <SelectItem key={key} value={key}>
                   <Icon className={`size-4.5 ${textColor}`} />
-                  <span>{label}</span>
+                  <span>{tCreate(`${key}.label`)}</span>
                 </SelectItem>
               ))}
             </SelectGroup>

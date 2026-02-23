@@ -13,6 +13,7 @@ import {
 import { POST_TYPE_BY_KEY } from '../constants/post-types-items';
 import { useMapRoute } from '../hooks/use-map-route';
 import LocationMarker from './location-marker';
+import { useTranslations } from 'next-intl';
 
 export type Coordinates = [longitude: number, latitude: number];
 
@@ -32,8 +33,10 @@ const MapContainer = ({
   onCoordsChange,
 }: MapContainerProps) => {
   const { routeCoords } = useMapRoute(userCoordinates, eventCoodinates);
+  const tMap = useTranslations('Map');
+  const tPostType = useTranslations('Feed.postTypes');
 
-  const label = type ? POST_TYPE_BY_KEY[type as PostType].label : undefined;
+  const typeKey = type ? POST_TYPE_BY_KEY[type as PostType].key : undefined;
 
   return (
     <Map
@@ -59,10 +62,8 @@ const MapContainer = ({
           latitude={34.5281}
         >
           <MarkerContent />
-          <MarkerTooltip>Set your starting point</MarkerTooltip>
-          <MarkerPopup>
-            Drag this marker to set where your journey begins.
-          </MarkerPopup>
+          <MarkerTooltip>{tMap('marker.start.tooltip')}</MarkerTooltip>
+          <MarkerPopup>{tMap('marker.start.popup')}</MarkerPopup>
         </MapMarker>
       )}
 
@@ -74,8 +75,8 @@ const MapContainer = ({
           onDrag={onCoordsChange}
         >
           <MarkerContent />
-          <MarkerTooltip>Your selected postion</MarkerTooltip>
-          <MarkerPopup>This marker shows your detected position.</MarkerPopup>
+          <MarkerTooltip>{tMap('marker.user.tooltip')}</MarkerTooltip>
+          <MarkerPopup>{tMap('marker.user.popup')}</MarkerPopup>
         </MapMarker>
       )}
 
@@ -89,9 +90,15 @@ const MapContainer = ({
             {type && <LocationMarker type={type} />}
           </MarkerContent>
           <MarkerTooltip>
-            {type ? `${label} location` : 'Event location'}
+            {type
+              ? `${tPostType(`${typeKey as PostType}.label`)} ${tMap('marker.event.tooltip')}`
+              : tMap('marker.event.tooltip')}
           </MarkerTooltip>
-          <MarkerPopup>This is the destination for {label}.</MarkerPopup>
+          <MarkerPopup>
+            {tMap('marker.event.popup', {
+              type: tPostType(`${typeKey as PostType}.label`),
+            })}
+          </MarkerPopup>
         </MapMarker>
       )}
     </Map>

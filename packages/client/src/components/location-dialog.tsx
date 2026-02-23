@@ -10,6 +10,7 @@ import {
   DialogClose,
 } from '@latoon/ui/components/dialog';
 import { Button } from '@latoon/ui/components/button';
+import { useTranslations } from 'next-intl';
 
 interface LocationDialogProps {
   open?: boolean;
@@ -23,30 +24,31 @@ const LocationDialog: React.FC<LocationDialogProps> = ({
   onOpenChange,
   onUpdate,
   onClear,
-}) => (
-  <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent>
-      <DialogHeader>
-        <DialogTitle>Location Settings</DialogTitle>
-        <DialogDescription>
-          Choose whether to refresh your saved location or remove it completely.
-        </DialogDescription>
-      </DialogHeader>
+}) => {
+  const tLocation = useTranslations('Create.locationDialog');
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{tLocation('title')}</DialogTitle>
+          <DialogDescription>{tLocation('description')}</DialogDescription>
+        </DialogHeader>
 
-      <DialogFooter>
-        <DialogClose asChild>
-          <Button variant="default" onClick={onUpdate}>
-            Edit Location
-          </Button>
-        </DialogClose>
-        <DialogClose asChild>
-          <Button variant="destructive" onClick={onClear}>
-            Clear Location
-          </Button>
-        </DialogClose>
-      </DialogFooter>
-    </DialogContent>
-  </Dialog>
-);
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="default" onClick={onUpdate}>
+              {tLocation('edit')}
+            </Button>
+          </DialogClose>
+          <DialogClose asChild>
+            <Button variant="destructive" onClick={onClear}>
+              {tLocation('clear')}
+            </Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+};
 
 export default LocationDialog;

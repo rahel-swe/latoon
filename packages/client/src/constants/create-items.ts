@@ -11,33 +11,28 @@ export type CreateType = 'post' | 'verify' | 'directory' | 'help';
 type MenuItem = {
   href: `/create/${CreateType}/new`;
   icon: LucideIcon;
-  title: string;
-  description: string;
+  type: CreateType;
 };
 
 export const CREATE_ITEMS: MenuItem[] = [
   {
     href: '/create/post/new',
     icon: Pencil,
-    title: 'Create Post',
-    description: 'Share updates or announcements.',
+    type: 'post',
   },
   {
     href: '/create/verify/new',
     icon: ShieldCheck,
-    title: 'Verify Item',
-    description: 'Submit docs or report lost / found.',
+    type: 'verify',
   },
   {
     href: '/create/directory/new',
     icon: Landmark,
-    title: 'Add Directory',
-    description: 'Add or update a public listing.',
+    type: 'directory',
   },
   {
     href: '/create/help/new',
     icon: AlertTriangle,
-    title: 'Quick Help',
-    description: 'One-tap urgent help.',
+    type: 'help',
   },
 ] as const;

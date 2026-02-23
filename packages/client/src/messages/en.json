@@ -13,12 +13,16 @@
     "next": "Next",
     "continue": "Continue",
     "cancel": "Cancel",
+    "create": "Create",
     "save": "Save",
     "edit": "Edit",
     "delete": "Delete",
     "close": "Close",
     "loading": "Loading...",
     "retry": "Retry",
+    "active": "Active",
+    "resolved": "Resolved",
+    "all": "All",
 
     "toast": {
       "comingSoon": "This feature is coming soon.",
@@ -112,5 +116,138 @@
     },
 
     "or": "OR"
+  },
+  "Create": {
+    "titles": {
+      "post": {
+        "new": "New Post",
+        "edit": "Edit Post"
+      },
+      "verify": {
+        "new": "Verify Item",
+        "edit": "Edit Item"
+      },
+      "directory": {
+        "new": "New Directory",
+        "edit": "Edit Directory"
+      },
+      "help": {
+        "new": "Offer/Request Help",
+        "edit": "Edit Help Request"
+      }
+    },
+
+    "CreateItem": {
+      "description": "Start something new in just a few taps.",
+      "post": {
+        "title": "Create Post",
+        "description": "Share updates or announcements."
+      },
+      "verify": {
+        "title": "Verify Item",
+        "description": "Submit docs or report lost / found."
+      },
+      "directory": {
+        "title": "Add Directory",
+        "description": "Add or update a public listing."
+      },
+      "help": {
+        "title": "Quick Help",
+        "description": "One-tap urgent help."
+      }
+    },
+    "PostForm": {
+      "placeholder": "Share your update with the community...",
+      "error": "We couldn’t load your post. Please try reloading the page or check your connection.",
+
+      "postTypePlaceHolder": "Select post type"
+    },
+    "submitButton": {
+      "post": "Post",
+      "verify": "Verify",
+      "directory": "Directory",
+      "help": "Help"
+    },
+    "locationDialog": {
+      "title": "Location Settings",
+      "description": "Choose whether to refresh your saved location or remove it completely.",
+      "edit": "Edit Location",
+      "clear": "Clear Location"
+    }
+  },
+  "Feed": {
+    "postTypes": {
+      "traffic": {
+        "label": "Traffic",
+        "desc": "Road closures, jams, accidents"
+      },
+      "announcement": {
+        "label": "Announcement",
+        "desc": "Official notices & authority messages"
+      },
+      "news": {
+        "label": "News",
+        "desc": "Local news updates (non-official)"
+      },
+      "event": { "label": "Event", "desc": "Meetups & gatherings" },
+      "service_update": {
+        "label": "Service Update",
+        "desc": "Utilities & public services"
+      },
+      "safety_notice": {
+        "label": "Safety Notice",
+        "desc": "Non-emergency safety advisories"
+      },
+      "question": {
+        "label": "Question",
+        "desc": "Ask for info / request help"
+      },
+      "offer_help": {
+        "label": "Offer Help",
+        "desc": "Volunteers & support offers (non-emergency)"
+      },
+      "market": { "label": "For Sale", "desc": "Buy/sell/swap locally" },
+      "community_report": {
+        "label": "Community Report",
+        "desc": "Photos & local updates"
+      },
+      "info": { "label": "Info / Tip", "desc": "Short tips & one-line info" }
+    },
+    "postMenu": {
+      "locationAction": {
+        "open": "Open Location"
+      },
+      "statusAction": {
+        "markActive": "Mark Active",
+        "markResolved": "Mark Resolved"
+      }
+    }
+  },
+  "Map": {
+    "marker": {
+      "start": {
+        "tooltip": "Set your starting point",
+        "popup": "Drag this marker to set where your journey begins."
+      },
+      "user": {
+        "tooltip": "Your selected position",
+        "popup": "This marker shows your detected position."
+      },
+      "event": {
+        "tooltip": "Event location",
+        "popup": "This is the destination for {type}."
+      }
+    },
+
+    "controls": {
+      "locate": "Locate me",
+      "fullscreen": "Fullscreen",
+      "zoom": "Zoom",
+      "compass": "Compass"
+    },
+    "description": {
+      "formInstruction": "Drag the marker on the map to set your location",
+      "viewDescription": "Explore the exact location on the map"
+    }
   }
 }

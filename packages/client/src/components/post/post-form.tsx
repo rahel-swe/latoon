@@ -20,14 +20,12 @@ import PostTypeSelect from './post-type-select';
 import { Spinner } from '@latoon/ui/components/spinner';
 import PostFormSkeleton from '../skeletons/post-form-skeleton';
 import { authClient } from '@/src/lib/auth-client';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 
-const buttonLabel = {
-  isUploading: 'Uploading',
-  isCreating: 'Creating',
-  isUpdating: 'Updating',
-};
-
-export default function PostForm({ mode }: { mode: CreateMode }) {
+const PostForm = ({ mode }: { mode: CreateMode }) => {
+  const tCreate = useTranslations('Create');
+  const formater = useFormatter();
+  const locale = useLocale();
   const [params] = useCreateParams();
   const {
     data: postData,
@@ -50,22 +48,13 @@ export default function PostForm({ mode }: { mode: CreateMode }) {
   } = form;
 
   if (isLoading || isPending) return <PostFormSkeleton />;
-  if (userError || postError)
-    return (
-      <p>
-        We couldn’t load your post. Please try reloading the page or check your
-        connection.
-      </p>
-    );
+  if (userError || postError) return <p>{tCreate('PostForm.error')}</p>;
 
   const isSubmitting = isUploading || isCreating || isUpdating;
 
-  const getButtonLabel = () => {
-    if (isUploading) return 'Uploading...';
-    if (isCreating) return 'Creating...';
-    if (isUpdating) return 'Updating...';
-    return 'Post';
-  };
+  const contentLength = form.watch('content')?.length ?? 0;
+  const numberOptions =
+    locale === 'ps' ? { numberingSystem: 'arab' } : undefined;
 
   return (
     <FormProvider {...form}>
@@ -83,14 +72,15 @@ export default function PostForm({ mode }: { mode: CreateMode }) {
 
           <InputGroupTextarea
             className="max-h-[calc(100vh-24rem)] sm:max-h-[calc(100vh-28.5rem)] overflow-x-auto rounded-4xl mt-1"
-            placeholder="Share your update with the community..."
+            placeholder={tCreate('PostForm.placeholder')}
             {...form.register('content')}
             disabled={isSubmitting}
             maxLength={1500}
           />
 
           <InputGroupText className="ms-auto me-2">
-            <span>{form.watch('content')?.length}</span>/1500
+            <span>{formater.number(contentLength, numberOptions)}</span>/
+            {formater.number(1500, numberOptions)}
           </InputGroupText>
 
           <MediaPreview isSubmitting={isSubmitting} />
@@ -101,10 +91,11 @@ export default function PostForm({ mode }: { mode: CreateMode }) {
           disabled={!isValid || isSubmitting || !isDirty}
           onClick={commitPostChanges}
         >
-          {getButtonLabel()}
+          {tCreate('submitButton.post')}
           {isSubmitting && <Spinner strokeWidth={3} />}
         </Button>
       </div>
     </FormProvider>
   );
-}
+};
+export default PostForm;
