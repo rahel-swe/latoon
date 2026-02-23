@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 
 const PostTypeBadge = ({ postType }: { postType: PostType }) => {
   const tPostType = useTranslations('Feed.postTypes');
-  
+
   const typeItem = POST_TYPE_BY_KEY[postType];
 
   return (
@@ -16,7 +16,7 @@ const PostTypeBadge = ({ postType }: { postType: PostType }) => {
         'text-black/70 dark:text-black/90',
       )}
     >
-      #{tPostType(`${typeItem.key}.label`)}
+      #{tPostType(`${typeItem.key ?? 'question'}.label`)}
     </Badge>
   );
 };

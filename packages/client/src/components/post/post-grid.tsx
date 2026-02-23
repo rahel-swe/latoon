@@ -7,7 +7,6 @@ import type { Post } from '@contracts/shared/types/post-types';
 import PostsCardsSkeleton from '../skeletons/posts-cards-skeleton';
 import { Spinner } from '@latoon/ui/components/spinner';
 import PostCard from './post-card';
-import { useRef } from 'react';
 
 const breakpointColumnsObj = {
   default: 3, // large screens
