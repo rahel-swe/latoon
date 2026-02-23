@@ -20,9 +20,11 @@ const CreatePage = async ({
   if (error || !data?.user)
     return (
       <p className="mx-auto w-min mt-10 text-red-400 text-lg whitespace-nowrap">
-        Failed to fetch user data
+        Failed to fetch user data {error?.message}
       </p>
     );
+
+  console.log(error);
 
   return (
     <CreateLayout type={type} mode={mode}>
