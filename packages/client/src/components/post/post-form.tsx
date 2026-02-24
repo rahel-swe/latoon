@@ -58,7 +58,12 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
   const { dir, localeClassName } = useTextLocaleStyle(content);
 
   if (isLoading || isPending) return <PostFormSkeleton />;
-  if (userError || postError || !postData || !userData?.user) {
+  if (
+    userError ||
+    !userData?.user ||
+    postError ||
+    (mode === 'edit' && !postData)
+  ) {
     setError(true);
     return null;
   }
