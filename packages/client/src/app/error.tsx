@@ -2,24 +2,24 @@
 
 import { Button } from '@latoon/ui/components/button';
 import { RotateCw } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 const ErrorPage = ({ message }: { message?: string }) => {
+  const tErrorPage = useTranslations('App.ErrorPage');
+  const tCommon = useTranslations('Common');
+
   return (
     <div className="flex h-dvh items-center justify-center">
       <div className="grid max-w-lg gap-4 p-10 text-center">
         <div>
-          <h1 className="mt-4 text-6xl font-semibold">500</h1>
-
+          <h1 className="mt-4 text-6xl font-semibold">{tErrorPage('title')}</h1>
           <h3 className="text-xl font-semibold mt-2">
-            {' '}
-            Double-check your <br />
-            connection
+            {tErrorPage('subtitle')}
           </h3>
         </div>
 
         <p className="text-sm text-muted-foreground max-w-xs mt-4">
-          It looks like your connection is limited. Check your network and try
-          again.
+          {tErrorPage('message')}
         </p>
 
         {message && (
@@ -29,10 +29,10 @@ const ErrorPage = ({ message }: { message?: string }) => {
         <Button
           onClick={() => window.location.reload()}
           variant="outline"
-          className="mx-auto font-normal  max-w-52 w-full"
+          className="mx-auto font-normal max-w-52 w-full"
         >
           <RotateCw className="size-5" />
-          Reload
+          {tCommon('reload')}
         </Button>
       </div>
     </div>

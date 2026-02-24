@@ -7,6 +7,9 @@ import type { Post } from '@contracts/shared/types/post-types';
 import { CardHeader } from '@latoon/ui/components/card';
 import PostMenuDropdown from './post-menu-dropdown';
 import PostTypeBadge from './post-type-badge';
+import { useLocaleDateFormatter } from '@/src/hooks/use-locale-date-formatter';
+import { cn } from '@latoon/ui/lib/utils';
+import { useTextLocaleStyle } from '@/src/hooks/use-text-locale-style';
 
 interface PostHeaderProps {
   post: Post;
@@ -14,19 +17,26 @@ interface PostHeaderProps {
 
 const PostHeader = ({ post }: PostHeaderProps) => {
   const { author, type, createdAt, status, location } = post;
+  const { fullDateTime } = useLocaleDateFormatter(createdAt);
+  const { dir, localeClassName } = useTextLocaleStyle(author.name);
 
   return (
     <CardHeader className="flex flex-row items-center justify-between px-2 sm:px-6">
       <div className="flex items-center gap-2">
-        <Avatar className="ml-4 sm:ml-0 size-10">
+        <Avatar className="ms-4 sm:ms-2 size-10">
           <AvatarImage src={author.image} alt={author._id} />
-          <AvatarFallback>{author.name.charAt(0)}</AvatarFallback>
+          <AvatarFallback dir={dir} className={cn('', localeClassName)}>
+            {author.name.charAt(0)}
+          </AvatarFallback>
         </Avatar>
         <div>
-          <p className="text-sm font-medium">{author.name}</p>
-          <p className="text-xs text-muted-foreground">
-            {createdAt ? new Date(createdAt).toLocaleString() : ''}
-          </p>
+          <span
+            className={cn(localeClassName, 'text-sm font-medium ms-auto')}
+            dir={dir}
+          >
+            {author.name}
+          </span>
+          <p className="text-xs text-muted-foreground">{fullDateTime}</p>
         </div>
       </div>
 

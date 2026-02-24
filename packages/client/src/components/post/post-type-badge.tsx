@@ -16,7 +16,7 @@ const PostTypeBadge = ({ postType }: { postType: PostType }) => {
         'text-black/70 dark:text-black/90',
       )}
     >
-      #{tPostType(`${typeItem.key ?? 'question'}.label`)}
+      #{tPostType(`${typeItem.key}.label`)}
     </Badge>
   );
 };

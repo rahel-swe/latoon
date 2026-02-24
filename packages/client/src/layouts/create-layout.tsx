@@ -1,32 +1,17 @@
+'use client';
+
 import React from 'react';
 import { cn } from '@latoon/ui/lib/utils';
 import { CreateType } from '../constants/create-items';
 import { Button } from '@latoon/ui/components/button';
 import { Link } from '../i18n/navigation';
-import { getTranslations } from 'next-intl/server';
+import { useCreateStore } from '../store/create-store';
+import { useTranslations } from 'next-intl';
+import LoadCreateError from '../components/load-create-error';
 
 export type CreateMode = 'new' | 'edit';
 
-const createHeaderTitles = {
-  post: {
-    new: 'New Post',
-    edit: 'Edit Post',
-  },
-  verify: {
-    new: 'Verify Item',
-    edit: 'Edit Item',
-  },
-  directory: {
-    new: 'New Directory',
-    edit: 'Edit Directory',
-  },
-  help: {
-    new: 'Offer/Request Help',
-    edit: 'Edit Help Request',
-  },
-} as const;
-
-const CreateLayout = async ({
+const CreateLayout = ({
   children,
   type,
   mode,
@@ -37,8 +22,9 @@ const CreateLayout = async ({
   mode: CreateMode;
   className?: string;
 }) => {
-  const tCommon = await getTranslations('Common');
-  const tCreate = await getTranslations('Create.titles');
+  const tCommon = useTranslations('Common');
+  const tCreate = useTranslations('Create.titles');
+  const { isError } = useCreateStore();
   return (
     <div
       className={cn(
@@ -46,15 +32,21 @@ const CreateLayout = async ({
         className,
       )}
     >
-      <div className="px-2 pt-2">
-        <Link href={'/feed'}>
-          <Button variant={'secondary'}>{tCommon('cancel')}</Button>
-        </Link>
-        <h2 className="text-2xl font-bold whitespace-nowrap w-min mx-auto">
-          {tCreate(`${type}.${mode}`)}
-        </h2>
-      </div>
-      {children}
+      {isError ? (
+        <LoadCreateError />
+      ) : (
+        <>
+          <div className="px-2 pt-2">
+            <Link href={'/feed'}>
+              <Button variant={'secondary'}>{tCommon('cancel')}</Button>
+            </Link>
+            <h2 className="text-2xl font-bold whitespace-nowrap w-min mx-auto">
+              {tCreate(`${type}.${mode}`)}
+            </h2>
+          </div>
+          {children}
+        </>
+      )}
     </div>
   );
 };

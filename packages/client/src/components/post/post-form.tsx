@@ -1,8 +1,11 @@
 'use client';
 
 import { useCreateParams } from '@/src/hooks/use-create-params';
+import { useTextLocaleStyle } from '@/src/hooks/use-text-locale-style';
+import { useLocaleNumberFormatter } from '@/src/hooks/use-locale-number-formatter';
 import { usePostForm } from '@/src/hooks/use-post-form';
 import { CreateMode } from '@/src/layouts/create-layout';
+import { authClient } from '@/src/lib/auth-client';
 import { usePostByIdQuery } from '@/src/queries/posts-queries';
 import { Button } from '@latoon/ui/components/button';
 import {
@@ -11,24 +14,25 @@ import {
   InputGroupText,
   InputGroupTextarea,
 } from '@latoon/ui/components/input-group';
+import { Spinner } from '@latoon/ui/components/spinner';
+import { cn } from '@latoon/ui/lib/utils';
+import { useTranslations } from 'next-intl';
 import { FormProvider } from 'react-hook-form';
 import EmojiPicker from '../emoji-picker';
 import LocationInput from '../form/location-input';
+import PostFormSkeleton from '../skeletons/post-form-skeleton';
 import AddMedia from './add-media';
 import MediaPreview from './media-preview';
 import PostTypeSelect from './post-type-select';
-import { Spinner } from '@latoon/ui/components/spinner';
-import PostFormSkeleton from '../skeletons/post-form-skeleton';
-import { authClient } from '@/src/lib/auth-client';
-import { useFormatter, useLocale, useTranslations } from 'next-intl';
-import { cn } from '@latoon/ui/lib/utils';
-import { isArabicFirstWords } from '@/src/lib/language-detector';
+import { useCreateStore } from '@/src/store/create-store';
 
 const PostForm = ({ mode }: { mode: CreateMode }) => {
   const tCreate = useTranslations('Create');
-  const formater = useFormatter();
-  const locale = useLocale();
+  const { formatNumber } = useLocaleNumberFormatter();
+
   const [params] = useCreateParams();
+  const { setError } = useCreateStore();
+
   const {
     data: postData,
     isLoading,
@@ -39,6 +43,7 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
     error: userError,
     isPending,
   } = authClient.useSession();
+
   const { form, commitPostChanges, isUploading, isCreating, isUpdating } =
     usePostForm({
       authorId: userData?.user.id as string,
@@ -48,16 +53,19 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
   const {
     formState: { isDirty, isValid },
   } = form;
+  const content = form.watch('content');
+
+  const { dir, localeClassName } = useTextLocaleStyle(content);
 
   if (isLoading || isPending) return <PostFormSkeleton />;
-  if (userError || postError) return <p>{tCreate('PostForm.error')}</p>;
+  if (userError || postError || !postData || !userData?.user) {
+    setError(true);
+    return null;
+  }
 
   const isSubmitting = isUploading || isCreating || isUpdating;
 
-  const content = form.watch('content');
   const contentLength = content?.length ?? 0;
-  const numberOptions =
-    locale === 'ps' ? { numberingSystem: 'arab' } : undefined;
 
   return (
     <FormProvider {...form}>
@@ -74,11 +82,10 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
           </InputGroupAddon>
 
           <InputGroupTextarea
+            dir={dir}
             className={cn(
-              'max-h-[calc(100vh-24rem)] sm:max-h-[calc(100vh-28.5rem)] overflow-x-auto rounded-4xl mt-1 placeholder:font-sans rtl:placeholder:font-arb',
-              content && isArabicFirstWords(content)
-                ? 'font-arb text-start'
-                : 'font-eng text-start',
+              'max-h-[calc(100vh-24rem)] sm:max-h-[calc(100vh-28.5rem)] overflow-x-auto rounded-4xl mt-1',
+              localeClassName,
             )}
             placeholder={tCreate('PostForm.placeholder')}
             {...form.register('content')}
@@ -87,8 +94,7 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
           />
 
           <InputGroupText className="ms-auto me-2">
-            <span>{formater.number(contentLength, numberOptions)}</span>/
-            {formater.number(1500, numberOptions)}
+            <span>{formatNumber(contentLength)}</span>/{formatNumber(1500)}
           </InputGroupText>
 
           <MediaPreview isSubmitting={isSubmitting} />

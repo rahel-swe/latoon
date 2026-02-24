@@ -47,8 +47,8 @@ export type Post = {
   savesCount?: number;
   location?: Location;
   status: PostStatus;
-  createdAt?: Date;
-  updatedAt?: Date;
+  createdAt: Date;
+  updatedAt: Date;
 };
 
 export type Report = {

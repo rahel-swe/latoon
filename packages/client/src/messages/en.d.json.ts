@@ -8,6 +8,16 @@ declare const messages: {
 
     "Header": {
       "searchPlaceholder": "Search posts..."
+    },
+    "NotFoundPage": {
+      "title": "404",
+      "subtitle": "PAGE NOT FOUND",
+      "message": "But if you don't change your direction, and if you keep looking, you may end up where you are heading."
+    },
+    "ErrorPage": {
+      "title": "500",
+      "subtitle": "Double-check your connection",
+      "message": "It looks like your connection is limited. Check your network and try again."
     }
   },
 
@@ -26,7 +36,7 @@ declare const messages: {
     "active": "Active",
     "resolved": "Resolved",
     "all": "All",
-
+    "reload": "Reload",
     "toast": {
       "comingSoon": "This feature is coming soon.",
       "notAvailable": "This action is not available yet.",
@@ -41,7 +51,8 @@ declare const messages: {
     "status": "Status",
     "learn": "Learn",
     "service": "Service",
-    "admin": "Admin"
+    "admin": "Admin",
+    "homeLink": "Take me home"
   },
 
   "WelcomePage": {
@@ -176,7 +187,8 @@ declare const messages: {
       "description": "Choose whether to refresh your saved location or remove it completely.",
       "edit": "Edit Location",
       "clear": "Clear Location"
-    }
+    },
+    "error": "We couldn’t load your item. Please try reloading the page or check your connection."
   },
   "Feed": {
     "postTypes": {

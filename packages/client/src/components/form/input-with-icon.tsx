@@ -19,11 +19,11 @@ const InputWithIcon = ({
     <div className={cn('relative w-full', className)}>
       <Icon
         className={cn(
-          'absolute top-3 left-3.5 size-5 text-muted-foreground',
+          'absolute top-3 inset-s-3.5 size-5 text-muted-foreground',
           iconClassName,
         )}
       />
-      <Input {...props} className={cn('pl-10.5 py-5.5', inputClassName)} />
+      <Input {...props} className={cn('ps-10.5 py-5.5', inputClassName)} />
     </div>
   );
 };

@@ -1,7 +1,7 @@
 import React from 'react';
 import { DirectionProvider } from '@latoon/ui/components/direction';
 import { Toaster } from '@latoon/ui/components/sonner';
-import { getDirection } from '@/src/lib/direction';
+import { detectDirection } from '@/src/lib/direction-detector';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { routing } from '@/src/i18n/routing';
 import { notFound } from 'next/navigation';
@@ -23,7 +23,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
 
-  const { direction } = getDirection(locale);
+  const { direction } = detectDirection(locale);
   const fonts = {
     en: eng,
     ps: arb,
@@ -34,14 +34,16 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html
+      lang={locale}
+      dir={direction}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${eng.variable} ${arb.variable} ${sans.variable}`}
     >
       <body
         suppressHydrationWarning
-        lang={locale}
-        dir={direction}
+        // lang={locale}
+        // dir={direction}
         className={fonts[locale].className}
       >
         <NextIntlClientProvider>

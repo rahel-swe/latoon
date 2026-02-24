@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Badge } from '@latoon/ui/components/badge';
-import { isArabicFirstWords } from '@/src/lib/language-detector';
+import { cn } from '@latoon/ui/lib/utils';
+import { useTextLocaleStyle } from '@/src/hooks/use-text-locale-style';
 
 interface PostContentProps {
   text: string;
@@ -15,16 +16,17 @@ const PostContent = ({ text, maxChars = 180 }: PostContentProps) => {
 
   const isTruncated = text.length > maxChars;
 
-  const isArabic = isArabicFirstWords(text);
+  const { dir, localeClassName } = useTextLocaleStyle(text, 3);
 
   return (
     <div className="text-sm leading-relaxed">
       <p
-        className={`transition-all duration-500 ease-in-out ${
-          expanded ? 'line-clamp-none' : 'line-clamp-2'
-        }
-          ${isArabic ? 'font-arb' : 'font-sans'}`}
-        dir={isArabic ? 'rtl' : 'ltr'}
+        className={cn(
+          'transition-all duration-500 ease-in-out',
+          localeClassName,
+          expanded ? 'line-clamp-none' : 'line-clamp-2',
+        )}
+        dir={dir}
       >
         {text}
       </p>
