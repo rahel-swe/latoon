@@ -40,7 +40,6 @@ export type Post = {
   content?: string | any;
   media?: AppFile[];
   author: PostAuthor;
-  likes: Like[];
   comments: Comment[];
   shares: Share[];
   saves: Save[];
@@ -53,7 +52,7 @@ export type Post = {
 export type Report = {
   _id: string;
   postId: string;
-  userId: string;
+  user: { _id: string; image?: string; name: string };
   reason?: string;
   createdAt: Date;
 };
@@ -61,7 +60,7 @@ export type Report = {
 export type Like = {
   _id: string;
   postId: string;
-  userId: string;
+  user: { _id: string; image?: string; name: string };
 };
 
 export type Comment = {
@@ -75,13 +74,13 @@ export type Comment = {
 export type Share = {
   _id: string;
   postId: string;
-  userId: string;
+  user: { _id: string; image?: string; name: string };
 };
 
 export type Save = {
   _id: string;
   postId: string;
-  userId: string;
+  user: { _id: string; image?: string; name: string };
 };
 
 export type PostFormType = z.infer<typeof postSchema>;

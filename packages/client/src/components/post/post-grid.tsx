@@ -2,7 +2,6 @@
 
 import { useInfinitePostsQuery } from '@/src/queries/posts-queries';
 import type { Post } from '@contracts/shared/types/post-types';
-import { Spinner } from '@latoon/ui/components/spinner';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import PostsGridHeader from '../feed-header';
 import PostsGridSkeleton from '../skeletons/posts-grid-skeleton';
@@ -40,9 +39,7 @@ const PostGrid = () => {
         next={fetchNextPage}
         hasMore={!!hasNextPage}
         scrollableTarget="post-scroll-container"
-        loader={
-          <Spinner className="size-14 place-self-center" strokeWidth={2} />
-        }
+        loader={<PostCardSkeleton />}
         className="w-full sm:px-2"
         style={{ overflow: 'visible' }}
       >

@@ -40,10 +40,9 @@ const PostSchema = new Schema(
       },
     ],
 
-    commentsCount: { type: Number, default: 0 },
-    likesCount: { type: Number, default: 0 },
-    savesCount: { type: Number, default: 0 },
-    sharesCount: { type: Number, default: 0 },
+    saves: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
+    shares: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
+    comments: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Comment' }],
 
     author: {
       type: mongoose.Schema.Types.ObjectId,

@@ -9,11 +9,13 @@ export type PostCardProps = {
 };
 
 const PostCard = ({ post }: PostCardProps) => {
+  const hasMedia = post.media && post.media?.length > 0 ? true : false;
+
   return (
     <Card className="border-0 rounded-none border-b sm:border sm:rounded-xl gap-3 pb-5">
       <PostHeader post={post} />
       <PostBody post={post} />
-      <PostFooter post={post} />
+      <PostFooter postId={post._id} hasMedia={hasMedia} />
     </Card>
   );
 };

@@ -1,42 +1,45 @@
 'use client';
 
 import { useCommentStore } from '@/src/store/comment-store';
-import { Bookmark, Heart, MessageCircle, Share } from 'lucide-react';
+import { Bookmark, MessageCircle, Share } from 'lucide-react';
 import type { Post } from '@contracts/shared/types/post-types';
 import { Button } from '@latoon/ui/components/button';
 import { CardFooter } from '@latoon/ui/components/card';
 import { Toggle } from '@latoon/ui/components/toggle';
-import CommentSection from './comment-section';
-import { Avatar, AvatarFallback } from '@latoon/ui/components/avatar';
 import { cn } from '@latoon/ui/lib/utils';
+import PostLike from './post-like';
+import LikesAvatars from './likes-avatars';
+import { usePostLikesQuery } from '@/src/queries/likes-queries';
+import { authClient } from '@/src/lib/auth-client';
 
 interface PostFooterProps {
-  post: Post;
+  postId: string;
+  hasMedia: boolean;
 }
 
-const PostFooter = ({ post }: PostFooterProps) => {
-  const { _id } = post;
+const PostFooter = ({ postId, hasMedia }: PostFooterProps) => {
   const { setOpen, setTargetPostId } = useCommentStore();
-  const hasMedia = post.media && post.media?.length > 0 ? true : false;
+  const { isLoading, data: likesData } = usePostLikesQuery(postId);
+  const { data: userData } = authClient.useSession();
 
   return (
     <CardFooter
       className={cn('flex items-center justify-between', hasMedia && 'mt-2')}
     >
       <div className="flex items-center border rounded-full px-2 py-0.5">
-        <Toggle
-          aria-label="Like post"
-          className="cursor-pointer data-[state=on]:bg-transparent  data-[state=on]:*:[svg]:stroke-destructive data-[state=on]:*:[svg]:fill-destructive"
-        >
-          <Heart className="size-5" />
-        </Toggle>
+        <PostLike
+          postId={postId}
+          isLiked={Boolean(
+            likesData?.data.some((like) => like.user._id === userData?.user.id),
+          )}
+        />
 
         <Button
           variant="ghost"
           size="icon"
           aria-label="Comment on post"
           onClick={() => {
-            setTargetPostId(_id);
+            setTargetPostId(postId);
             setOpen(true);
           }}
         >
@@ -56,9 +59,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
         </Toggle>
       </div>
 
-      <Avatar>
-        <AvatarFallback />
-      </Avatar>
+      <LikesAvatars isLikesLoading={isLoading} likes={likesData?.data} />
       {/* <CommentSection comments={[]} postId={_id} /> */}
     </CardFooter>
   );
