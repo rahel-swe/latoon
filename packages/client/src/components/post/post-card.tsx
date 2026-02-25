@@ -10,7 +10,7 @@ export type PostCardProps = {
 
 const PostCard = ({ post }: PostCardProps) => {
   return (
-    <Card className="flex flex-col w-full overflow-hidden border-0 rounded-none border-b sm:border sm:rounded-xl">
+    <Card className="border-0 rounded-none border-b sm:border sm:rounded-xl gap-3 pb-5">
       <PostHeader post={post} />
       <PostBody post={post} />
       <PostFooter post={post} />

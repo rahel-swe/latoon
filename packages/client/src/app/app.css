@@ -1,6 +1,11 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+@plugin 'tailwind-scrollbar' {
+  nocompatible: true;
+  preferredstrategy: 'pseudoelements';
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -47,11 +52,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
-  }
-  html,
-  * {
-    scroll-behavior: smooth;
+    @apply border-border outline-ring/50 scroll-smooth;
   }
 
   body {
@@ -74,16 +75,8 @@
     -moz-appearance: textfield;
   }
 
-  /* Auto scroll show and hide */
-  .scroll-auto-hide {
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  .scroll-auto-hide::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Edge */
-  }
-  .scroll-auto-hide {
-    scrollbar-width: none; /* Firefox */
+  .app-scrollbar-style {
+    @apply scrollbar scrollbar-thumb-primary scrollbar-w-3 scrollbar-hover:scrollbar-thumb-primary/85 scrollbar-track-secondary scrollbar-thumb-rounded-full;
   }
 }
 

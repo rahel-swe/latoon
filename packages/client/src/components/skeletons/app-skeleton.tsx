@@ -1,4 +1,4 @@
-import PostsCardsSkeleton from './posts-cards-skeleton';
+import PostsGridSkeleton from './posts-cards-skeleton';
 
 export function AppSkeleton() {
   return (
@@ -22,7 +22,7 @@ export function AppSkeleton() {
           </div>
         </header>
 
-        <PostsCardsSkeleton length={9} />
+        <PostsGridSkeleton length={9} />
       </div>
     </div>
   );

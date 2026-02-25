@@ -36,10 +36,10 @@ const STATUS_BADGE_CONFIG: Record<
 
 const PostStatusBadge = ({
   status,
-  isImage,
+  hasMedia,
 }: {
   status: PostStatus;
-  isImage: boolean;
+  hasMedia: boolean;
 }) => {
   const tCommon = useTranslations('Common');
   const config = STATUS_BADGE_CONFIG[status];
@@ -47,18 +47,18 @@ const PostStatusBadge = ({
   if (!config) return null;
 
   const { icon: Icon, baseClass, overlayClass } = config;
-  const targetClassName = isImage ? baseClass : overlayClass;
+  const targetClassName = hasMedia ? baseClass : overlayClass;
 
   return (
     <div
       className={cn(
-        isImage ? 'absolute bottom-6 inset-e-10' : ' mt-2 ms-auto',
-        'flex items-center gap-1 capitalize',
+        hasMedia ? 'absolute bottom-6 inset-e-10' : ' mt-2 ms-auto',
+        'flex items-center gap-1 capitalizes pt-2',
       )}
     >
       <Badge
         className={cn(
-          isImage && 'backdrop-blur-sm',
+          hasMedia && 'backdrop-blur-sm',
           targetClassName,
           'text-black/90 dark:text-black/90',
         )}

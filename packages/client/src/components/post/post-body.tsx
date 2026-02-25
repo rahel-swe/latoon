@@ -13,12 +13,12 @@ const PostBody = ({ post }: PostBodyProps) => {
   const hasMedia = Boolean(media?.length);
 
   return (
-    <CardContent className="space-y-3 relative grid">
-      <PostContent text={content} />
+    <CardContent className="relative grid">
+      <PostContent text={content} className={hasMedia ? 'mb-4 mt-1' : 'mt-1'} />
 
       {hasMedia && <PostMediaCarousel media={media} />}
 
-      <PostStatusBadge status={status} isImage={hasMedia} />
+      <PostStatusBadge status={status} hasMedia={hasMedia} />
     </CardContent>
   );
 };

@@ -9,9 +9,10 @@ import { useTextLocaleStyle } from '@/src/hooks/use-text-locale-style';
 interface PostContentProps {
   text: string;
   maxChars?: number;
+  className?: string;
 }
 
-const PostContent = ({ text, maxChars = 180 }: PostContentProps) => {
+const PostContent = ({ text, maxChars = 180, className }: PostContentProps) => {
   const [expanded, setExpanded] = useState(false);
 
   const isTruncated = text.length > maxChars;
@@ -19,7 +20,7 @@ const PostContent = ({ text, maxChars = 180 }: PostContentProps) => {
   const { dir, localeClassName } = useTextLocaleStyle(text, 3);
 
   return (
-    <div className="text-sm leading-relaxed">
+    <div className={cn('text-sm leading-relaxed', className)}>
       <p
         className={cn(
           'transition-all duration-500 ease-in-out',

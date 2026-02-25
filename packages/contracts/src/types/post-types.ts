@@ -39,13 +39,12 @@ export type Post = {
   type: PostType;
   content?: string | any;
   media?: AppFile[];
-  reward?: number;
   author: PostAuthor;
-  likesCount?: number;
-  commentsCount?: number;
-  sharesCount?: number;
-  savesCount?: number;
-  location?: Location;
+  likes: Like[];
+  comments: Comment[];
+  shares: Share[];
+  saves: Save[];
+  location: Location;
   status: PostStatus;
   createdAt: Date;
   updatedAt: Date;
