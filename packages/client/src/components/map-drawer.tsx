@@ -10,14 +10,14 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from '@latoon/ui/components/drawer';
-import MapContainer, { MapContainerProps } from './map-container';
+import LocationMap, { LocationMapProps } from './location-map';
 import { useTranslations } from 'next-intl';
 
 type MapDrawerProps = {
   drawerDescription: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-} & MapContainerProps;
+} & LocationMapProps;
 
 const MapDrawer = ({
   drawerDescription,
@@ -44,7 +44,7 @@ const MapDrawer = ({
           onPointerDown={(e) => e.stopPropagation()}
         >
           {open && (
-            <MapContainer
+            <LocationMap
               draggable={draggable}
               eventCoodinates={eventCoodinates}
               type={type}

@@ -11,7 +11,7 @@ import { Label } from '@latoon/ui/components/label';
 import { cn } from '@latoon/ui/lib/utils';
 import { useTranslations } from 'next-intl';
 
-const FeedHeader = () => {
+const PostsGridHeader = () => {
   const { postQuery, setSearchText, setType } = usePostQueryStore();
   const [search] = useQuerySearch();
   const tPostType = useTranslations('Feed.postTypes');
@@ -54,4 +54,4 @@ const FeedHeader = () => {
   );
 };
 
-export default FeedHeader;
+export default PostsGridHeader;

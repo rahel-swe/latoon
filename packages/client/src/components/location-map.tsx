@@ -12,12 +12,12 @@ import {
 } from '@latoon/ui/components/map';
 import { POST_TYPE_BY_KEY } from '../constants/post-types-items';
 import { useMapRoute } from '../hooks/use-map-route';
-import LocationMarker from './location-marker';
+import EventLocationMarker from './event-location-marker';
 import { useTranslations } from 'next-intl';
 
 export type Coordinates = [longitude: number, latitude: number];
 
-export type MapContainerProps = {
+export type LocationMapProps = {
   draggable: boolean;
   type?: PostType;
   eventCoodinates?: Coordinates;
@@ -25,13 +25,13 @@ export type MapContainerProps = {
   onCoordsChange: (coords: { lng: number; lat: number }) => void;
 };
 
-const MapContainer = ({
+const LocationMap = ({
   draggable,
   eventCoodinates,
   userCoordinates,
   type,
   onCoordsChange,
-}: MapContainerProps) => {
+}: LocationMapProps) => {
   const { routeCoords } = useMapRoute(userCoordinates, eventCoodinates);
   const tMap = useTranslations('Map');
   const tPostType = useTranslations('Feed.postTypes');
@@ -42,7 +42,7 @@ const MapContainer = ({
     <Map
       center={userCoordinates ?? eventCoodinates ?? [69.1723, 34.5281]}
       zoom={13}
-      className="rounded-lg grow overflow-hidden"
+      className="rounded-lg grow overflow-hidden rtl:font-arb ltr:font-eng"
     >
       {routeCoords.length > 0 && <MapRoute coordinates={routeCoords} />}
 
@@ -87,7 +87,7 @@ const MapContainer = ({
           latitude={eventCoodinates[1]}
         >
           <MarkerContent>
-            {type && <LocationMarker type={type} />}
+            {type && <EventLocationMarker type={type} />}
           </MarkerContent>
           <MarkerTooltip>
             {type
@@ -105,4 +105,4 @@ const MapContainer = ({
   );
 };
 
-export default MapContainer;
+export default LocationMap;

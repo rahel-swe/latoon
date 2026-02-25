@@ -9,7 +9,7 @@ import { InputGroupButton } from '@latoon/ui/components/input-group';
 import MapDrawer from '../map-drawer';
 import { cn } from '@latoon/ui/lib/utils';
 import LocationDialog from '../location-dialog';
-import { Coordinates } from '../map-container';
+import { Coordinates } from '../location-map';
 import { useTranslations } from 'next-intl';
 
 type Props = {

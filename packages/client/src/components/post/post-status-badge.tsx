@@ -52,7 +52,7 @@ const PostStatusBadge = ({
   return (
     <div
       className={cn(
-        isImage ? 'absolute bottom-6 end-10' : ' mt-2 ms-auto',
+        isImage ? 'absolute bottom-6 inset-e-10' : ' mt-2 ms-auto',
         'flex items-center gap-1 capitalize',
       )}
     >

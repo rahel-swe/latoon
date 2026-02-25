@@ -3,7 +3,7 @@ import { DropdownMenuItem } from '@latoon/ui/components/dropdown-menu';
 import MapDrawer from '../map-drawer';
 import { Location, PostType } from '@contracts/shared/types/post-types';
 import { useState } from 'react';
-import { Coordinates } from '../map-container';
+import { Coordinates } from '../location-map';
 import { useLocationQuery } from '@/src/hooks/use-location-query';
 import { useTranslations } from 'next-intl';
 

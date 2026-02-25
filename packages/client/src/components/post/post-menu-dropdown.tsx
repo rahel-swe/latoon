@@ -46,9 +46,9 @@ const PostMenuDropdown = ({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="mx-2 focus-visible:border-none cursor-pointer">
-        <MoreVertical className="h-4 w-4" />
+        <MoreVertical className="size-5" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="mr-6 sm:mr-12 lg:mr-20">
+      <DropdownMenuContent className="me-6 sm:me-12 lg:me-16">
         {data?.user.id !== authorId && (
           <DropdownMenuItem onClick={() => toast.info(t('comingSoon'))}>
             <Flag /> Report

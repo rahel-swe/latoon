@@ -1,13 +1,21 @@
 import { PostType } from '@contracts/shared/types/post-types';
 import { cn } from '@latoon/ui/lib/utils';
-import {  POST_TYPE_BY_KEY } from '../constants/post-types-items';
+import { POST_TYPE_BY_KEY } from '../constants/post-types-items';
 
-const LocationMarker = ({ type }: { type: PostType }) => {
- 
+const EventLocationMarker = ({
+  type,
+  onClick,
+}: {
+  type: PostType;
+  onClick?: () => void;
+}) => {
   const { icon: Icon, textColor } = POST_TYPE_BY_KEY[type];
 
   return (
-    <div className="relative flex items-center justify-center">
+    <div
+      className="relative flex items-center justify-center"
+      onClick={onClick}
+    >
       <div className={cn(' h-10 w-10 rounded-full absolute bg-background')} />
       <div
         className={cn(
@@ -20,4 +28,4 @@ const LocationMarker = ({ type }: { type: PostType }) => {
   );
 };
 
-export default LocationMarker;
+export default EventLocationMarker;

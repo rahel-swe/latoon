@@ -1,22 +1,18 @@
-import FeedHeader from '@/src/components/feed-header';
 import PostGrid from '@/src/components/post/post-grid';
-import { Locale, LocaleParams } from '@/src/types/locale-type';
-import { setRequestLocale } from 'next-intl/server';
+import EventsMap from '@/src/events-map';
 
-type Props = {
-  params: LocaleParams;
-};
-
-const FeedPage = async ({ params }: Props) => {
-  const { locale } = await params;
-  setRequestLocale(locale as Locale);
-
+const FeedPage = () => {
   return (
-    <div
-      id="post-scroll-container"
-      className="w-full h-[calc(100vh-4.5rem)] overflow-y-auto overflow-x-hidden"
-    >
-      <FeedHeader />
+    <div className="w-full grid md:grid-cols-5 gap-2">
+      <div className="hidden md:block border rounded-lg p-2 max-h-7rem col-span-2 m-2">
+        <h2>All events on one place</h2>{' '}
+        <EventsMap
+          filters={{
+            dateRange: 'today',
+          }}
+        />
+      </div>
+
       <PostGrid />
     </div>
   );

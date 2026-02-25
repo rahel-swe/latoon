@@ -26,7 +26,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
               className="data-[state=on]:bg-transparent  data-[state=on]:*:[svg]:stroke-emerald-500  cursor-pointer"
             >
               <HeartHandshake
-                className="size-4.5"
+                className="size-5"
                 strokeWidth={2.5}
                 strokeLinejoin="round"
                 strokeLinecap="round"
@@ -48,7 +48,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
                 setOpen(true);
               }}
             >
-              <MessageCircle className="size-4" strokeWidth={2.5} />
+              <MessageCircle className="size-4.5" strokeWidth={2.5} />
             </Button>
             <span className="text-[0.7rem] font-extralight cursor-pointer">
               {commentsCount ?? 0}
@@ -63,7 +63,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
               className=""
             >
               <Share
-                className="size-4"
+                className="size-4.5"
                 strokeWidth={2.3}
                 strokeLinejoin="round"
                 strokeLinecap="round"
@@ -81,7 +81,7 @@ const PostFooter = ({ post }: PostFooterProps) => {
           className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500 cursor-pointer"
         >
           <Bookmark
-            className="size-4"
+            className="size-5"
             strokeWidth={2.5}
             strokeLinejoin="round"
             strokeLinecap="round"
