@@ -6,30 +6,37 @@ import {
   AvatarFallback,
   AvatarImage,
 } from '@latoon/ui/components/avatar';
-import { User2 } from 'lucide-react';
+import AvatarsGroupSkeleton from '../skeletons/avatars-group-skeleton';
+import { useLocaleNumberFormatter } from '@/src/hooks/use-locale-number-formatter';
 
 const LikesAvatars = ({
   likes,
-  isLikesLoading,
+  isLikesPending,
 }: {
   likes?: Like[];
-  isLikesLoading: boolean;
+  isLikesPending: boolean;
 }) => {
-  if (isLikesLoading) return null;
+  const { formatNumber } = useLocaleNumberFormatter();
+
+  if (isLikesPending) return <AvatarsGroupSkeleton />;
 
   if (!likes || likes?.length < 1)
     return (
-      <Avatar>
-        <AvatarFallback>
-          <User2 />
-        </AvatarFallback>
-      </Avatar>
+      <AvatarGroup className="flex -space-x-2">
+        {Array.from({ length: 3 }).map((_, idx) => (
+          <Avatar size="sm" key={idx} className="rounded-full bg-primary/20" />
+        ))}
+
+        <AvatarGroupCount className="text-xs text-center py-auto">
+          +{formatNumber(0)}
+        </AvatarGroupCount>
+      </AvatarGroup>
     );
 
   return (
     <AvatarGroup>
       {likes.slice(0, 3).map(({ user }) => (
-        <Avatar key={user._id}>
+        <Avatar key={user._id} size="sm">
           <AvatarImage src={user.image} />
           <AvatarFallback>hi</AvatarFallback>
         </Avatar>

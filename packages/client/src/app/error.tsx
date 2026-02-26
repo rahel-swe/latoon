@@ -1,12 +1,10 @@
 'use client';
 
-import { Button } from '@latoon/ui/components/button';
-import { RotateCw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import ReloadButton from '../components/reload-button';
 
 const ErrorPage = ({ message }: { message?: string }) => {
   const tErrorPage = useTranslations('App.ErrorPage');
-  const tCommon = useTranslations('Common');
 
   return (
     <div className="flex h-dvh items-center justify-center">
@@ -26,14 +24,7 @@ const ErrorPage = ({ message }: { message?: string }) => {
           <p className="text-sm font-medium text-red-400">{message}</p>
         )}
 
-        <Button
-          onClick={() => window.location.reload()}
-          variant="outline"
-          className="mx-auto font-normal max-w-52 w-full"
-        >
-          <RotateCw className="size-5" />
-          {tCommon('reload')}
-        </Button>
+        <ReloadButton />
       </div>
     </div>
   );

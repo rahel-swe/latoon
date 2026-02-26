@@ -14,7 +14,7 @@ const SingleSelectFilter = ({
 }: SingleSelectFilterProps) => {
   return (
     <RadioGroup
-      className="flex items-center gap-2 p-4 overflow-x-auto whitespace-nowrap sm:max-w-[calc(100vw-6.5rem)] app-scrollbar-style scrollbar-track-rounded-full scrollbar-h-1.5 sm:mb-1"
+      className="flex items-center gap-2 p-4 overflow-x-auto whitespace-nowrap sm:max-w-[calc(100vw-6.5rem)] app-scrollbar-style scrollbar-h-0 scrollbar-track-rounded-full md:scrollbar-h-1.5 sm:mb-1"
       defaultValue={selectedValue || 'all'}
       onValueChange={onValueChange}
     >

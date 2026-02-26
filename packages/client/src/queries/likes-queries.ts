@@ -2,9 +2,10 @@ import apiClient from '@/src/lib/api-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Like } from '@contracts/shared/types/post-types';
 
+export type LikeResponse = { success: boolean; data: Like[] };
 // Get all likes for a post
 export const usePostLikesQuery = (postId?: string) =>
-  useQuery<{ success: boolean; data: Like[] }>({
+  useQuery<LikeResponse>({
     queryKey: ['posts', 'likes', postId],
     queryFn: () =>
       apiClient.get(`/api/posts/${postId}/likes`).then((res) => res.data),

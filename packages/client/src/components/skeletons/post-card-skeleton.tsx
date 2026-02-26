@@ -1,26 +1,11 @@
 'use client';
 
-import {
-  Card,
-  CardHeader,
-  CardContent,
-  CardFooter,
-} from '@latoon/ui/components/card';
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from '@latoon/ui/components/avatar';
+import { Avatar } from '@latoon/ui/components/avatar';
 import { Badge } from '@latoon/ui/components/badge';
 import { Button } from '@latoon/ui/components/button';
+import { Card, CardContent, CardHeader } from '@latoon/ui/components/card';
 import { Skeleton } from '@latoon/ui/components/skeleton';
-import {
-  MoreHorizontal,
-  Heart,
-  MessageCircle,
-  Share,
-  Bookmark,
-} from 'lucide-react';
+import PostCardFooterSkeleton from './post-card-footer-skeleton';
 
 const PostCardSkeleton = () => {
   return (
@@ -53,21 +38,12 @@ const PostCardSkeleton = () => {
       <CardContent className="space-y-3">
         <Skeleton className="h-4 w-full" /> {/* text line */}
         <Skeleton className="h-4 w-3/4" /> {/* text line */}
-        <Skeleton className="h-[calc(100dvh-24rem)] w-full rounded-md" />
+        <Skeleton className="h-[calc(100dvh-25rem)] w-full rounded-md" />
         {/* media */}
       </CardContent>
 
       {/* Footer */}
-      <CardFooter className="flex items-center justify-between">
-        {/* Left side: like, comment, share */}
-        <div className="flex items-center gap-4">
-          <Heart className="h-5.5 w-5.5 text-primary/50 animate-pulse" />
-          <MessageCircle className="h-5 w-5 text-primary/50 animate-pulse" />
-          <Share className="h-5 w-5 text-primary/50 animate-pulse" />
-        </div>
-
-        <Bookmark className="h-5 w-5 text-primary/50 animate-pulse" />
-      </CardFooter>
+      <PostCardFooterSkeleton />
     </Card>
   );
 };

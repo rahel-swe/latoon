@@ -2,7 +2,6 @@
 
 import { useCommentStore } from '@/src/store/comment-store';
 import { Bookmark, MessageCircle, Share } from 'lucide-react';
-import type { Post } from '@contracts/shared/types/post-types';
 import { Button } from '@latoon/ui/components/button';
 import { CardFooter } from '@latoon/ui/components/card';
 import { Toggle } from '@latoon/ui/components/toggle';
@@ -11,6 +10,7 @@ import PostLike from './post-like';
 import LikesAvatars from './likes-avatars';
 import { usePostLikesQuery } from '@/src/queries/likes-queries';
 import { authClient } from '@/src/lib/auth-client';
+import PostCardFooterSkeleton from '../skeletons/post-card-footer-skeleton';
 
 interface PostFooterProps {
   postId: string;
@@ -19,8 +19,22 @@ interface PostFooterProps {
 
 const PostFooter = ({ postId, hasMedia }: PostFooterProps) => {
   const { setOpen, setTargetPostId } = useCommentStore();
-  const { isLoading, data: likesData } = usePostLikesQuery(postId);
-  const { data: userData } = authClient.useSession();
+
+  const {
+    data: likesResponse,
+    isPending: likesPending,
+    isFetching: likesFetching,
+  } = usePostLikesQuery(postId);
+
+  const { data: userData, isPending: userDataPending } =
+    authClient.useSession();
+
+  if (userDataPending || likesPending)
+    return <PostCardFooterSkeleton className={hasMedia ? 'mt-2' : ''} />;
+
+  if (!userData?.user || !likesResponse) {
+    return <p>Unable to load post footer. Please try again.</p>;
+  }
 
   return (
     <CardFooter
@@ -29,9 +43,8 @@ const PostFooter = ({ postId, hasMedia }: PostFooterProps) => {
       <div className="flex items-center border rounded-full px-2 py-0.5">
         <PostLike
           postId={postId}
-          isLiked={Boolean(
-            likesData?.data.some((like) => like.user._id === userData?.user.id),
-          )}
+          likesData={likesResponse.data}
+          userId={userData?.user.id}
         />
 
         <Button
@@ -59,7 +72,10 @@ const PostFooter = ({ postId, hasMedia }: PostFooterProps) => {
         </Toggle>
       </div>
 
-      <LikesAvatars isLikesLoading={isLoading} likes={likesData?.data} />
+      <LikesAvatars
+        isLikesPending={likesFetching}
+        likes={likesResponse?.data}
+      />
       {/* <CommentSection comments={[]} postId={_id} /> */}
     </CardFooter>
   );

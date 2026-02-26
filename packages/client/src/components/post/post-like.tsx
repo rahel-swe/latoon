@@ -2,25 +2,48 @@ import {
   useLikePostMutation,
   useUnlikePostMutation,
 } from '@/src/queries/likes-queries';
+import { Like } from '@contracts/shared/types/post-types';
 import { Toggle } from '@latoon/ui/components/toggle';
 import { cn } from '@latoon/ui/lib/utils';
 import { Heart } from 'lucide-react';
+import { useMemo, useState } from 'react';
 
 const PostLike = ({
   postId,
-  isLiked,
+  likesData,
+  userId,
 }: {
   postId: string;
-  isLiked: boolean;
+  likesData: Like[];
+  userId: string;
 }) => {
+  const isInitiallyLiked = useMemo(
+    () => likesData.some((like) => like.user._id === userId),
+    [likesData, userId],
+  );
+
+  const [isLiked, setIsLiked] = useState<boolean>(isInitiallyLiked);
+
   const { mutate: likePost } = useLikePostMutation();
   const { mutate: unLikePost } = useUnlikePostMutation();
+
+  const handleLike = () => {
+    const nextLiked = !isLiked;
+    setIsLiked(nextLiked);
+
+    const mutation = nextLiked ? likePost : unLikePost;
+
+    mutation(postId, {
+      onError: () => setIsLiked(!nextLiked),
+      onSuccess: (data) => console.log(data),
+    });
+  };
 
   return (
     <Toggle
       pressed={isLiked}
-      onPressedChange={() => (isLiked ? unLikePost(postId) : likePost(postId))}
-      aria-label="Like post"
+      onPressedChange={handleLike}
+      aria-label={isLiked ? 'Unlike post' : 'Like post'}
       className={cn(
         'cursor-pointer data-[state=on]:bg-transparent  data-[state=on]:*:[svg]:stroke-destructive data-[state=on]:*:[svg]:fill-destructive',
       )}

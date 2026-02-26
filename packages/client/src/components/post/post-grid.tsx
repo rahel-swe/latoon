@@ -15,13 +15,13 @@ const PostGrid = () => {
     fetchNextPage,
     error,
     hasNextPage,
-    isLoading,
     isPending,
+    isFetching,
   } = useInfinitePostsQuery();
 
   const posts = data?.pages.flatMap((page) => page.data) ?? [];
 
-  if (isLoading) return <PostsGridSkeleton />;
+  if (isPending) return <PostsGridSkeleton />;
 
   if (isError)
     return (
@@ -31,7 +31,7 @@ const PostGrid = () => {
   return (
     <div
       id="post-scroll-container"
-      className="h-[calc(100vh-4.5rem)] overflow-y-auto col-span-3 app-scrollbar-style"
+      className="h-[calc(100vh-4.5rem)] overflow-y-auto col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2"
     >
       <PostsGridHeader />
       <InfiniteScroll
@@ -40,10 +40,10 @@ const PostGrid = () => {
         hasMore={!!hasNextPage}
         scrollableTarget="post-scroll-container"
         loader={<PostCardSkeleton />}
-        className="w-full sm:px-2"
+        className="w-full sm:px-2 mb-20 sm:mb-0"
         style={{ overflow: 'visible' }}
       >
-        {isPending ? (
+        {isFetching ? (
           <PostCardSkeleton />
         ) : (
           posts.map((post: Post) => (
