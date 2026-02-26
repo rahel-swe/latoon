@@ -28,7 +28,7 @@ const AppHeaderRight = () => {
         </div>
       ) : (
         <div className="flex items-center gap-x-2 sm:gap-x-3">
-          <LocaleSwitcher className="dark:border-0  sm:flex" />
+          <LocaleSwitcher className="dark:border-0 hidden sm:flex" />
           <Link href={'/search'} className="sm:hidden">
             <Button variant={'secondary'} size="icon-lg">
               <Search className="size-4.5" />

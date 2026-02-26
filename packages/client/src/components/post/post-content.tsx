@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Badge } from '@latoon/ui/components/badge';
 import { cn } from '@latoon/ui/lib/utils';
-import { useTextLocaleStyle } from '@/src/hooks/use-text-locale-style';
+import { useLocaleTextStyle } from '@/src/hooks/use-locale-text-style';
 
 interface PostContentProps {
   text: string;
@@ -17,17 +17,17 @@ const PostContent = ({ text, maxChars = 180, className }: PostContentProps) => {
 
   const isTruncated = text.length > maxChars;
 
-  const { dir, localeClassName } = useTextLocaleStyle(text, 3);
+  const { localeStyle } = useLocaleTextStyle();
 
   return (
     <div className={cn('text-sm leading-relaxed', className)}>
       <p
         className={cn(
           'transition-all duration-500 ease-in-out',
-          localeClassName,
+          localeStyle(text).localeClassName,
           expanded ? 'line-clamp-none' : 'line-clamp-2',
         )}
-        dir={dir}
+        dir={localeStyle(text).dir}
       >
         {text}
       </p>

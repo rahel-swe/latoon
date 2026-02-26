@@ -1,7 +1,7 @@
 'use client';
 
 import { useCreateParams } from '@/src/hooks/use-create-params';
-import { useTextLocaleStyle } from '@/src/hooks/use-text-locale-style';
+import { useLocaleTextStyle } from '@/src/hooks/use-locale-text-style';
 import { useLocaleNumberFormatter } from '@/src/hooks/use-locale-number-formatter';
 import { usePostForm } from '@/src/hooks/use-post-form';
 import { CreateMode } from '@/src/layouts/create-layout';
@@ -55,7 +55,7 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
   } = form;
   const content = form.watch('content');
 
-  const { dir, localeClassName } = useTextLocaleStyle(content);
+  const { localeStyle } = useLocaleTextStyle();
 
   if (isLoading || isPending) return <PostFormSkeleton />;
   if (
@@ -87,10 +87,10 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
           </InputGroupAddon>
 
           <InputGroupTextarea
-            dir={dir}
+            dir={localeStyle(content).dir}
             className={cn(
               'max-h-[calc(100vh-24rem)] sm:max-h-[calc(100vh-28.5rem)] overflow-x-auto rounded-4xl mt-1 app-scrollbar-style',
-              localeClassName,
+              localeStyle(content).localeClassName,
             )}
             placeholder={tCreate('PostForm.placeholder')}
             {...form.register('content')}

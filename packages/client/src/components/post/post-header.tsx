@@ -9,7 +9,7 @@ import PostMenuDropdown from './post-menu-dropdown';
 import PostTypeBadge from './post-type-badge';
 import { useLocaleDateFormatter } from '@/src/hooks/use-locale-date-formatter';
 import { cn } from '@latoon/ui/lib/utils';
-import { useTextLocaleStyle } from '@/src/hooks/use-text-locale-style';
+import { useLocaleTextStyle } from '@/src/hooks/use-locale-text-style';
 
 interface PostHeaderProps {
   post: Post;
@@ -18,21 +18,27 @@ interface PostHeaderProps {
 const PostHeader = ({ post }: PostHeaderProps) => {
   const { author, type, createdAt, status, location } = post;
   const { fullDateTime } = useLocaleDateFormatter(createdAt);
-  const { dir, localeClassName } = useTextLocaleStyle(author.name);
+  const { localeStyle } = useLocaleTextStyle();
 
   return (
     <CardHeader className="flex flex-row items-center justify-between px-2 sm:px-6">
       <div className="flex items-center gap-2">
         <Avatar className="ms-4 sm:ms-2 size-10">
           <AvatarImage src={author.image} alt={author._id} />
-          <AvatarFallback dir={dir} className={cn('', localeClassName)}>
+          <AvatarFallback
+            dir={localeStyle(post.author.name).dir}
+            className={cn('', localeStyle(post.author.name).localeClassName)}
+          >
             {author.name.charAt(0)}
           </AvatarFallback>
         </Avatar>
         <div>
           <span
-            className={cn(localeClassName, 'text-sm font-medium ms-auto')}
-            dir={dir}
+            className={cn(
+              localeStyle(post.author.name).localeClassName,
+              'text-sm font-medium ms-auto',
+            )}
+            dir={localeStyle(post.author.name).dir}
           >
             {author.name}
           </span>
