@@ -16,7 +16,6 @@ const PostGrid = () => {
     error,
     hasNextPage,
     isPending,
-    isFetching,
   } = useInfinitePostsQuery();
 
   const posts = data?.pages.flatMap((page) => page.data) ?? [];
@@ -43,15 +42,11 @@ const PostGrid = () => {
         className="w-full sm:px-2 mb-20 sm:mb-0"
         style={{ overflow: 'visible' }}
       >
-        {isFetching ? (
-          <PostCardSkeleton />
-        ) : (
-          posts.map((post: Post) => (
-            <div key={post._id} className="mb-4">
-              <PostCard post={post} />
-            </div>
-          ))
-        )}
+        {posts.map((post: Post) => (
+          <div key={post._id} className="mb-4">
+            <PostCard post={post} />
+          </div>
+        ))}
       </InfiniteScroll>
     </div>
   );

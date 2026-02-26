@@ -13,6 +13,10 @@ export const likeService = {
     return LikeModel.findOneAndDelete({ user: userId, postId });
   },
 
+  async deletePostLikes(postId: string) {
+    return LikeModel.deleteMany({ postId });
+  },
+
   async getPostLikes(postId: string) {
     return LikeModel.find({ postId }).populate('user', 'name image').lean();
   },

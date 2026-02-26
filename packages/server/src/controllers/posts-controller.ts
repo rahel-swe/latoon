@@ -7,6 +7,8 @@ import {
 import { postSchema } from '@contracts/shared/schemas/post-schemas';
 import type { AuthenticatedRequest } from '../middleware/auth-middleware';
 import { UserModel } from '../models/user-model';
+import { postService } from '../services/post-service';
+import { likeService } from '../services/like-service';
 
 export const postController = {
   // Create a new post
@@ -24,20 +26,11 @@ export const postController = {
         return;
       }
 
-      // just for connecting
+      const postData = result.data;
+
+      // just for connecting with user
       new UserModel();
-
-      const { type, content, media, location, status } =
-        result.data as PostFormType;
-
-      const post = await PostModel.create({
-        type,
-        content,
-        media,
-        location,
-        status,
-        author: req.user?.id,
-      });
+      const post = await postService.createPost(postData);
 
       res.status(201).json({
         success: true,
@@ -80,10 +73,12 @@ export const postController = {
 
       if (cursor) filter.createdAt = { $lt: new Date(cursor as string) };
 
-      const posts = await PostModel.find(filter, projection)
-        .sort(sort)
-        .limit(limitNum)
-        .populate('author', 'name image');
+      const posts = await postService.findPosts(
+        filter,
+        projection,
+        sort,
+        limitNum,
+      );
 
       const nextCursor =
         posts.length > 0
@@ -106,15 +101,18 @@ export const postController = {
 
   async getPostById(req: Request, res: Response, next: NextFunction) {
     try {
-      const post = await PostModel.findById(req.params.id).populate(
-        'author',
-        'name photo',
-      );
-      if (!post) {
-        return res
-          .status(404)
-          .json({ success: false, message: 'Post not found' });
+      const postId = req.params.id as string;
+      if (!postId) {
+        res.json({ success: false, message: 'Post id required' });
+        return;
       }
+
+      const post = await postService.findPostById(postId);
+      if (!post) {
+        res.status(404).json({ success: false, message: 'Post not found' });
+        return;
+      }
+
       res.json({ success: true, data: post });
     } catch (error) {
       next(error);
@@ -123,15 +121,18 @@ export const postController = {
 
   async updatePost(req: Request, res: Response, next: NextFunction) {
     try {
-      const post = await PostModel.findByIdAndUpdate(req.params.id, req.body, {
-        returnDocument: 'after',
-        // runValidators: true,
-      });
+      const postData: PostFormType = req.body;
 
+      const postId = req.params.id as string;
+      if (!postId) {
+        res.json({ success: false, message: 'Post id required' });
+        return;
+      }
+
+      const post = await postService.updatePost(postId, postData);
       if (!post) {
-        return res
-          .status(404)
-          .json({ success: false, message: 'Post not found' });
+        res.status(404).json({ success: false, message: 'Post not found' });
+        return;
       }
 
       res.json({
@@ -146,13 +147,19 @@ export const postController = {
 
   async deletePost(req: Request, res: Response, next: NextFunction) {
     try {
-      const post = await PostModel.findByIdAndDelete(req.params.id);
-
-      if (!post) {
-        return res
-          .status(404)
-          .json({ success: false, message: 'Post not found' });
+      const postId = req.params.id as string;
+      if (!postId) {
+        res.json({ success: false, message: 'Post id required' });
+        return;
       }
+
+      const post = await postService.deletePost(postId);
+      if (!post) {
+        res.status(404).json({ success: false, message: 'Post not found' });
+        return;
+      }
+      await likeService.deletePostLikes(postId);
+
       res.json({ success: true, message: 'Post deleted successfully' });
     } catch (error) {
       next(error);

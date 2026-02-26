@@ -75,7 +75,7 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
   return (
     <FormProvider {...form}>
       <div>
-        <InputGroup className="has-[[data-slot=input-group-control]:focus-visible]:ring-0 dark:bg-transparent has-[[data-slot=input-group-control]:focus-visible]:border-ring-none border-0 mt-2">
+        <InputGroup className="has-[[data-slot=input-group-control]:focus-visible]:ring-0 dark:bg-transparent has-[[data-slot=input-group-control]:focus-visible]:border-ring-none border-0 mt-2 shadow-none">
           <InputGroupAddon
             align="block-start"
             className="border rounded-xl py-2 w-min"
@@ -89,7 +89,7 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
           <InputGroupTextarea
             dir={dir}
             className={cn(
-              'max-h-[calc(100vh-24rem)] sm:max-h-[calc(100vh-28.5rem)] overflow-x-auto rounded-4xl mt-1',
+              'max-h-[calc(100vh-24rem)] sm:max-h-[calc(100vh-28.5rem)] overflow-x-auto rounded-4xl mt-1 app-scrollbar-style',
               localeClassName,
             )}
             placeholder={tCreate('PostForm.placeholder')}

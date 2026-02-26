@@ -1,7 +1,7 @@
 'use client';
 
 import { useCommentStore } from '@/src/store/comment-store';
-import { Bookmark, MessageCircle, Share } from 'lucide-react';
+import { Bookmark, MessageCircle, RotateCcw, Share } from 'lucide-react';
 import { Button } from '@latoon/ui/components/button';
 import { CardFooter } from '@latoon/ui/components/card';
 import { Toggle } from '@latoon/ui/components/toggle';
@@ -24,6 +24,7 @@ const PostFooter = ({ postId, hasMedia }: PostFooterProps) => {
     data: likesResponse,
     isPending: likesPending,
     isFetching: likesFetching,
+    refetch,
   } = usePostLikesQuery(postId);
 
   const { data: userData, isPending: userDataPending } =
@@ -33,7 +34,15 @@ const PostFooter = ({ postId, hasMedia }: PostFooterProps) => {
     return <PostCardFooterSkeleton className={hasMedia ? 'mt-2' : ''} />;
 
   if (!userData?.user || !likesResponse) {
-    return <p>Unable to load post footer. Please try again.</p>;
+    return (
+      <Button
+        className="mx-auto cursor-pointer"
+        size={'icon'}
+        onClick={() => refetch()}
+      >
+        <RotateCcw />
+      </Button>
+    );
   }
 
   return (
