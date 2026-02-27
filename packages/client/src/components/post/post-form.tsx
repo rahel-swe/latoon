@@ -2,33 +2,23 @@
 
 import { useCreateParams } from '@/src/hooks/use-create-params';
 import { useLocaleTextStyle } from '@/src/hooks/use-locale-text-style';
-import { useLocaleNumberFormatter } from '@/src/hooks/use-locale-number-formatter';
 import { usePostForm } from '@/src/hooks/use-post-form';
 import { CreateMode } from '@/src/layouts/create-layout';
 import { authClient } from '@/src/lib/auth-client';
 import { usePostByIdQuery } from '@/src/queries/posts-queries';
+import { useCreateStore } from '@/src/store/create-store';
 import { Button } from '@latoon/ui/components/button';
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupText,
-  InputGroupTextarea,
-} from '@latoon/ui/components/input-group';
 import { Spinner } from '@latoon/ui/components/spinner';
+import { Textarea } from '@latoon/ui/components/textarea';
 import { cn } from '@latoon/ui/lib/utils';
 import { useTranslations } from 'next-intl';
 import { FormProvider } from 'react-hook-form';
-import EmojiPicker from '../emoji-picker';
-import LocationInput from '../form/location-input';
 import PostFormSkeleton from '../skeletons/post-form-skeleton';
-import AddMedia from './add-media';
 import MediaPreview from './media-preview';
-import PostTypeSelect from './post-type-select';
-import { useCreateStore } from '@/src/store/create-store';
+import PostFormFooter from './post-form-footer';
 
 const PostForm = ({ mode }: { mode: CreateMode }) => {
   const tCreate = useTranslations('Create');
-  const { formatNumber } = useLocaleNumberFormatter();
 
   const [params] = useCreateParams();
   const { setError } = useCreateStore();
@@ -70,26 +60,19 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
 
   const isSubmitting = isUploading || isCreating || isUpdating;
 
-  const contentLength = content?.length ?? 0;
-
   return (
     <FormProvider {...form}>
-      <div>
-        <InputGroup className="has-[[data-slot=input-group-control]:focus-visible]:ring-0 dark:bg-transparent has-[[data-slot=input-group-control]:focus-visible]:border-ring-none border-0 mt-2 shadow-none">
-          <InputGroupAddon
-            align="block-start"
-            className="border rounded-xl py-2 w-min"
-          >
-            <EmojiPicker isSubmitting={isSubmitting} />
-            <AddMedia isSubmitting={isSubmitting} />
-            <LocationInput isSubmitting={isSubmitting} />
-            <PostTypeSelect />
-          </InputGroupAddon>
-
-          <InputGroupTextarea
+      <div className="h-[calc(100vh-4.55rem)] sm:h-[calc(100vh-9rem)]">
+        <div
+          className={cn(
+            ' max-h-[calc(100vh-10.8rem)] h-full sm:max-h-[calc(100vh-15.5rem)]',
+            'overflow-x-auto app-scrollbar-style scrollbar-w-2 scrollbar-track-rounded-full',
+          )}
+        >
+          <Textarea
             dir={localeStyle(content).dir}
             className={cn(
-              'max-h-[calc(100vh-24rem)] sm:max-h-[calc(100vh-28.5rem)] overflow-x-auto rounded-4xl mt-1 app-scrollbar-style',
+              'rounded-4xl border-none dark:bg-transparent focus-visible:border-0 focus-visible:ring-0 resize-none flex-1',
               localeStyle(content).localeClassName,
             )}
             placeholder={tCreate('PostForm.placeholder')}
@@ -98,12 +81,8 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
             maxLength={1500}
           />
 
-          <InputGroupText className="ms-auto me-2">
-            <span>{formatNumber(contentLength)}</span>/{formatNumber(1500)}
-          </InputGroupText>
-
           <MediaPreview isSubmitting={isSubmitting} />
-        </InputGroup>
+        </div>
 
         <Button
           className="absolute top-4 inset-e-4"
@@ -113,6 +92,11 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
           {tCreate('submitButton.post')}
           {isSubmitting && <Spinner strokeWidth={3} />}
         </Button>
+
+        <PostFormFooter
+          isSubmitting={isSubmitting}
+          contentLength={content?.length ?? 0}
+        />
       </div>
     </FormProvider>
   );

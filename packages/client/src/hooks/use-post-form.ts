@@ -59,15 +59,8 @@ export const usePostForm = ({
   useEffect(() => {
     form.setValue(
       'media',
-      media.map(({ key, status, type, url }) => ({
-        key,
-        url,
-        type,
-        status,
-      })),
-      {
-        shouldDirty: true,
-      },
+      media.map(({ key, status, type, url }) => ({ key, url, type, status })),
+      { shouldDirty: true },
     );
   }, [form, media]);
 
@@ -88,11 +81,17 @@ export const usePostForm = ({
 
     if (mode === 'new') createPost(payload, { onSuccess: handleSuccess });
     else if (mode === 'edit' && post?._id) {
-      updatePost({ id: post._id, ...payload });
-      queryClient.invalidateQueries({
-        queryKey: ['posts', 'detail', post._id],
-      });
-      handleSuccess();
+      updatePost(
+        { id: post._id, ...payload },
+        {
+          onSuccess: () => {
+            queryClient.invalidateQueries({
+              queryKey: ['posts', 'detail', post._id],
+            });
+            handleSuccess();
+          },
+        },
+      );
     }
   };
 

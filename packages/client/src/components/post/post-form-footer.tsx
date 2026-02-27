@@ -1,0 +1,42 @@
+import { Label } from '@latoon/ui/components/label';
+import { Switch } from '@latoon/ui/components/switch';
+import React from 'react';
+import EmojiPicker from '../emoji-picker';
+import LocationInput from '../form/location-input';
+import AddMedia from './add-media';
+import PostTypeSelect from './post-type-select';
+import { useLocaleNumberFormatter } from '@/src/hooks/use-locale-number-formatter';
+
+const PostFormFooter = ({
+  isSubmitting,
+  contentLength,
+}: {
+  isSubmitting: boolean;
+  contentLength: number;
+}) => {
+  const { formatNumber } = useLocaleNumberFormatter();
+
+  return (
+    <div className="flex flex-col space-y-3 border-t pt-3 absolute bottom-0 w-full">
+      <div className="flex items-center px-3">
+        <div className="flex items-center space-x-2">
+          <Switch id="save-event" />
+          <Label htmlFor="save-event">Save as event</Label>
+        </div>
+
+        <span className="ms-auto me-2 text-xs">
+          <span>{formatNumber(contentLength)}</span>/{formatNumber(1500)}
+        </span>
+      </div>
+
+      <div className="flex gap-2 p-2 mb-1 pt-3 border-t">
+        <EmojiPicker isSubmitting={isSubmitting} />
+        <AddMedia isSubmitting={isSubmitting} />
+        <LocationInput isSubmitting={isSubmitting} />
+        <PostTypeSelect />
+      </div>
+    </div>
+  );
+};
+
+export default PostFormFooter;

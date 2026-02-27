@@ -28,7 +28,7 @@ const CreateLayout = ({
   return (
     <div
       className={cn(
-        'w-full max-w-142 [@media(min-width:calc(45.5rem))]:max-w-156  [@media(min-width:calc(45.5rem))]:border-x h-full pb-6 relative mx-auto p-2',
+        'w-full max-w-160 [@media(min-width:calc(45.5rem))]:border-x relative mx-auto max-h-dvh h-full sm:max-h-[calc(100vh-4.5)] scroll-auto overflow-hidden',
         className,
       )}
     >
@@ -36,11 +36,13 @@ const CreateLayout = ({
         <LoadCreateError />
       ) : (
         <>
-          <div className="px-2 pt-2">
+          <div className="px-4 flex items-center border-b py-4">
             <Link href={'/feed'}>
-              <Button variant={'secondary'}>{tCommon('cancel')}</Button>
+              <Button variant={'secondary'} className="cursor-pointer">
+                {tCommon('cancel')}
+              </Button>
             </Link>
-            <h2 className="text-2xl font-bold whitespace-nowrap w-min mx-auto">
+            <h2 className="text-2xl text-center font-bold whitespace-nowrap w-min absolute top-10 left-1/2 -translate-x-1/2 -translate-y-1/2">
               {tCreate(`${type}.${mode}`)}
             </h2>
           </div>

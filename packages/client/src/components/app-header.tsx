@@ -7,7 +7,7 @@ import AppLogo from './app-logo';
 import SearchInput from './form/search-input';
 
 export function AppHeader() {
-  const isMobile = useMediaQuery('(max-width:640px)');
+  const isMobile = useMediaQuery('(max-width:40rem)');
   const { activeTab } = useActiveTab();
 
   if (isMobile && !activeTab) return null;

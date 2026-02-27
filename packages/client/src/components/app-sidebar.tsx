@@ -14,7 +14,7 @@ import { useTranslations } from 'next-intl';
 const AppSidebar = () => {
   const t = useTranslations('Navigation');
   const pathname = usePathname();
-  const isDesktop = useMediaQuery('(min-width: 640px)');
+  const isDesktop = useMediaQuery('(min-width:40rem)');
 
   const activeTab =
     SIDEBAR_ITEMS.find((tab) => pathname.split('/').pop() === tab.value)

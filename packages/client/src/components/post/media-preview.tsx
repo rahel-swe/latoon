@@ -5,11 +5,14 @@ import { Button } from '@latoon/ui/components/button';
 import { useFileDraftStore } from '@/src/store/file-draft-store';
 import { removeFilesFromSupabase } from '@/src/services/file/remove-file-service';
 import type { AppFile } from '@contracts/shared/types/file-types';
+import { cn } from '@latoon/ui/lib/utils';
 
 const MediaPreview = ({
   isSubmitting: isSubmiting,
+  className,
 }: {
   isSubmitting: boolean;
+  className?: string;
 }) => {
   const { files: media, removeFile: removeMedia } = useFileDraftStore();
 
@@ -22,26 +25,37 @@ const MediaPreview = ({
       await removeFilesFromSupabase('app_files', [file.key]);
   };
 
+  const isMediaOne = media.length === 1;
+
   return (
-    <div className="w-full">
+    <div className={cn('w-full', className)}>
       {media.length > 0 && (
-        <div className="flex items-center px-2 pb-2 gap-2 overflow-x-auto max-w-dvw sm:max-w-[calc(100dvw-7.5rem)] w-full">
+        <div className="flex items-center px-2 pb-2 gap-2 overflow-x-auto max-w-dvw sm:max-w-[calc(100dvw-7.5rem)] w-full app-scrollbar-style scrollbar-h-0 sm:scrollbar-h-1.5">
           {media.map((m) => (
             <div
               key={m.key}
-              className="relative group rounded-lg shrink-0 w-50"
+              className={cn(
+                'relative group rounded-lg shrink-0 ',
+                isMediaOne ? 'w-full' : 'w-50',
+              )}
             >
               {m.type === 'image' ? (
                 <img
                   src={m.url}
                   alt="uploaded preview"
-                  className="w-full max-h-45 object-cover rounded-lg"
+                  className={cn(
+                    'w-full object-cover rounded-lg',
+                    isMediaOne ? 'h-auto' : 'max-h-45',
+                  )}
                 />
               ) : m.type === 'video' ? (
                 <video
                   src={m.url}
                   controls
-                  className="w-full aspect-video rounded-lg bg-black"
+                  className={cn(
+                    'w-full rounded-lg bg-black',
+                    isMediaOne ? 'h-auto' : 'aspect-video',
+                  )}
                 />
               ) : null}
 
