@@ -31,6 +31,7 @@ export const postSchema = z
           key: z.string(),
           type: z.enum(['image', 'video', 'audio', 'document', 'unknown']),
           status: z.enum(['preview', 'uploading', 'uploaded', 'failed']),
+          file: z.file().optional(),
         }),
       )
       .optional(),

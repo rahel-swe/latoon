@@ -1,15 +1,25 @@
-import { previewFiles } from '@/src/lib/file/preview-file';
-import { optimizeImage, type ImageRole } from '@/src/lib/file/optimize-image';
-import type { AppFile, FileType } from '@contracts/shared/types/file-types';
+import { AppFile, FileType } from '@contracts/shared/types/file-types';
+import { ImageRole, optimizeImage } from './optimize-image';
+import { previewFiles } from './preview-file';
 
 export const optimizedAndPreview = async (
   files: FileList | File[] | null,
   role: ImageRole,
-  type: FileType,
+  type?: FileType,
 ): Promise<{ previews: AppFile[] }> => {
+  if (!files || files.length === 0) return { previews: [] };
+
+  const filesArray = Array.from(files);
+
+  const inferredType: FileType =
+    type ?? (filesArray[0].type.startsWith('video') ? 'video' : 'image');
+
   const optimizedFiles =
-    type === 'image' ? await optimizeImage(files, role) : files;
-  const previewAndOptimized = previewFiles(optimizedFiles, type);
+    inferredType === 'image'
+      ? await optimizeImage(filesArray, role)
+      : filesArray;
+
+  const previewAndOptimized = previewFiles(optimizedFiles, inferredType);
 
   return previewAndOptimized;
 };

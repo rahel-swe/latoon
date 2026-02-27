@@ -1,37 +1,39 @@
 'use client';
 
-import { X } from 'lucide-react';
-import { Button } from '@latoon/ui/components/button';
-import { useFileDraftStore } from '@/src/store/file-draft-store';
 import { removeFilesFromSupabase } from '@/src/services/file/remove-file-service';
 import type { AppFile } from '@contracts/shared/types/file-types';
+import { Button } from '@latoon/ui/components/button';
 import { cn } from '@latoon/ui/lib/utils';
+import { X } from 'lucide-react';
 
 const MediaPreview = ({
   isSubmitting: isSubmiting,
   className,
+  mediaFiles,
+  onRemove,
 }: {
   isSubmitting: boolean;
   className?: string;
+  mediaFiles: AppFile[];
+  onRemove: (index: number) => void;
 }) => {
-  const { files: media, removeFile: removeMedia } = useFileDraftStore();
-
-  if (!media.length) return null;
+  if (!mediaFiles.length) return null;
 
   const handleRemove = async (file: AppFile) => {
     URL.revokeObjectURL(file.url);
-    removeMedia(file.key);
+    mediaFiles.forEach(({ key }, idx) => key === file.key && onRemove(idx));
+
     if (!file.url.startsWith('blob'))
       await removeFilesFromSupabase('app_files', [file.key]);
   };
 
-  const isMediaOne = media.length === 1;
+  const isMediaOne = mediaFiles.length === 1;
 
   return (
     <div className={cn('w-full', className)}>
-      {media.length > 0 && (
+      {mediaFiles.length > 0 && (
         <div className="flex items-center px-2 pb-2 gap-2 overflow-x-auto max-w-dvw sm:max-w-[calc(100dvw-7.5rem)] w-full app-scrollbar-style scrollbar-h-0 sm:scrollbar-h-1.5">
-          {media.map((m) => (
+          {mediaFiles.map((m) => (
             <div
               key={m.key}
               className={cn(

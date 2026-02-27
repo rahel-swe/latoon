@@ -28,7 +28,7 @@ const PostTypeSelect = ({ className }: PostTypeMenuProps) => {
     <Controller
       control={control}
       name="type"
-      defaultValue="news"
+      // defaultValue="news"
       render={({ field }) => (
         <Select value={field.value} onValueChange={field.onChange}>
           <SelectTrigger

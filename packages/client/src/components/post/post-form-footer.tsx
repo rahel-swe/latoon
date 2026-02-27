@@ -3,17 +3,19 @@ import { Switch } from '@latoon/ui/components/switch';
 import React from 'react';
 import EmojiPicker from '../emoji-picker';
 import LocationInput from '../form/location-input';
-import AddMedia from './add-media';
 import PostTypeSelect from './post-type-select';
 import { useLocaleNumberFormatter } from '@/src/hooks/use-locale-number-formatter';
+import MediaPicker, { MediaPickerProps } from '../form/media-picker';
+
+type Props = {
+  contentLength: number;
+} & MediaPickerProps;
 
 const PostFormFooter = ({
   isSubmitting,
+  onMediaChange,
   contentLength,
-}: {
-  isSubmitting: boolean;
-  contentLength: number;
-}) => {
+}: Props) => {
   const { formatNumber } = useLocaleNumberFormatter();
 
   return (
@@ -31,7 +33,10 @@ const PostFormFooter = ({
 
       <div className="flex gap-2 p-2 mb-1 pt-3 border-t">
         <EmojiPicker isSubmitting={isSubmitting} />
-        <AddMedia isSubmitting={isSubmitting} />
+        <MediaPicker
+          isSubmitting={isSubmitting}
+          onMediaChange={onMediaChange}
+        />
         <LocationInput isSubmitting={isSubmitting} />
         <PostTypeSelect />
       </div>

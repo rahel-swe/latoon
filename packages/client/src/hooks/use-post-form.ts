@@ -9,7 +9,6 @@ import {
   useCreatePostMutation,
   useUpdatePostMutation,
 } from '@/src/queries/posts-queries';
-import { useFileDraftStore } from '@/src/store/file-draft-store';
 import { normalizePostPayload } from '@/src/lib/normalize-post-payload';
 import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -26,7 +25,6 @@ export const usePostForm = ({
   post?: Post;
 }) => {
   const router = useRouter();
-  const { files: media, clearDraft, addFiles } = useFileDraftStore();
   const { uploadPostMedia, isUploading } = useUploadPostMedia();
   const { mutate: createPost, isPending: isCreating } = useCreatePostMutation();
   const { mutate: updatePost, isPending: isUpdating } = useUpdatePostMutation();
@@ -34,7 +32,6 @@ export const usePostForm = ({
 
   const { initialValues } = usePostFormInitialValues({
     authorId,
-    media,
     mode,
     post,
   });
@@ -46,53 +43,29 @@ export const usePostForm = ({
 
   useEffect(() => {
     form.reset(initialValues);
-  }, [post?._id, authorId]);
+  }, [initialValues]);
 
-  // Update media in draft store
-  useEffect(() => {
-    if (mode === 'edit' && post?.media) {
-      clearDraft();
-      addFiles(post.media);
-    } else if (mode === 'new') clearDraft();
-  }, [addFiles, clearDraft, mode, post]);
+  const handleSuccess = () => {
+    router.replace('/feed');
+    form.reset();
 
-  useEffect(() => {
-    form.setValue(
-      'media',
-      media.map(({ key, status, type, url }) => ({ key, url, type, status })),
-      { shouldDirty: true },
-    );
-  }, [form, media]);
+    if (mode === 'edit' && post?._id)
+      queryClient.invalidateQueries({
+        queryKey: ['posts', 'detail', post._id],
+      });
+  };
 
   const commitPostChanges = async () => {
     const values = form.getValues();
-
     const payload = await normalizePostPayload({
       values,
-      media,
       uploadPostMedia,
     });
 
-    const handleSuccess = () => {
-      router.replace('/feed');
-      clearDraft();
-      form.reset();
-    };
-
     if (mode === 'new') createPost(payload, { onSuccess: handleSuccess });
-    else if (mode === 'edit' && post?._id) {
-      updatePost(
-        { id: post._id, ...payload },
-        {
-          onSuccess: () => {
-            queryClient.invalidateQueries({
-              queryKey: ['posts', 'detail', post._id],
-            });
-            handleSuccess();
-          },
-        },
-      );
-    }
+
+    if (mode === 'edit' && post?._id)
+      updatePost({ id: post._id, ...payload }, { onSuccess: handleSuccess });
   };
 
   return {

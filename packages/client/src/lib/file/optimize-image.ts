@@ -28,12 +28,23 @@ export const optimizeImage = (
   const files = Array.from(incomingFiles);
 
   const compressedFiles = files.map(async (f) => {
-    const compressedFile = await imageCompression(f, options);
-    const ext = getFileExtension(f.name);
-    return new File([compressedFile], f.name.replace(/\.\w+$/, `.${ext}`), {
-      type: options.fileType,
-      lastModified: Date.now(),
-    });
+    try {
+      const compressedFile = await imageCompression(f, options);
+      const ext = getFileExtension(f.name);
+      const newName = f.name.replace(/\.\w+$/, `.${ext}`);
+
+      return new File([compressedFile], newName, {
+        type: options.fileType,
+        lastModified: Date.now(),
+      });
+    } catch (err) {
+      // If compression fails for one file, fallback to the original file (don't break whole batch)
+      console.warn(
+        'optimizeImage: compression failed, falling back to original file',
+        err,
+      );
+      return f;
+    }
   });
 
   return Promise.all(compressedFiles);
