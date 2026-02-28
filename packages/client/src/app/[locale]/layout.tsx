@@ -13,6 +13,7 @@ import { arb, eng, sans } from '../layout';
 import NuqsProvider from '@/src/providers/nuqs-provider';
 import QueryProvider from '@/src/providers/query-provider';
 import ThemeProvider from '@/src/providers/theme-provider';
+import ProgressProvider from '@/src/providers/bprogress';
 
 type Props = {
   children: React.ReactNode;
@@ -48,16 +49,18 @@ export default async function LocaleLayout({ children, params }: Props) {
       >
         <NextIntlClientProvider>
           <ThemeProvider>
-            <NuqsProvider>
-              <QueryProvider>
-                <DirectionProvider dir={direction}>
-                  {children}
-                  <Toaster />
-                  <Analytics />
-                  <SpeedInsights />
-                </DirectionProvider>
-              </QueryProvider>
-            </NuqsProvider>
+            <ProgressProvider>
+              <NuqsProvider>
+                <QueryProvider>
+                  <DirectionProvider dir={direction}>
+                    {children}
+                    <Toaster />
+                    <Analytics />
+                    <SpeedInsights />
+                  </DirectionProvider>
+                </QueryProvider>
+              </NuqsProvider>
+            </ProgressProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

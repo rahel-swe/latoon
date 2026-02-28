@@ -12,13 +12,17 @@ import {
   SelectLabel,
 } from '@latoon/ui/components/select';
 import { useEffect, useState, useTransition } from 'react';
-import { usePathname, useRouter } from '../i18n/navigation';
+import {
+  usePathname,
+  useRouter as useNextIntlRouter,
+} from '../i18n/navigation';
 import { useParams } from 'next/navigation';
 import { cn } from '@latoon/ui/lib/utils';
 import { Spinner } from '@latoon/ui/components/spinner';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Locale } from '../types/locale-type';
 import { detectLanguageScript } from '../lib/language-detector';
+import { useRouter } from '@bprogress/next/app';
 
 const labels: Record<
   Locale,
@@ -42,9 +46,13 @@ const labels: Record<
 };
 
 const LocaleSwitcher = ({ className }: { className?: string }) => {
-  const router = useRouter();
+  const router = useRouter({
+    customRouter: useNextIntlRouter,
+  });
+
   const [isPending, startTransition] = useTransition();
   const pathname = usePathname();
+
   const params = useParams();
   const locale = useLocale() as Locale;
   const [groupLabel, setGroupLabel] = useState(labels[locale].groupLabel);
@@ -71,7 +79,7 @@ const LocaleSwitcher = ({ className }: { className?: string }) => {
       router.replace(
         // @ts-expect-error route params are consistent
         { pathname, params },
-        { locale: selectedLocale },
+        { locale: selectedLocale, startPosition: 0.3 },
       );
     });
     router.refresh();

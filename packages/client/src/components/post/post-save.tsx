@@ -3,17 +3,24 @@ import {
   useSavePostMutation,
   useUnsavePostMutation,
 } from '@/src/queries/save-query';
+import { Save } from '@contracts/shared/types/post-types';
 import { toast } from '@latoon/ui/components/sonner';
 import { Toggle } from '@latoon/ui/components/toggle';
 import { Bookmark } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
-const PostSave = ({ userId, postId }: { userId?: string; postId: string }) => {
-  const { data: savesData } = usePostSavesQuery();
-
+const PostSave = ({
+  userId,
+  postId,
+  saveData,
+}: {
+  userId?: string;
+  postId: string;
+  saveData: Save[];
+}) => {
   const isInitiallyLiked = useMemo(
-    () => savesData?.data.some((save) => save.user._id === userId) || false,
-    [savesData?.data, userId],
+    () => saveData.some((save) => save.user._id === userId),
+    [saveData, userId],
   );
 
   const [isSaved, setIsSaved] = useState<boolean>(isInitiallyLiked);
@@ -28,7 +35,12 @@ const PostSave = ({ userId, postId }: { userId?: string; postId: string }) => {
     const mutation = nextSaved ? savePost : unsavePost;
 
     mutation(postId, {
-      onError: () => setIsSaved(!nextSaved),
+      onError: () => {
+        setIsSaved(!nextSaved);
+        nextSaved
+          ? toast.success('Post not saved!')
+          : toast.success('Post not unsaved!');
+      },
       onSuccess: () =>
         nextSaved
           ? toast.success('Post saved!')

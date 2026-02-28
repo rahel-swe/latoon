@@ -11,6 +11,7 @@ import PostCardFooterSkeleton from '../skeletons/post-card-footer-skeleton';
 import LikesAvatars from './likes-avatars';
 import PostLike from './post-like';
 import PostSave from './post-save';
+import { usePostSavesQuery } from '@/src/queries/save-query';
 
 interface PostFooterProps {
   postId: string;
@@ -26,6 +27,7 @@ const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
     isFetching: likesFetching,
     refetch,
   } = usePostLikesQuery(postId);
+  const { data: saveResponse } = usePostSavesQuery(postId);
 
   const { data: userData, isPending: userDataPending } =
     authClient.useSession();
@@ -33,7 +35,7 @@ const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
   if (userDataPending || likesPending)
     return <PostCardFooterSkeleton className={hasMedia ? 'mt-2' : ''} />;
 
-  if (!likesResponse) {
+  if (!likesResponse || !saveResponse) {
     return (
       <Button
         className="mx-auto cursor-pointer"
@@ -74,7 +76,11 @@ const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
           <Share className="size-4.5" />
         </Button>
 
-        <PostSave postId={postId} userId={userId} />
+        <PostSave
+          postId={postId}
+          userId={userId}
+          saveData={saveResponse?.data}
+        />
       </div>
 
       <LikesAvatars
