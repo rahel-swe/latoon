@@ -1,13 +1,14 @@
 'use client';
 
-import { toast } from '@latoon/ui/components/sonner';
 import { useMediaQuery } from '@/src/hooks/use-media-query';
+import { toast } from '@latoon/ui/components/sonner';
 
-import { CreateDrawer } from './create-drawer';
-import CreateDialog from './create-dialog';
-import { useCallback, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
+import { CreateType } from '../constants/create-items';
 import { useActiveTab } from '../hooks/use-active-tab';
+import CreateDialog from './create-dialog';
+import { CreateDrawer } from './create-drawer';
 
 export type CreateOverlayProps = {
   triggerSlot: React.ReactNode;
@@ -19,10 +20,11 @@ const CreateOverlay = ({ triggerSlot }: CreateOverlayProps) => {
   const { activeTab } = useActiveTab();
   const t = useTranslations('Common');
 
-  const handleItemClick = useCallback(() => {
-    toast.info(t('toast.comingSoon'));
+  const handleItemClick = (type: CreateType) => {
+    if (type !== 'post') toast.info(t('toast.comingSoon'));
+
     setOpen(false);
-  }, [t]);
+  };
 
   if (!activeTab && !isDesktop) return null;
 

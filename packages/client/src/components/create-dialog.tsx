@@ -9,7 +9,7 @@ import {
 import Link from 'next/link';
 
 import { ItemGroup } from '@latoon/ui/components/item';
-import { CREATE_ITEMS } from '@/src/constants/create-items';
+import { CREATE_ITEMS, CreateType } from '@/src/constants/create-items';
 import CreateItem from './create-item';
 import { CreateOverlayProps } from './create-overlay';
 import { useTranslations } from 'next-intl';
@@ -17,7 +17,7 @@ import { useTranslations } from 'next-intl';
 type CreateDialogProps = CreateOverlayProps & {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onItemClick: () => void;
+  onItemClick: (type: CreateType) => void;
 };
 
 const CreateDialog = ({
@@ -40,7 +40,7 @@ const CreateDialog = ({
 
         <ItemGroup className="px-4 gap-3 grid grid-cols-2 grid-rows-2">
           {CREATE_ITEMS.map(({ icon, href, type }) => (
-            <Link href={href} key={type} onClick={() => onItemClick()}>
+            <Link href={href} key={type} onClick={() => onItemClick(type)}>
               <CreateItem icon={icon} type={type} />
             </Link>
           ))}

@@ -34,7 +34,7 @@ const CommentSection = ({
           <div className="flex flex-col gap-2">
             {visibleComments.map((comment) => (
               <div key={comment._id} className="p-2 border rounded">
-                <p className="text-sm font-medium">{comment.author}</p>
+                <p className="text-sm font-medium">{comment.author.name}</p>
                 <p className="text-xs text-muted">{comment.text}</p>
               </div>
             ))}

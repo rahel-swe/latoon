@@ -10,7 +10,7 @@ import {
   DrawerTrigger,
 } from '@latoon/ui/components/drawer';
 
-import { CREATE_ITEMS } from '@/src/constants/create-items';
+import { CREATE_ITEMS, CreateType } from '@/src/constants/create-items';
 import { CreateOverlayProps } from './create-overlay';
 import CreateItem from './create-item';
 import { ItemGroup } from '@latoon/ui/components/item';
@@ -20,7 +20,7 @@ import { useTranslations } from 'next-intl';
 type CreateDrawerProps = CreateOverlayProps & {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onItemClick: () => void;
+  onItemClick: (type: CreateType) => void;
 };
 
 export function CreateDrawer({
@@ -44,7 +44,7 @@ export function CreateDrawer({
 
         <ItemGroup className="flex  flex-row justify-around ">
           {CREATE_ITEMS.map(({ icon, href, type }) => (
-            <Link href={href} key={type} onClick={() => onItemClick()}>
+            <Link href={href} key={type} onClick={() => onItemClick(type)}>
               <CreateItem icon={icon} type={type} />
             </Link>
           ))}
