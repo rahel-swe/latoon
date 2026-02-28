@@ -8,7 +8,7 @@ import { useUploadPostMedia } from '@/src/hooks/use-upload-post-media';
 import {
   useCreatePostMutation,
   useUpdatePostMutation,
-} from '@/src/queries/posts-queries';
+} from '@/src/queries/post-query';
 import { normalizePostPayload } from '@/src/lib/normalize-post-payload';
 import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';

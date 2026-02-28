@@ -1,23 +1,23 @@
 'use client';
 
+import { authClient } from '@/src/lib/auth-client';
+import { usePostLikesQuery } from '@/src/queries/like-query';
 import { useCommentStore } from '@/src/store/comment-store';
-import { Bookmark, MessageCircle, RotateCcw, Share } from 'lucide-react';
 import { Button } from '@latoon/ui/components/button';
 import { CardFooter } from '@latoon/ui/components/card';
-import { Toggle } from '@latoon/ui/components/toggle';
 import { cn } from '@latoon/ui/lib/utils';
-import PostLike from './post-like';
-import LikesAvatars from './likes-avatars';
-import { usePostLikesQuery } from '@/src/queries/likes-queries';
-import { authClient } from '@/src/lib/auth-client';
+import { MessageCircle, RotateCcw, Share } from 'lucide-react';
 import PostCardFooterSkeleton from '../skeletons/post-card-footer-skeleton';
+import LikesAvatars from './likes-avatars';
+import PostLike from './post-like';
+import PostSave from './post-save';
 
 interface PostFooterProps {
   postId: string;
   hasMedia: boolean;
 }
 
-const PostFooter = ({ postId, hasMedia }: PostFooterProps) => {
+const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
   const { setOpen, setTargetPostId } = useCommentStore();
 
   const {
@@ -33,7 +33,7 @@ const PostFooter = ({ postId, hasMedia }: PostFooterProps) => {
   if (userDataPending || likesPending)
     return <PostCardFooterSkeleton className={hasMedia ? 'mt-2' : ''} />;
 
-  if (!userData?.user || !likesResponse) {
+  if (!likesResponse) {
     return (
       <Button
         className="mx-auto cursor-pointer"
@@ -45,6 +45,8 @@ const PostFooter = ({ postId, hasMedia }: PostFooterProps) => {
     );
   }
 
+  const userId = userData?.user.id;
+
   return (
     <CardFooter
       className={cn('flex items-center justify-between', hasMedia && 'mt-2')}
@@ -53,7 +55,7 @@ const PostFooter = ({ postId, hasMedia }: PostFooterProps) => {
         <PostLike
           postId={postId}
           likesData={likesResponse.data}
-          userId={userData?.user.id}
+          userId={userId}
         />
 
         <Button
@@ -72,13 +74,7 @@ const PostFooter = ({ postId, hasMedia }: PostFooterProps) => {
           <Share className="size-4.5" />
         </Button>
 
-        <Toggle
-          aria-label="Save post"
-          size="sm"
-          className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500 cursor-pointer"
-        >
-          <Bookmark className="size-5" />
-        </Toggle>
+        <PostSave postId={postId} userId={userId} />
       </div>
 
       <LikesAvatars
@@ -90,4 +86,4 @@ const PostFooter = ({ postId, hasMedia }: PostFooterProps) => {
   );
 };
 
-export default PostFooter;
+export default PostCardFooter;

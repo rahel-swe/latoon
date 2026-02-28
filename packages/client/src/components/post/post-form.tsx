@@ -5,7 +5,7 @@ import { useLocaleTextStyle } from '@/src/hooks/use-locale-text-style';
 import { usePostForm } from '@/src/hooks/use-post-form';
 import { CreateMode } from '@/src/layouts/create-layout';
 import { authClient } from '@/src/lib/auth-client';
-import { usePostByIdQuery } from '@/src/queries/posts-queries';
+import { usePostByIdQuery } from '@/src/queries/post-query';
 import { useCreateStore } from '@/src/store/create-store';
 import { Button } from '@latoon/ui/components/button';
 import { Spinner } from '@latoon/ui/components/spinner';
@@ -14,7 +14,7 @@ import { cn } from '@latoon/ui/lib/utils';
 import { useTranslations } from 'next-intl';
 import { FormProvider, useFieldArray } from 'react-hook-form';
 import PostFormSkeleton from '../skeletons/post-form-skeleton';
-import MediaPreview from './media-preview';
+import MediaPreviewList from './media-preview-list';
 import PostFormFooter from './post-form-footer';
 import { PostFormType } from '@contracts/shared/types/post-types';
 
@@ -88,7 +88,7 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
             maxLength={1500}
           />
 
-          <MediaPreview
+          <MediaPreviewList
             isSubmitting={isSubmitting}
             mediaFiles={fields}
             onRemove={(index) => remove(index)}

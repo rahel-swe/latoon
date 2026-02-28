@@ -4,9 +4,7 @@ import errorMiddleware from './src/middleware/error-middleware';
 import arcjetMiddleware from './src/middleware/arcjet-middleware';
 import { toNodeHandler } from 'better-auth/node';
 import { auth } from './src/utils/auth';
-import postsRouter from './src/routes/posts-route';
-import userRouter from './src/routes/users-route';
-import directoryRouter from './src/routes/directory-route';
+import postsRouter from './src/routes/post-route';
 
 const app = express();
 
@@ -33,8 +31,6 @@ app.get('/', (req: Request, res: Response) => {
 });
 
 app.use('/api/posts', postsRouter);
-app.use('/api/users', userRouter);
-app.use('/api/directories', directoryRouter);
 
 app.use(errorMiddleware);
 

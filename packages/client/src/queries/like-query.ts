@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Like } from '@contracts/shared/types/post-types';
 
 export type LikeResponse = { success: boolean; data: Like[] };
+
 // Get all likes for a post
 export const usePostLikesQuery = (postId?: string) =>
   useQuery<LikeResponse>({

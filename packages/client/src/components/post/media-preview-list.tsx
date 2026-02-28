@@ -6,7 +6,7 @@ import { Button } from '@latoon/ui/components/button';
 import { cn } from '@latoon/ui/lib/utils';
 import { X } from 'lucide-react';
 
-const MediaPreview = ({
+const MediaPreviewList = ({
   isSubmitting: isSubmiting,
   className,
   mediaFiles,
@@ -79,4 +79,4 @@ const MediaPreview = ({
   );
 };
 
-export default MediaPreview;
+export default MediaPreviewList;

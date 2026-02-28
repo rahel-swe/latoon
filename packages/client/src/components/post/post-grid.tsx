@@ -1,6 +1,6 @@
 'use client';
 
-import { useInfinitePostsQuery } from '@/src/queries/posts-queries';
+import { useInfinitePostsQuery } from '@/src/queries/post-query';
 import type { Post } from '@contracts/shared/types/post-types';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import PostsGridHeader from '../feed-header';
@@ -9,14 +9,8 @@ import PostCard from './post-card';
 import PostCardSkeleton from '../skeletons/post-card-skeleton';
 
 const PostGrid = () => {
-  const {
-    data,
-    isError,
-    fetchNextPage,
-    error,
-    hasNextPage,
-    isPending,
-  } = useInfinitePostsQuery();
+  const { data, isError, fetchNextPage, error, hasNextPage, isPending } =
+    useInfinitePostsQuery();
 
   const posts = data?.pages.flatMap((page) => page.data) ?? [];
 

@@ -12,16 +12,15 @@ import {
   FieldSeparator,
   FieldSet,
 } from '@latoon/ui/components/field';
+import { toast } from '@latoon/ui/components/sonner';
 import { Spinner } from '@latoon/ui/components/spinner';
 import { AnimatePresence, motion } from 'framer-motion';
-import { LogIn } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import AuthFooter from '../auth-footer';
+import NavigateToProviders from '../navigate-to-providers';
 import InputField from './input-field';
-import { toast } from '@latoon/ui/components/sonner';
 
 export function SignUpForm() {
   const {
@@ -83,18 +82,7 @@ export function SignUpForm() {
             <h1 className="text-4xl font-semibold">{tAuth('signUp.title')}</h1>
           </Field>
 
-          <Button
-            variant={'secondary'}
-            type="button"
-            className="py-6 rounded-full text-xs cursor-pointer w-55 mx-auto mb-4"
-            disabled={isSubmitting}
-            onClick={() => router.push('/providers')}
-          >
-            {tAuth('providers.continueWith', {
-              provider: tAuth('providers.provider'),
-            })}
-            <LogIn className="rtl:rotate-180" />
-          </Button>
+          <NavigateToProviders isDisabled={isSubmitting} />
 
           <FieldSeparator>{tAuth('or')}</FieldSeparator>
 

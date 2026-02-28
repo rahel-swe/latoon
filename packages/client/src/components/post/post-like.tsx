@@ -1,7 +1,7 @@
 import {
   useLikePostMutation,
   useUnlikePostMutation,
-} from '@/src/queries/likes-queries';
+} from '@/src/queries/like-query';
 import { Like } from '@contracts/shared/types/post-types';
 import { Toggle } from '@latoon/ui/components/toggle';
 import { cn } from '@latoon/ui/lib/utils';
@@ -15,7 +15,7 @@ const PostLike = ({
 }: {
   postId: string;
   likesData: Like[];
-  userId: string;
+  userId?: string;
 }) => {
   const isInitiallyLiked = useMemo(
     () => likesData.some((like) => like.user._id === userId),
@@ -25,17 +25,16 @@ const PostLike = ({
   const [isLiked, setIsLiked] = useState<boolean>(isInitiallyLiked);
 
   const { mutate: likePost } = useLikePostMutation();
-  const { mutate: unLikePost } = useUnlikePostMutation();
+  const { mutate: unlikePost } = useUnlikePostMutation();
 
   const handleLike = () => {
     const nextLiked = !isLiked;
     setIsLiked(nextLiked);
 
-    const mutation = nextLiked ? likePost : unLikePost;
+    const mutation = nextLiked ? likePost : unlikePost;
 
     mutation(postId, {
       onError: () => setIsLiked(!nextLiked),
-      onSuccess: (data) => console.log(data),
     });
   };
 

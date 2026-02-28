@@ -40,9 +40,6 @@ export type Post = {
   content?: string | any;
   media?: AppFile[];
   author: PostAuthor;
-  comments: Comment[];
-  shares: Share[];
-  saves: Save[];
   location: Location;
   status: PostStatus;
   createdAt: Date;
@@ -66,7 +63,7 @@ export type Like = {
 export type Comment = {
   _id: string;
   postId: string;
-  author: string;
+  author: { _id: string; image?: string; name: string };
   text: string;
   createdAt: Date;
 };

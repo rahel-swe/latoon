@@ -10,26 +10,20 @@ const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
   let message = 'Server Error';
   let details: unknown = undefined;
 
-  // ------------------------------
   // Mongoose: CastError (invalid ObjectId)
-  // ------------------------------
   if (original?.name === 'CastError') {
     status = 404;
     message = 'Resource not found';
   }
 
-  // ------------------------------
   // Mongoose: Duplicate Key
-  // ------------------------------
   else if (original?.code === 11000) {
     status = 400;
     message = 'Duplicate field value entered';
     details = { duplicate: original.keyValue ?? original };
   }
 
-  // ------------------------------
   // Mongoose: Validation Error
-  // ------------------------------
   else if (original?.name === 'ValidationError') {
     status = 400;
     const messages = Object.values(original.errors ?? {})
@@ -40,9 +34,7 @@ const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
     details = original.errors;
   }
 
-  // ------------------------------
   // Custom error with status
-  // ------------------------------
   else if (
     typeof original?.status === 'number' ||
     typeof original?.statusCode === 'number'
@@ -52,16 +44,12 @@ const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
     details = original.details ?? details;
   }
 
-  // ------------------------------
   // Generic JS Error
-  // ------------------------------
   else if (original instanceof Error && original.message) {
     message = original.message;
   }
 
-  // ------------------------------
   // Logging
-  // ------------------------------
   console.error('Error:', {
     message: original?.message,
     name: original?.name,
@@ -72,9 +60,7 @@ const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
     requestId: (req as any).requestId,
   });
 
-  // ------------------------------
   // Response Building
-  // ------------------------------
   const requestId = (req as any).requestId;
 
   const safeMessage = status >= 500 ? 'Internal server error' : message;

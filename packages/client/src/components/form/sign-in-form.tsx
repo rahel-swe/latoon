@@ -1,26 +1,26 @@
 'use client';
 
+import { authClient } from '@/src/lib/auth-client';
+import { useAuthFormStore } from '@/src/store/auth-form-store';
+import { signInFormSchema } from '@contracts/shared/schemas/auth-schemas';
+import type { signInFormType } from '@contracts/shared/types/auth-types';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '@latoon/ui/components/button';
 import {
   Field,
   FieldGroup,
   FieldSeparator,
   FieldSet,
 } from '@latoon/ui/components/field';
-import { authClient } from '@/src/lib/auth-client';
-import { useAuthFormStore } from '@/src/store/auth-form-store';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { toast } from '@latoon/ui/components/sonner';
+import { Spinner } from '@latoon/ui/components/spinner';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { signInFormSchema } from '@contracts/shared/schemas/auth-schemas';
-import type { signInFormType } from '@contracts/shared/types/auth-types';
-import InputField from './input-field';
-import { Button } from '@latoon/ui/components/button';
-import { Spinner } from '@latoon/ui/components/spinner';
-import { LogIn } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useForm } from 'react-hook-form';
 import AuthFooter from '../auth-footer';
-import { toast } from '@latoon/ui/components/sonner';
+import NavigateToProviders from '../navigate-to-providers';
+import InputField from './input-field';
 
 export function SignInForm() {
   const {
@@ -74,18 +74,7 @@ export function SignInForm() {
             <h1 className="text-4xl font-semibold">{tAuth('signIn.title')}</h1>
           </Field>
 
-          <Button
-            variant={'secondary'}
-            type="button"
-            className="py-6 rounded-full text-xs cursor-pointer w-55 mx-auto mb-4"
-            disabled={isSubmitting}
-            onClick={() => router.push('/providers')}
-          >
-            {tAuth('providers.continueWith', {
-              provider: tAuth('providers.provider'),
-            })}
-            <LogIn className="rtl:rotate-180" />
-          </Button>
+          <NavigateToProviders isDisabled={isSubmitting} />
 
           <FieldSeparator>{tAuth('or')}</FieldSeparator>
 

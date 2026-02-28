@@ -1,9 +1,9 @@
 import type { Response, NextFunction } from 'express';
 import type { AuthenticatedRequest } from '../middleware/auth-middleware';
-import { likeService } from '../services/like-service';
+import { saveService } from '../services/save-service';
 
-export const likesController = {
-  async likePost(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+export const saveController = {
+  async savePost(req: AuthenticatedRequest, res: Response, next: NextFunction) {
     try {
       const { id: postId }: { id?: string } = req.params;
       const userId = req.user?.id;
@@ -18,18 +18,18 @@ export const likesController = {
         return;
       }
 
-      await likeService.likePost(userId, postId);
-      const count = await likeService.countPostLikes(postId);
+      await saveService.savePost(userId, postId);
+      const count = await saveService.countPostSaves(postId);
 
       res
         .status(201)
-        .json({ success: true, message: 'Post liked', likesCount: count });
+        .json({ success: true, message: 'Post saved', savesCount: count });
     } catch (err) {
       next(err);
     }
   },
 
-  async unlikePost(
+  async unsavePost(
     req: AuthenticatedRequest,
     res: Response,
     next: NextFunction,
@@ -48,21 +48,21 @@ export const likesController = {
         return;
       }
 
-      const deleted = await likeService.unlikePost(userId, postId);
+      const deleted = await saveService.unsavePost(userId, postId);
       if (!deleted) {
         return res
           .status(404)
-          .json({ success: false, message: 'Like not found' });
+          .json({ success: false, message: 'Save not found' });
       }
 
-      const count = await likeService.countPostLikes(postId);
-      res.json({ success: true, message: 'Post unliked', likesCount: count });
+      const count = await saveService.countPostSaves(postId);
+      res.json({ success: true, message: 'Post unsaved', savesCount: count });
     } catch (err) {
       next(err);
     }
   },
 
-  async getPostLikes(
+  async getPostSaves(
     req: AuthenticatedRequest,
     res: Response,
     next: NextFunction,
@@ -75,8 +75,8 @@ export const likesController = {
         return;
       }
 
-      const likes = await likeService.getPostLikes(postId);
-      res.json({ success: true, data: likes });
+      const saves = await saveService.getPostSaves(postId);
+      res.json({ success: true, data: saves });
     } catch (err) {
       next(err);
     }
