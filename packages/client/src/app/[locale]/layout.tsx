@@ -10,10 +10,10 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { LocaleParams } from '@/src/types/locale-type';
 import { arb, eng, sans } from '../layout';
-import NuqsProvider from '@/src/providers/nuqs-provider';
-import QueryProvider from '@/src/providers/query-provider';
-import ThemeProvider from '@/src/providers/theme-provider';
+import QueryProvider from '@/src/providers/react-query';
+import ThemeProvider from '@/src/providers/next-theme';
 import ProgressProvider from '@/src/providers/bprogress';
+import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
 type Props = {
   children: React.ReactNode;
@@ -50,7 +50,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <NextIntlClientProvider>
           <ThemeProvider>
             <ProgressProvider>
-              <NuqsProvider>
+              <NuqsAdapter>
                 <QueryProvider>
                   <DirectionProvider dir={direction}>
                     {children}
@@ -59,7 +59,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                     <SpeedInsights />
                   </DirectionProvider>
                 </QueryProvider>
-              </NuqsProvider>
+              </NuqsAdapter>
             </ProgressProvider>
           </ThemeProvider>
         </NextIntlClientProvider>

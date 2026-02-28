@@ -7,9 +7,9 @@ import type { Post } from '@contracts/shared/types/post-types';
 import { CardHeader } from '@latoon/ui/components/card';
 import PostMenuDropdown from './post-menu-dropdown';
 import PostTypeBadge from './post-type-badge';
-import { useLocaleDateFormatter } from '@/src/hooks/use-locale-date-formatter';
+import { useLocaleDateFormatter } from '@/src/hooks/locale/use-locale-date-formatter';
 import { cn } from '@latoon/ui/lib/utils';
-import { useLocaleTextStyle } from '@/src/hooks/use-locale-text-style';
+import { useLocaleTextStyle } from '@/src/hooks/locale/use-locale-text-style';
 
 interface PostHeaderProps {
   post: Post;

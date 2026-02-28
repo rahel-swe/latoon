@@ -1,5 +1,5 @@
 import PostGrid from '@/src/components/post/post-grid';
-import EventsMap from '@/src/events-map';
+import EventsMap from '@/src/components/events-map';
 
 const FeedPage = () => {
   return (

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Badge } from '@latoon/ui/components/badge';
 import { cn } from '@latoon/ui/lib/utils';
-import { useLocaleTextStyle } from '@/src/hooks/use-locale-text-style';
+import { useLocaleTextStyle } from '@/src/hooks/locale/use-locale-text-style';
 
 interface PostContentProps {
   text: string;

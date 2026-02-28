@@ -7,10 +7,9 @@ import {
   MarkerContent,
 } from '@latoon/ui/components/map';
 import { useTranslations } from 'next-intl';
-import EventLocationMarker from './components/event-location-marker';
 import { Post } from '@contracts/shared/types/post-types';
 import { useState } from 'react';
-import { useMediaQuery } from './hooks/use-media-query';
+import { useMediaQuery } from '@/src/hooks/use-media-query';
 
 type EventsMapProps = {
   events?: Post[];

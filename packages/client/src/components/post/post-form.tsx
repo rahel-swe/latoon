@@ -1,7 +1,7 @@
 'use client';
 
 import { useCreateParams } from '@/src/hooks/use-create-params';
-import { useLocaleTextStyle } from '@/src/hooks/use-locale-text-style';
+import { useLocaleTextStyle } from '@/src/hooks/locale/use-locale-text-style';
 import { usePostForm } from '@/src/hooks/use-post-form';
 import { CreateMode } from '@/src/layouts/create-layout';
 import { authClient } from '@/src/lib/auth-client';

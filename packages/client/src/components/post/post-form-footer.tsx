@@ -4,7 +4,7 @@ import React from 'react';
 import EmojiPicker from '../emoji-picker';
 import LocationInput from '../form/location-input';
 import PostTypeSelect from './post-type-select';
-import { useLocaleNumberFormatter } from '@/src/hooks/use-locale-number-formatter';
+import { useLocaleNumberFormatter } from '@/src/hooks/locale/use-locale-number-formatter';
 import MediaPicker, { MediaPickerProps } from '../form/media-picker';
 
 type Props = {

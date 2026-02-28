@@ -4,7 +4,7 @@ import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Post, PostFormType } from '@contracts/shared/types/post-types';
 import { postSchema } from '@contracts/shared/schemas/post-schemas';
-import { useUploadPostMedia } from '@/src/hooks/use-upload-post-media';
+import { useUploadPostMedia } from '@/src/hooks/upload/use-upload-post-media';
 import {
   useCreatePostMutation,
   useUpdatePostMutation,

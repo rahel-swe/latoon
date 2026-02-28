@@ -7,7 +7,7 @@ import {
   AvatarImage,
 } from '@latoon/ui/components/avatar';
 import AvatarsGroupSkeleton from '../skeletons/avatars-group-skeleton';
-import { useLocaleNumberFormatter } from '@/src/hooks/use-locale-number-formatter';
+import { useLocaleNumberFormatter } from '@/src/hooks/locale/use-locale-number-formatter';
 
 const LikesAvatars = ({
   likes,

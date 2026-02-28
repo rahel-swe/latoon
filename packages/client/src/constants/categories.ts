@@ -1,4 +1,5 @@
-import type { SingleSelectFilterOption } from '@/src/types/filter-types';
+import { DirectoryCategoryType } from '@contracts/shared/types/directory-types';
+import { PostType } from '@contracts/shared/types/post-types';
 import {
   AlertCircle,
   Bell,
@@ -8,6 +9,15 @@ import {
   LifeBuoy,
   Users,
 } from 'lucide-react';
+
+type FilterOptionValue = 'all' | PostType | DirectoryCategoryType;
+
+export type SingleSelectFilterOption = {
+  value: FilterOptionValue;
+  label: string;
+  icon?: React.ElementType;
+  className?: string;
+};
 
 export const postTypeOptions: SingleSelectFilterOption[] = [
   {

@@ -1,4 +1,4 @@
-import { useLocaleNumberFormatter } from '@/src/hooks/use-locale-number-formatter';
+import { useLocaleNumberFormatter } from '@/src/hooks/locale/use-locale-number-formatter';
 import {
   AvatarGroup,
   Avatar,

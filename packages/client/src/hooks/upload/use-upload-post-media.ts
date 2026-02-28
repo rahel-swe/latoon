@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { uploadFile } from '@/src/services/file/upload-file-service';
 import type { AppFile } from '@contracts/shared/types/file-types';
-import { APP_BUCKET } from '../lib/file/file-utils';
+import { APP_BUCKET } from '@/src/lib/file/file-utils';
 
 export const useUploadPostMedia = () => {
   const [isUploading, setIsUploading] = useState(false);
