@@ -2,12 +2,12 @@ import PostCreateForm from '@/src/components/post/post-create-form';
 import { CreateType } from '@/src/constants/create-items';
 import CreateLayout from '@/src/layouts/create-layout';
 
-const createComponents = () => ({
+const pickComponent = {
   post: <PostCreateForm />,
   verify: <div>Verify Item Form</div>,
   help: <div>Quick Help UI</div>,
   directory: <div>Directory Form</div>,
-});
+};
 
 type Props = {
   params: Promise<{ type: CreateType }>;
@@ -15,7 +15,7 @@ type Props = {
 
 const CreatePage = async ({ params }: Props) => {
   const { type } = await params;
-  const Component = createComponents()[type];
+  const Component = pickComponent[type];
 
   return (
     <CreateLayout type={type} mode={'new'}>

@@ -10,7 +10,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { LocaleParams } from '@/src/types/locale-type';
 import { arb, eng, sans } from '../layout';
-import QueryProvider from '@/src/providers/react-query';
+import QueryProvider from '@/src/providers/tanstack-query';
 import ThemeProvider from '@/src/providers/next-theme';
 import ProgressProvider from '@/src/providers/bprogress';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';

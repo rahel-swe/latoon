@@ -8,10 +8,13 @@ import type { Post, PostFormType } from '@contracts/shared/types/post-types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
 import { type Resolver, useForm } from 'react-hook-form';
-import { useRouter } from '../i18n/navigation';
+import { useRouter as useNextIntlRouter } from '@/src/i18n/navigation';
+import { useRouter } from '@bprogress/next/app';
 
 export const usePostEditForm = (post: Post) => {
-  const router = useRouter();
+  const router = useRouter({
+    customRouter: useNextIntlRouter,
+  });
   const { uploadPostMedia, isUploading } = useUploadPostMedia();
   const { mutate: updatePost, isPending: isUpdating } = useUpdatePostMutation();
   const queryClient = useQueryClient();

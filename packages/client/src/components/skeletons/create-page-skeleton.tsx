@@ -1,6 +1,6 @@
 import { Skeleton } from '@latoon/ui/components/skeleton';
 
-const PostFormSkeleton = () => {
+const CreatePageSkeleton = () => {
   return (
     <div className="p-4 space-y-3">
       {/* Toolbar / Controls */}
@@ -34,4 +34,4 @@ const PostFormSkeleton = () => {
     </div>
   );
 };
-export default PostFormSkeleton;
+export default CreatePageSkeleton;

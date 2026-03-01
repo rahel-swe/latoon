@@ -1,16 +1,20 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import PageLayout from '@/src/components/page-layout';
 import ReloadButton from '@/src/components/reload-button';
 
 const ErrorPage = ({ message }: { message?: string }) => {
   const tErrorPage = useTranslations('App.ErrorPage');
 
   return (
-    <PageLayout title={tErrorPage('title')}>
+    <div className="flex h-dvh items-center justify-center">
       <div className="grid max-w-lg gap-4 p-10 text-center">
-        <h3 className="text-xl font-semibold mt-2">{tErrorPage('subtitle')}</h3>
+        <div>
+          <h1 className="mt-4 text-6xl font-semibold">{tErrorPage('title')}</h1>
+          <h3 className="text-xl font-semibold mt-2">
+            {tErrorPage('subtitle')}
+          </h3>
+        </div>
 
         <p className="text-sm text-muted-foreground max-w-xs mt-4">
           {tErrorPage('message')}
@@ -22,7 +26,7 @@ const ErrorPage = ({ message }: { message?: string }) => {
 
         <ReloadButton />
       </div>
-    </PageLayout>
+    </div>
   );
 };
 

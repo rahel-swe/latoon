@@ -6,15 +6,16 @@ import { useCreatePostMutation } from '@/src/queries/post-query';
 import { postSchema } from '@contracts/shared/schemas/post-schemas';
 import type { PostFormType } from '@contracts/shared/types/post-types';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useQueryClient } from '@tanstack/react-query';
 import { type Resolver, useForm } from 'react-hook-form';
-import { useRouter } from '../i18n/navigation';
+import { useRouter as useNextIntlRouter } from '@/src/i18n/navigation';
+import { useRouter } from '@bprogress/next/app';
 
 export const usePostCreate = () => {
-  const router = useRouter();
+  const router = useRouter({
+    customRouter: useNextIntlRouter,
+  });
   const { uploadPostMedia, isUploading } = useUploadPostMedia();
   const { mutate: createPost, isPending: isCreating } = useCreatePostMutation();
-  const queryClient = useQueryClient();
 
   const defaultValues: PostFormType = {
     content: '',
@@ -32,7 +33,6 @@ export const usePostCreate = () => {
 
   const handleSuccess = () => {
     router.replace('/feed');
-    queryClient.invalidateQueries({ queryKey: ['posts', 'list'] });
   };
 
   const commitPostChanges = async (values: PostFormType) => {

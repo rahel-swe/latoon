@@ -6,7 +6,6 @@ import { CreateType } from '../constants/create-items';
 import { Button } from '@latoon/ui/components/button';
 import { Link } from '../i18n/navigation';
 import { useTranslations } from 'next-intl';
-import LoadCreateError from '../components/load-create-error';
 
 export type CreateMode = 'new' | 'edit';
 

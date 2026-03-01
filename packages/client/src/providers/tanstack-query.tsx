@@ -13,7 +13,20 @@ export default function QueryProvider({
   children: React.ReactNode;
   showDevtoolsButton?: boolean;
 }) {
-  const [queryClient] = useState(() => new QueryClient());
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 1000 * 60 * 5, // 5min
+            gcTime: 1000 * 60 * 10, // 10min
+            refetchOnWindowFocus: false,
+            refetchOnReconnect: false,
+            // refetchOnMount: false,
+          },
+        },
+      }),
+  );
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -35,8 +48,8 @@ export default function QueryProvider({
             <ReactQueryDevtoolsPanel
               style={{
                 position: 'fixed',
-                bottom: 58,
-                right: 18,
+                bottom: 10,
+                left: 18,
                 borderRadius: 8,
                 borderBottomRightRadius: 20,
                 overflow: 'hidden',
