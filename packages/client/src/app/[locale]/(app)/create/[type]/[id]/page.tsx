@@ -29,6 +29,7 @@ const CreatePage = async ({
 
   const url = pickUrl(id)[type];
   const res = await fetch(url, {
+    cache: 'no-store',
     headers: {
       Cookie: cookieStore.toString(),
     },
