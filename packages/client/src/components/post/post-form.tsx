@@ -44,7 +44,7 @@ const PostForm = ({
       <div className="h-[calc(100vh-4.55rem)] sm:h-[calc(100vh-9rem)]">
         <div
           className={cn(
-            ' max-h-[calc(100vh-10.8rem)] h-full sm:max-h-[calc(100vh-15.05rem)]',
+            ' max-h-[calc(100vh-10.58rem)] h-full sm:max-h-[calc(100vh-15.05rem)]',
             'overflow-x-auto app-scrollbar-style scrollbar-w-2 scrollbar-track-rounded-full',
           )}
         >

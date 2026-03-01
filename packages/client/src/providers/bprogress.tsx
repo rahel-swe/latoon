@@ -12,7 +12,7 @@ const ProgressProvider = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <AppProgressProvider
-      height="3px"
+      height="2px"
       color={theme === 'ligth' ? '#141414' : '#f6f8f8'}
       options={{ showSpinner: false, direction }}
       shallowRouting

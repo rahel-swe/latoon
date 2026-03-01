@@ -1,6 +1,5 @@
 import { Label } from '@latoon/ui/components/label';
 import { Switch } from '@latoon/ui/components/switch';
-import React from 'react';
 import EmojiPicker from '../emoji-picker';
 import LocationInput from '../form/location-input';
 import PostTypeSelect from './post-type-select';
@@ -19,7 +18,7 @@ const PostFormFooter = ({
   const { formatNumber } = useLocaleNumberFormatter();
 
   return (
-    <div className="flex flex-col space-y-3 border-t pt-3 absolute bottom-0 w-full">
+    <div className="flex flex-col space-y-3 border-t pt-3 fixed bottom-0 w-full max-w-160 mx-auto">
       <div className="flex items-center px-3">
         <div className="flex items-center space-x-2">
           <Switch id="save-event" />
