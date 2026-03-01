@@ -15,7 +15,6 @@ export const postSchema = z
       'community_report',
       'info',
     ]),
-    author: z.string(),
     content: z.string().optional(),
     location: z
       .object({

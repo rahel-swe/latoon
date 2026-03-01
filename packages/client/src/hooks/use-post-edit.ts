@@ -1,0 +1,53 @@
+'use client';
+
+import { useUploadPostMedia } from '@/src/hooks/upload/use-upload-post-media';
+import { normalizePostPayload } from '@/src/lib/normalize-post-payload';
+import { useUpdatePostMutation } from '@/src/queries/post-query';
+import { postSchema } from '@contracts/shared/schemas/post-schemas';
+import type { Post, PostFormType } from '@contracts/shared/types/post-types';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
+import { type Resolver, useForm } from 'react-hook-form';
+import { useRouter } from '../i18n/navigation';
+
+export const usePostEditForm = (post: Post) => {
+  const router = useRouter();
+  const { uploadPostMedia, isUploading } = useUploadPostMedia();
+  const { mutate: updatePost, isPending: isUpdating } = useUpdatePostMutation();
+  const queryClient = useQueryClient();
+
+  const defaultValues: PostFormType = {
+    type: post.type,
+    media: post.media,
+    content: post.content,
+    location: post.location ?? { longitude: null, latitude: null },
+    status: post.status,
+  };
+
+  const form = useForm<PostFormType>({
+    resolver: zodResolver(postSchema) as Resolver<PostFormType>,
+    defaultValues,
+    mode: 'onChange',
+  });
+
+  const handleSuccess = () => {
+    router.replace('/feed');
+    queryClient.invalidateQueries({ queryKey: ['posts', 'detail', post._id] });
+  };
+
+  const commitPostChanges = async (values: PostFormType) => {
+    const payload = await normalizePostPayload({
+      values,
+      uploadPostMedia,
+    });
+
+    updatePost({ id: post._id, ...payload }, { onSuccess: handleSuccess });
+  };
+
+  return {
+    form,
+    commitPostChanges,
+    isUploading,
+    isUpdating,
+  };
+};

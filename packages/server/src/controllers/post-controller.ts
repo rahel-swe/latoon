@@ -19,10 +19,15 @@ export const postController = {
   ) {
     try {
       const result = postSchema.safeParse(req.body);
-
       if (!result.success) {
         console.error('Validation failed:', req.body);
         res.status(400).json({ error: result.error.message });
+        return;
+      }
+
+      const userId = req.user?.id;
+      if (!userId) {
+        res.json({ success: false, message: 'User id required' });
         return;
       }
 
@@ -30,7 +35,7 @@ export const postController = {
 
       // just for connecting with user
       new UserModel();
-      const post = await postService.createPost(postData);
+      const post = await postService.createPost(postData, userId);
 
       res.status(201).json({
         success: true,

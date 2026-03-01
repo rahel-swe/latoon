@@ -1,69 +1,41 @@
 'use client';
 
-import { useCreateParams } from '@/src/hooks/use-create-params';
-import { useLocaleTextStyle } from '@/src/hooks/locale/use-locale-text-style';
-import { usePostForm } from '@/src/hooks/use-post-form';
-import { CreateMode } from '@/src/layouts/create-layout';
-import { authClient } from '@/src/lib/auth-client';
-import { usePostByIdQuery } from '@/src/queries/post-query';
-import { useCreateStore } from '@/src/store/create-store';
+import { PostFormType } from '@contracts/shared/types/post-types';
 import { Button } from '@latoon/ui/components/button';
 import { Spinner } from '@latoon/ui/components/spinner';
-import { Textarea } from '@latoon/ui/components/textarea';
 import { cn } from '@latoon/ui/lib/utils';
 import { useTranslations } from 'next-intl';
-import { FormProvider, useFieldArray } from 'react-hook-form';
-import PostFormSkeleton from '../skeletons/post-form-skeleton';
+import { FormProvider, useFieldArray, UseFormReturn } from 'react-hook-form';
+// import PostFormSkeleton from '../skeletons/post-form-skeleton';
 import MediaPreviewList from './media-preview-list';
+import PostFormContent from './post-form-content';
 import PostFormFooter from './post-form-footer';
-import { PostFormType } from '@contracts/shared/types/post-types';
 
-const PostForm = ({ mode }: { mode: CreateMode }) => {
+const PostForm = ({
+  isCreating,
+  isUpdating = false,
+  isUploading = false,
+  commitPostChanges,
+  form,
+}: {
+  form: UseFormReturn<PostFormType>;
+  commitPostChanges: (values: PostFormType) => Promise<void>;
+  isUploading: boolean;
+  isCreating?: boolean;
+  isUpdating?: boolean;
+}) => {
   const tCreate = useTranslations('Create');
 
-  const [params] = useCreateParams();
-  const { setError } = useCreateStore();
-
   const {
-    data: postData,
-    isLoading,
-    error: postError,
-  } = usePostByIdQuery(params.id);
-  const {
-    data: userData,
-    error: userError,
-    isPending,
-  } = authClient.useSession();
-
-  const { form, commitPostChanges, isUploading, isCreating, isUpdating } =
-    usePostForm({
-      authorId: userData?.user.id as string,
-      mode,
-      post: postData?.data,
-    });
-  const {
+    watch,
     control,
+    handleSubmit,
     formState: { isDirty, isValid },
   } = form;
-  const { append, fields, remove } = useFieldArray<PostFormType>({
+  const { prepend, fields, remove } = useFieldArray<PostFormType>({
     name: 'media',
     control,
   });
-
-  const content = form.watch('content');
-
-  const { localeStyle } = useLocaleTextStyle();
-
-  if (isLoading || isPending) return <PostFormSkeleton />;
-  if (
-    userError ||
-    !userData?.user ||
-    postError ||
-    (mode === 'edit' && !postData)
-  ) {
-    setError(true);
-    return null;
-  }
 
   const isSubmitting = isUploading || isCreating || isUpdating;
 
@@ -76,16 +48,9 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
             'overflow-x-auto app-scrollbar-style scrollbar-w-2 scrollbar-track-rounded-full',
           )}
         >
-          <Textarea
-            dir={localeStyle(content).dir}
-            className={cn(
-              'rounded-4xl border-none dark:bg-transparent focus-visible:border-0 focus-visible:ring-0 resize-none flex-1',
-              localeStyle(content).localeClassName,
-            )}
+          <PostFormContent
+            isSubmitting={isSubmitting}
             placeholder={tCreate('PostForm.placeholder')}
-            {...form.register('content')}
-            disabled={isSubmitting}
-            maxLength={1500}
           />
 
           <MediaPreviewList
@@ -98,7 +63,7 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
         <Button
           className="absolute top-4 inset-e-4"
           disabled={!isValid || isSubmitting || !isDirty}
-          onClick={commitPostChanges}
+          onClick={handleSubmit(commitPostChanges)}
         >
           {tCreate('submitButton.post')}
           {isSubmitting && <Spinner strokeWidth={3} />}
@@ -106,8 +71,8 @@ const PostForm = ({ mode }: { mode: CreateMode }) => {
 
         <PostFormFooter
           isSubmitting={isSubmitting}
-          onMediaChange={(media) => append(media)}
-          contentLength={content?.length ?? 0}
+          onMediaChange={prepend}
+          contentLength={watch('content')?.length ?? 0}
         />
       </div>
     </FormProvider>

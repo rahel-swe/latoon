@@ -2,15 +2,18 @@
 
 import { useQueryClient } from '@tanstack/react-query';
 import { Pencil } from 'lucide-react';
-import type { PostType } from '@contracts/shared/types/post-types';
 import { DropdownMenuItem } from '@latoon/ui/components/dropdown-menu';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { useRouter as useNextIntlRouter } from '@/src/i18n/navigation';
+import { useRouter } from '@bprogress/next/app';
 
 const PostMenuEditItem = ({ postId }: { postId: string }) => {
-  const queryClient = useQueryClient();
-  const router = useRouter();
   const t = useTranslations('Common');
+
+  const queryClient = useQueryClient();
+  const router = useRouter({
+    customRouter: useNextIntlRouter,
+  });
 
   return (
     <DropdownMenuItem
@@ -18,7 +21,7 @@ const PostMenuEditItem = ({ postId }: { postId: string }) => {
         queryClient.invalidateQueries({
           queryKey: ['posts', 'detail', postId],
         });
-        router.push(`/create/post/edit/?id=${postId}`);
+        router.push(`/create/post/${postId}`);
       }}
     >
       <Pencil />

@@ -5,7 +5,6 @@ import { cn } from '@latoon/ui/lib/utils';
 import { CreateType } from '../constants/create-items';
 import { Button } from '@latoon/ui/components/button';
 import { Link } from '../i18n/navigation';
-import { useCreateStore } from '../store/create-store';
 import { useTranslations } from 'next-intl';
 import LoadCreateError from '../components/load-create-error';
 
@@ -24,7 +23,7 @@ const CreateLayout = ({
 }) => {
   const tCommon = useTranslations('Common');
   const tCreate = useTranslations('Create.titles');
-  const { isError } = useCreateStore();
+
   return (
     <div
       className={cn(
@@ -32,9 +31,7 @@ const CreateLayout = ({
         className,
       )}
     >
-      {isError ? (
-        <LoadCreateError />
-      ) : (
+      {
         <>
           <div className="px-4 flex items-center border-b py-4">
             <Link href={'/feed'}>
@@ -48,7 +45,7 @@ const CreateLayout = ({
           </div>
           {children}
         </>
-      )}
+      }
     </div>
   );
 };

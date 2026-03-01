@@ -1,27 +1,17 @@
-import { getTranslations } from 'next-intl/server';
-import NavigateToFeed from '../components/navigate-to-feed';
+'use client';
 
-const NotFoundPage = async () => {
-  const tNotFoundPage = await getTranslations('App.NotFoundPage');
+import Error from 'next/error';
+
+// This page renders when a route like `/unknown.txt` is requested.
+// In this case, the layout at `app/[locale]/layout.tsx` receives
+// an invalid value as the `[locale]` param and calls `notFound()`.
+
+export default function GlobalNotFound() {
   return (
-    <div className="flex h-dvh items-center justify-center">
-      <div className="grid max-w-lg gap-4 p-10 text-center">
-        <div>
-          <h1 className="text-6xl font-semibold">{tNotFoundPage('title')}</h1>
-
-          <h3 className="text-xl font-semibold mt-2">
-            {tNotFoundPage('subtitle')}
-          </h3>
-        </div>
-
-        <p className="text-sm text-muted-foreground max-w-xs mt-4">
-          {tNotFoundPage('message')}
-        </p>
-
-        <NavigateToFeed />
-      </div>
-    </div>
+    <html lang="en">
+      <body>
+        <Error statusCode={404} />;
+      </body>
+    </html>
   );
-};
-
-export default NotFoundPage;
+}

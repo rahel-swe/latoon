@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 
 const NavigateToFeed = () => {
   const t = useTranslations('Navigation');
+
   return (
     <Button
       asChild

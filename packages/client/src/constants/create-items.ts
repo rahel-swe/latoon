@@ -9,29 +9,29 @@ import {
 export type CreateType = 'post' | 'verify' | 'directory' | 'help';
 
 type MenuItem = {
-  href: `/create/${CreateType}/new`;
+  href: `/create/${CreateType}`;
   icon: LucideIcon;
   type: CreateType;
 };
 
 export const CREATE_ITEMS: MenuItem[] = [
   {
-    href: '/create/post/new',
+    href: '/create/post',
     icon: Pencil,
     type: 'post',
   },
   {
-    href: '/create/verify/new',
+    href: '/create/verify',
     icon: ShieldCheck,
     type: 'verify',
   },
   {
-    href: '/create/directory/new',
+    href: '/create/directory',
     icon: Landmark,
     type: 'directory',
   },
   {
-    href: '/create/help/new',
+    href: '/create/help',
     icon: AlertTriangle,
     type: 'help',
   },

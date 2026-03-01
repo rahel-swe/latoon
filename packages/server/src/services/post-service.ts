@@ -2,8 +2,11 @@ import type { PostFormType } from '@contracts/shared/types/post-types';
 import { PostModel } from '../models/post-model';
 
 export const postService = {
-  async createPost(data: PostFormType) {
-    return PostModel.create(data);
+  async createPost(data: PostFormType, authorId: string) {
+    return PostModel.create({
+      ...data,
+      author: authorId,
+    });
   },
 
   async findPosts(
