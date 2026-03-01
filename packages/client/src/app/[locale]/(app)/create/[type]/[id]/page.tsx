@@ -2,9 +2,8 @@ import PostEditForm from '@/src/components/post/post-edit-form';
 import { CreateType } from '@/src/constants/create-items';
 import CreateLayout from '@/src/layouts/create-layout';
 import { baseURL } from '@/src/lib/api-client';
-import { authClient } from '@/src/lib/auth-client';
 import { Post } from '@contracts/shared/types/post-types';
-import { cookies, headers } from 'next/headers';
+import { cookies } from 'next/headers';
 
 const pickUrl = (id: string) => ({
   post: `${baseURL}/api/posts/${id}`,
@@ -30,7 +29,9 @@ const CreatePage = async ({
 
   const url = pickUrl(id)[type];
   const res = await fetch(url, {
-    headers: await headers(),
+    headers: {
+      Cookie: cookieStore.toString(),
+    },
   });
   const { data } = res.ok ? await res?.json() : undefined;
 
