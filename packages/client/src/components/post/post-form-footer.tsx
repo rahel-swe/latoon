@@ -18,7 +18,7 @@ const PostFormFooter = ({
   const { formatNumber } = useLocaleNumberFormatter();
 
   return (
-    <div className="flex flex-col space-y-3 border-t pt-3 fixed bottom-0 w-full max-w-160 mx-auto">
+    <div className="flex flex-col space-y-3 border-t pt-3 w-full mx-auto fixed bottom-0 max-w-159.5 bg-background">
       <div className="flex items-center px-3">
         <div className="flex items-center space-x-2">
           <Switch id="save-event" />

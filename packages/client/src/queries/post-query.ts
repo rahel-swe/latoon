@@ -1,4 +1,3 @@
-import apiClient from '@/src/lib/api-client';
 import { usePostQueryStore } from '@/src/store/post-query-store';
 import {
   useInfiniteQuery,
@@ -11,7 +10,13 @@ import type {
   PostFormType,
   PostType,
 } from '@contracts/shared/types/post-types';
-import { getPosts } from '@/src/services/posts-services';
+import {
+  createPost,
+  deletePost,
+  getPostById,
+  getPosts,
+  updatePost,
+} from '@/src/services/post-service';
 
 export type InfinitePostsQueryResponse = {
   success: boolean;
@@ -42,10 +47,10 @@ export const useInfinitePostsQuery = () => {
   });
 };
 
-export const usePostByIdQuery = (id?: string) =>
+export const usePostByIdQuery = (id: string) =>
   useQuery<{ data: Post }>({
     queryKey: ['posts', 'detail', id],
-    queryFn: () => apiClient.get(`/api/posts/${id}`).then((res) => res.data),
+    queryFn: () => getPostById(id),
     enabled: !!id,
   });
 
@@ -53,8 +58,7 @@ export const useCreatePostMutation = () => {
   const queryClient = useQueryClient();
   return useMutation<Post, Error, PostFormType>({
     mutationKey: ['posts', 'create'],
-    mutationFn: (data: PostFormType) =>
-      apiClient.post('/api/posts', data).then((res) => res.data),
+    mutationFn: createPost,
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ['posts', 'feed'] }),
   });
@@ -64,8 +68,7 @@ export const useUpdatePostMutation = () => {
   const queryClient = useQueryClient();
   return useMutation<Post, Error, Partial<PostFormType> & { id: string }>({
     mutationKey: ['posts', 'update'],
-    mutationFn: ({ id, ...data }) =>
-      apiClient.put(`/api/posts/${id}`, data).then((res) => res.data),
+    mutationFn: updatePost,
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ['posts', 'feed'] });
       queryClient.invalidateQueries({ queryKey: ['posts', 'update', id] });
@@ -76,9 +79,9 @@ export const useUpdatePostMutation = () => {
 export const useDeletePostMutation = () => {
   const queryClient = useQueryClient();
 
-  return useMutation<void, Error, string>({
+  return useMutation({
     mutationKey: ['posts', 'delete'],
-    mutationFn: async (id) => await apiClient.delete(`/api/posts/${id}`),
+    mutationFn: deletePost,
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ['posts', 'feed'] });
       queryClient.invalidateQueries({ queryKey: ['posts', 'update', id] });

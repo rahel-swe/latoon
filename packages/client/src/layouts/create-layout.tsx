@@ -26,7 +26,7 @@ const CreateLayout = ({
   return (
     <div
       className={cn(
-        'w-full max-w-160 [@media(min-width:calc(45.5rem))]:border-x relative mx-auto max-h-dvh h-full sm:max-h-[calc(100vh-4.5)] scroll-auto',
+        'w-full relative max-w-160 [@media(min-width:calc(45.5rem))]:border-x mx-auto ',
         className,
       )}
     >

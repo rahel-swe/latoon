@@ -39,7 +39,7 @@ export const auth = betterAuth({
       secure: isProduction ? true : false,
       httpOnly: true,
     },
-    useSecureCookies: isProduction,
+    // useSecureCookies: isProduction,
   },
 
   secret: Bun.env.BETTER_AUTH_SECRET,
