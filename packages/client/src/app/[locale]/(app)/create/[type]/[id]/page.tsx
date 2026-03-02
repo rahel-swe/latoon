@@ -26,6 +26,7 @@ const CreatePage = async ({
 }) => {
   const cookieStore = await cookies();
   const { type, id } = await params;
+  console.log("cookie" + cookieStore.toString())
 
   const url = pickUrl(id)[type];
   const res = await fetch(url, {
@@ -34,9 +35,12 @@ const CreatePage = async ({
       Cookie: cookieStore.toString(),
     },
   });
-  const { data } = res.ok ? await res?.json() : undefined;
+  console.log("response" + res);
 
-  const Component = pickComponent({ data })[type];
+  const data = res.ok ? await res?.json() : undefined;
+  console.log("data from" +data);
+
+  const Component = pickComponent({ data: data.data })[type];
 
   return (
     <CreateLayout type={type} mode={'edit'}>
