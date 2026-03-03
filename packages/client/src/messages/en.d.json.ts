@@ -41,10 +41,28 @@ declare const messages: {
       "comingSoon": "This feature is coming soon.",
       "notAvailable": "This action is not available yet.",
       "saved": "Your changes have been saved.",
-      "error": "Something went wrong. Please try again."
+      "error": "Something went wrong. Please try again.",
+      "savingEntity": "Saving {entity}…",
+      "unsavingEntity": "Unsaving {entity}…",
+      "entitySaved": "{entity} saved!",
+      "entityUnsaved": "{entity} unsaved!",
+      "copyingLink": "Copying {entity} link…",
+      "linkCopied": "{entity} link copied!"
     }
   },
-
+  "Entities": {
+    "post": "Post",
+    "comment": "Comment",
+    "document": "Document",
+    "directory": "Directory",
+    "help": "Help",
+    "event": "Event",
+    "item": "Item",
+    "media": "Media",
+    "user": "User",
+    "message": "Message",
+    "notification": "Notification"
+  },
   "Navigation": {
     "feed": "Feed",
     "help": "Help",
@@ -174,7 +192,8 @@ declare const messages: {
       "placeholder": "Share your update with the community...",
       "error": "We couldn’t load your post. Please try reloading the page or check your connection.",
 
-      "postTypePlaceHolder": "Select post type"
+      "eventTypePlaceHolder": "Select event type",
+      "eventSwitchLabel": "Post as event"
     },
     "submitButton": {
       "post": "Post",
@@ -191,7 +210,7 @@ declare const messages: {
     "error": "We couldn’t load your item. Please try reloading the page or check your connection."
   },
   "Feed": {
-    "postTypes": {
+    "eventTypes": {
       "traffic": {
         "label": "Traffic",
         "desc": "Road closures, jams, accidents"
@@ -229,13 +248,12 @@ declare const messages: {
       "info": { "label": "Info / Tip", "desc": "Short tips & one-line info" }
     },
     "postMenu": {
-      "locationAction": {
-        "open": "Open Location"
-      },
+      "locationAction": "Open Location",
       "statusAction": {
         "markActive": "Mark Active",
         "markResolved": "Mark Resolved"
-      }
+      },
+      "sharePost": "Share post"
     }
   },
   "Map": {

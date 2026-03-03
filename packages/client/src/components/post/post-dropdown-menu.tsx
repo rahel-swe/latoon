@@ -1,36 +1,36 @@
-'use client';
+"use client";
 
-import { authClient } from '@/src/lib/auth-client';
+import { authClient } from "@/src/lib/auth-client";
 import type {
   Location,
   PostStatus,
-  PostType,
-} from '@contracts/shared/types/post-types';
-import type { AppFile } from '@contracts/shared/types/file-types';
+  EventType,
+} from "@contracts/shared/types/post-types";
+import type { AppFile } from "@contracts/shared/types/file-types";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@latoon/ui/components/dropdown-menu';
-import { toast } from '@latoon/ui/components/sonner';
-import { Flag, MoreVertical } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import PostMenuDeleteItem from './post-menu-delete-item';
-import PostMenuEditItem from './post-menu-edit-item';
-import PostMenuLocationItem from './post-menu-location-item';
-import PostMenuMarkItem from './post-menu-mark-item';
+} from "@latoon/ui/components/dropdown-menu";
+import { toast } from "@latoon/ui/components/sonner";
+import { Flag, MoreVertical, Share2 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import PostMenuDeleteItem from "./post-menu-delete-item";
+import PostMenuEditItem from "./post-menu-edit-item";
+import PostMenuLocationItem from "./post-menu-location-item";
+import PostMenuMarkItem from "./post-menu-mark-item";
 
 type PostDropdownMenuProps = {
   media?: AppFile[];
   authorId: string;
   postId: string;
-  postType: PostType;
-  currentStatus: PostStatus;
+  postType?: EventType;
+  currentStatus?: PostStatus;
   location?: Location;
 };
 
-const PostMenuDropdown = ({
+const PostDropdownMenu = ({
   authorId,
   postId,
   media,
@@ -39,7 +39,8 @@ const PostMenuDropdown = ({
   location,
 }: PostDropdownMenuProps) => {
   const { data, isPending } = authClient.useSession();
-  const t = useTranslations('Common.toast');
+  const tCommon = useTranslations("Common.toast");
+  const tPostMenu = useTranslations("Feed.postMenu");
 
   if (isPending) return;
 
@@ -50,7 +51,7 @@ const PostMenuDropdown = ({
       </DropdownMenuTrigger>
       <DropdownMenuContent className="me-6 sm:me-12 lg:me-16">
         {data?.user.id !== authorId && (
-          <DropdownMenuItem onClick={() => toast.info(t('comingSoon'))}>
+          <DropdownMenuItem onClick={() => toast.info(tCommon("comingSoon"))}>
             <Flag /> Report
           </DropdownMenuItem>
         )}
@@ -64,9 +65,13 @@ const PostMenuDropdown = ({
         )}
 
         <PostMenuLocationItem location={location} postType={postType} />
+        <DropdownMenuItem>
+          <Share2 />
+          {tPostMenu("sharePost")}
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
 };
 
-export default PostMenuDropdown;
+export default PostDropdownMenu;

@@ -1,17 +1,18 @@
-'use client';
+"use client";
 
-import { authClient } from '@/src/lib/auth-client';
-import { usePostLikesQuery } from '@/src/queries/like-query';
-import { useCommentStore } from '@/src/store/comment-store';
-import { Button } from '@latoon/ui/components/button';
-import { CardFooter } from '@latoon/ui/components/card';
-import { cn } from '@latoon/ui/lib/utils';
-import { MessageCircle, RotateCcw, Share } from 'lucide-react';
-import PostCardFooterSkeleton from '../skeletons/post-card-footer-skeleton';
-import LikesAvatars from './likes-avatars';
-import PostLike from './post-like';
-import PostSave from './post-save';
-import { usePostSavesQuery } from '@/src/queries/save-query';
+import { authClient } from "@/src/lib/auth-client";
+import { usePostLikesQuery } from "@/src/queries/like-query";
+import { useCommentStore } from "@/src/store/comment-store";
+import { Button } from "@latoon/ui/components/button";
+import { CardFooter } from "@latoon/ui/components/card";
+import { cn } from "@latoon/ui/lib/utils";
+import { MessageCircle, RotateCcw, Share } from "lucide-react";
+import PostCardFooterSkeleton from "../skeletons/post-card-footer-skeleton";
+import LikesAvatars from "./likes-avatars";
+import PostLike from "./post-like";
+import PostSave from "./post-save";
+import { usePostSavesQuery } from "@/src/queries/save-query";
+import CopyLinkButton from "./post-copy-link";
 
 interface PostFooterProps {
   postId: string;
@@ -33,13 +34,13 @@ const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
     authClient.useSession();
 
   if (userDataPending || likesPending)
-    return <PostCardFooterSkeleton className={hasMedia ? 'mt-2' : ''} />;
+    return <PostCardFooterSkeleton className={hasMedia ? "mt-2" : ""} />;
 
   if (!likesResponse || !saveResponse) {
     return (
       <Button
         className="mx-auto cursor-pointer"
-        size={'icon'}
+        size={"icon"}
         onClick={() => refetch()}
       >
         <RotateCcw />
@@ -51,7 +52,7 @@ const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
 
   return (
     <CardFooter
-      className={cn('flex items-center justify-between', hasMedia && 'mt-2')}
+      className={cn("flex items-center justify-between", hasMedia && "mt-2")}
     >
       <div className="flex items-center border rounded-full px-2 py-0.5">
         <PostLike
@@ -71,11 +72,7 @@ const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
         >
           <MessageCircle className="size-4.5" />
         </Button>
-
-        <Button aria-label="Share post" variant={'ghost'} size="icon">
-          <Share className="size-4.5" />
-        </Button>
-
+        <CopyLinkButton endpoint={`/post/${postId}`} />
         <PostSave
           postId={postId}
           userId={userId}

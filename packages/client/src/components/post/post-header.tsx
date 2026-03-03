@@ -2,14 +2,14 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from '@latoon/ui/components/avatar';
-import type { Post } from '@contracts/shared/types/post-types';
-import { CardHeader } from '@latoon/ui/components/card';
-import PostMenuDropdown from './post-menu-dropdown';
-import PostTypeBadge from './post-type-badge';
-import { useLocaleDateFormatter } from '@/src/hooks/locale/use-locale-date-formatter';
-import { cn } from '@latoon/ui/lib/utils';
-import { useLocaleTextStyle } from '@/src/hooks/locale/use-locale-text-style';
+} from "@latoon/ui/components/avatar";
+import type { Post } from "@contracts/shared/types/post-types";
+import { CardHeader } from "@latoon/ui/components/card";
+import PostDropdownMenu from "./post-dropdown-menu";
+import EventTypeBadge from "./event-type-badge";
+import { useLocaleDateFormatter } from "@/src/hooks/locale/use-locale-date-formatter";
+import { cn } from "@latoon/ui/lib/utils";
+import { useLocaleTextStyle } from "@/src/hooks/locale/use-locale-text-style";
 
 interface PostHeaderProps {
   post: Post;
@@ -27,7 +27,7 @@ const PostHeader = ({ post }: PostHeaderProps) => {
           <AvatarImage src={author.image} alt={author._id} />
           <AvatarFallback
             dir={localeStyle(post.author.name).dir}
-            className={cn('', localeStyle(post.author.name).localeClassName)}
+            className={cn("", localeStyle(post.author.name).localeClassName)}
           >
             {author.name.charAt(0)}
           </AvatarFallback>
@@ -36,7 +36,7 @@ const PostHeader = ({ post }: PostHeaderProps) => {
           <span
             className={cn(
               localeStyle(post.author.name).localeClassName,
-              'text-sm font-medium ms-auto',
+              "text-sm font-medium ms-auto",
             )}
             dir={localeStyle(post.author.name).dir}
           >
@@ -47,8 +47,8 @@ const PostHeader = ({ post }: PostHeaderProps) => {
       </div>
 
       <div className="flex items-center">
-        <PostTypeBadge postType={type} />
-        <PostMenuDropdown
+        <EventTypeBadge eventType={type} />
+        <PostDropdownMenu
           media={post!.media}
           authorId={post.author._id}
           postId={post._id}

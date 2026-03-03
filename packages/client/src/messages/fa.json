@@ -38,10 +38,28 @@
       "comingSoon": "این ویژگی به‌زودی فعال می‌شود.",
       "notAvailable": "این ویژگی در حال حاضر در دسترس نیست.",
       "saved": "تغییرات شما با موفقیت ذخیره شد.",
-      "error": "خطایی رخ داد. لطفاً دوباره تلاش کنید."
+      "error": "خطایی رخ داد. لطفاً دوباره تلاش کنید.",
+      "savingEntity": "در حال ذخیره‌سازی {entity}…",
+      "unsavingEntity": "در حال لغو ذخیره‌سازی {entity}…",
+      "entitySaved": "{entity} ذخیره شد!",
+      "entityUnsaved": "ذخیره‌سازی {entity} لغو شد!",
+      "copyingLink": "در حال کپی کردن لینک {entity}…",
+      "linkCopied": "لینک {entity} کپی شد!"
     }
   },
-
+  "Entities": {
+    "post": "پست",
+    "comment": "نظر",
+    "document": "سند",
+    "directory": "دایرکتوری",
+    "help": "کمک",
+    "event": "رویداد",
+    "item": "مورد",
+    "media": "رسانه",
+    "user": "کاربر",
+    "message": "پیام",
+    "notification": "اعلان"
+  },
   "Navigation": {
     "feed": "خبرها",
     "help": "کمک",
@@ -169,7 +187,8 @@
       "placeholder": "به‌روزرسانی خود را با جامعه به اشتراک بگذارید...",
       "error": "پست شما بارگذاری نشد. لطفاً صفحه را دوباره بارگذاری کنید یا اتصال خود را بررسی کنید.",
 
-      "postTypePlaceHolder": "نوع پست را انتخاب کنید"
+      "eventTypePlaceHolder": "نوع حادثه را انتخاب کنید",
+      "eventSwitchLabel": "پست به‌ عنوان حادثه"
     },
     "submitButton": {
       "post": "پست",
@@ -187,7 +206,7 @@
   },
 
   "Feed": {
-    "postTypes": {
+    "eventTypes": {
       "traffic": {
         "label": "ترافیک",
         "desc": "بسته شدن جاده‌ها، ازدحام، تصادفات"
@@ -222,13 +241,12 @@
       }
     },
     "postMenu": {
-      "locationAction": {
-        "open": "باز کردن موقعیت"
-      },
+      "locationAction": "باز کردن موقعیت",
       "statusAction": {
         "markActive": "علامت‌گذاری به عنوان فعال",
         "markResolved": "علامت‌گذاری به عنوان حل‌شده"
-      }
+      },
+      "sharePost": "اشتراک‌گذاری پست"
     }
   },
 

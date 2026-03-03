@@ -1,27 +1,27 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Controller, useFormContext } from 'react-hook-form';
-import { MapPin } from 'lucide-react';
+import { useState } from "react";
+import { Controller, useFormContext } from "react-hook-form";
+import { MapPin } from "lucide-react";
 
-import type { PostFormType } from '@contracts/shared/types/post-types';
-import { InputGroupButton } from '@latoon/ui/components/input-group';
-import MapDrawer from '../map-drawer';
-import { cn } from '@latoon/ui/lib/utils';
-import LocationDialog from '../location-dialog';
-import { Coordinates } from '../location-map';
-import { useTranslations } from 'next-intl';
+import type { PostFormType } from "@contracts/shared/types/post-types";
+import { InputGroupButton } from "@latoon/ui/components/input-group";
+import MapDrawer from "../map-drawer";
+import { cn } from "@latoon/ui/lib/utils";
+import LocationDialog from "../location-dialog";
+import { Coordinates } from "../location-map";
+import { useTranslations } from "next-intl";
 
 type Props = {
   isSubmitting: boolean;
 };
 
-const LocationInput = ({ isSubmitting }: Props) => {
+const LocationPicker = ({ isSubmitting }: Props) => {
   const { control, watch } = useFormContext<PostFormType>();
   const [openDrawer, setOpenDrawer] = useState(false);
   const [openDialog, setOpenDialog] = useState(false);
-  const location = watch('location');
-  const tMap = useTranslations('Map.description');
+  const location = watch("location");
+  const tMap = useTranslations("Map.description");
 
   return (
     <Controller
@@ -36,12 +36,12 @@ const LocationInput = ({ isSubmitting }: Props) => {
         return (
           <>
             <InputGroupButton
-              variant={userCoords ? 'secondary' : 'outline'}
+              variant={userCoords ? "secondary" : "outline"}
               size="icon-sm"
               disabled={isSubmitting}
               className={cn(
                 userCoords &&
-                  'text-purple-400 bg-purple-400/10 hover:bg-purple-400/15',
+                  "text-purple-400 bg-purple-400/10 hover:bg-purple-400/15",
               )}
               onClick={() =>
                 userCoords ? setOpenDialog(true) : setOpenDrawer(true)
@@ -53,16 +53,12 @@ const LocationInput = ({ isSubmitting }: Props) => {
               open={openDialog}
               onOpenChange={setOpenDialog}
               onClear={() => {
-                const cleared = {
-                  longitude: null,
-                  latitude: null,
-                };
-                onChange(cleared);
+                onChange(undefined);
               }}
               onUpdate={() => setOpenDrawer(true)}
             />
             <MapDrawer
-              drawerDescription={tMap('formInstruction')}
+              drawerDescription={tMap("formInstruction")}
               draggable={true}
               onOpenChange={setOpenDrawer}
               open={openDrawer}
@@ -82,4 +78,4 @@ const LocationInput = ({ isSubmitting }: Props) => {
   );
 };
 
-export default LocationInput;
+export default LocationPicker;

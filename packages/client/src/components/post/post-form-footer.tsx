@@ -1,10 +1,9 @@
-import { Label } from '@latoon/ui/components/label';
-import { Switch } from '@latoon/ui/components/switch';
-import EmojiPicker from '../emoji-picker';
-import LocationInput from '../form/location-input';
-import PostTypeSelect from './post-type-select';
-import { useLocaleNumberFormatter } from '@/src/hooks/locale/use-locale-number-formatter';
-import MediaPicker, { MediaPickerProps } from '../form/media-picker';
+import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
+import EmojiPicker from "../emoji-picker";
+import LocationPicker from "../form/location-picker";
+import MediaPicker, { MediaPickerProps } from "../form/media-picker";
+import EventSwitch from "./event-switch";
+import EventTypeSelect from "./event-type-select";
 
 type Props = {
   contentLength: number;
@@ -20,11 +19,7 @@ const PostFormFooter = ({
   return (
     <div className="flex flex-col space-y-3 border-t pt-3 w-full mx-auto fixed bottom-0 max-w-159.5 bg-background">
       <div className="flex items-center px-3">
-        <div className="flex items-center space-x-2">
-          <Switch id="save-event" />
-          <Label htmlFor="save-event">Save as event</Label>
-        </div>
-
+        <EventSwitch />
         <span className="ms-auto me-2 text-xs">
           <span>{formatNumber(contentLength)}</span>/{formatNumber(1500)}
         </span>
@@ -36,8 +31,8 @@ const PostFormFooter = ({
           isSubmitting={isSubmitting}
           onMediaChange={onMediaChange}
         />
-        <LocationInput isSubmitting={isSubmitting} />
-        <PostTypeSelect />
+        <LocationPicker isSubmitting={isSubmitting} />
+        <EventTypeSelect />
       </div>
     </div>
   );

@@ -1,23 +1,23 @@
-import { Map } from 'lucide-react';
-import { DropdownMenuItem } from '@latoon/ui/components/dropdown-menu';
-import MapDrawer from '../map-drawer';
-import { Location, PostType } from '@contracts/shared/types/post-types';
-import { useState } from 'react';
-import { Coordinates } from '../location-map';
-import { useLocationQuery } from '@/src/hooks/use-location-query';
-import { useTranslations } from 'next-intl';
+import { Map } from "lucide-react";
+import { DropdownMenuItem } from "@latoon/ui/components/dropdown-menu";
+import MapDrawer from "../map-drawer";
+import { Location, EventType } from "@contracts/shared/types/post-types";
+import { useState } from "react";
+import { Coordinates } from "../location-map";
+import { useLocationQuery } from "@/src/hooks/use-location-query";
+import { useTranslations } from "next-intl";
 
 const PostMenuLocationItem = ({
   location,
   postType,
 }: {
   location?: Location;
-  postType: PostType;
+  postType?: EventType;
 }) => {
   const [open, setOpen] = useState(false);
   const [coords, setCoords] = useLocationQuery();
-  const tMap = useTranslations('Map.description');
-  const tPost = useTranslations('Feed.postMenu');
+  const tMap = useTranslations("Map.description");
+  const tPost = useTranslations("Feed.postMenu");
 
   if (!location?.longitude || !location?.latitude) return null;
 
@@ -36,10 +36,10 @@ const PostMenuLocationItem = ({
           setOpen(true);
         }}
       >
-        <Map /> {tPost('locationAction.open')}
+        <Map /> {tPost("locationAction")}
       </DropdownMenuItem>
       <MapDrawer
-        drawerDescription={tMap('viewDescription')}
+        drawerDescription={tMap("viewDescription")}
         draggable={false}
         eventCoodinates={eventCoords}
         type={postType}

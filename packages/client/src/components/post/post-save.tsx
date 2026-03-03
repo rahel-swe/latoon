@@ -2,12 +2,13 @@ import {
   usePostSavesQuery,
   useSavePostMutation,
   useUnsavePostMutation,
-} from '@/src/queries/save-query';
-import { Save } from '@contracts/shared/types/post-types';
-import { toast } from '@latoon/ui/components/sonner';
-import { Toggle } from '@latoon/ui/components/toggle';
-import { Bookmark } from 'lucide-react';
-import { useMemo, useState } from 'react';
+} from "@/src/queries/save-query";
+import { Save } from "@contracts/shared/types/post-types";
+import { toast } from "@latoon/ui/components/sonner";
+import { Toggle } from "@latoon/ui/components/toggle";
+import { Bookmark } from "lucide-react";
+import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 
 const PostSave = ({
   userId,
@@ -18,12 +19,15 @@ const PostSave = ({
   postId: string;
   saveData: Save[];
 }) => {
-  const isInitiallyLiked = useMemo(
+  const t = useTranslations("Common.toast");
+  const e = useTranslations("Entities");
+
+  const isInitiallySaved = useMemo(
     () => saveData.some((save) => save.user._id === userId),
     [saveData, userId],
   );
 
-  const [isSaved, setIsSaved] = useState<boolean>(isInitiallyLiked);
+  const [isSaved, setIsSaved] = useState<boolean>(isInitiallySaved);
 
   const { mutate: savePost } = useSavePostMutation();
   const { mutate: unsavePost } = useUnsavePostMutation();
@@ -34,17 +38,19 @@ const PostSave = ({
 
     const mutation = nextSaved ? savePost : unsavePost;
 
+    if (!nextSaved) {
+      toast.loading(t("unsavingEntity", { entity: e("post") }));
+    } else {
+      toast.loading(t("savingEntity", { entity: e("post") }));
+    }
+
     mutation(postId, {
-      onError: () => {
-        setIsSaved(!nextSaved);
+      onSuccess: () => {
+        toast.dismiss();
         nextSaved
-          ? toast.success('Post not saved!')
-          : toast.success('Post not unsaved!');
+          ? toast.success(t("entitySaved", { entity: e("post") }))
+          : toast.success(t("entityUnsaved", { entity: e("post") }));
       },
-      onSuccess: () =>
-        nextSaved
-          ? toast.success('Post saved!')
-          : toast.success('Post unsaved!'),
     });
   };
 
@@ -52,7 +58,7 @@ const PostSave = ({
     <Toggle
       pressed={isSaved}
       onPressedChange={handleSave}
-      aria-label="Save post"
+      aria-label={t("savingEntity", { entity: e("post") })}
       size="sm"
       className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500 cursor-pointer"
     >

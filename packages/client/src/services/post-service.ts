@@ -1,18 +1,18 @@
-import apiClient from '@/src/lib/api-client';
+import apiClient from "@/src/lib/api-client";
 import {
   Post,
   PostFormType,
-  PostType,
-} from '@contracts/shared/types/post-types';
+  EventType,
+} from "@contracts/shared/types/post-types";
 
 type GetPostsParams = {
   cursor?: unknown;
   search?: string;
-  type?: PostType;
+  type?: EventType;
 };
 
 export const getPosts = (params: GetPostsParams = {}) =>
-  apiClient.get('/api/posts', {
+  apiClient.get("/api/posts", {
     params,
   });
 
@@ -24,7 +24,7 @@ export const getPostById = async (
 };
 
 export const createPost = async (data: PostFormType) => {
-  const res = await apiClient.post('/api/posts', data).then((res) => res.data);
+  const res = await apiClient.post("/api/posts", data).then((res) => res.data);
   return res.data;
 };
 

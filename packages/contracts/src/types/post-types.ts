@@ -1,30 +1,31 @@
-import type z from 'zod';
-import type { postSchema } from '../schemas/post-schemas';
-import type { AppFile } from './file-types';
+import type z from "zod";
+import type { postSchema } from "../schemas/post-schemas";
+import type { AppFile } from "./file-types";
 
-export type PostType =
-  | 'traffic'
-  | 'announcement'
-  | 'news'
-  | 'event'
-  | 'service_update'
-  | 'safety_notice'
-  | 'question'
-  | 'offer_help'
-  | 'market'
-  | 'community_report'
-  | 'info';
+export type EventType =
+  | "traffic"
+  | "announcement"
+  | "news"
+  | "event"
+  | "service_update"
+  | "safety_notice"
+  | "question"
+  | "offer_help"
+  | "market"
+  | "community_report"
+  | "info";
 
-export type PostStatus = 'active' | 'resolved' | 'archived';
+export type PostStatus = "active" | "resolved" | "archived";
+// status: 'draft' | 'pending' | 'upcoming' | 'ongoing' | 'past' | 'cancelled';
 
 export type PostCategoryType =
-  | 'documents'
-  | 'electronics'
-  | 'money'
-  | 'people'
-  | 'animals'
-  | 'vehicles'
-  | 'other';
+  | "documents"
+  | "electronics"
+  | "money"
+  | "people"
+  | "animals"
+  | "vehicles"
+  | "other";
 
 export type PostAuthor = {
   _id: string;
@@ -36,12 +37,16 @@ export type Location = { longitude: number; latitude: number };
 
 export type Post = {
   _id: string;
-  type: PostType;
+  event: boolean;
+  type?: EventType;
   content?: string | any;
   media?: AppFile[];
   author: PostAuthor;
   location: Location;
-  status: PostStatus;
+  status?: PostStatus;
+  verified: boolean;
+  startDate: Date;
+  endDate?: Date;
   createdAt: Date;
   updatedAt: Date;
 };

@@ -1,9 +1,9 @@
-import type { PostStatus, PostType } from '@contracts/shared/types/post-types';
-import { create } from 'zustand';
+import type { PostStatus, EventType } from "@contracts/shared/types/post-types";
+import { create } from "zustand";
 
 type PostQuery = {
   searchText?: string;
-  type?: PostType | '';
+  type?: EventType | "";
   author?: string;
   status?: string;
 };
@@ -11,7 +11,7 @@ type PostQuery = {
 type PostQueryState = {
   postQuery: PostQuery;
   setSearchText: (searchText: string) => void;
-  setType: (type: PostType | '') => void;
+  setType: (type: EventType | "") => void;
   setStatus?: (status: PostStatus) => void;
   setAuthor?: (authorId: string) => void;
 };

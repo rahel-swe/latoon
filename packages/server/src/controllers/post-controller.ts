@@ -1,14 +1,14 @@
-import type { Request, Response, NextFunction } from 'express';
-import { PostModel } from '../models/post-model';
+import type { Request, Response, NextFunction } from "express";
+import { PostModel } from "../models/post-model";
 import {
   type PostFormType,
   type PostStatus,
-} from '@contracts/shared/types/post-types';
-import { postSchema } from '@contracts/shared/schemas/post-schemas';
-import type { AuthenticatedRequest } from '../middleware/auth-middleware';
-import { UserModel } from '../models/user-model';
-import { postService } from '../services/post-service';
-import { likeService } from '../services/like-service';
+} from "@contracts/shared/types/post-types";
+import { postSchema } from "@contracts/shared/schemas/post-schemas";
+import type { AuthenticatedRequest } from "../middleware/auth-middleware";
+import { UserModel } from "../models/user-model";
+import { postService } from "../services/post-service";
+import { likeService } from "../services/like-service";
 
 export const postController = {
   // Create a new post
@@ -20,14 +20,14 @@ export const postController = {
     try {
       const result = postSchema.safeParse(req.body);
       if (!result.success) {
-        console.error('Validation failed:', req.body);
+        console.error("Validation failed:", req.body);
         res.status(400).json({ error: result.error.message });
         return;
       }
 
       const userId = req.user?.id;
       if (!userId) {
-        res.json({ success: false, message: 'User id required' });
+        res.json({ success: false, message: "User id required" });
         return;
       }
 
@@ -39,7 +39,7 @@ export const postController = {
 
       res.status(201).json({
         success: true,
-        message: 'Post created successfully',
+        message: "Post created successfully",
         data: post,
       });
     } catch (error) {
@@ -49,7 +49,7 @@ export const postController = {
 
   async getPostsFeed(req: Request, res: Response, next: NextFunction) {
     try {
-      const { type, author, status, search, cursor, limit = '9' } = req.query;
+      const { type, author, status, search, cursor, limit = "9" } = req.query;
 
       const filter: Record<string, any> = {
         ...(type && { type }),
@@ -65,12 +65,12 @@ export const postController = {
 
         if (searchStr.length < 7) {
           // Regex search → no textScore
-          filter.content = { $regex: searchStr, $options: 'i' };
+          filter.content = { $regex: searchStr, $options: "i" };
         } else {
           // Full-text search → include textScore
           filter.$text = { $search: searchStr };
-          projection = { score: { $meta: 'textScore' } };
-          sort = { score: { $meta: 'textScore' }, createdAt: -1 };
+          projection = { score: { $meta: "textScore" } };
+          sort = { score: { $meta: "textScore" }, createdAt: -1 };
         }
       }
 
@@ -108,13 +108,13 @@ export const postController = {
     try {
       const postId = req.params.id as string;
       if (!postId) {
-        res.json({ success: false, message: 'Post id required' });
+        res.json({ success: false, message: "Post id required" });
         return;
       }
 
       const post = await postService.findPostById(postId);
       if (!post) {
-        res.status(404).json({ success: false, message: 'Post not found' });
+        res.status(404).json({ success: false, message: "Post not found" });
         return;
       }
 
@@ -130,19 +130,19 @@ export const postController = {
 
       const postId = req.params.id as string;
       if (!postId) {
-        res.json({ success: false, message: 'Post id required' });
+        res.json({ success: false, message: "Post id required" });
         return;
       }
 
       const post = await postService.updatePost(postId, postData);
       if (!post) {
-        res.status(404).json({ success: false, message: 'Post not found' });
+        res.status(404).json({ success: false, message: "Post not found" });
         return;
       }
 
       res.json({
         success: true,
-        message: 'Post updated successfully',
+        message: "Post updated successfully",
         data: post,
       });
     } catch (error) {
@@ -154,18 +154,18 @@ export const postController = {
     try {
       const postId = req.params.id as string;
       if (!postId) {
-        res.json({ success: false, message: 'Post id required' });
+        res.json({ success: false, message: "Post id required" });
         return;
       }
 
       const post = await postService.deletePost(postId);
       if (!post) {
-        res.status(404).json({ success: false, message: 'Post not found' });
+        res.status(404).json({ success: false, message: "Post not found" });
         return;
       }
       await likeService.deletePostLikes(postId);
 
-      res.json({ success: true, message: 'Post deleted successfully' });
+      res.json({ success: true, message: "Post deleted successfully" });
     } catch (error) {
       next(error);
     }

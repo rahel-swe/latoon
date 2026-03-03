@@ -39,10 +39,28 @@
       "comingSoon": "دا ځانګړتیا ژر راځي.",
       "notAvailable": "دا ځانګړتیا اوس مهال شتون نلري.",
       "saved": "ستاسو بدلونونه خوندي شول.",
-      "error": "یو څه غلط شول. مهرباني وکړئ بیا هڅه وکړئ."
+      "error": "یو څه غلط شول. مهرباني وکړئ بیا هڅه وکړئ.",
+      "savingEntity": "د {entity} د خوندي کولو په حال کې…",
+      "unsavingEntity": "د {entity} د لغوه کولو په حال کې…",
+      "entitySaved": "{entity} خوندي شو!",
+      "entityUnsaved": "{entity} لغوه شو!",
+      "copyingLink": "د {entity} لینک په حال کې کاپي کېږي…",
+      "linkCopied": "د {entity} لینک کاپي شو!"
     }
   },
-
+  "Entities": {
+    "post": "پوسټ",
+    "comment": "نظر",
+    "document": "سند",
+    "directory": "ډایرکټري",
+    "help": "مرسته",
+    "event": "پیښه",
+    "item": "توکی",
+    "media": "رسنۍ",
+    "user": "کاروونکی",
+    "message": "پیغام",
+    "notification": "خبرتیا"
+  },
   "Navigation": {
     "feed": "فیډ",
     "help": "مرسته",
@@ -132,7 +150,7 @@
   "Create": {
     "titles": {
       "post": {
-        "new": "نوې پوسټ",
+        "new": "نوی پوسټ",
         "edit": "د پوسټ سمون"
       },
       "verify": {
@@ -140,7 +158,7 @@
         "edit": "د توکي سمون"
       },
       "directory": {
-        "new": "نوې لارښود",
+        "new": "نوی لارښود",
         "edit": "د لارښود سمون"
       },
       "help": {
@@ -170,7 +188,8 @@
     "PostForm": {
       "placeholder": "خپل تازه معلومات له ټولنې سره شریک کړئ...",
       "error": "ستاسو پوسټ ونه لوډ شو. مهرباني وکړئ پاڼه بیا تازه کړئ یا خپل اتصال وګورئ.",
-      "postTypePlaceHolder": "د پوسټ ډول وټاکئ"
+      "eventTypePlaceHolder": "د پېښې ډول وټاکئ",
+      "eventSwitchLabel": "د پېښې په توګه پوسټ"
     },
     "submitButton": {
       "post": "پوسټ",
@@ -187,7 +206,7 @@
     "error": "ستاسو توکی پورته نشو. مهرباني وکړئ پاڼه بیا تازه کړئ یا خپله انټرنټ اړیکه وګورئ."
   },
   "Feed": {
-    "postTypes": {
+    "eventTypes": {
       "traffic": {
         "label": "ترافیک",
         "desc": "د سړک بندیدل، ګڼه ګوڼه، پیښې"
@@ -222,13 +241,12 @@
       }
     },
     "postMenu": {
-      "locationAction": {
-        "open": "ځای پرانستل"
-      },
+      "locationAction": "ځای پرانستل",
       "statusAction": {
         "markActive": "فعال وښایئ",
         "markResolved": "حل شوی وښایئ"
-      }
+      },
+      "sharePost": "د پوسټ شریکول"
     }
   },
   "Map": {

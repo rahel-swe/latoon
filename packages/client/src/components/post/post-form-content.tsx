@@ -20,7 +20,7 @@ const PostFormContent = ({
     <Textarea
       dir={localeStyle(content).dir}
       className={cn(
-        'rounded-4xl border-none dark:bg-transparent focus-visible:border-0 focus-visible:ring-0 resize-none flex-1',
+        'rounded-4xl border-none min-h-min py-3 dark:bg-transparent focus-visible:border-0 focus-visible:ring-0 resize-none flex-1',
         localeStyle(content).localeClassName,
       )}
       placeholder={placeholder}

@@ -5,6 +5,7 @@ import { baseURL } from '@/src/lib/api-client';
 import { Post } from '@contracts/shared/types/post-types';
 import { cookies } from 'next/headers';
 
+// Explicit URL mapping
 const pickUrl = (id: string) => ({
   post: `${baseURL}/api/posts/${id}`,
   verify: `${baseURL}/api/verify/${id}`,
@@ -12,6 +13,7 @@ const pickUrl = (id: string) => ({
   directory: `${baseURL}/api/directory/${id}`,
 });
 
+// Explicit component mapping
 const pickComponent = ({ data }: { data: Post }) => ({
   post: <PostEditForm post={data} />,
   verify: <div>Verify Item Form</div>,
@@ -19,31 +21,37 @@ const pickComponent = ({ data }: { data: Post }) => ({
   directory: <div>Directory Form</div>,
 });
 
+type CreateParams = {
+  type: CreateType;
+  id: string;
+};
+
 const CreatePage = async ({
   params,
 }: {
-  params: Promise<{ type: CreateType; id: string }>;
+  params: Promise<CreateParams>;
 }) => {
   const cookieStore = await cookies();
   const { type, id } = await params;
-  console.log("cookie" + cookieStore.toString())
 
+  const cookieHeader = cookieStore.toString();
   const url = pickUrl(id)[type];
   const res = await fetch(url, {
     cache: 'no-store',
     headers: {
-      Cookie: cookieStore.toString(),
+      Cookie: cookieHeader,
     },
   });
-  console.log("response" + res);
 
-  const data = res.ok ? await res?.json() : undefined;
-  console.log("data from" +data);
+  if (!res.ok) 
+    throw new Error(`Failed to fetch ${type} data for id=${id}`);
+  
+  const data: { data: Post } = await res.json();
 
   const Component = pickComponent({ data: data.data })[type];
 
   return (
-    <CreateLayout type={type} mode={'edit'}>
+    <CreateLayout type={type} mode="edit">
       {Component}
     </CreateLayout>
   );

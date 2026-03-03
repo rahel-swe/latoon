@@ -1,23 +1,44 @@
-import mongoose, { Schema } from 'mongoose';
+import type { AppFile } from "@contracts/shared/types/file-types";
+import mongoose, { Schema } from "mongoose";
+
+const mediaSchema = new Schema<AppFile>(
+  {
+    key: { type: String },
+    url: { type: String },
+    type: {
+      type: String,
+      enum: ["image", "video", "audio", "document", "unknown"],
+    },
+    status: {
+      type: String,
+      enum: ["preview", "uploading", "uploaded", "failed"],
+    },
+  },
+  { _id: false },
+);
 
 const PostSchema = new Schema(
   {
+    event: {
+      type: Boolean,
+      default: false,
+    },
     type: {
       type: String,
+      required: false,
       enum: [
-        'traffic',
-        'announcement',
-        'news',
-        'event',
-        'service_update',
-        'safety_notice',
-        'question',
-        'offer_help',
-        'market',
-        'community_report',
-        'info',
+        "traffic",
+        "announcement",
+        "news",
+        "event",
+        "service_update",
+        "safety_notice",
+        "question",
+        "offer_help",
+        "market",
+        "community_report",
+        "info",
       ],
-      required: true,
     },
 
     content: {
@@ -25,47 +46,41 @@ const PostSchema = new Schema(
       trim: true,
     },
 
-    media: [
-      {
-        key: { type: String },
-        url: { type: String },
-        type: {
-          type: String,
-          enum: ['image', 'video', 'audio', 'document', 'unknown'],
-        },
-        status: {
-          type: String,
-          enum: ['preview', 'uploading', 'uploaded', 'failed'],
-        },
-      },
-    ],
+    media: [mediaSchema],
 
     author: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
+      ref: "User",
       required: true,
       index: true,
     },
 
     location: {
-      latitude: {
-        type: Number,
-      },
-      longitude: {
-        type: Number,
-      },
+      latitude: Number,
+      longitude: Number,
     },
 
     status: {
       type: String,
-      enum: ['active', 'resolved', 'archived'],
+      enum: ["active", "resolved", "archived"],
       index: true,
-      required: true,
+      required: false,
+    },
+    verified: {
+      type: Boolean,
+      default: false,
+    },
+    startDate: {
+      type: Date,
+      default: Date.now(),
+    },
+    endDate: {
+      type: Date,
     },
   },
   { timestamps: true },
 );
 
-PostSchema.index({ content: 'text', type: 'text' });
+PostSchema.index({ content: "text", type: "text" });
 
-export const PostModel = mongoose.model('Post', PostSchema);
+export const PostModel = mongoose.model("Post", PostSchema);
