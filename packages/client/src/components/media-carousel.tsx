@@ -13,7 +13,7 @@ import { useDirection } from "@latoon/ui/components/direction";
 import { cn } from "@latoon/ui/lib/utils";
 import { useEffect, useState } from "react";
 
-const PostMediaCarousel = ({
+const MediaCarousel = ({
   media,
   className,
 }: {
@@ -35,8 +35,7 @@ const PostMediaCarousel = ({
 
   if (!media?.length) return null;
 
-  const visibleMedia = media;
-  const count = visibleMedia.length;
+  const count = media.length;
 
   return (
     <div className={cn("mx-auto w-full relative", className)}>
@@ -49,7 +48,7 @@ const PostMediaCarousel = ({
         }}
       >
         <CarouselContent>
-          {visibleMedia.map((file) => (
+          {media.map((file) => (
             <CarouselItem
               key={file.key}
               className="flex justify-center items-center"
@@ -64,7 +63,7 @@ const PostMediaCarousel = ({
                     style={{ objectFit: "contain" }}
                     placeholder="empty"
                     loading="lazy"
-                    className="h-auto w-auto max-h-screen max-w-full object-contain rounded-sm"
+                    className="h-auto w-auto max-h-[calc(100dvh-5rem)] max-w-full object-contain rounded-sm"
                     sizes="(max-width: 768px) 100vw, 600px"
                     priority={false}
                   />
@@ -82,16 +81,25 @@ const PostMediaCarousel = ({
       </Carousel>
 
       {count > 1 && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center justify-center gap-2">
-          {Array.from({ length: count }).map((_, index) => (
+        <div className="w-min mx-auto flex items-center justify-center gap-2 mt-4">
+          {media.map((item, index) => (
             <button
               key={index}
               onClick={() => api?.scrollTo(index)}
               className={cn(
-                "size-2 rounded-full bg-background/60",
-                current === index && "bg-background",
+                "relative h-8 w-8 rounded-md overflow-hidden border border-border/40 transition hover:scale-115 focus:ring-ring opacity-50",
+                current === index && " opacity-100 scale-115",
               )}
-            />
+            >
+              <Image
+                src={item.url}
+                alt={`Media ${index + 1}`}
+                fill
+                className="object-cover"
+                sizes="32px"
+                priority={false}
+              />
+            </button>
           ))}
         </div>
       )}
@@ -99,4 +107,4 @@ const PostMediaCarousel = ({
   );
 };
 
-export default PostMediaCarousel;
+export default MediaCarousel;

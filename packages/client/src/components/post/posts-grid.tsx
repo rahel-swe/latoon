@@ -3,16 +3,13 @@
 import { useInfinitePostsQuery } from "@/src/queries/post-query";
 import type { Post } from "@contracts/shared/types/post-types";
 import InfiniteScroll from "react-infinite-scroll-component";
-import PostsGridHeader from "../feed-header";
+import PostCardSkeleton from "../skeletons/post-card-skeleton";
 import PostsGridSkeleton from "../skeletons/posts-grid-skeleton";
 import PostCard from "./post-card";
-import PostCardSkeleton from "../skeletons/post-card-skeleton";
 
-const PostGrid = () => {
+const PostsGrid = () => {
   const { data, isError, fetchNextPage, error, hasNextPage, isPending } =
     useInfinitePostsQuery();
-
-  const posts = data?.pages.flatMap((page) => page.data) ?? [];
 
   if (isPending) return <PostsGridSkeleton />;
 
@@ -21,12 +18,13 @@ const PostGrid = () => {
       <p className="text-center text-red-400 py-4 text-lg">{error?.message}</p>
     );
 
+  const posts = data?.pages.flatMap((page) => page.data) ?? [];
+
   return (
     <div
       id="post-scroll-container"
-      className="h-[calc(100vh-4.5rem)] overflow-y-auto col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2"
+      className="h-[calc(100vh-7.3rem)] sm:h-[calc(100vh-4.5rem)] overflow-y-auto col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 sm:pt-3"
     >
-      <PostsGridHeader />
       <InfiniteScroll
         dataLength={posts.length}
         next={fetchNextPage}
@@ -46,4 +44,4 @@ const PostGrid = () => {
   );
 };
 
-export default PostGrid;
+export default PostsGrid;

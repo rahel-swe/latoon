@@ -1,29 +1,28 @@
-'use client';
+"use client";
 
 import {
   Map,
   MapControls,
   MapMarker,
   MarkerContent,
-} from '@latoon/ui/components/map';
-import { useTranslations } from 'next-intl';
-import { Post } from '@contracts/shared/types/post-types';
-import { useState } from 'react';
-import { useMediaQuery } from '@/src/hooks/use-media-query';
+} from "@latoon/ui/components/map";
+import { useTranslations } from "next-intl";
+import { Post } from "@contracts/shared/types/post-types";
+import { useState } from "react";
+import { useMediaQuery } from "@/src/hooks/use-media-query";
+import { cn } from "@latoon/ui/lib/utils";
 
 type EventsMapProps = {
   events?: Post[];
-  filters?: { dateRange?: 'today' | 'yesterday' | 'week' };
+  filters?: { dateRange?: "today" | "yesterday" | "week" };
+  className?: string;
 };
 
-const EventsMap = ({ events, filters }: EventsMapProps) => {
-  const isDesktop = useMediaQuery('(min-width: 768px)');
-  const tMap = useTranslations('Map');
+const EventsMap = ({ events, filters, className }: EventsMapProps) => {
+  const tMap = useTranslations("Map");
   const [center, setCenter] = useState<[number, number]>(
     [69.1723, 34.5281], // fallback
   );
-
-  if (!isDesktop) return null;
 
   const filteredEvents = events?.filter(
     (e) =>
@@ -34,7 +33,7 @@ const EventsMap = ({ events, filters }: EventsMapProps) => {
     <Map
       center={center}
       zoom={4.3}
-      className="rounded-lg max-h-[calc(100dvh-20rem)]"
+      className={cn("sm:col-span-2 min-h-100", className)}
     >
       <MapControls showFullscreen showZoom={false} />
 
