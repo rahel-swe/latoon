@@ -1,26 +1,26 @@
-'use client';
+"use client";
 
-import { authClient } from '@/src/lib/auth-client';
-import { useAuthFormStore } from '@/src/store/auth-form-store';
-import { signInFormSchema } from '@contracts/shared/schemas/auth-schemas';
-import type { signInFormType } from '@contracts/shared/types/auth-types';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Button } from '@latoon/ui/components/button';
+import { authClient } from "@/src/lib/auth-client";
+import { useAuthFormStore } from "@/src/store/auth-form-store";
+import { signInFormSchema } from "@contracts/shared/schemas/auth-schemas";
+import type { signInFormType } from "@contracts/shared/types/auth-types";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@latoon/ui/components/button";
 import {
   Field,
   FieldGroup,
   FieldSeparator,
   FieldSet,
-} from '@latoon/ui/components/field';
-import { toast } from '@latoon/ui/components/sonner';
-import { Spinner } from '@latoon/ui/components/spinner';
-import { useTranslations } from 'next-intl';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
-import AuthFooter from '../auth-footer';
-import NavigateToProviders from '../navigate-to-providers';
-import InputField from './input-field';
+} from "@latoon/ui/components/field";
+import { toast } from "@latoon/ui/components/sonner";
+import { Spinner } from "@latoon/ui/components/spinner";
+import { useTranslations, useLocale } from "next-intl";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import AuthFooter from "../auth-footer";
+import NavigateToProviders from "../navigate-to-providers";
+import InputField from "./input-field";
 
 export function SignInForm() {
   const {
@@ -30,13 +30,14 @@ export function SignInForm() {
   } = useForm<signInFormType>({
     resolver: zodResolver(signInFormSchema),
   });
-  const tAuth = useTranslations('Auth');
+  const tAuth = useTranslations("Auth");
+  const locale = useLocale();
 
   const router = useRouter();
   const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
 
   const onSubmit = async (formData: signInFormType) => {
-    const callbackURL = process.env.NEXT_PUBLIC_CLIENT_URL;
+    const callbackURL = process.env.NEXT_PUBLIC_CLIENT_URL + `/${locale}/feed`;
 
     await authClient.signIn
       .email(
@@ -48,9 +49,9 @@ export function SignInForm() {
             // }
 
             const errorKeys: Record<number, string> = {
-              401: tAuth('messages.invalidEmailOrPassword'),
-              403: tAuth('messages.verifyEmail'),
-              404: tAuth('messages.userNotFound'),
+              401: tAuth("messages.invalidEmailOrPassword"),
+              403: tAuth("messages.verifyEmail"),
+              404: tAuth("messages.userNotFound"),
             };
 
             const messageKey = errorKeys[ctx.error.status];
@@ -62,40 +63,40 @@ export function SignInForm() {
       )
       .catch((error) => {
         console.error(error);
-        toast('error', error.message);
+        toast("error", error.message);
       });
   };
 
   return (
-    <div className={'w-full max-w-md'}>
+    <div className={"w-full max-w-md"}>
       <form onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup className="mx-auto pb-6 max-w-85 gap-6">
           <Field className="text-center mt-20 mb-4">
-            <h1 className="text-4xl font-semibold">{tAuth('signIn.title')}</h1>
+            <h1 className="text-4xl font-semibold">{tAuth("signIn.title")}</h1>
           </Field>
 
           <NavigateToProviders isDisabled={isSubmitting} />
 
-          <FieldSeparator>{tAuth('or')}</FieldSeparator>
+          <FieldSeparator>{tAuth("or")}</FieldSeparator>
 
           <FieldGroup className="mx-auto">
             <FieldSet disabled={isSubmitting}>
               <InputField
                 fieldName="email"
-                fieldLabel={tAuth('fields.email')}
-                register={register('email')}
+                fieldLabel={tAuth("fields.email")}
+                register={register("email")}
                 type="email"
-                placeholder={tAuth('placeholders.email')}
+                placeholder={tAuth("placeholders.email")}
                 fieldError={formErrors.email}
               />
 
               <div className="relative">
                 <InputField
                   fieldName="password"
-                  fieldLabel={tAuth('fields.password')}
-                  register={register('password')}
-                  type={!isShowPassword ? 'password' : 'text'}
-                  placeholder={tAuth('placeholders.password')}
+                  fieldLabel={tAuth("fields.password")}
+                  register={register("password")}
+                  type={!isShowPassword ? "password" : "text"}
+                  placeholder={tAuth("placeholders.password")}
                   fieldError={formErrors.password}
                   showPasswordIcon
                 />
@@ -106,10 +107,10 @@ export function SignInForm() {
                 >
                   <Link
                     href="#"
-                    onClick={() => toast.info('This feature is coming soon')}
+                    onClick={() => toast.info("This feature is coming soon")}
                     className="border-b hover:text-blue-400 transition-[color]"
                   >
-                    {tAuth('signIn.forgotPassword')}
+                    {tAuth("signIn.forgotPassword")}
                   </Link>
                 </Button>
               </div>
@@ -119,7 +120,7 @@ export function SignInForm() {
                 className="py-6 max-w-50 w-full mx-auto rounded-full cursor-pointer tracking-wider mt-2"
                 disabled={isSubmitting}
               >
-                {tAuth('signIn.submit')}
+                {tAuth("signIn.submit")}
                 {isSubmitting && <Spinner strokeWidth={5} />}
               </Button>
             </FieldSet>

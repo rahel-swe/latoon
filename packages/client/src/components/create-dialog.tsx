@@ -5,14 +5,14 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@latoon/ui/components/dialog';
-import Link from 'next/link';
+} from "@latoon/ui/components/dialog";
+import Link from "next/link";
 
-import { ItemGroup } from '@latoon/ui/components/item';
-import { CREATE_ITEMS, CreateType } from '@/src/constants/create-items';
-import CreateItem from './create-item';
-import { CreateOverlayProps } from './create-overlay';
-import { useTranslations } from 'next-intl';
+import { ItemGroup } from "@latoon/ui/components/item";
+import { CREATE_ITEMS, CreateType } from "@/src/constants/create-items";
+import CreateItem from "./create-item";
+import { CreateOverlayProps } from "./create-overlay";
+import { useTranslations } from "next-intl";
 
 type CreateDialogProps = CreateOverlayProps & {
   open: boolean;
@@ -26,16 +26,16 @@ const CreateDialog = ({
   onOpenChange,
   onItemClick,
 }: CreateDialogProps) => {
-  const tCommon = useTranslations('Common');
-  const tCreate = useTranslations('Create.CreateItem');
+  const tCommon = useTranslations("Common");
+  const tCreate = useTranslations("Create.CreateItem");
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>{triggerSlot}</DialogTrigger>
       <DialogContent className="">
         <DialogHeader>
-          <DialogTitle>{tCommon('create')}</DialogTitle>
-          <DialogDescription>{tCreate('description')}</DialogDescription>
+          <DialogTitle>{tCommon("create")}</DialogTitle>
+          <DialogDescription>{tCreate("description")}</DialogDescription>
         </DialogHeader>
 
         <ItemGroup className="px-4 gap-3 grid grid-cols-2 grid-rows-2">

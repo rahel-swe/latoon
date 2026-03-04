@@ -6,13 +6,13 @@ import { useCommentStore } from "@/src/store/comment-store";
 import { Button } from "@latoon/ui/components/button";
 import { CardFooter } from "@latoon/ui/components/card";
 import { cn } from "@latoon/ui/lib/utils";
-import { MessageCircle, RotateCcw, Share } from "lucide-react";
+import { MessageCircle, RotateCcw } from "lucide-react";
 import PostCardFooterSkeleton from "../skeletons/post-card-footer-skeleton";
 import LikesAvatars from "./likes-avatars";
 import PostLike from "./post-like";
 import PostSave from "./post-save";
 import { usePostSavesQuery } from "@/src/queries/save-query";
-import CopyLinkButton from "./post-copy-link";
+import CopyLinkButton from "./copy-link-button";
 
 interface PostFooterProps {
   postId: string;
@@ -72,7 +72,7 @@ const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
         >
           <MessageCircle className="size-4.5" />
         </Button>
-        <CopyLinkButton endpoint={`/post/${postId}`} />
+        <CopyLinkButton endpoint={`/feed/post/${postId}`} />
         <PostSave
           postId={postId}
           userId={userId}

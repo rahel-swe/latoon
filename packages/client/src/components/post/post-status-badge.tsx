@@ -38,7 +38,7 @@ const PostStatusBadge = ({
   status,
   hasMedia,
 }: {
-  status: PostStatus;
+  status?: PostStatus;
   hasMedia: boolean;
 }) => {
   const tCommon = useTranslations("Common");

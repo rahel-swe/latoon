@@ -34,7 +34,7 @@ const LocationMap = ({
 }: LocationMapProps) => {
   const { routeCoords } = useMapRoute(userCoordinates, eventCoodinates);
   const tMap = useTranslations("Map");
-  const tPostType = useTranslations("Feed.postTypes");
+  const tPostType = useTranslations("Feed.eventTypes");
 
   const typeKey = type ? EVENT_TYPE_BY_KEY[type as EventType].key : undefined;
 

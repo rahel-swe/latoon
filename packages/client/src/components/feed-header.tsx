@@ -14,7 +14,7 @@ import { useTranslations } from "next-intl";
 const PostsGridHeader = () => {
   const { postQuery, setSearchText, setType } = usePostQueryStore();
   const [search] = useQuerySearch();
-  const tPostType = useTranslations("Feed.postTypes");
+  const tPostType = useTranslations("Feed.eventTypes");
   const tCommon = useTranslations("Common");
 
   useEffect(() => {

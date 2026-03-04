@@ -60,7 +60,7 @@ const PostSave = ({
       onPressedChange={handleSave}
       aria-label={t("savingEntity", { entity: e("post") })}
       size="sm"
-      className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500 cursor-pointer"
+      className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-primary data-[state=on]:*:[svg]:stroke-primary cursor-pointer"
     >
       <Bookmark className="size-5" />
     </Toggle>

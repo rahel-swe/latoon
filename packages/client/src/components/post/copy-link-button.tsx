@@ -1,14 +1,6 @@
 import { Button } from "@latoon/ui/components/button";
 import { toast } from "@latoon/ui/components/sonner";
-import {
-  ClipboardCopy,
-  Check,
-  Copy,
-  CopyCheck,
-  Link2,
-  Link,
-  CheckCheck,
-} from "lucide-react";
+import { CheckCheck, Link } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 

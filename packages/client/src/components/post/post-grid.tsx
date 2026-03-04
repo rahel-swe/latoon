@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useInfinitePostsQuery } from '@/src/queries/post-query';
-import type { Post } from '@contracts/shared/types/post-types';
-import InfiniteScroll from 'react-infinite-scroll-component';
-import PostsGridHeader from '../feed-header';
-import PostsGridSkeleton from '../skeletons/posts-grid-skeleton';
-import PostCard from './post-card';
-import PostCardSkeleton from '../skeletons/post-card-skeleton';
+import { useInfinitePostsQuery } from "@/src/queries/post-query";
+import type { Post } from "@contracts/shared/types/post-types";
+import InfiniteScroll from "react-infinite-scroll-component";
+import PostsGridHeader from "../feed-header";
+import PostsGridSkeleton from "../skeletons/posts-grid-skeleton";
+import PostCard from "./post-card";
+import PostCardSkeleton from "../skeletons/post-card-skeleton";
 
 const PostGrid = () => {
   const { data, isError, fetchNextPage, error, hasNextPage, isPending } =
@@ -34,10 +34,10 @@ const PostGrid = () => {
         scrollableTarget="post-scroll-container"
         loader={<PostCardSkeleton />}
         className="w-full sm:px-2 mb-20 sm:mb-0"
-        style={{ overflow: 'visible' }}
+        style={{ overflow: "visible" }}
       >
         {posts.map((post: Post) => (
-          <div key={post._id} className="mb-4">
+          <div key={post._id} className="sm:mb-4">
             <PostCard post={post} />
           </div>
         ))}

@@ -1,12 +1,12 @@
 import {
   useLikePostMutation,
   useUnlikePostMutation,
-} from '@/src/queries/like-query';
-import { Like } from '@contracts/shared/types/post-types';
-import { Toggle } from '@latoon/ui/components/toggle';
-import { cn } from '@latoon/ui/lib/utils';
-import { Heart } from 'lucide-react';
-import { useMemo, useState } from 'react';
+} from "@/src/queries/like-query";
+import { Like } from "@contracts/shared/types/post-types";
+import { Toggle } from "@latoon/ui/components/toggle";
+import { cn } from "@latoon/ui/lib/utils";
+import { Heart } from "lucide-react";
+import { useMemo, useState } from "react";
 
 const PostLike = ({
   postId,
@@ -42,9 +42,9 @@ const PostLike = ({
     <Toggle
       pressed={isLiked}
       onPressedChange={handleLike}
-      aria-label={isLiked ? 'Unlike post' : 'Like post'}
+      aria-label={isLiked ? "Unlike post" : "Like post"}
       className={cn(
-        'cursor-pointer data-[state=on]:bg-transparent  data-[state=on]:*:[svg]:stroke-destructive data-[state=on]:*:[svg]:fill-destructive',
+        "cursor-pointer data-[state=on]:bg-transparent  data-[state=on]:*:[svg]:stroke-destructive data-[state=on]:*:[svg]:fill-destructive active:scale-115 transition-transform ease-in-out",
       )}
     >
       <Heart className="size-5" />
