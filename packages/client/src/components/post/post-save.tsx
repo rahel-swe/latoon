@@ -17,17 +17,17 @@ const PostSave = ({
 }: {
   userId?: string;
   postId: string;
-  saveData: Save[];
+  saveData?: Save[];
 }) => {
   const t = useTranslations("Common.toast");
   const e = useTranslations("Entities");
 
   const isInitiallySaved = useMemo(
-    () => saveData.some((save) => save.user._id === userId),
+    () => saveData?.some((save) => save.user._id === userId),
     [saveData, userId],
   );
 
-  const [isSaved, setIsSaved] = useState<boolean>(isInitiallySaved);
+  const [isSaved, setIsSaved] = useState(isInitiallySaved ?? false);
 
   const { mutate: savePost } = useSavePostMutation();
   const { mutate: unsavePost } = useUnsavePostMutation();
@@ -39,9 +39,9 @@ const PostSave = ({
     const mutation = nextSaved ? savePost : unsavePost;
 
     if (!nextSaved) {
-      toast.loading(t("unsavingEntity", { entity: e("post") }));
+      // toast.loading(t("unsavingEntity", { entity: e("post") }));
     } else {
-      toast.loading(t("savingEntity", { entity: e("post") }));
+      // toast.loading(t("savingEntity", { entity: e("post") }));
     }
 
     mutation(postId, {

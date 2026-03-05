@@ -36,17 +36,17 @@ const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
   if (userDataPending || likesPending)
     return <PostCardFooterSkeleton className={hasMedia ? "mt-2" : ""} />;
 
-  if (!likesResponse || !saveResponse) {
-    return (
-      <Button
-        className="mx-auto cursor-pointer"
-        size={"icon"}
-        onClick={() => refetch()}
-      >
-        <RotateCcw />
-      </Button>
-    );
-  }
+  // if (!likesResponse || !saveResponse) {
+  //   return (
+  //     <Button
+  //       className="mx-auto cursor-pointer"
+  //       size={"icon"}
+  //       onClick={() => refetch()}
+  //     >
+  //       <RotateCcw />
+  //     </Button>
+  //   );
+  // }
 
   const userId = userData?.user.id;
 
@@ -57,7 +57,7 @@ const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
       <div className="flex items-center border rounded-full px-2 py-0.5">
         <PostLike
           postId={postId}
-          likesData={likesResponse.data}
+          likesData={likesResponse?.data}
           userId={userId}
         />
 

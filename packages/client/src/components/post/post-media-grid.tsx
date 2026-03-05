@@ -67,7 +67,13 @@ const PostMediaGrid = ({ media }: { media?: AppFile[] }) => {
                 </div>
               ) : (
                 <AspectRatio
-                  ratio={count === 3 && index === 0 ? 2 / 0.8 : 4 / 3}
+                  ratio={
+                    count === 3 && index === 0
+                      ? 4 / 2
+                      : count === 2
+                        ? 4 / 4
+                        : 4 / 3
+                  }
                 >
                   {file.type === "image" ? (
                     <Image

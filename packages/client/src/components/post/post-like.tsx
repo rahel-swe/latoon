@@ -14,15 +14,15 @@ const PostLike = ({
   userId,
 }: {
   postId: string;
-  likesData: Like[];
+  likesData?: Like[];
   userId?: string;
 }) => {
   const isInitiallyLiked = useMemo(
-    () => likesData.some((like) => like.user._id === userId),
+    () => likesData?.some((like) => like.user._id === userId),
     [likesData, userId],
   );
 
-  const [isLiked, setIsLiked] = useState<boolean>(isInitiallyLiked);
+  const [isLiked, setIsLiked] = useState(isInitiallyLiked ?? false);
 
   const { mutate: likePost } = useLikePostMutation();
   const { mutate: unlikePost } = useUnlikePostMutation();
