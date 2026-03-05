@@ -1,4 +1,3 @@
-// store/scroll-store.ts
 import { create } from "zustand";
 
 export type ScrollDirection = "up" | "down" | "none";
