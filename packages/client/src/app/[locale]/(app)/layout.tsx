@@ -1,11 +1,10 @@
-import { AppHeader } from '@/src/components/app-header';
-import AppSidebar from '@/src/components/app-sidebar';
-import AppTabs from '@/src/components/app-tabs';
-import PostsGridSkeleton from '@/src/components/skeletons/posts-grid-skeleton';
-import { Suspense, use } from 'react';
-import { cn } from '@latoon/ui/lib/utils';
-import { setRequestLocale } from 'next-intl/server';
-import { Locale, LocaleParams } from '@/src/types/locale-type';
+import { AppHeader } from "@/src/components/app-header";
+import AppSidebar from "@/src/components/app-sidebar";
+import AppTabs from "@/src/components/app-tabs";
+import { Locale, LocaleParams } from "@/src/types/locale-type";
+import { cn } from "@latoon/ui/lib/utils";
+import { setRequestLocale } from "next-intl/server";
+import { use } from "react";
 
 export default function AppLayout({
   children,
@@ -18,7 +17,7 @@ export default function AppLayout({
   setRequestLocale(locale as Locale);
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col scrollbar-none" id="app-scroll-container">
       <AppHeader />
       <AppTabs />
       <div className="flex relative overflow-x-clip">

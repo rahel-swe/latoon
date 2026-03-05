@@ -87,7 +87,7 @@ const MediaCarousel = ({
               key={index}
               onClick={() => api?.scrollTo(index)}
               className={cn(
-                "relative h-8 w-8 rounded-md overflow-hidden border border-border/40 transition hover:scale-115 focus:ring-ring opacity-50",
+                "relative h-10 w-8 rounded-[8px] overflow-hidden border transition hover:scale-115 focus:ring-ring opacity-50",
                 current === index && " opacity-100 scale-115",
               )}
             >

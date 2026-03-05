@@ -1,33 +1,29 @@
 "use client";
 
 import { useMediaQuery } from "@/src/hooks/use-media-query";
-import { useQuerySearch } from "@/src/hooks/use-query-search";
-import { usePostQueryStore } from "@/src/store/post-query-store";
 import { Tabs, TabsList, TabsTrigger } from "@latoon/ui/components/tabs";
-import { cn } from "@latoon/ui/lib/utils";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { useActiveTab } from "@/src/hooks/use-active-tab";
 
 const FeedTabs = () => {
-  const { postQuery, setSearchText, setType } = usePostQueryStore();
-  const [search] = useQuerySearch();
   const isMobile = useMediaQuery("(max-width:640px)");
+  const { activeTab } = useActiveTab();
   const searchParams = useSearchParams();
 
   const view = searchParams.get("view");
 
-  useEffect(() => {
-    setSearchText(search);
-  }, [search, setSearchText]);
-
-  if (!isMobile) return null;
+  if (!isMobile || activeTab.value !== "feed") return null;
 
   return (
-    <Tabs className={cn("mt-2")} orientation="horizontal" value={view ?? ""}>
+    <Tabs
+     
+      orientation="horizontal"
+      value={view ?? "posts"}
+    >
       <TabsList
         variant={"line"}
-        className="flex items-center justify-evenly border-b w-screen"
+        className="flex items-center justify-evenly w-screen"
       >
         <Link href="/feed/?view=posts">
           <TabsTrigger value={"posts"} className="">

@@ -6,10 +6,19 @@ import InfiniteScroll from "react-infinite-scroll-component";
 import PostCardSkeleton from "../skeletons/post-card-skeleton";
 import PostsGridSkeleton from "../skeletons/posts-grid-skeleton";
 import PostCard from "./post-card";
+import { useRef } from "react";
+import { useScrollDirection } from "@/src/hooks/use-scroll-direction";
+import { cn } from "@latoon/ui/lib/utils";
+import { useMediaQuery } from "@/src/hooks/use-media-query";
+import { useScrollStore } from "@/src/store/scroll-store";
 
 const PostsGrid = () => {
   const { data, isError, fetchNextPage, error, hasNextPage, isPending } =
     useInfinitePostsQuery();
+  const postsContainerRef = useRef(null);
+  useScrollDirection(postsContainerRef, 100);
+  const isMobile = useMediaQuery("(max-width:40rem)");
+  const direction = useScrollStore((s) => s.direction);
 
   if (isPending) return <PostsGridSkeleton />;
 
@@ -22,8 +31,12 @@ const PostsGrid = () => {
 
   return (
     <div
+      ref={postsContainerRef}
       id="post-scroll-container"
-      className="h-[calc(100vh-7.3rem)] sm:h-[calc(100vh-4.5rem)] overflow-y-auto col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 sm:pt-3"
+      className={cn(
+        "h-[calc(100vh-7.3rem)] sm:h-[calc(100vh-4.55rem)] overflow-y-auto col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 sm:pt-3",
+        isMobile && direction === "down" && "h-screen",
+      )}
     >
       <InfiniteScroll
         dataLength={posts.length}
@@ -31,11 +44,11 @@ const PostsGrid = () => {
         hasMore={!!hasNextPage}
         scrollableTarget="post-scroll-container"
         loader={<PostCardSkeleton />}
-        className="w-full sm:px-2 mb-20 sm:mb-0"
+        className="w-full sm:px-2 mb-10 sm:mb-0"
         style={{ overflow: "visible" }}
       >
         {posts.map((post: Post) => (
-          <div key={post._id} className="sm:mb-4">
+          <div key={post._id} className="sm:mb-3">
             <PostCard post={post} />
           </div>
         ))}

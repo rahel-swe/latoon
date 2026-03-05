@@ -1,32 +1,37 @@
-'use client';
+"use client";
 
-import { Tabs, TabsList, TabsTrigger } from '@latoon/ui/components/tabs';
-import { cn } from '@latoon/ui/lib/utils';
-import { SIDEBAR_ITEMS } from '@/src/constants/tabs-sidebar';
-import { usePathname } from 'next/navigation';
-import CreateOverlay from './create-overlay';
-import { Button } from '@latoon/ui/components/button';
-import { Plus } from 'lucide-react';
-import { useMediaQuery } from '@/src/hooks/use-media-query';
-import { Link } from '../i18n/navigation';
-import { useTranslations } from 'next-intl';
+import { Tabs, TabsList, TabsTrigger } from "@latoon/ui/components/tabs";
+import { cn } from "@latoon/ui/lib/utils";
+import { SIDEBAR_ITEMS } from "@/src/constants/tabs-sidebar";
+import { usePathname } from "next/navigation";
+import CreateOverlay from "./create-overlay";
+import { Button } from "@latoon/ui/components/button";
+import { Plus } from "lucide-react";
+import { useMediaQuery } from "@/src/hooks/use-media-query";
+import { Link } from "../i18n/navigation";
+import { useTranslations } from "next-intl";
+import { useScrollStore } from "../store/scroll-store";
 
 const AppSidebar = () => {
-  const t = useTranslations('Navigation');
+  const t = useTranslations("Navigation");
   const pathname = usePathname();
-  const isDesktop = useMediaQuery('(min-width:40rem)');
+  const isMobile = useMediaQuery("(max-width:40rem)");
+  const direction = useScrollStore((s) => s.direction);
 
   const activeTab =
-    SIDEBAR_ITEMS.find((tab) => pathname.split('/').pop() === tab.value)
-      ?.value ?? '';
+    SIDEBAR_ITEMS.find((tab) => pathname.split("/").pop() === tab.value)
+      ?.value ?? "";
 
-  if (!isDesktop)
+  if (isMobile)
     return (
       <CreateOverlay
         triggerSlot={
           <Button
             size="icon-lg"
-            className="fixed bottom-22 right-6 z-40 rounded-sm"
+            className={cn(
+              "fixed bottom-22 right-6 z-40 rounded-sm transition-transform duration-300 scale-100",
+              direction === "down" && "scale-0",
+            )}
           >
             <Plus className="size-6" />
           </Button>
@@ -37,13 +42,13 @@ const AppSidebar = () => {
     return (
       <Tabs
         className={cn(
-          'sm:sticky max-h-screen top-18 sm:h-[calc(100vh-4.5rem)]',
+          "sm:sticky max-h-screen top-18 sm:h-[calc(100vh-4.55rem)]",
         )}
         value={activeTab}
         orientation="vertical"
       >
         <TabsList
-          variant={'line'}
+          variant={"line"}
           className="flex items-center justify-start mt-4 gap-3 w-22"
         >
           <CreateOverlay

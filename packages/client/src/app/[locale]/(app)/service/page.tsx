@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import SingleSelectFilter from '@/src/components/single-select-filter';
-import DirectoryCard from '@/src/components/directory/directory-card';
-import { directoryCategoriesSelectItems } from '@/src/constants/categories';
-import { organizations } from '@/src/constants/directories';
-import { RadioGroupItem } from '@latoon/ui/components/radio-group';
-import { Label } from '@latoon/ui/components/label';
-import { cn } from '@latoon/ui/lib/utils';
+import SingleSelectFilter from "@/src/components/single-select-filter";
+import DirectoryCard from "@/src/components/directory/directory-card";
+import { directoryCategoriesSelectItems } from "@/src/constants/categories";
+import { organizations } from "@/src/constants/directories";
+import { RadioGroupItem } from "@latoon/ui/components/radio-group";
+import { Label } from "@latoon/ui/components/label";
+import { cn } from "@latoon/ui/lib/utils";
 
 const DirectoryPage = () => {
   return (
-    <div className="w-full h-[calc(100vh-4.5rem)] overflow-y-auto">
-      <SingleSelectFilter onValueChange={() => {}} selectedValue={'all'}>
+    <div className="w-full h-[calc(100vh-4.55rem)] overflow-y-auto">
+      <SingleSelectFilter onValueChange={() => {}} selectedValue={"all"}>
         {directoryCategoriesSelectItems.map((option) => (
           <div key={option.value}>
             <RadioGroupItem
@@ -22,7 +22,7 @@ const DirectoryPage = () => {
             <Label
               htmlFor={option.value}
               className={cn(
-                'bg-secondary py-2.5 px-4 w-max text-secondary-foreground dark:peer-data-[state=checked]:bg-white dark:peer-data-[state=checked]:text-background peer-data-[state=checked]:bg-black peer-data-[state=checked]:text-background rounded-sm cursor-pointer',
+                "bg-secondary py-2.5 px-4 w-max text-secondary-foreground dark:peer-data-[state=checked]:bg-white dark:peer-data-[state=checked]:text-background peer-data-[state=checked]:bg-black peer-data-[state=checked]:text-background rounded-sm cursor-pointer",
               )}
             >
               {option.label}

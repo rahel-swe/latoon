@@ -6,6 +6,9 @@ out
 dist
 *.tgz
 
+# my wins
+wins.md
+
 # code coverage
 coverage
 *.lcov
