@@ -7,7 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { useActiveTab } from "@/src/hooks/use-active-tab";
 
 const FeedTabs = () => {
-  const isMobile = useMediaQuery("(max-width:640px)");
+  const isMobile = useMediaQuery("(max-width:48rem)");
   const { activeTab } = useActiveTab();
   const searchParams = useSearchParams();
 
@@ -17,13 +17,13 @@ const FeedTabs = () => {
 
   return (
     <Tabs
-     
       orientation="horizontal"
       value={view ?? "posts"}
+      className="sm:fixed top-18 sm:border-t sm:border-b sm:inset-e-0 sm:w-[calc(100vw-5.55rem)] sm:backdrop-blur-2xl sm:bg-background sm:overflow-hidden"
     >
       <TabsList
         variant={"line"}
-        className="flex items-center justify-evenly w-screen"
+        className="flex items-center justify-evenly w-screen bg-transparent"
       >
         <Link href="/feed/?view=posts">
           <TabsTrigger value={"posts"} className="">

@@ -34,7 +34,7 @@ const PostsGrid = () => {
       ref={postsContainerRef}
       id="post-scroll-container"
       className={cn(
-        "h-[calc(100vh-7.3rem)] sm:h-[calc(100vh-4.55rem)] overflow-y-auto col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 sm:pt-3",
+        "h-dvh sm:h-[calc(100vh-4.55rem)] overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pt-27 sm:pt-11.5 md:pt-3",
         isMobile && direction === "down" && "h-screen",
       )}
     >

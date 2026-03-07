@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { Button } from '@latoon/ui/components/button';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools';
-import { Settings, X } from 'lucide-react';
-import { useState } from 'react';
+import { Button } from "@latoon/ui/components/button";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
+import { Settings, X } from "lucide-react";
+import { useState } from "react";
 
 export default function QueryProvider({
   children,
-  showDevtoolsButton = process.env.NODE_ENV === 'development',
+  showDevtoolsButton = process.env.NODE_ENV === "development",
 }: {
   children: React.ReactNode;
   showDevtoolsButton?: boolean;
@@ -21,8 +21,7 @@ export default function QueryProvider({
             staleTime: 1000 * 60 * 5, // 5min
             gcTime: 1000 * 60 * 10, // 10min
             refetchOnWindowFocus: false,
-            refetchOnReconnect: false,
-            // refetchOnMount: false,
+            refetchOnMount: "always",
           },
         },
       }),
@@ -47,12 +46,12 @@ export default function QueryProvider({
           {isOpen && (
             <ReactQueryDevtoolsPanel
               style={{
-                position: 'fixed',
+                position: "fixed",
                 bottom: 10,
                 left: 18,
                 borderRadius: 8,
                 borderBottomRightRadius: 20,
-                overflow: 'hidden',
+                overflow: "hidden",
               }}
               onClose={() => setIsOpen(false)}
             />

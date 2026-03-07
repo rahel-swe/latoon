@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { cn } from '@latoon/ui/lib/utils';
-import { CreateType } from '../constants/create-items';
-import { Button } from '@latoon/ui/components/button';
-import { Link } from '../i18n/navigation';
-import { useTranslations } from 'next-intl';
+import React from "react";
+import { cn } from "@latoon/ui/lib/utils";
+import { CreateType } from "../../constants/create-items";
+import { Button } from "@latoon/ui/components/button";
+import { Link } from "../../i18n/navigation";
+import { useTranslations } from "next-intl";
 
-export type CreateMode = 'new' | 'edit';
+export type CreateMode = "new" | "edit";
 
 const CreateLayout = ({
   children,
@@ -20,22 +20,22 @@ const CreateLayout = ({
   mode: CreateMode;
   className?: string;
 }) => {
-  const tCommon = useTranslations('Common');
-  const tCreate = useTranslations('Create.titles');
+  const tCommon = useTranslations("Common");
+  const tCreate = useTranslations("Create.titles");
 
   return (
     <div
       className={cn(
-        'w-full relative max-w-160 [@media(min-width:calc(45.5rem))]:border-x mx-auto ',
+        "w-full relative max-w-160 [@media(min-width:calc(45.5rem))]:border-x mx-auto ",
         className,
       )}
     >
       {
         <>
           <div className="px-4 flex items-center border-b py-4">
-            <Link href={'/feed'}>
-              <Button variant={'secondary'} className="cursor-pointer">
-                {tCommon('cancel')}
+            <Link href={"/feed"}>
+              <Button variant={"secondary"} className="cursor-pointer">
+                {tCommon("cancel")}
               </Button>
             </Link>
             <h2 className="text-2xl text-center font-bold whitespace-nowrap w-min absolute top-10 left-1/2 -translate-x-1/2 -translate-y-1/2">

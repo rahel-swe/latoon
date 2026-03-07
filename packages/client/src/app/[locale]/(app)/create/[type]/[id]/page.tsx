@@ -1,9 +1,9 @@
-import PostEditForm from '@/src/components/post/post-edit-form';
-import { CreateType } from '@/src/constants/create-items';
-import CreateLayout from '@/src/layouts/create-layout';
-import { baseURL } from '@/src/lib/api-client';
-import { Post } from '@contracts/shared/types/post-types';
-import { cookies } from 'next/headers';
+import PostEditForm from "@/src/components/post/post-edit-form";
+import { CreateType } from "@/src/constants/create-items";
+import CreateLayout from "@/src/components/layouts/create-layout";
+import { baseURL } from "@/src/lib/api-client";
+import { Post } from "@contracts/shared/types/post-types";
+import { cookies } from "next/headers";
 
 // Explicit URL mapping
 const pickUrl = (id: string) => ({
@@ -26,26 +26,21 @@ type CreateParams = {
   id: string;
 };
 
-const CreatePage = async ({
-  params,
-}: {
-  params: Promise<CreateParams>;
-}) => {
+const CreatePage = async ({ params }: { params: Promise<CreateParams> }) => {
   const cookieStore = await cookies();
   const { type, id } = await params;
 
   const cookieHeader = cookieStore.toString();
   const url = pickUrl(id)[type];
   const res = await fetch(url, {
-    cache: 'no-store',
+    cache: "no-store",
     headers: {
       Cookie: cookieHeader,
     },
   });
 
-  if (!res.ok) 
-    throw new Error(`Failed to fetch ${type} data for id=${id}`);
-  
+  if (!res.ok) throw new Error(`Failed to fetch ${type} data for id=${id}`);
+
   const data: { data: Post } = await res.json();
 
   const Component = pickComponent({ data: data.data })[type];

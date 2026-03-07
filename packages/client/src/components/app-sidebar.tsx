@@ -3,7 +3,7 @@
 import { Tabs, TabsList, TabsTrigger } from "@latoon/ui/components/tabs";
 import { cn } from "@latoon/ui/lib/utils";
 import { SIDEBAR_ITEMS } from "@/src/constants/tabs-sidebar";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import CreateOverlay from "./create-overlay";
 import { Button } from "@latoon/ui/components/button";
 import { Plus } from "lucide-react";
@@ -17,10 +17,14 @@ const AppSidebar = () => {
   const pathname = usePathname();
   const isMobile = useMediaQuery("(max-width:40rem)");
   const direction = useScrollStore((s) => s.direction);
+  const searchParams = useSearchParams();
+  const view = searchParams.get("view");
 
   const activeTab =
     SIDEBAR_ITEMS.find((tab) => pathname.split("/").pop() === tab.value)
       ?.value ?? "";
+
+  if (isMobile && view === "map") return null;
 
   if (isMobile)
     return (

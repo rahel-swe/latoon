@@ -15,7 +15,7 @@ interface PostHeaderProps {
   post: Post;
 }
 
-const PostHeader = ({ post }: PostHeaderProps) => {
+const PostCardHeader = ({ post }: PostHeaderProps) => {
   const { author, type, createdAt, status, location } = post;
   const { fullDateTime } = useLocaleDateFormatter(createdAt);
   const { localeStyle } = useLocaleTextStyle();
@@ -61,4 +61,4 @@ const PostHeader = ({ post }: PostHeaderProps) => {
   );
 };
 
-export default PostHeader;
+export default PostCardHeader;

@@ -19,20 +19,18 @@ export const AppHeader = () => {
   return (
     <div
       className={cn(
-        "transition-transform duration-300 border-b",
-        isMobile && direction === "down" && "-translate-y-32 absolute",
+        "fixed sm:sticky sm:top-0 z-40 transition-all duration-300 border-b bg-background/90 backdrop-blur-2xl",
+        isMobile && direction === "down" && "-translate-y-32",
       )}
     >
       <header
         className={cn(
-          "sm:sticky sm:top-0 z-40 flex flex-col gap-3 backdrop-blur-2xl h-18 px-3 sm:px-6 bg-background/20 items-center justify-center w-full ",
+          "flex gap-3 h-18 px-3 sm:px-6 items-center justify-between w-full sm:gap-2",
         )}
       >
-        <div className="flex items-center justify-between w-full sm:gap-2">
-          <AppLogo />
-          <SearchInput className="hidden sm:flex ms-10 md:ms-0 me-auto rtl:mr-2" />
-          <AppHeaderRight />
-        </div>
+        <AppLogo />
+        <SearchInput className="hidden sm:flex ms-10 md:ms-0 me-auto rtl:mr-2" />
+        <AppHeaderRight />
       </header>
       <FeedTabs />
     </div>

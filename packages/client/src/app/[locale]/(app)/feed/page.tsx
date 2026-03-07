@@ -1,9 +1,9 @@
-import FeedViewOverlay from "@/src/components/feed-view-overlay";
+import FeedViewLayout from "@/src/components/layouts/feed-view-layout";
 
 const FeedPage = () => {
   return (
     <div className="w-full grid">
-      <FeedViewOverlay />
+      <FeedViewLayout />
     </div>
   );
 };

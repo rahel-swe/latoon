@@ -33,7 +33,7 @@ const EventsMap = ({ events, filters, className }: EventsMapProps) => {
     <Map
       center={center}
       zoom={4.3}
-      className={cn("sm:col-span-2 min-h-100", className)}
+      className={cn("md:col-span-2 min-h-100", className)}
     >
       <MapControls showFullscreen showZoom={false} />
 

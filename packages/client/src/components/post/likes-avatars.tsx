@@ -1,13 +1,14 @@
-import { Like } from '@contracts/shared/types/post-types';
+import { Like } from "@contracts/shared/types/post-types";
 import {
   AvatarGroup,
   Avatar,
   AvatarGroupCount,
   AvatarFallback,
   AvatarImage,
-} from '@latoon/ui/components/avatar';
-import AvatarsGroupSkeleton from '../skeletons/avatars-group-skeleton';
-import { useLocaleNumberFormatter } from '@/src/hooks/locale/use-locale-number-formatter';
+} from "@latoon/ui/components/avatar";
+import AvatarsGroupSkeleton from "../skeletons/avatars-group-skeleton";
+import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
+import { useLocaleTextStyle } from "@/src/hooks/locale/use-locale-text-style";
 
 const LikesAvatars = ({
   likes,
@@ -17,6 +18,7 @@ const LikesAvatars = ({
   isLikesPending: boolean;
 }) => {
   const { formatNumber } = useLocaleNumberFormatter();
+  const { localeStyle } = useLocaleTextStyle();
 
   if (isLikesPending) return <AvatarsGroupSkeleton />;
 
@@ -38,7 +40,12 @@ const LikesAvatars = ({
       {likes.slice(0, 3).map(({ user }) => (
         <Avatar key={user._id} size="sm">
           <AvatarImage src={user.image} />
-          <AvatarFallback>hi</AvatarFallback>
+          <AvatarFallback
+            dir={localeStyle(user.name).dir}
+            className={localeStyle(user.name).localeClassName}
+          >
+            {user.name.slice(0, 1)}
+          </AvatarFallback>
         </Avatar>
       ))}
       {likes.length > 3 && (

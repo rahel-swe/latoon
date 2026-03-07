@@ -7,14 +7,17 @@ import Link from "next/link";
 import { useActiveTab } from "../hooks/use-active-tab";
 import { useMediaQuery } from "../hooks/use-media-query";
 import { useScrollStore } from "../store/scroll-store";
+import { useSearchParams } from "next/navigation";
 
 const AppTabs = ({ className }: { className?: string }) => {
   const t = useTranslations("Navigation");
   const { activeTab } = useActiveTab();
   const isMobile = useMediaQuery("(max-width:40rem)");
   const direction = useScrollStore((s) => s.direction);
+  const searchParams = useSearchParams();
+  const view = searchParams.get("view");
 
-  if (!activeTab) return null;
+  if (!activeTab || view === "map") return null;
 
   return (
     <nav

@@ -1,14 +1,15 @@
-'use client'
+"use client";
 
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from '@latoon/ui/components/avatar';
-import { authClient } from '@/src/lib/auth-client';
-import { cn } from '@latoon/ui/lib/utils';
-import { User } from 'lucide-react';
-import { Spinner } from '@latoon/ui/components/spinner';
+} from "@latoon/ui/components/avatar";
+import { authClient } from "@/src/lib/auth-client";
+import { cn } from "@latoon/ui/lib/utils";
+import { User } from "lucide-react";
+import { Spinner } from "@latoon/ui/components/spinner";
+import { useLocaleTextStyle } from "../hooks/locale/use-locale-text-style";
 
 type UserAvatarProps = {
   className?: string;
@@ -16,12 +17,13 @@ type UserAvatarProps = {
 
 const UserAvatar = ({ className }: UserAvatarProps) => {
   const { data, isPending } = authClient.useSession();
+  const { localeStyle } = useLocaleTextStyle();
 
   if (isPending)
     return (
       <Avatar
         className={cn(
-          'size-10 border relative grid place-items-center rounded-sm',
+          "size-10 border relative grid place-items-center rounded-sm",
           className,
         )}
       >
@@ -33,7 +35,7 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
     return (
       <Avatar
         className={cn(
-          'size-10 border relative grid place-items-center rounded-sm',
+          "size-10 border relative grid place-items-center rounded-sm",
           className,
         )}
       >
@@ -41,17 +43,23 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
       </Avatar>
     );
 
-  const initials = data.user.name?.slice(0, 2).toUpperCase() ?? '??';
-
-  const image = data?.user?.image;
+  const user = data?.user;
 
   return (
-    <Avatar className={cn('size-10 rounded-sm', className)}>
-      {image && <AvatarImage src={image} alt={'user avatar'} />}
-      <AvatarFallback className="font-semibold rounded-sm">
-        {initials}
-      </AvatarFallback>
-    </Avatar>
+    <>
+      <Avatar className={cn("size-10 rounded-sm", className)}>
+        {user.image && <AvatarImage src={user.image} alt={"user avatar"} />}
+        <AvatarFallback
+          dir={localeStyle(user.name).dir}
+          className={cn(
+            "font-semibold rounded-sm",
+            localeStyle(user.name).localeClassName,
+          )}
+        >
+          {user.name.charAt(0)}
+        </AvatarFallback>
+      </Avatar>
+    </>
   );
 };
 
