@@ -1,58 +1,68 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
-import { Badge } from '@latoon/ui/components/badge';
-import { cn } from '@latoon/ui/lib/utils';
-import { useLocaleTextStyle } from '@/src/hooks/locale/use-locale-text-style';
+import { useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { cn } from "@latoon/ui/lib/utils";
+import { useLocaleTextStyle } from "@/src/hooks/locale/use-locale-text-style";
+import { useRouter as useNextIntlRouter } from "@/src/i18n/navigation";
+import { useRouter } from "@bprogress/next/app";
 
 interface PostContentProps {
   text: string;
   maxChars?: number;
   className?: string;
+  id: string;
 }
 
-const PostContent = ({ text, maxChars = 180, className }: PostContentProps) => {
+const PostContent = ({
+  text,
+  maxChars = 173,
+  className,
+  id,
+}: PostContentProps) => {
   const [expanded, setExpanded] = useState(false);
+  const router = useRouter({
+    customRouter: useNextIntlRouter,
+  });
+  const { localeStyle } = useLocaleTextStyle();
 
   const isTruncated = text.length > maxChars;
 
-  const { localeStyle } = useLocaleTextStyle();
-
   return (
-    <div className={cn('text-sm leading-relaxed', className)}>
-      <p
-        className={cn(
-          'transition-all duration-500 ease-in-out',
-          localeStyle(text).localeClassName,
-          expanded ? 'line-clamp-none' : 'line-clamp-2',
-        )}
-        dir={localeStyle(text).dir}
+    <p
+      className={cn(
+        "text-sm leading-relaxed transition-all duration-500 ease-in-out",
+        localeStyle(text).localeClassName,
+        className,
+      )}
+      dir={localeStyle(text).dir}
+    >
+      <span
+        className={cn("cursor-pointer")}
+        onClick={() => router.push(`/feed/${id}`)}
       >
-        {text}
-      </p>
-
+        {expanded ? text : text.substring(0, maxChars) + "..."}
+      </span>
       {isTruncated && (
-        <Badge
-          variant={'outline'}
-          className={`mt-1 flex items-center gap-0.5 cursor-pointer absolute bottom-6`}
+        <span
+          className={`ms-1 mt-1 items-center gap-0.5 cursor-pointer whitespace-nowrap border-b text-sky-400`}
           onClick={() => setExpanded((e) => !e)}
           aria-expanded={expanded}
         >
           {expanded ? (
             <>
-              Show less
-              <ChevronUp className="h-4 w-4" />
+              less
+              <ChevronUp className="inline" size={15} />
             </>
           ) : (
             <>
-              Show more
-              <ChevronDown className="h-4 w-4" />
+              more
+              <ChevronDown className="inline" size={15} />
             </>
           )}
-        </Badge>
+        </span>
       )}
-    </div>
+    </p>
   );
 };
 

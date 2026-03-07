@@ -14,8 +14,7 @@ const PostsGrid = () => {
     useInfinitePostsQuery();
   const isMobile = useMediaQuery("(max-width:40rem)");
 
-  if (isPending)
-    return <PostsGridSkeleton className="pt-27 sm:pt-11.5 md:pt-3" />;
+  if (isPending) return <PostsGridSkeleton className="" />;
 
   if (isError)
     return (

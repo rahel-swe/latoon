@@ -2,7 +2,6 @@
 
 import { Avatar } from "@latoon/ui/components/avatar";
 import { Badge } from "@latoon/ui/components/badge";
-import { Button } from "@latoon/ui/components/button";
 import { Card, CardContent, CardHeader } from "@latoon/ui/components/card";
 import { Skeleton } from "@latoon/ui/components/skeleton";
 import PostCardFooterSkeleton from "./post-card-footer-skeleton";
@@ -24,21 +23,20 @@ const PostCardSkeleton = () => {
         </div>
 
         {/* Right side: badge + three dots */}
-        <div className="flex items-center">
+        <div className="flex items-center gap-3">
           <Badge variant="secondary">
             <Skeleton className="h-4 w-10" />
           </Badge>
-          <Button variant="ghost" size="icon">
-            <Skeleton className="h-5.5 w-2" />
-          </Button>
+
+          <Skeleton className="h-5.5 w-2" />
         </div>
       </CardHeader>
 
       {/* Body: text + media */}
-      <CardContent className="space-y-3">
-        <Skeleton className="h-4 w-full" /> {/* text line */}
-        <Skeleton className="h-4 w-3/4" /> {/* text line */}
-        <Skeleton className="h-[calc(100dvh-27rem)] sm:h-[calc(100dvh-25rem)] w-full rounded-md" />
+      <CardContent className="space-y-3 flex flex-col">
+        <Skeleton className="h-4 w-full shrink" /> {/* text line */}
+        <Skeleton className="h-4 w-3/4 shrink" /> {/* text line */}
+        <Skeleton className="h-[calc(100dvh-27rem)] sm:h-[calc(100dvh-25rem)] md:h-[calc(100dvh-21.5rem)] w-full rounded-md" />
         {/* media */}
       </CardContent>
 

@@ -11,7 +11,7 @@ const FeedViewLayout = () => {
 
   if (!isMobile)
     return (
-      <div className="w-full grid md:grid-cols-5 gap-1">
+      <div className="w-full hidden md:grid md:grid-cols-5 gap-1">
         <EventsMap />
         <PostsGrid />
       </div>

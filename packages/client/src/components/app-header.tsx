@@ -19,13 +19,13 @@ export const AppHeader = () => {
   return (
     <div
       className={cn(
-        "fixed sm:sticky sm:top-0 z-40 transition-all duration-300 border-b bg-background/90 backdrop-blur-2xl",
+        "fixed sm:sticky sm:top-0 z-40 transition-all duration-300 border-b bg-background/90 backdrop-blur-2xl w-full",
         isMobile && scrollDirection === "down" && "-translate-y-32",
       )}
     >
       <header
         className={cn(
-          "flex gap-3 h-18 px-3 sm:px-6 items-center justify-between w-full sm:gap-2",
+          "flex gap-3 pt-4 pb-1 sm:pt-3 sm:pb-3 px-3 sm:px-6 items-center justify-between w-full sm:gap-2",
         )}
       >
         <AppLogo />

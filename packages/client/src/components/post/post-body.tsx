@@ -14,7 +14,11 @@ const PostBody = ({ post }: PostBodyProps) => {
 
   return (
     <CardContent className="relative grid">
-      <PostContent text={content} className={hasMedia ? "mb-4 mt-1" : "mt-1"} />
+      <PostContent
+        text={content}
+        id={post._id}
+        className={hasMedia ? "mb-4 mt-1" : "mt-1"}
+      />
 
       {hasMedia && <PostMediaGrid media={media} />}
 
