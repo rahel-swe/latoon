@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { Avatar } from '@latoon/ui/components/avatar';
-import { Badge } from '@latoon/ui/components/badge';
-import { Button } from '@latoon/ui/components/button';
-import { Card, CardContent, CardHeader } from '@latoon/ui/components/card';
-import { Skeleton } from '@latoon/ui/components/skeleton';
-import PostCardFooterSkeleton from './post-card-footer-skeleton';
+import { Avatar } from "@latoon/ui/components/avatar";
+import { Badge } from "@latoon/ui/components/badge";
+import { Button } from "@latoon/ui/components/button";
+import { Card, CardContent, CardHeader } from "@latoon/ui/components/card";
+import { Skeleton } from "@latoon/ui/components/skeleton";
+import PostCardFooterSkeleton from "./post-card-footer-skeleton";
 
 const PostCardSkeleton = () => {
   return (
@@ -38,7 +38,7 @@ const PostCardSkeleton = () => {
       <CardContent className="space-y-3">
         <Skeleton className="h-4 w-full" /> {/* text line */}
         <Skeleton className="h-4 w-3/4" /> {/* text line */}
-        <Skeleton className="h-[calc(100dvh-25rem)] w-full rounded-md" />
+        <Skeleton className="h-[calc(100dvh-27rem)] sm:h-[calc(100dvh-25rem)] w-full rounded-md" />
         {/* media */}
       </CardContent>
 

@@ -17,7 +17,10 @@ export default function AppLayout({
   setRequestLocale(locale as Locale);
 
   return (
-    <div className="flex flex-col scrollbar-none" id="app-scroll-container">
+    <div
+      className="flex flex-col scrollbar-none max-h-dvh overflow-y-auto"
+      id="app-scroll-container"
+    >
       <AppHeader />
       <AppTabs />
       <div className="flex relative overflow-x-clip">

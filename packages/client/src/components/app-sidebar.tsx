@@ -10,13 +10,14 @@ import { Plus } from "lucide-react";
 import { useMediaQuery } from "@/src/hooks/use-media-query";
 import { Link } from "../i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useScrollStore } from "../store/scroll-store";
+import { useScrollDirection } from "../hooks/use-scroll-direction";
 
 const AppSidebar = () => {
   const t = useTranslations("Navigation");
   const pathname = usePathname();
   const isMobile = useMediaQuery("(max-width:40rem)");
-  const direction = useScrollStore((s) => s.direction);
+  const { scrollDirection } = useScrollDirection();
+
   const searchParams = useSearchParams();
   const view = searchParams.get("view");
 
@@ -34,7 +35,7 @@ const AppSidebar = () => {
             size="icon-lg"
             className={cn(
               "fixed bottom-22 right-6 z-40 rounded-sm transition-transform duration-300 scale-100",
-              direction === "down" && "scale-0",
+              scrollDirection === "down" && "scale-0",
             )}
           >
             <Plus className="size-6" />

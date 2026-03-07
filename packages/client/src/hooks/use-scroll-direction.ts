@@ -1,15 +1,18 @@
-import { useEffect, RefObject } from "react";
-import { useScrollStore, ScrollDirection } from "@/src/store/scroll-store";
+import { useEffect, useState } from "react";
+
+export type ScrollDirection = "up" | "down" | "none";
 
 export const useScrollDirection = (
-  targetRef?: RefObject<HTMLElement | null>,
+  scrollContainerId?: string,
   throttleMs: number = 100,
 ) => {
-  const setDirection = useScrollStore((s) => s.setDirection);
+  const [scrollDirection, setScrollDirection] = useState<ScrollDirection>();
 
   useEffect(() => {
     // choose target: prefer ref if mounted, else window
-    const el: HTMLElement | Window | null = targetRef?.current ?? window;
+    const el: HTMLElement | Window | null =
+      document.getElementById(scrollContainerId ?? "app-scroll-container") ??
+      window;
     if (!el) return;
 
     let lastScrollY =
@@ -27,7 +30,7 @@ export const useScrollDirection = (
             ? "up"
             : "none";
 
-      setDirection(newDirection);
+      setScrollDirection(newDirection);
       lastScrollY = currentScrollY;
       ticking = false;
     };
@@ -41,5 +44,7 @@ export const useScrollDirection = (
 
     el.addEventListener("scroll", handleScroll, { passive: true });
     return () => el.removeEventListener("scroll", handleScroll);
-  }, [targetRef, throttleMs, setDirection]);
+  }, [scrollContainerId, throttleMs, setScrollDirection]);
+
+  return { scrollContainerId, scrollDirection };
 };
