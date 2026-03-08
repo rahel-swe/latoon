@@ -5,7 +5,7 @@ const PostsGridSkeleton = ({ className }: { className?: string }) => {
   return (
     <main
       className={cn(
-        "overflow-y-hidden sm:overflow-y-auto col-span-3 h-[calc(100dvh-4.55rem)] pt-27 sm:pt-11.5 md:pt-3 px-3",
+        "overflow-y-hidden sm:overflow-y-auto col-span-3 h-[calc(100dvh-4.5rem)] pt-27 sm:pt-11.5 md:pt-3 px-3",
         className,
       )}
     >

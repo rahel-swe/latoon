@@ -27,7 +27,7 @@ const PostsGrid = () => {
     <div
       id="posts-scroll-container"
       className={cn(
-        "sm:h-[calc(100vh-4.55rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pt-27 sm:pt-11.5 md:pt-3",
+        "sm:h-[calc(100vh-4.5rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pt-27 sm:pt-11.5 md:pt-3",
       )}
     >
       <InfiniteScroll

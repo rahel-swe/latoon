@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { PostModel } from "../models/post-model";
 import {
+  type EventType,
   type PostFormType,
   type PostStatus,
 } from "@contracts/shared/types/post-types";
@@ -9,6 +10,17 @@ import type { AuthenticatedRequest } from "../middleware/auth-middleware";
 import { UserModel } from "../models/user-model";
 import { postService } from "../services/post-service";
 import { likeService } from "../services/like-service";
+import type { DateRange } from "@contracts/shared/types/entities-type";
+
+export type PostFilterQuery = {
+  type?: EventType;
+  author?: string;
+  status?: PostStatus;
+  search?: string;
+  cursor?: string;
+  limit?: number;
+  dateRange?: DateRange;
+};
 
 export const postController = {
   // Create a new post
@@ -20,7 +32,6 @@ export const postController = {
     try {
       const result = postSchema.safeParse(req.body);
       if (!result.success) {
-        console.error("Validation failed:", req.body);
         res.status(400).json({ error: result.error.message });
         return;
       }
@@ -31,11 +42,7 @@ export const postController = {
         return;
       }
 
-      const postData = result.data;
-
-      // just for connecting with user
-      new UserModel();
-      const post = await postService.createPost(postData, userId);
+      const post = await postService.createPost(result.data, userId);
 
       res.status(201).json({
         success: true,
@@ -49,41 +56,9 @@ export const postController = {
 
   async getPostsFeed(req: Request, res: Response, next: NextFunction) {
     try {
-      const { type, author, status, search, cursor, limit = "9" } = req.query;
+      const data = req.query as PostFilterQuery;
 
-      const filter: Record<string, any> = {
-        ...(type && { type }),
-        ...(author && { author }),
-        ...(status && { status }),
-      };
-
-      let projection: Record<string, any> = {};
-      let sort: Record<string, any> = { createdAt: -1 };
-
-      if (search) {
-        const searchStr = String(search).trim();
-
-        if (searchStr.length < 7) {
-          // Regex search → no textScore
-          filter.content = { $regex: searchStr, $options: "i" };
-        } else {
-          // Full-text search → include textScore
-          filter.$text = { $search: searchStr };
-          projection = { score: { $meta: "textScore" } };
-          sort = { score: { $meta: "textScore" }, createdAt: -1 };
-        }
-      }
-
-      const limitNum = Number(limit);
-
-      if (cursor) filter.createdAt = { $lt: new Date(cursor as string) };
-
-      const posts = await postService.findPosts(
-        filter,
-        projection,
-        sort,
-        limitNum,
-      );
+      const posts = await postService.getPosts(data);
 
       const nextCursor =
         posts.length > 0
@@ -94,11 +69,29 @@ export const postController = {
         success: true,
         data: posts,
         pagination: {
-          limit: limitNum,
+          limit: data.limit,
           nextCursor,
           hasNextPage: !!nextCursor,
         },
       });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  // Get events
+  async getEvents(req: Request, res: Response, next: NextFunction) {
+    try {
+      const data = req.query as PostFilterQuery;
+
+      const post = await postService.getEvents(data);
+
+      if (!post) {
+        res.status(404).json({ success: false, message: "Post not found" });
+        return;
+      }
+
+      res.json({ success: true, data: post });
     } catch (error) {
       next(error);
     }

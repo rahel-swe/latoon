@@ -22,7 +22,7 @@ const FeedViewLayout = () => {
   return (
     <>
       {view === "map" ? (
-        <div className="mt-27 sm:mt-0 h-[calc(100vh-6.77rem)] sm:sm:mt-0 sm:h-[calc(100vh-4.55rem)]">
+        <div className="mt-24 sm:mt-0 h-[calc(100vh-6rem)] sm:sm:mt-0 sm:h-[calc(100vh-4.5rem)]">
           <EventsMap filters={{ dateRange: "today" }} />
         </div>
       ) : (

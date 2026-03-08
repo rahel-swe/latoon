@@ -2,17 +2,15 @@
 
 import { authClient } from "@/src/lib/auth-client";
 import { usePostLikesQuery } from "@/src/queries/like-query";
-import { useCommentStore } from "@/src/store/comment-store";
-import { Button } from "@latoon/ui/components/button";
+import { usePostSavesQuery } from "@/src/queries/save-query";
 import { CardFooter } from "@latoon/ui/components/card";
 import { cn } from "@latoon/ui/lib/utils";
-import { MessageCircle } from "lucide-react";
 import PostCardFooterSkeleton from "../skeletons/post-card-footer-skeleton";
+import CopyLinkButton from "./copy-link-button";
 import LikesAvatars from "./likes-avatars";
+import PostCommentButton from "./post-comment-button";
 import PostLike from "./post-like";
 import PostSave from "./post-save";
-import { usePostSavesQuery } from "@/src/queries/save-query";
-import CopyLinkButton from "./copy-link-button";
 
 interface PostFooterProps {
   postId: string;
@@ -20,8 +18,6 @@ interface PostFooterProps {
 }
 
 const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
-  const { setOpen, setTargetPostId } = useCommentStore();
-
   const {
     data: likesResponse,
     isPending: likesPending,
@@ -48,17 +44,7 @@ const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
           userId={userId}
         />
 
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Comment on post"
-          onClick={() => {
-            setTargetPostId(postId);
-            setOpen(true);
-          }}
-        >
-          <MessageCircle className="size-4.5" />
-        </Button>
+        <PostCommentButton postId={postId} />
         <CopyLinkButton endpoint={`/feed/post/${postId}`} />
         <PostSave
           postId={postId}

@@ -47,7 +47,7 @@ const AppSidebar = () => {
     return (
       <Tabs
         className={cn(
-          "sm:sticky max-h-screen top-18 sm:h-[calc(100vh-4.55rem)] hidden sm:block",
+          "sm:sticky max-h-screen top-18 sm:h-[calc(100vh-4.5rem)] hidden sm:block",
         )}
         value={activeTab}
         orientation="vertical"
