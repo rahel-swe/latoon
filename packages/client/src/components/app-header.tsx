@@ -8,18 +8,22 @@ import AppLogo from "./app-logo";
 import SearchInput from "./form/search-input";
 import FeedTabs from "./feed-tabs";
 import { useScrollDirection } from "../hooks/use-scroll-direction";
+import { useSearchParams } from "next/navigation";
 
 export const AppHeader = () => {
   const { activeTab } = useActiveTab();
   const isMobile = useMediaQuery("(max-width:40rem)");
   const { scrollDirection } = useScrollDirection();
 
-  if (isMobile && !activeTab) return null;
+  const searchParams = useSearchParams();
+  const view = searchParams.get("view");
+
+  if ((isMobile && !activeTab) || (isMobile && view === "map")) return null;
 
   return (
     <div
       className={cn(
-        "fixed sm:sticky sm:top-0 z-40 transition-all duration-300 border-b bg-background/90 backdrop-blur-2xl w-full",
+        "fixed sm:sticky sm:top-0 z-40 transition-all duration-300 border-b bg-background/70 backdrop-blur-2xl w-full",
         isMobile && scrollDirection === "down" && "-translate-y-32",
       )}
     >

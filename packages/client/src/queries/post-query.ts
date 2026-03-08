@@ -5,11 +5,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import type {
-  Post,
-  PostFormType,
-  EventType,
-} from "@contracts/shared/types/post-types";
+import type { Post, PostFormType } from "@contracts/shared/types/post-types";
 import {
   createPost,
   deletePost,
@@ -17,16 +13,7 @@ import {
   getPosts,
   updatePost,
 } from "@/src/services/post-service";
-
-export type InfinitePostsQueryResponse = {
-  success: boolean;
-  data: Post[];
-  pagination?: {
-    nextCursor: string | null;
-    hasNextPage: boolean;
-    limit: number;
-  };
-};
+import { InfinitePostsQueryResponse } from "../types/post-entities";
 
 export const useInfinitePostsQuery = () => {
   const postQuery = usePostQueryStore((s) => s.postQuery);
@@ -36,8 +23,7 @@ export const useInfinitePostsQuery = () => {
     queryFn: async ({ pageParam = null }) => {
       const { data } = await getPosts({
         cursor: pageParam,
-        type: postQuery.type as EventType,
-        search: postQuery.searchText,
+        search: postQuery.search,
       });
       return data;
     },
@@ -59,8 +45,10 @@ export const useCreatePostMutation = () => {
   return useMutation<Post, Error, PostFormType>({
     mutationKey: ["posts", "create"],
     mutationFn: createPost,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["posts", "feed"] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["posts", "feed"] });
+      queryClient.invalidateQueries({ queryKey: ["events"] });
+    },
   });
 };
 
@@ -72,6 +60,7 @@ export const useUpdatePostMutation = () => {
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ["posts", "feed"] });
       queryClient.invalidateQueries({ queryKey: ["posts", "update", id] });
+      queryClient.invalidateQueries({ queryKey: ["events", id] });
     },
   });
 };
@@ -85,6 +74,7 @@ export const useDeletePostMutation = () => {
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ["posts", "feed"] });
       queryClient.invalidateQueries({ queryKey: ["posts", "update", id] });
+      queryClient.invalidateQueries({ queryKey: ["events", id] });
     },
   });
 };

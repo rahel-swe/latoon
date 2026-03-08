@@ -69,7 +69,7 @@ export const postController = {
         success: true,
         data: posts,
         pagination: {
-          limit: data.limit,
+          // limit: data.limit,
           nextCursor,
           hasNextPage: !!nextCursor,
         },
@@ -84,14 +84,26 @@ export const postController = {
     try {
       const data = req.query as PostFilterQuery;
 
-      const post = await postService.getEvents(data);
+      const posts = await postService.getEvents(data);
 
-      if (!post) {
+      if (!posts) {
         res.status(404).json({ success: false, message: "Post not found" });
         return;
       }
 
-      res.json({ success: true, data: post });
+      const nextCursor =
+        posts.length > 0
+          ? posts[posts.length - 1]?.createdAt.toISOString()
+          : null;
+
+      res.json({
+        success: true,
+        data: posts,
+        pagination: {
+          nextCursor,
+          hasNextPage: !!nextCursor,
+        },
+      });
     } catch (error) {
       next(error);
     }

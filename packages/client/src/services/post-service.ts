@@ -1,18 +1,20 @@
 import apiClient from "@/src/lib/api-client";
-import {
-  Post,
-  PostFormType,
-  EventType,
-} from "@contracts/shared/types/post-types";
+import { Post, PostFormType } from "@contracts/shared/types/post-types";
+import { DateRange } from "@contracts/shared/types/entities-type";
 
-type GetPostsParams = {
-  cursor?: unknown;
-  search?: string;
-  type?: EventType;
-};
-
-export const getPosts = (params: GetPostsParams = {}) =>
+export const getPosts = (params: { cursor?: unknown; search?: string } = {}) =>
   apiClient.get("/api/posts", {
+    params,
+  });
+
+export const getEvents = (
+  params: {
+    cursor?: unknown;
+    search?: string;
+    dateRange?: DateRange;
+  } = {},
+) =>
+  apiClient.get("/api/posts/events", {
     params,
   });
 
@@ -29,15 +31,11 @@ export const createPost = async (data: PostFormType) => {
 };
 
 export const updatePost = async ({ id, ...data }: { id: string }) => {
-  const res = await apiClient
-    .put(`/api/posts/${id}`, data)
-    .then((res) => res.data);
+  const res = await apiClient.put(`/api/posts/${id}`, data);
   return res.data;
 };
 
 export const deletePost = async (id: string) => {
-  const res = await apiClient
-    .delete(`/api/posts/${id}`)
-    .then((res) => res.data);
+  const res = await apiClient.delete(`/api/posts/${id}`);
   return res.data;
 };

@@ -41,7 +41,11 @@ const PostContent = ({
         className={cn("cursor-pointer")}
         onClick={() => router.push(`/feed/${id}`)}
       >
-        {expanded ? text : text.substring(0, maxChars) + "..."}
+        {text.length > maxChars
+          ? expanded
+            ? text
+            : text.substring(0, maxChars) + "..."
+          : text}
       </span>
       {isTruncated && (
         <span

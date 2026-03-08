@@ -9,12 +9,13 @@ const postsRouter = Router();
 // Posts
 postsRouter.get("/", postController.getPostsFeed);
 postsRouter.post("/", Authorize(), postController.createPost);
-postsRouter.get("/:id", Authorize(), postController.getPostById);
-postsRouter.put("/:id", Authorize(), postController.updatePost);
-postsRouter.delete("/:id", Authorize(), postController.deletePost);
 
 // Filter event from posts
 postsRouter.get("/events", postController.getEvents);
+
+postsRouter.get("/:id", Authorize(), postController.getPostById);
+postsRouter.put("/:id", Authorize(), postController.updatePost);
+postsRouter.delete("/:id", Authorize(), postController.deletePost);
 
 // Likes
 postsRouter.post("/:id/likes", Authorize(), likeController.likePost);
