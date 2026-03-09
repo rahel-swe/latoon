@@ -20,7 +20,7 @@ export const postRepository = {
   ) {
     return PostModel.find(filter, projection)
       .sort(sort)
-      .limit(limit)
+      .limit(limit + 1)
       .populate("author", "name image");
   },
 

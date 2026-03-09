@@ -18,7 +18,7 @@ export default function AppLayout({
 
   return (
     <div
-      className="flex flex-col scrollbar-none max-h-dvh overflow-y-auto"
+      className="flex flex-col max-h-dvh overflow-y-auto"
       id="app-scroll-container"
     >
       <AppHeader />

@@ -8,11 +8,21 @@ import InfiniteScroll from "react-infinite-scroll-component";
 import PostCardSkeleton from "../skeletons/post-card-skeleton";
 import PostsGridSkeleton from "../skeletons/posts-grid-skeleton";
 import PostCard from "./post-card";
+import { useMemo } from "react";
 
 const PostsGrid = () => {
-  const { data, isError, fetchNextPage, error, hasNextPage, isPending } =
-    useInfinitePostsQuery();
+  const {
+    data,
+    isError,
+    fetchNextPage,
+    error,
+    hasNextPage,
+    isPending,
+    isFetchingNextPage,
+  } = useInfinitePostsQuery();
   const isMobile = useMediaQuery("(max-width:40rem)");
+
+  const posts = useMemo(() => data?.pages.flatMap((p) => p.data) ?? [], [data]);
 
   if (isPending) return <PostsGridSkeleton className="" />;
 
@@ -21,30 +31,26 @@ const PostsGrid = () => {
       <p className="text-center text-red-400 py-4 text-lg">{error?.message}</p>
     );
 
-  const posts = data?.pages.flatMap((page) => page.data) ?? [];
-
   return (
     <div
       id="posts-scroll-container"
       className={cn(
-        "sm:h-[calc(100vh-4.5rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pt-27 sm:pt-11.5 md:pt-3",
+        "sm:h-[calc(100vh-4.5rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pt-18 sm:pt-2.5 md:pt-3",
       )}
     >
       <InfiniteScroll
+        key={isMobile ? "mobile-scroll" : "desktop-scroll"}
         dataLength={posts.length}
         next={fetchNextPage}
-        hasMore={!!hasNextPage}
+        hasMore={hasNextPage}
         scrollableTarget={
           isMobile ? "app-scroll-container" : "posts-scroll-container"
         }
-        loader={<PostCardSkeleton />}
+        loader={isFetchingNextPage ? <PostCardSkeleton /> : null}
         className="w-full sm:px-2 mb-10 sm:mb-0"
-        style={{ overflow: "visible" }}
       >
         {posts.map((post: Post) => (
-          <div key={post._id} className="sm:mb-3">
-            <PostCard post={post} />
-          </div>
+          <PostCard key={post._id} post={post} className="sm:mb-3" />
         ))}
       </InfiniteScroll>
     </div>

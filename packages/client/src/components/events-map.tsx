@@ -8,24 +8,34 @@ import {
 } from "@latoon/ui/components/map";
 import { useTranslations } from "next-intl";
 import { Post } from "@contracts/shared/types/post-types";
-import { useState } from "react";
 import { cn } from "@latoon/ui/lib/utils";
 import EventLocationMarker from "./event-location-marker";
+import { NavigateOptions } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import { Locale } from "next-intl";
+import { Coordinates } from "./location-map";
 
 export type Event = Required<Post>;
 
 type EventsMapProps = {
   events: Event[];
   className?: string;
+  routerPush: (
+    href: string,
+    options?:
+      | (Partial<NavigateOptions> & {
+          locale?: Locale;
+        })
+      | undefined,
+  ) => void;
 };
 
-const EventsMap = ({ events, className }: EventsMapProps) => {
+const EventsMap = ({ events, className, routerPush }: EventsMapProps) => {
   const tMap = useTranslations("Map");
-  const [center, setCenter] = useState<[number, number]>([69.1723, 34.5281]);
+  const center: Coordinates = [69.1723, 34.5281];
 
   return (
     <Map center={center} zoom={4.5} className={cn("min-h-100", className)}>
-      <MapControls showFullscreen showZoom={false} />
+      <MapControls showFullscreen showZoom />
 
       {events.map((e) => (
         <MapMarker
@@ -36,29 +46,13 @@ const EventsMap = ({ events, className }: EventsMapProps) => {
           <MarkerContent>
             <EventLocationMarker
               onClick={() => {
-                setCenter([e.location!.longitude, e.location!.latitude]);
+                routerPush(`/feed/${e._id}`);
               }}
               type={e.type}
             />
           </MarkerContent>
         </MapMarker>
       ))}
-
-      {/* {events.map(({ _id, location, type }) => (
-        <MapMarker
-          key={_id}
-          longitude={events[0].location?.longitude}
-          latitude={events[0].location?.latitude}
-          onClick={() =>
-            setCenter([
-              events[1].location?.longitude,
-              events[1].location?.latitude,
-            ])
-          }
-        >
-          <EventLocationMarker type={"news"} />
-        </MapMarker>
-      ))} */}
     </Map>
   );
 };

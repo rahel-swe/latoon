@@ -58,18 +58,12 @@ export const postController = {
     try {
       const data = req.query as PostFilterQuery;
 
-      const posts = await postService.getPosts(data);
-
-      const nextCursor =
-        posts.length > 0
-          ? posts[posts.length - 1]?.createdAt.toISOString()
-          : null;
+      const { posts, nextCursor } = await postService.getPosts(data);
 
       res.json({
         success: true,
         data: posts,
         pagination: {
-          // limit: data.limit,
           nextCursor,
           hasNextPage: !!nextCursor,
         },
@@ -84,24 +78,20 @@ export const postController = {
     try {
       const data = req.query as PostFilterQuery;
 
-      const posts = await postService.getEvents(data);
+      const { eventsData, nextCursor, hasNextPage } =
+        await postService.getEvents(data);
 
-      if (!posts) {
-        res.status(404).json({ success: false, message: "Post not found" });
+      if (!eventsData) {
+        res.status(404).json({ success: false, message: "Event not found" });
         return;
       }
 
-      const nextCursor =
-        posts.length > 0
-          ? posts[posts.length - 1]?.createdAt.toISOString()
-          : null;
-
       res.json({
         success: true,
-        data: posts,
+        data: eventsData,
         pagination: {
           nextCursor,
-          hasNextPage: !!nextCursor,
+          hasNextPage,
         },
       });
     } catch (error) {

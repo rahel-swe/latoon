@@ -5,10 +5,11 @@ import { Badge } from "@latoon/ui/components/badge";
 import { Card, CardContent, CardHeader } from "@latoon/ui/components/card";
 import { Skeleton } from "@latoon/ui/components/skeleton";
 import PostCardFooterSkeleton from "./post-card-footer-skeleton";
+import { cn } from "@latoon/ui/lib/utils";
 
-const PostCardSkeleton = () => {
+const PostCardSkeleton = ({ className }: { className?: string }) => {
   return (
-    <Card className="w-full border-0 sm:border">
+    <Card className={cn("w-full border-0 sm:border", className)}>
       {/* Header */}
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
         {/* Left side: profile image + name/date */}

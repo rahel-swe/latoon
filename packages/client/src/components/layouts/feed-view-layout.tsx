@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import PostsGrid from "../post/posts-grid";
 import { useMediaQuery } from "../../hooks/use-media-query";
 import EventsContainer from "../events-container";
+import NavigateEventsMap from "../navigate-events-map";
 
 const FeedViewLayout = () => {
   const searchParams = useSearchParams();
@@ -19,7 +20,18 @@ const FeedViewLayout = () => {
 
   const view = searchParams.get("view");
 
-  return <>{view === "map" ? <EventsContainer /> : <PostsGrid />}</>;
+  return (
+    <>
+      {view === "map" ? (
+        <EventsContainer />
+      ) : (
+        <>
+          <PostsGrid />
+          <NavigateEventsMap />
+        </>
+      )}
+    </>
+  );
 };
 
 export default FeedViewLayout;

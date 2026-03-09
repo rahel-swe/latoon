@@ -40,16 +40,28 @@ export const postService = {
     }
 
     if (cursor) filter.createdAt = { $lt: new Date(cursor as string) };
+    const posts = await postRepository.getPosts(
+      filter,
+      projection,
+      sort,
+      limit,
+    );
 
-    return postRepository.getPosts(filter, projection, sort, limit);
+    const nextCursor =
+      posts.length > 0
+        ? posts[posts.length - 1]?.createdAt.toISOString()
+        : null;
+
+    return {
+      posts,
+      nextCursor,
+    };
   },
 
   async getEvents(data: PostFilterQuery) {
     const { author, status, search, cursor, limit = 9, dateRange } = data;
 
-    const filter: Record<string, any> = {
-      event: true,
-    };
+    const filter: Record<string, any> = { event: true };
 
     if (author) filter.author = author;
     if (status) filter.status = status;
@@ -58,34 +70,55 @@ export const postService = {
       const searchStr = String(search).trim();
 
       if (searchStr.length < 7) {
-        // Regex search → no textScore
         filter.content = { $regex: searchStr, $options: "i" };
-      } else
-        // Full-text search → include textScore
+      } else {
         filter.$text = { $search: searchStr };
+      }
     }
 
     if (dateRange === "today")
       filter.createdAt = { $gte: startOfToday(), $lte: endOfToday() };
+    //
     else if (dateRange === "yesterday")
       filter.createdAt = {
         $gte: subDays(startOfToday(), 1),
         $lte: subDays(endOfToday(), 1),
       };
+    //
     else if (dateRange === "last7days")
       filter.createdAt = { $gte: subDays(new Date(), 7) };
+    //
     else if (dateRange === "last30days")
       filter.createdAt = { $gte: subDays(new Date(), 30) };
 
     if (cursor) {
-      filter.createdAt = { ...filter.createdAt, $lt: new Date(cursor) };
+      filter.createdAt = {
+        ...(filter.createdAt || {}),
+        $lt: new Date(cursor),
+      };
     }
 
-    const sort: Record<string, any> = search
+    const sort = search
       ? { score: { $meta: "textScore" }, createdAt: -1 }
       : { createdAt: -1 };
 
-    return postRepository.getPosts(filter, {}, sort, limit);
+    const projection = search ? { score: { $meta: "textScore" } } : {};
+
+    const events = await postRepository.getPosts(filter, {}, sort, limit);
+
+    const hasNextPage = events.length > limit;
+
+    const eventsData = hasNextPage ? events.slice(0, limit) : events;
+
+    const nextCursor = hasNextPage
+      ? events[events.length - 1]?.createdAt.toISOString()
+      : null;
+
+    return {
+      eventsData,
+      nextCursor,
+      hasNextPage,
+    };
   },
 
   async findPostById(id: string) {

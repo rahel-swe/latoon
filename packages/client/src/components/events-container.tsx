@@ -9,8 +9,14 @@ const EventsContainer = () => {
     customRouter: useNextIntlRouter,
   });
 
-  const { data, isPending, isFetching, error, hasNextPage, fetchNextPage } =
-    useInfiniteEventQuery();
+  const {
+    data,
+    isPending,
+    error,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+  } = useInfiniteEventQuery();
 
   if (isPending) return <p>Loading events...</p>;
 
@@ -26,14 +32,13 @@ const EventsContainer = () => {
       >
         Posts
       </Button>
-      <EventsMap events={events as Event[]} />
+      <EventsMap events={events as Event[]} routerPush={router.push} />
       <Button
         className="absolute inset-s-2 bottom-2"
         onClick={() => fetchNextPage()}
-        disabled={!hasNextPage || isFetching}
+        disabled={!hasNextPage || isFetchingNextPage}
       >
-        More
-        {isFetching && "Fetching...."}
+        {isFetchingNextPage ? "Loading..." : "More"}
       </Button>
     </div>
   );
