@@ -21,11 +21,12 @@ export const postRepository = {
     return PostModel.find(filter, projection)
       .sort(sort)
       .limit(limit + 1)
-      .populate("author", "name image");
+      .populate("author", "name image")
+      .lean();
   },
 
   async findPostById(id: string) {
-    return PostModel.findById(id).populate("author", "name photo");
+    return PostModel.findById(id).populate("author", "name photo").lean();
   },
 
   async updatePost(
@@ -57,7 +58,7 @@ export const postRepository = {
         returnDocument: "after",
         runValidators: true,
       },
-    );
+    ).lean();
   },
 
   async deletePost(id: string) {

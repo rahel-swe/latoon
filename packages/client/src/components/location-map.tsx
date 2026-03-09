@@ -45,7 +45,7 @@ const LocationMap = ({
         eventCoodinates ?? [67.01679856239866, 34.452628733368456]
       }
       zoom={4.3}
-      className="rounded-lg grow overflow-hidden rtl:font-arb ltr:font-eng"
+      className="rounded-lg grow overflow-hidden rtl:font-arb ltr:font-eng min-h-80 h-full w-full"
     >
       {routeCoords.length > 0 && <MapRoute coordinates={routeCoords} />}
 

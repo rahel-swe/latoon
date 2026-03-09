@@ -1,11 +1,7 @@
-import FeedViewLayout from "@/src/components/layouts/feed-view-layout";
+import PostsGrid from "@/src/components/post/posts-grid";
 
 const FeedPage = () => {
-  return (
-    <div className="w-full grid">
-      <FeedViewLayout />
-    </div>
-  );
+  return <PostsGrid />;
 };
 
 export default FeedPage;

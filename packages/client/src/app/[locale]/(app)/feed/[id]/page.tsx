@@ -1,7 +1,34 @@
-const PostDetailsPage = async ({ params }: { params: { id: string } }) => {
-  const { id } = await params;
+"use client";
 
-  return <div>Post Id: {id}</div>;
+import PostCard from "@/src/components/post/post-card";
+import PostCardSkeleton from "@/src/components/skeletons/post-card-skeleton";
+import { usePostByIdQuery } from "@/src/queries/post-query";
+import { cn } from "@latoon/ui/lib/utils";
+import { useParams } from "next/navigation";
+
+const PostDetailsPage = () => {
+  const { id } = useParams();
+
+  const { data, isPending, error } = usePostByIdQuery(id as string);
+
+  if (isPending) return <PostCardSkeleton className="pt-3 sm:pt-2" />;
+
+  if (error)
+    return (
+      <p className="text-center text-red-400 py-4 text-lg">{error?.message}</p>
+    );
+
+  const postData = data.data;
+
+  return (
+    <div
+      className={cn(
+        "sm:h-[calc(100vh-4.5rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 py-2 sm:px-2",
+      )}
+    >
+      <PostCard post={postData} />
+    </div>
+  );
 };
 
 export default PostDetailsPage;

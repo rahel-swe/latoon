@@ -6,7 +6,6 @@ import type { Post } from "@contracts/shared/types/post-type";
 import { cn } from "@latoon/ui/lib/utils";
 import InfiniteScroll from "react-infinite-scroll-component";
 import PostCardSkeleton from "../skeletons/post-card-skeleton";
-import PostsGridSkeleton from "../skeletons/posts-grid-skeleton";
 import PostCard from "./post-card";
 import { useMemo } from "react";
 
@@ -24,7 +23,7 @@ const PostsGrid = () => {
 
   const posts = useMemo(() => data?.pages.flatMap((p) => p.data) ?? [], [data]);
 
-  if (isPending) return <PostsGridSkeleton />;
+  if (isPending) return <PostCardSkeleton />;
 
   if (isError)
     return (
@@ -35,7 +34,7 @@ const PostsGrid = () => {
     <div
       id="posts-scroll-container"
       className={cn(
-        "sm:h-[calc(100vh-4.5rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pt-18 sm:pt-2.5 md:pt-3",
+        "sm:h-[calc(100vh-4.5rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pt-18 sm:py-2 sm:px-2  mb-10 sm:mb-0",
       )}
     >
       <InfiniteScroll
@@ -47,7 +46,6 @@ const PostsGrid = () => {
           isMobile ? "app-scroll-container" : "posts-scroll-container"
         }
         loader={isFetchingNextPage ? <PostCardSkeleton /> : null}
-        className="w-full sm:px-2 mb-10 sm:mb-0"
       >
         {posts.map((post: Post) => (
           <PostCard key={post._id} post={post} className="sm:mb-3" />

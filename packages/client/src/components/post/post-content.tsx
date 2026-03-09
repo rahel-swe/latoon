@@ -16,7 +16,7 @@ interface PostContentProps {
 
 const PostContent = ({
   text,
-  maxChars = 173,
+  maxChars = 170,
   className,
   id,
 }: PostContentProps) => {
@@ -44,23 +44,23 @@ const PostContent = ({
         {text.length > maxChars
           ? expanded
             ? text
-            : text.substring(0, maxChars) + "..."
+            : text.substring(0, maxChars) + " "
           : text}
       </span>
       {isTruncated && (
         <span
-          className={`ms-1 mt-1 items-center gap-0.5 cursor-pointer whitespace-nowrap border-b text-sky-400`}
+          className={`mt-1 items-center gap-0.5 cursor-pointer whitespace-nowrap border-b text-sky-400`}
           onClick={() => setExpanded((e) => !e)}
           aria-expanded={expanded}
         >
           {expanded ? (
             <>
-              less
+              Less
               <ChevronUp className="inline" size={15} />
             </>
           ) : (
             <>
-              more
+              More
               <ChevronDown className="inline" size={15} />
             </>
           )}

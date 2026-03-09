@@ -9,41 +9,48 @@ import { cn } from "@latoon/ui/lib/utils";
 
 const PostCardSkeleton = ({ className }: { className?: string }) => {
   return (
-    <Card className={cn("w-full border-0 sm:border", className)}>
-      {/* Header */}
-      <CardHeader className="flex flex-row items-center justify-between space-y-0">
-        {/* Left side: profile image + name/date */}
-        <div className="flex items-center gap-2">
-          <Avatar className="size-12">
-            <Skeleton className="h-full w-full rounded-full" />
-          </Avatar>
-          <div className="flex flex-col gap-1">
-            <Skeleton className="h-4 w-24" /> {/* name */}
-            <Skeleton className="h-3 w-16" /> {/* date */}
+    <div
+      className={cn(
+        "col-span-3 h-[calc(100dvh-6rem)] pt-18 pb-2 sm:pt-2 sm:px-2",
+        className,
+      )}
+    >
+      <Card className={cn("w-full border-0 sm:border", className)}>
+        {/* Header */}
+        <CardHeader className="flex flex-row items-center justify-between space-y-0">
+          {/* Left side: profile image + name/date */}
+          <div className="flex items-center gap-2">
+            <Avatar className="size-12">
+              <Skeleton className="h-full w-full rounded-full" />
+            </Avatar>
+            <div className="flex flex-col gap-1">
+              <Skeleton className="h-4 w-24" /> {/* name */}
+              <Skeleton className="h-3 w-16" /> {/* date */}
+            </div>
           </div>
-        </div>
 
-        {/* Right side: badge + three dots */}
-        <div className="flex items-center gap-3">
-          <Badge variant="secondary">
-            <Skeleton className="h-4 w-10" />
-          </Badge>
+          {/* Right side: badge + three dots */}
+          <div className="flex items-center gap-3">
+            <Badge variant="secondary">
+              <Skeleton className="h-4 w-10" />
+            </Badge>
 
-          <Skeleton className="h-5.5 w-2" />
-        </div>
-      </CardHeader>
+            <Skeleton className="h-5.5 w-2" />
+          </div>
+        </CardHeader>
 
-      {/* Body: text + media */}
-      <CardContent className="space-y-3 flex flex-col">
-        <Skeleton className="h-4 w-full shrink" /> {/* text line */}
-        <Skeleton className="h-4 w-3/4 shrink" /> {/* text line */}
-        <Skeleton className="h-[calc(100dvh-27rem)] sm:h-[calc(100dvh-25rem)] md:h-[calc(100dvh-21.5rem)] w-full rounded-md" />
-        {/* media */}
-      </CardContent>
+        {/* Body: text + media */}
+        <CardContent className="space-y-3 flex flex-col">
+          <Skeleton className="h-4 w-full shrink" /> {/* text line */}
+          <Skeleton className="h-4 w-3/4 shrink" /> {/* text line */}
+          <Skeleton className="h-[calc(100dvh-27rem)] sm:h-[calc(100dvh-25rem)] md:h-[calc(100dvh-21.5rem)] w-full rounded-md" />
+          {/* media */}
+        </CardContent>
 
-      {/* Footer */}
-      <PostCardFooterSkeleton />
-    </Card>
+        {/* Footer */}
+        <PostCardFooterSkeleton />
+      </Card>
+    </div>
   );
 };
 export default PostCardSkeleton;
