@@ -30,14 +30,14 @@ const AppTabs = ({ className }: { className?: string }) => {
     <nav
       className={cn(
         "fixed inset-x-0 bottom-0 z-30 sm:hidden",
-        "border-t border-border/60 bg-background/90 backdrop-blur-lg",
-        "pb-[calc(env(safe-area-inset-bottom,0)+0.25rem)] pt-1.5 rounded-t-4xl transition-all duration-300",
+        "border-t border-border/60 bg-background/90 backdrop-blur-lg h-18",
+        "rounded-t-4xl transition-all duration-300",
         className,
         isMobile && scrollDirection === "down" && "translate-y-30",
       )}
       aria-label="Main navigation"
     >
-      <ul className="mx-auto flex items-stretch justify-between px-2">
+      <ul className="mx-auto flex items-stretch justify-between h-full px-2">
         {TABS_ITEMS.map(({ value, to, icon: Icon }) => {
           return (
             <li key={value} className="flex-1">
@@ -45,7 +45,7 @@ const AppTabs = ({ className }: { className?: string }) => {
                 href={to}
                 prefetch={false}
                 className={cn(
-                  "group flex h-15 flex-col items-center justify-center",
+                  "group flex flex-col items-center justify-center h-full",
 
                   isActive(value) ? "text-primary" : "text-muted-foreground",
                 )}
@@ -60,7 +60,7 @@ const AppTabs = ({ className }: { className?: string }) => {
                     )}
                     strokeWidth={2}
                   />
-                  <span className="text-[0.7rem] font-bold">
+                  <span className="text-[0.6rem] font-bold">
                     {t(value === "posts" ? "feed" : value)}
                   </span>
                   <span

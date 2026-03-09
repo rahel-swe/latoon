@@ -1,4 +1,4 @@
-import { FileStatus, FileType } from '@contracts/shared/types/file-types';
+import { FileStatus, FileType } from "@contracts/shared/types/entities-type";
 
 export type FileRecord = {
   type: FileType;

@@ -2,15 +2,18 @@ import {
   APP_BUCKET,
   generateFileKey,
   getFileExtension,
-} from '@/src/lib/file/file-utils';
-import { supabaseClient } from '@/src/lib/supabase-client';
-import { FileOperationResult } from '@/src/types/file-types';
-import type { AppFile, FileStatus } from '@contracts/shared/types/file-types';
+} from "@/src/lib/file/file-utils";
+import { supabaseClient } from "@/src/lib/supabase-client";
+import { FileOperationResult } from "@/src/types/entities-type";
+import type {
+  AppFile,
+  FileStatus,
+} from "@contracts/shared/types/entities-type";
 
 export const uploadFile = async (
   incomingFile: AppFile,
   bucket: string = APP_BUCKET,
-  cacheTime: string = '31536000',
+  cacheTime: string = "31536000",
 ): Promise<FileOperationResult> => {
   if (!incomingFile.file)
     return {
@@ -47,7 +50,7 @@ export const uploadFile = async (
         error: `Failed to get public URL for file: ${targetKey}`,
       };
 
-    if (incomingFile.url.startsWith('blob:'))
+    if (incomingFile.url.startsWith("blob:"))
       URL.revokeObjectURL(incomingFile.url);
 
     return {
@@ -56,7 +59,7 @@ export const uploadFile = async (
         incomingFileKey: incomingFile.key,
         url: publicUrlData.publicUrl,
         key: uploadData!.path,
-        status: 'uploaded' as FileStatus,
+        status: "uploaded" as FileStatus,
         file: undefined,
         type: incomingFile.type,
       },
@@ -67,7 +70,7 @@ export const uploadFile = async (
       success: false,
       file_key: incomingFile.key,
       error:
-        error.message || 'An unexpected error occurred during file upload.',
+        error.message || "An unexpected error occurred during file upload.",
     };
   }
 };

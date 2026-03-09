@@ -5,7 +5,7 @@ import {
   DialogTitle,
 } from "@latoon/ui/components/dialog";
 
-import { AppFile } from "@contracts/shared/types/file-types";
+import { AppFile } from "@contracts/shared/types/entities-type";
 import { X } from "lucide-react";
 import MediaCarousel from "./media-carousel";
 import { Button } from "@latoon/ui/components/button";

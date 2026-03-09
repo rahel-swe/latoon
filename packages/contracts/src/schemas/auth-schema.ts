@@ -1,5 +1,5 @@
-import z from 'zod';
-import { authErrorKeys } from '../types/auth-types';
+import z from "zod";
+import { authErrorKeys } from "../types/auth-type";
 
 export const signInFormSchema = z.object({
   email: z
@@ -35,5 +35,5 @@ export const signUpFormSchema = z
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: authErrorKeys.passwordsMismatch,
-    path: ['confirmPassword'],
+    path: ["confirmPassword"],
   });

@@ -1,6 +1,6 @@
 "use client";
 
-import { AppFile } from "@contracts/shared/types/file-types";
+import { AppFile } from "@contracts/shared/types/entities-type";
 import { AspectRatio } from "@latoon/ui/components/aspect-ratio";
 import Image from "next/image";
 import { useState } from "react";

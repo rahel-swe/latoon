@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useDeletePostMutation } from '@/src/queries/post-query';
-import { removeFilesFromSupabase } from '@/src/services/file/remove-file-service';
-import type { AppFile } from '@contracts/shared/types/file-types';
-import { DropdownMenuItem } from '@latoon/ui/components/dropdown-menu';
-import { toast } from '@latoon/ui/components/sonner';
-import { Trash } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useDeletePostMutation } from "@/src/queries/post-query";
+import { removeFilesFromSupabase } from "@/src/services/file/remove-file-service";
+import type { AppFile } from "@contracts/shared/types/entities-type";
+import { DropdownMenuItem } from "@latoon/ui/components/dropdown-menu";
+import { toast } from "@latoon/ui/components/sonner";
+import { Trash } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 const PostMenuDeleteItem = ({
   postId,
@@ -17,14 +17,14 @@ const PostMenuDeleteItem = ({
 }) => {
   const { mutateAsync } = useDeletePostMutation();
   const totalMediaKeys: string[] = media!.map((file) => file.key);
-  const t = useTranslations('Common');
+  const t = useTranslations("Common");
 
   const deletePost = async () => {
     try {
       await mutateAsync(postId);
-      await removeFilesFromSupabase('app_files', totalMediaKeys);
+      await removeFilesFromSupabase("app_files", totalMediaKeys);
 
-      toast.info('Your post was deleted successfully');
+      toast.info("Your post was deleted successfully");
     } catch (error) {
       toast.error(`Failed to delete post`);
       console.log(error);
@@ -33,7 +33,7 @@ const PostMenuDeleteItem = ({
 
   return (
     <DropdownMenuItem onClick={deletePost}>
-      <Trash /> {t('delete')}
+      <Trash /> {t("delete")}
     </DropdownMenuItem>
   );
 };

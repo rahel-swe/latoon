@@ -1,4 +1,4 @@
-import type { AppFile, FileType } from '@contracts/shared/types/file-types';
+import type { AppFile, FileType } from "@contracts/shared/types/entities-type";
 
 export const previewFiles = (
   filesInput: FileList | File[] | null,
@@ -27,7 +27,7 @@ export const previewFiles = (
       type,
       url: URL.createObjectURL(file),
       file,
-      status: 'preview',
+      status: "preview",
     };
   });
 

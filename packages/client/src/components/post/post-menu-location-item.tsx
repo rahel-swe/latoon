@@ -1,7 +1,8 @@
 import { Map } from "lucide-react";
 import { DropdownMenuItem } from "@latoon/ui/components/dropdown-menu";
 import MapDrawer from "../map-drawer";
-import { Location, EventType } from "@contracts/shared/types/post-types";
+import { EventType } from "@contracts/shared/types/post-types";
+import { Location } from "@contracts/shared/types/entities-type";
 import { useState } from "react";
 import { Coordinates } from "../location-map";
 import { useLocationQuery } from "@/src/hooks/use-location-query";

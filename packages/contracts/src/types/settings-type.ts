@@ -3,14 +3,14 @@ export type SettingsDataType = {
   notifications: {
     email: boolean;
     push: boolean;
-    digest: 'daily' | 'weekly' | 'off';
+    digest: "daily" | "weekly" | "off";
   };
   appearance: {
-    theme: 'light' | 'dark' | 'system';
-    fontSize: 'sm' | 'md' | 'lg';
+    theme: "light" | "dark" | "system";
+    fontSize: "sm" | "md" | "lg";
   };
   privacy: {
-    profileVisibility: 'public' | 'followers' | 'private';
+    profileVisibility: "public" | "private";
     blocked: string[];
   };
   security: {

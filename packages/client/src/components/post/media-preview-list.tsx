@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { removeFilesFromSupabase } from '@/src/services/file/remove-file-service';
-import type { AppFile } from '@contracts/shared/types/file-types';
-import { Button } from '@latoon/ui/components/button';
-import { cn } from '@latoon/ui/lib/utils';
-import { X } from 'lucide-react';
+import { removeFilesFromSupabase } from "@/src/services/file/remove-file-service";
+import type { AppFile } from "@contracts/shared/types/entities-type";
+import { Button } from "@latoon/ui/components/button";
+import { cn } from "@latoon/ui/lib/utils";
+import { X } from "lucide-react";
 
 const MediaPreviewList = ({
   isSubmitting: isSubmiting,
@@ -23,40 +23,40 @@ const MediaPreviewList = ({
     URL.revokeObjectURL(file.url);
     mediaFiles.forEach(({ key }, idx) => key === file.key && onRemove(idx));
 
-    if (!file.url.startsWith('blob'))
-      await removeFilesFromSupabase('app_files', [file.key]);
+    if (!file.url.startsWith("blob"))
+      await removeFilesFromSupabase("app_files", [file.key]);
   };
 
   const isMediaOne = mediaFiles.length === 1;
 
   return (
-    <div className={cn('w-full', className)}>
+    <div className={cn("w-full", className)}>
       {mediaFiles.length > 0 && (
         <div className="flex items-center px-2 pb-2 gap-2 overflow-x-auto max-w-dvw sm:max-w-[calc(100dvw-7.5rem)] w-full app-scrollbar-style scrollbar-h-0 sm:scrollbar-h-1.5">
           {mediaFiles.map((m) => (
             <div
               key={m.key}
               className={cn(
-                'relative group rounded-lg shrink-0 ',
-                isMediaOne ? 'w-full' : 'w-50',
+                "relative group rounded-lg shrink-0 ",
+                isMediaOne ? "w-full" : "w-50",
               )}
             >
-              {m.type === 'image' ? (
+              {m.type === "image" ? (
                 <img
                   src={m.url}
                   alt="uploaded preview"
                   className={cn(
-                    'w-full object-cover rounded-lg',
-                    isMediaOne ? 'h-auto' : 'max-h-45',
+                    "w-full object-cover rounded-lg",
+                    isMediaOne ? "h-auto" : "max-h-45",
                   )}
                 />
-              ) : m.type === 'video' ? (
+              ) : m.type === "video" ? (
                 <video
                   src={m.url}
                   controls
                   className={cn(
-                    'w-full rounded-lg bg-black',
-                    isMediaOne ? 'h-auto' : 'aspect-video',
+                    "w-full rounded-lg bg-black",
+                    isMediaOne ? "h-auto" : "aspect-video",
                   )}
                 />
               ) : null}

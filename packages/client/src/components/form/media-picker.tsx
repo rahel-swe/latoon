@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { ImageRole } from '@/src/lib/file/optimize-image';
-import { optimizedAndPreview } from '@/src/lib/file/optimized-and-preview';
-import { AppFile } from '@contracts/shared/types/file-types';
-import { InputGroupButton } from '@latoon/ui/components/input-group';
-import { toast } from '@latoon/ui/components/sonner';
-import { ImageIcon } from 'lucide-react';
-import React, { useRef } from 'react';
+import { ImageRole } from "@/src/lib/file/optimize-image";
+import { optimizedAndPreview } from "@/src/lib/file/optimized-and-preview";
+import { AppFile } from "@contracts/shared/types/entities-type";
+import { InputGroupButton } from "@latoon/ui/components/input-group";
+import { toast } from "@latoon/ui/components/sonner";
+import { ImageIcon } from "lucide-react";
+import React, { useRef } from "react";
 
-export type Context = 'post' | 'comment';
+export type Context = "post" | "comment";
 
 export type MediaPickerProps = {
   isSubmitting: boolean;
@@ -19,7 +19,7 @@ export type MediaPickerProps = {
 const MediaPicker = ({
   onMediaChange,
   isSubmitting,
-  imageRole = 'post',
+  imageRole = "post",
 }: MediaPickerProps) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -31,16 +31,16 @@ const MediaPicker = ({
       const { previews } = await optimizedAndPreview(files, imageRole);
 
       if (!previews?.length) {
-        toast.error('No valid files selected.');
+        toast.error("No valid files selected.");
         return;
       }
 
       onMediaChange(previews);
     } catch (err) {
       console.error(err);
-      toast.error('Failed to process media.');
+      toast.error("Failed to process media.");
     } finally {
-      e.target.value = '';
+      e.target.value = "";
     }
   };
 

@@ -1,6 +1,6 @@
-import { AppFile, FileType } from '@contracts/shared/types/file-types';
-import { ImageRole, optimizeImage } from './optimize-image';
-import { previewFiles } from './preview-file';
+import { AppFile, FileType } from "@contracts/shared/types/entities-type";
+import { ImageRole, optimizeImage } from "./optimize-image";
+import { previewFiles } from "./preview-file";
 
 export const optimizedAndPreview = async (
   files: FileList | File[] | null,
@@ -12,10 +12,10 @@ export const optimizedAndPreview = async (
   const filesArray = Array.from(files);
 
   const inferredType: FileType =
-    type ?? (filesArray[0].type.startsWith('video') ? 'video' : 'image');
+    type ?? (filesArray[0].type.startsWith("video") ? "video" : "image");
 
   const optimizedFiles =
-    inferredType === 'image'
+    inferredType === "image"
       ? await optimizeImage(filesArray, role)
       : filesArray;
 

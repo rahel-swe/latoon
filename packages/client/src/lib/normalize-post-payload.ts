@@ -1,5 +1,5 @@
 import type { PostFormType } from "@contracts/shared/types/post-types";
-import type { AppFile } from "@contracts/shared/types/file-types";
+import type { AppFile } from "@contracts/shared/types/entities-type";
 import { toast } from "@latoon/ui/components/sonner";
 
 export const normalizePostPayload = async ({

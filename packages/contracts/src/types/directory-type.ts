@@ -1,17 +1,17 @@
-import type { Location } from './post-types';
+import type { Location } from "./entities-type";
 
 export type DirectoryCategoryType =
-  | 'school'
-  | 'university'
-  | 'police-office'
-  | 'fire-department'
-  | 'hospital'
-  | 'government-office'
-  | 'library'
-  | 'transportation'
-  | 'utility-service' // electricity, water, telecom
-  | 'emergency-hotline'
-  | 'other';
+  | "school"
+  | "university"
+  | "police-office"
+  | "fire-department"
+  | "hospital"
+  | "government-office"
+  | "library"
+  | "transportation"
+  | "utility-service" // electricity, water, telecom
+  | "emergency-hotline"
+  | "other";
 
 export type Directory = {
   _id: string;
@@ -33,7 +33,7 @@ export type Directory = {
   description?: string;
   availability?: string; // e.g. "24/7", "Mon-Fri 8am-5pm"
   coverageArea?: string; // e.g. "Kabul City", "Nationwide"
-  verificationStatus?: 'verified' | 'pending' | 'unverified';
+  verificationStatus?: "verified" | "pending" | "unverified";
   createdAt: Date;
   updatedAt: Date;
 };

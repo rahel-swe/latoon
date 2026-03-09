@@ -1,17 +1,5 @@
 import z from "zod";
-
-const locationSchema = z.object({
-  latitude: z.number(),
-  longitude: z.number(),
-});
-
-const mediaSchema = z.object({
-  url: z.string(),
-  key: z.string(),
-  type: z.enum(["image", "video", "audio", "document", "unknown"]),
-  status: z.enum(["preview", "uploading", "uploaded", "failed"]),
-  file: z.instanceof(File).optional(), // ✅ safer than z.file()
-});
+import { locationSchema, mediaSchema } from "./entities-schema";
 
 // Base schema
 const baseSchema = z.object({

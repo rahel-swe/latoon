@@ -1,7 +1,7 @@
-import { supabaseClient } from '@/src/lib/supabase-client';
-import { AppFile, FileType } from '@contracts/shared/types/file-types';
-import { APP_BUCKET, cacheBustedUrl } from '@/src/lib/file/file-utils';
-import { FileOperationResult } from '@/src/types/file-types';
+import { supabaseClient } from "@/src/lib/supabase-client";
+import { AppFile, FileType } from "@contracts/shared/types/entities-type";
+import { APP_BUCKET, cacheBustedUrl } from "@/src/lib/file/file-utils";
+import { FileOperationResult } from "@/src/types/entities-type";
 
 export const overwriteFile = async (
   fileKey: string,
@@ -20,7 +20,7 @@ export const overwriteFile = async (
     const { data: uploadData, error } = await supabaseClient.storage
       .from(bucket)
       .update(fileKey, incomingFile.file, {
-        cacheControl: '36000',
+        cacheControl: "36000",
         upsert: true,
       });
 
@@ -35,7 +35,7 @@ export const overwriteFile = async (
       .from(bucket)
       .getPublicUrl(fileKey);
 
-    if (incomingFile.url.startsWith('blob:'))
+    if (incomingFile.url.startsWith("blob:"))
       URL.revokeObjectURL(incomingFile.url);
 
     const publicUrl = cacheBustedUrl(publicUrlData.publicUrl);
@@ -47,7 +47,7 @@ export const overwriteFile = async (
         error: `Failed to get public URL for file: ${fileKey}`,
       };
 
-    if (incomingFile.url.startsWith('blob:'))
+    if (incomingFile.url.startsWith("blob:"))
       URL.revokeObjectURL(incomingFile.url);
 
     return {
@@ -57,7 +57,7 @@ export const overwriteFile = async (
         file: incomingFile.file,
         key: uploadData.path,
         url: publicUrl,
-        status: 'uploaded',
+        status: "uploaded",
         type,
       },
     };
@@ -67,7 +67,7 @@ export const overwriteFile = async (
       success: false,
       file_key: incomingFile.key,
       error:
-        error.message || 'An unexpected error occurred during file upload.',
+        error.message || "An unexpected error occurred during file upload.",
     };
   }
 };

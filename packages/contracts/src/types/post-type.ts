@@ -1,6 +1,6 @@
 import type z from "zod";
-import type { postSchema } from "../schemas/post-schemas";
-import type { AppFile } from "./file-types";
+import type { postSchema } from "../schemas/post-schema";
+import type { AppFile, Author, Location } from "./entities-type";
 
 export type EventType =
   | "traffic"
@@ -27,21 +27,13 @@ export type PostCategoryType =
   | "vehicles"
   | "other";
 
-export type PostAuthor = {
-  _id: string;
-  name: string;
-  image: string;
-};
-
-export type Location = { longitude: number; latitude: number };
-
 export type Post = {
   _id: string;
   event: boolean;
   type?: EventType;
   content?: string | any;
   media?: AppFile[];
-  author: PostAuthor;
+  author: Author;
   location: Location;
   status?: PostStatus;
   verified: boolean;
@@ -54,7 +46,7 @@ export type Post = {
 export type Report = {
   _id: string;
   postId: string;
-  user: { _id: string; image?: string; name: string };
+  user: Author;
   reason?: string;
   createdAt: Date;
 };
@@ -68,7 +60,8 @@ export type Like = {
 export type Comment = {
   _id: string;
   postId: string;
-  author: { _id: string; image?: string; name: string };
+  reply: string[];
+  author: Author;
   text: string;
   createdAt: Date;
 };
@@ -76,13 +69,13 @@ export type Comment = {
 export type Share = {
   _id: string;
   postId: string;
-  user: { _id: string; image?: string; name: string };
+  user: Author;
 };
 
 export type Save = {
   _id: string;
   postId: string;
-  user: { _id: string; image?: string; name: string };
+  user: Author;
 };
 
 export type PostFormType = z.infer<typeof postSchema>;

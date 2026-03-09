@@ -1,4 +1,4 @@
-import type { AppFile } from "@contracts/shared/types/file-types";
+import type { AppFile } from "@contracts/shared/types/entities-type";
 import mongoose, { Schema } from "mongoose";
 
 const mediaSchema = new Schema<AppFile>(
