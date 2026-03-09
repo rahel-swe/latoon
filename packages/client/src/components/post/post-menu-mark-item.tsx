@@ -2,7 +2,7 @@
 
 import { useUpdatePostMutation } from "@/src/queries/post-query";
 import { Check } from "lucide-react";
-import type { PostStatus } from "@contracts/shared/types/post-types";
+import type { PostStatus } from "@contracts/shared/types/post-type";
 import { DropdownMenuItem } from "@latoon/ui/components/dropdown-menu";
 import { useTranslations } from "next-intl";
 import { Spinner } from "@latoon/ui/components/spinner";

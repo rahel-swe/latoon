@@ -7,7 +7,7 @@ import {
   MarkerContent,
 } from "@latoon/ui/components/map";
 import { useTranslations } from "next-intl";
-import { Post } from "@contracts/shared/types/post-types";
+import { Post } from "@contracts/shared/types/post-type";
 import { cn } from "@latoon/ui/lib/utils";
 import EventLocationMarker from "./event-location-marker";
 import { Coordinates } from "./location-map";

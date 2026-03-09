@@ -1,4 +1,4 @@
-import { Post } from "@contracts/shared/types/post-types";
+import { Post } from "@contracts/shared/types/post-type";
 
 export type PostsFilterQueryType = {
   cursor?: unknown;

@@ -5,7 +5,7 @@ import {
   BadgeHelp,
   type LucideIcon,
 } from "lucide-react";
-import type { PostStatus } from "@contracts/shared/types/post-types";
+import type { PostStatus } from "@contracts/shared/types/post-type";
 import { Badge } from "@latoon/ui/components/badge";
 import { useTranslations } from "next-intl";
 

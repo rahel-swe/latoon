@@ -2,7 +2,7 @@ import type {
   EventType,
   PostFormType,
   PostStatus,
-} from "@contracts/shared/types/post-types";
+} from "@contracts/shared/types/post-type";
 import { PostModel } from "../models/post-model";
 import { postRepository } from "../repositories/post-repository";
 import { endOfToday, startOfToday, subDays } from "date-fns";

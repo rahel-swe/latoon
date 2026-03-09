@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useCommentStore } from '@/src/store/comment-store';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
-import type { Comment } from '@contracts/shared/types/post-types';
-import CommentInput from '../form/comment-input';
-import { Separator } from '@latoon/ui/components/separator';
-import { Badge } from '@latoon/ui/components/badge';
+import { useCommentStore } from "@/src/store/comment-store";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+import type { Comment } from "@contracts/shared/types/post-type";
+import CommentInput from "../form/comment-input";
+import { Separator } from "@latoon/ui/components/separator";
+import { Badge } from "@latoon/ui/components/badge";
 
 const CommentSection = ({
   comments = [],
@@ -26,7 +26,7 @@ const CommentSection = ({
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.16, ease: 'easeInOut' }}
+          transition={{ duration: 0.16, ease: "easeInOut" }}
           className="w-full flex flex-col items-center gap-2"
         >
           <Separator className="" />
@@ -41,7 +41,7 @@ const CommentSection = ({
           </div>
           {!!visibleCount && (
             <Badge
-              variant={'outline'}
+              variant={"outline"}
               className="cursor-pointer"
               onClick={() => setVisibleCount(visibleCount + 5)}
             >

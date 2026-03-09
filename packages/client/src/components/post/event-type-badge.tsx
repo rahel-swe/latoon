@@ -1,5 +1,5 @@
 import { Badge } from "@latoon/ui/components/badge";
-import type { EventType } from "@contracts/shared/types/post-types";
+import type { EventType } from "@contracts/shared/types/post-type";
 import { EVENT_TYPE_BY_KEY } from "@/src/constants/event-types-items";
 import { cn } from "@latoon/ui/lib/utils";
 import { useTranslations } from "next-intl";

@@ -4,8 +4,8 @@ import {
   type EventType,
   type PostFormType,
   type PostStatus,
-} from "@contracts/shared/types/post-types";
-import { postSchema } from "@contracts/shared/schemas/post-schemas";
+} from "@contracts/shared/types/post-type";
+import { postSchema } from "@contracts/shared/schemas/post-schema";
 import type { AuthenticatedRequest } from "../middleware/auth-middleware";
 import { UserModel } from "../models/user-model";
 import { postService } from "../services/post-service";

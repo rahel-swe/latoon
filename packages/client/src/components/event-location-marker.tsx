@@ -1,4 +1,4 @@
-import { EventType } from "@contracts/shared/types/post-types";
+import { EventType } from "@contracts/shared/types/post-type";
 import { cn } from "@latoon/ui/lib/utils";
 import { EVENT_TYPE_BY_KEY } from "../constants/event-types-items";
 

@@ -3,7 +3,7 @@ import {
   useSavePostMutation,
   useUnsavePostMutation,
 } from "@/src/queries/save-query";
-import { Save } from "@contracts/shared/types/post-types";
+import { Save } from "@contracts/shared/types/post-type";
 import { toast } from "@latoon/ui/components/sonner";
 import { Toggle } from "@latoon/ui/components/toggle";
 import { Bookmark } from "lucide-react";

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { MapPin } from "lucide-react";
 
-import type { PostFormType } from "@contracts/shared/types/post-types";
+import type { PostFormType } from "@contracts/shared/types/post-type";
 import { InputGroupButton } from "@latoon/ui/components/input-group";
 import MapDrawer from "../map-drawer";
 import { cn } from "@latoon/ui/lib/utils";

@@ -1,10 +1,7 @@
 "use client";
 
 import { authClient } from "@/src/lib/auth-client";
-import type {
-  PostStatus,
-  EventType,
-} from "@contracts/shared/types/post-types";
+import type { PostStatus, EventType } from "@contracts/shared/types/post-type";
 import type { AppFile, Location } from "@contracts/shared/types/entities-type";
 import {
   DropdownMenu,

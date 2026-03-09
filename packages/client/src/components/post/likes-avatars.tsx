@@ -1,4 +1,4 @@
-import { Like } from "@contracts/shared/types/post-types";
+import { Like } from "@contracts/shared/types/post-type";
 import {
   AvatarGroup,
   Avatar,

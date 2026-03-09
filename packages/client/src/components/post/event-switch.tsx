@@ -1,4 +1,4 @@
-import { PostFormType } from "@contracts/shared/types/post-types";
+import { PostFormType } from "@contracts/shared/types/post-type";
 import { Label } from "@latoon/ui/components/label";
 import { Switch } from "@latoon/ui/components/switch";
 import { useTranslations } from "next-intl";

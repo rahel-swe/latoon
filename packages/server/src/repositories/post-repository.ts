@@ -1,4 +1,4 @@
-import type { PostFormType } from "@contracts/shared/types/post-types";
+import type { PostFormType } from "@contracts/shared/types/post-type";
 import { PostModel } from "../models/post-model";
 import { UserModel } from "../models/user-model";
 

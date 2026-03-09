@@ -1,4 +1,4 @@
-import type { Post } from "@contracts/shared/types/post-types";
+import type { Post } from "@contracts/shared/types/post-type";
 import { CardContent } from "@latoon/ui/components/card";
 import PostContent from "./post-content";
 import PostMediaGrid from "./post-media-grid";

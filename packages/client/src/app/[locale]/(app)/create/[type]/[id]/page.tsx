@@ -2,7 +2,7 @@ import PostEditForm from "@/src/components/post/post-edit-form";
 import { CreateType } from "@/src/constants/create-items";
 import CreateLayout from "@/src/components/layouts/create-layout";
 import { baseURL } from "@/src/lib/api-client";
-import { Post } from "@contracts/shared/types/post-types";
+import { Post } from "@contracts/shared/types/post-type";
 import { cookies } from "next/headers";
 
 // Explicit URL mapping

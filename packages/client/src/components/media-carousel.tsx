@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import type { Post } from "@contracts/shared/types/post-types";
+import type { Post } from "@contracts/shared/types/post-type";
 import {
   Carousel,
   CarouselContent,

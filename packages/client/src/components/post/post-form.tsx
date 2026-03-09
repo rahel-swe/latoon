@@ -1,6 +1,6 @@
 "use client";
 
-import { PostFormType } from "@contracts/shared/types/post-types";
+import { PostFormType } from "@contracts/shared/types/post-type";
 import { Button } from "@latoon/ui/components/button";
 import { Spinner } from "@latoon/ui/components/spinner";
 import { cn } from "@latoon/ui/lib/utils";

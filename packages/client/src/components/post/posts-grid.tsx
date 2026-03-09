@@ -2,7 +2,7 @@
 
 import { useMediaQuery } from "@/src/hooks/use-media-query";
 import { useInfinitePostsQuery } from "@/src/queries/post-query";
-import type { Post } from "@contracts/shared/types/post-types";
+import type { Post } from "@contracts/shared/types/post-type";
 import { cn } from "@latoon/ui/lib/utils";
 import InfiniteScroll from "react-infinite-scroll-component";
 import PostCardSkeleton from "../skeletons/post-card-skeleton";
@@ -24,7 +24,7 @@ const PostsGrid = () => {
 
   const posts = useMemo(() => data?.pages.flatMap((p) => p.data) ?? [], [data]);
 
-  if (isPending) return <PostsGridSkeleton className="" />;
+  if (isPending) return <PostsGridSkeleton />;
 
   if (isError)
     return (

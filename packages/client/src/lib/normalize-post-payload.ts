@@ -1,4 +1,4 @@
-import type { PostFormType } from "@contracts/shared/types/post-types";
+import type { PostFormType } from "@contracts/shared/types/post-type";
 import type { AppFile } from "@contracts/shared/types/entities-type";
 import { toast } from "@latoon/ui/components/sonner";
 

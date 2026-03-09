@@ -2,7 +2,7 @@ import {
   useLikePostMutation,
   useUnlikePostMutation,
 } from "@/src/queries/like-query";
-import { Like } from "@contracts/shared/types/post-types";
+import { Like } from "@contracts/shared/types/post-type";
 import { Toggle } from "@latoon/ui/components/toggle";
 import { cn } from "@latoon/ui/lib/utils";
 import { Heart } from "lucide-react";

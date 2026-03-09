@@ -5,7 +5,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import type { Post, PostFormType } from "@contracts/shared/types/post-types";
+import type { Post, PostFormType } from "@contracts/shared/types/post-type";
 import {
   createPost,
   deletePost,

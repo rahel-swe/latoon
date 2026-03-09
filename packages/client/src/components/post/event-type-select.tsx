@@ -2,7 +2,7 @@
 import { cn } from "@latoon/ui/lib/utils";
 
 import { EVENT_TYPES_ITEMS } from "@/src/constants/event-types-items";
-import { PostFormType } from "@contracts/shared/types/post-types";
+import { PostFormType } from "@contracts/shared/types/post-type";
 import {
   Select,
   SelectContent,

@@ -1,5 +1,5 @@
 import { DateRange } from "@contracts/shared/types/entities-type";
-import type { PostStatus, EventType } from "@contracts/shared/types/post-types";
+import type { PostStatus, EventType } from "@contracts/shared/types/post-type";
 import { create } from "zustand";
 
 export type EventQuery = {

@@ -3,7 +3,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@latoon/ui/components/avatar";
-import type { Post } from "@contracts/shared/types/post-types";
+import type { Post } from "@contracts/shared/types/post-type";
 import { CardHeader } from "@latoon/ui/components/card";
 import PostDropdownMenu from "./post-dropdown-menu";
 import EventTypeBadge from "./event-type-badge";

@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import PostForm from './post-form';
-import { usePostEditForm } from '@/src/hooks/use-post-edit';
-import { Post } from '@contracts/shared/types/post-types';
+import PostForm from "./post-form";
+import { usePostEditForm } from "@/src/hooks/use-post-edit";
+import { Post } from "@contracts/shared/types/post-type";
 
 const PostEditForm = ({ post }: { post: Post }) => {
   const { form, commitPostChanges, isUploading, isUpdating } =

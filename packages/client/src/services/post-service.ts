@@ -1,5 +1,5 @@
 import apiClient from "@/src/lib/api-client";
-import { Post, PostFormType } from "@contracts/shared/types/post-types";
+import { Post, PostFormType } from "@contracts/shared/types/post-type";
 import { DateRange } from "@contracts/shared/types/entities-type";
 
 export const getPosts = (params: { cursor?: unknown; search?: string } = {}) =>

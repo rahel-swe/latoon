@@ -1,4 +1,4 @@
-import { EventType } from "@contracts/shared/types/post-types";
+import { EventType } from "@contracts/shared/types/post-type";
 import {
   CalendarDays,
   Car,

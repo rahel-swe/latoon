@@ -1,4 +1,4 @@
-import type { Post } from "@contracts/shared/types/post-types";
+import type { Post } from "@contracts/shared/types/post-type";
 import { Card } from "@latoon/ui/components//card";
 import PostBody from "./post-body";
 import PostCardFooter from "./post-card-footer";
