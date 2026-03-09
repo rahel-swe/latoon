@@ -40,7 +40,10 @@ const LocationMap = ({
 
   return (
     <Map
-      center={userCoordinates ?? eventCoodinates ?? [69.1723, 34.5281]}
+      center={
+        userCoordinates ??
+        eventCoodinates ?? [67.01679856239866, 34.452628733368456]
+      }
       zoom={4.3}
       className="rounded-lg grow overflow-hidden rtl:font-arb ltr:font-eng"
     >

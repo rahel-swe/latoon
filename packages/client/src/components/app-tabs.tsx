@@ -1,6 +1,6 @@
 "use client";
 
-import { TABS_ITEMS } from "@/src/constants/tabs-sidebar";
+import { Tabs, TABS_ITEMS } from "@/src/constants/tabs-sidebar";
 import { cn } from "@latoon/ui/lib/utils";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -12,16 +12,19 @@ import { useEffect } from "react";
 
 const AppTabs = ({ className }: { className?: string }) => {
   const t = useTranslations("Navigation");
-  const { activeTab } = useActiveTab();
+  const { activeTab, currentRoute } = useActiveTab();
   const isMobile = useMediaQuery("(max-width:40rem)");
   const { scrollDirection } = useScrollDirection();
 
   const searchParams = useSearchParams();
-  const view = searchParams.get("view");
+  const view = searchParams.get("view") ?? "posts";
 
   useEffect(() => {}, []);
 
-  if (!activeTab || view === "map") return null;
+  if (!activeTab && currentRoute !== "feed") return null;
+
+  const isActive = (value: Tabs) =>
+    currentRoute === "feed" ? view === value : activeTab.value === value;
 
   return (
     <nav
@@ -36,8 +39,6 @@ const AppTabs = ({ className }: { className?: string }) => {
     >
       <ul className="mx-auto flex items-stretch justify-between px-2">
         {TABS_ITEMS.map(({ value, to, icon: Icon }) => {
-          const isActive = activeTab.value === value;
-
           return (
             <li key={value} className="flex-1">
               <Link
@@ -46,22 +47,26 @@ const AppTabs = ({ className }: { className?: string }) => {
                 className={cn(
                   "group flex h-15 flex-col items-center justify-center",
 
-                  isActive ? "text-primary" : "text-muted-foreground",
+                  isActive(value) ? "text-primary" : "text-muted-foreground",
                 )}
               >
                 <div className="flex flex-col items-center justify-center">
                   <Icon
                     className={cn(
                       "h-6.5 w-6.5",
-                      isActive ? "text-primary" : "text-muted-foreground",
+                      isActive(value)
+                        ? "text-primary"
+                        : "text-muted-foreground",
                     )}
                     strokeWidth={2}
                   />
-                  <span className="text-[0.7rem] font-bold">{t(value)}</span>
+                  <span className="text-[0.7rem] font-bold">
+                    {t(value === "posts" ? "feed" : value)}
+                  </span>
                   <span
                     className={cn(
                       "mb-0.5 h-1 w-4 rounded-full transition-colors duration-150",
-                      isActive ? "bg-primary" : "bg-transparent",
+                      isActive(value) ? "bg-primary" : "bg-transparent",
                     )}
                     aria-hidden="true"
                   />

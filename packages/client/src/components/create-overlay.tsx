@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useMediaQuery } from '@/src/hooks/use-media-query';
-import { toast } from '@latoon/ui/components/sonner';
+import { useMediaQuery } from "@/src/hooks/use-media-query";
+import { toast } from "@latoon/ui/components/sonner";
 
-import { useTranslations } from 'next-intl';
-import { useState } from 'react';
-import { CreateType } from '../constants/create-items';
-import { useActiveTab } from '../hooks/use-active-tab';
-import CreateDialog from './create-dialog';
-import { CreateDrawer } from './create-drawer';
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { CreateType } from "../constants/create-items";
+import { useActiveTab } from "../hooks/use-active-tab";
+import CreateDialog from "./create-dialog";
+import { CreateDrawer } from "./create-drawer";
 
 export type CreateOverlayProps = {
   triggerSlot: React.ReactNode;
@@ -16,19 +16,19 @@ export type CreateOverlayProps = {
 
 const CreateOverlay = ({ triggerSlot }: CreateOverlayProps) => {
   const [open, setOpen] = useState(false);
-  const isDesktop = useMediaQuery('(min-width: 40rem)');
-  const { activeTab } = useActiveTab();
-  const t = useTranslations('Common');
+  const isMobile = useMediaQuery("(max-width: 40rem)");
+  const { activeTab, currentRoute } = useActiveTab();
+  const t = useTranslations("Common");
 
   const handleItemClick = (type: CreateType) => {
-    if (type !== 'post') toast.info(t('toast.comingSoon'));
+    if (type !== "post") toast.info(t("toast.comingSoon"));
 
     setOpen(false);
   };
 
-  if (!activeTab && !isDesktop) return null;
+  if (isMobile && !activeTab && currentRoute !== "feed") return null;
 
-  return isDesktop ? (
+  return !isMobile ? (
     <CreateDialog
       open={open}
       triggerSlot={triggerSlot}

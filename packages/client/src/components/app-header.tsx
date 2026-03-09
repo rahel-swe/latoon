@@ -10,14 +10,15 @@ import { useScrollDirection } from "../hooks/use-scroll-direction";
 import { useSearchParams } from "next/navigation";
 
 export const AppHeader = () => {
-  const { activeTab } = useActiveTab();
+  const { activeTab, currentRoute } = useActiveTab();
   const isMobile = useMediaQuery("(max-width:40rem)");
   const { scrollDirection } = useScrollDirection();
 
   const searchParams = useSearchParams();
   const view = searchParams.get("view");
 
-  if (isMobile && (!activeTab || view === "map")) return null;
+  if (isMobile && ((!activeTab && currentRoute !== "feed") || view === "map"))
+    return null;
 
   return (
     <header

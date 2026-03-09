@@ -65,6 +65,7 @@ declare const messages: {
   },
   "Navigation": {
     "feed": "Feed",
+    "map": "Map",
     "help": "Help",
     "status": "Status",
     "learn": "Learn",

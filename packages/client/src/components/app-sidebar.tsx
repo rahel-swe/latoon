@@ -34,7 +34,7 @@ const AppSidebar = () => {
           <Button
             size="icon-lg"
             className={cn(
-              "fixed bottom-22 right-6 z-40 rounded-sm transition-transform duration-300 scale-100",
+              "fixed bottom-22 right-6 z-50 rounded-sm transition-transform duration-300 scale-100",
               scrollDirection === "down" && "scale-0",
             )}
           >
@@ -74,7 +74,7 @@ const AppSidebar = () => {
                   className="text-[0.73rem] rtl:text-sm 
                 font-semibold text-wrap"
                 >
-                  {t(value)}
+                  {t(value === "posts" ? "feed" : value)}
                 </span>
               </Link>
             </TabsTrigger>
