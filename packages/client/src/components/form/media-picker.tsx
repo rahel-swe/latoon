@@ -38,7 +38,7 @@ const MediaPicker = ({
       toast.error(`${rejected.length} file(s) exceed size limit`);
     }
 
-    if (!previews.length) {
+    if (!rejected.length && !previews.length) {
       toast.error("No valid files selected");
       return;
     }

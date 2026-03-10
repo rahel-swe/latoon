@@ -1,17 +1,15 @@
-'use client';
+"use client";
 
-import { Button } from '@latoon/ui/components/button';
 import {
   Drawer,
-  DrawerClose,
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-} from '@latoon/ui/components/drawer';
-import LocationMap, { LocationMapProps } from './location-map';
-import { useTranslations } from 'next-intl';
+} from "@latoon/ui/components/drawer";
+import DrawerCloseButton from "./drawer-close-button";
+import LocationMap, { LocationMapProps } from "./location-map";
 
 type MapDrawerProps = {
   drawerDescription: string;
@@ -29,8 +27,6 @@ const MapDrawer = ({
   onCoordsChange,
   userCoordinates,
 }: MapDrawerProps) => {
-  const tCommon = useTranslations('Common');
-
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="flex flex-col items-center h-full border px-4">
@@ -55,14 +51,7 @@ const MapDrawer = ({
         </div>
 
         <DrawerFooter className="shrink">
-          <DrawerClose asChild>
-            <Button
-              variant="outline"
-              className="mx-auto font-normal max-w-52 w-full"
-            >
-              {tCommon('close')}
-            </Button>
-          </DrawerClose>
+          <DrawerCloseButton />
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

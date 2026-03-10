@@ -11,6 +11,7 @@ import LikesAvatars from "./likes-avatars";
 import PostCommentButton from "./post-comment-button";
 import PostLike from "./post-like";
 import PostSave from "./post-save";
+import { APP_LINK } from "@/src/lib/api-client";
 
 interface PostFooterProps {
   postId: string;
@@ -45,7 +46,7 @@ const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
         />
 
         <PostCommentButton postId={postId} />
-        <CopyLinkButton endpoint={`/feed/post/${postId}`} />
+        <CopyLinkButton link={APP_LINK + `/feed/${postId}`} />
         <PostSave
           postId={postId}
           userId={userId}

@@ -18,15 +18,6 @@ export type EventType =
 export type PostStatus = "active" | "resolved" | "archived";
 // status: 'draft' | 'pending' | 'upcoming' | 'ongoing' | 'past' | 'cancelled';
 
-export type PostCategoryType =
-  | "documents"
-  | "electronics"
-  | "money"
-  | "people"
-  | "animals"
-  | "vehicles"
-  | "other";
-
 export type Post = {
   _id: string;
   event: boolean;
@@ -60,9 +51,9 @@ export type Like = {
 export type Comment = {
   _id: string;
   postId: string;
-  reply: string[];
+  parentId: string[];
   author: Author;
-  text: string;
+  content: string;
   createdAt: Date;
 };
 

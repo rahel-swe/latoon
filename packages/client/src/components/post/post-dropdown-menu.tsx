@@ -1,8 +1,8 @@
 "use client";
 
 import { authClient } from "@/src/lib/auth-client";
-import type { PostStatus, EventType } from "@contracts/shared/types/post-type";
 import type { AppFile, Location } from "@contracts/shared/types/entities-type";
+import type { EventType, PostStatus } from "@contracts/shared/types/post-type";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,12 +10,13 @@ import {
   DropdownMenuTrigger,
 } from "@latoon/ui/components/dropdown-menu";
 import { toast } from "@latoon/ui/components/sonner";
-import { Flag, MoreVertical, Share2 } from "lucide-react";
+import { Flag, MoreVertical } from "lucide-react";
 import { useTranslations } from "next-intl";
 import PostMenuDeleteItem from "./post-menu-delete-item";
 import PostMenuEditItem from "./post-menu-edit-item";
 import PostMenuLocationItem from "./post-menu-location-item";
 import PostMenuMarkItem from "./post-menu-mark-item";
+import PostMenuShareItem from "./post-menu-share-item";
 
 type PostDropdownMenuProps = {
   media?: AppFile[];
@@ -36,7 +37,6 @@ const PostDropdownMenu = ({
 }: PostDropdownMenuProps) => {
   const { data, isPending } = authClient.useSession();
   const tCommon = useTranslations("Common.toast");
-  const tPostMenu = useTranslations("Feed.postMenu");
 
   if (isPending) return;
 
@@ -61,10 +61,7 @@ const PostDropdownMenu = ({
         )}
 
         <PostMenuLocationItem location={location} postType={postType} />
-        <DropdownMenuItem>
-          <Share2 />
-          {tPostMenu("sharePost")}
-        </DropdownMenuItem>
+        <PostMenuShareItem postId={postId} />
       </DropdownMenuContent>
     </DropdownMenu>
   );

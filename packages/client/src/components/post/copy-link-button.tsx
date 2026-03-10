@@ -4,16 +4,20 @@ import { CheckCheck, Link } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-const APP_LINK = process.env.NEXT_PUBLIC_CLIENT_URL;
-
-const CopyLinkButton = ({ endpoint }: { endpoint: string }) => {
+const CopyLinkButton = ({
+  link,
+  className,
+}: {
+  link: string;
+  className?: string;
+}) => {
   const [copied, setCopied] = useState(false);
   const tCommon = useTranslations("Common.toast");
   const tEntity = useTranslations("Entities");
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(APP_LINK + endpoint);
+      await navigator.clipboard.writeText(link);
       setCopied(true);
       toast.success(tCommon("linkCopied", { entity: tEntity("post") }));
       // Reset after 2 seconds
@@ -29,6 +33,7 @@ const CopyLinkButton = ({ endpoint }: { endpoint: string }) => {
       aria-label="Copy link"
       variant={"ghost"}
       size="icon"
+      className={className}
     >
       {copied ? (
         <CheckCheck className="size-4.5" />
