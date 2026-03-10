@@ -26,7 +26,7 @@ export const postRepository = {
   },
 
   async findPostById(id: string) {
-    return PostModel.findById(id).populate("author", "name photo").lean();
+    return PostModel.findById(id).populate("author", "name image").lean();
   },
 
   async updatePost(

@@ -11,7 +11,7 @@ import { type Resolver, useForm } from "react-hook-form";
 import { useRouter as useNextIntlRouter } from "@/src/i18n/navigation";
 import { useRouter } from "@bprogress/next/app";
 
-export const usePostEditForm = (post: Post) => {
+export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
   const router = useRouter({
     customRouter: useNextIntlRouter,
   });
@@ -41,7 +41,8 @@ export const usePostEditForm = (post: Post) => {
 
   const commitPostChanges = form.handleSubmit(async (values) => {
     const payload = await normalizePostPayload({
-      values,
+      payload: values,
+      fileKeysToRemove,
       uploadPostMedia,
     });
 

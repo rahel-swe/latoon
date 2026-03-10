@@ -1,13 +1,13 @@
 "use client";
 
-import { removeFilesFromSupabase } from "@/src/services/file/remove-file-service";
 import type { AppFile } from "@contracts/shared/types/entities-type";
 import { Button } from "@latoon/ui/components/button";
 import { cn } from "@latoon/ui/lib/utils";
 import { X } from "lucide-react";
+import Image from "next/image";
 
 const MediaPreviewList = ({
-  isSubmitting: isSubmiting,
+  isSubmitting,
   className,
   mediaFiles,
   onRemove,
@@ -15,16 +15,27 @@ const MediaPreviewList = ({
   isSubmitting: boolean;
   className?: string;
   mediaFiles: AppFile[];
-  onRemove: (index: number) => void;
+  onRemove: (index: number, key?: string) => void;
 }) => {
   if (!mediaFiles.length) return null;
 
-  const handleRemove = async (file: AppFile) => {
-    URL.revokeObjectURL(file.url);
-    mediaFiles.forEach(({ key }, idx) => key === file.key && onRemove(idx));
+  const handleRemove = (file: AppFile) => {
+    // Only revoke blob URLs
+    if (file.url.startsWith("blob:")) {
+      URL.revokeObjectURL(file.url);
+    }
 
-    if (!file.url.startsWith("blob"))
-      await removeFilesFromSupabase("app_files", [file.key]);
+    // Determine if file is new (blob) or existing (persisted)
+    const index = mediaFiles.findIndex((f) => f.key === file.key);
+    if (index === -1) return; // safety
+
+    if (file.url.startsWith("blob:")) {
+      // New file → remove by index
+      onRemove(index); // key not needed
+    } else {
+      // Existing file → remove by storage key
+      onRemove(index, file.key);
+    }
   };
 
   const isMediaOne = mediaFiles.length === 1;
@@ -32,7 +43,7 @@ const MediaPreviewList = ({
   return (
     <div className={cn("w-full", className)}>
       {mediaFiles.length > 0 && (
-        <div className="flex items-center px-2 pb-2 gap-2 overflow-x-auto max-w-dvw sm:max-w-[calc(100dvw-7.5rem)] w-full app-scrollbar-style scrollbar-h-0 sm:scrollbar-h-1.5">
+        <div className="flex items-center px-2 pb-2 gap-2 overflow-x-auto max-w-dvw sm:max-w-[calc(100dvw-7.5rem)] w-full app-scrollbar-style scrollbar-h-1 sm:scrollbar-h-1.5">
           {mediaFiles.map((m) => (
             <div
               key={m.key}
@@ -42,13 +53,16 @@ const MediaPreviewList = ({
               )}
             >
               {m.type === "image" ? (
-                <img
+                <Image
                   src={m.url}
                   alt="uploaded preview"
+                  width={1200}
+                  height={800}
                   className={cn(
                     "w-full object-cover rounded-lg",
                     isMediaOne ? "h-auto" : "max-h-45",
                   )}
+                  sizes="(max-width: 768px) 100vw, 600px"
                 />
               ) : m.type === "video" ? (
                 <video
@@ -67,7 +81,7 @@ const MediaPreviewList = ({
                 aria-label={`Remove ${m.type}`}
                 onClick={() => handleRemove(m)}
                 className="absolute bg-secondary/70 top-2 right-2 cursor-pointer"
-                disabled={isSubmiting}
+                disabled={isSubmitting}
               >
                 <X />
               </Button>

@@ -1,7 +1,7 @@
 "use client";
 
 import { ImageRole } from "@/src/lib/file/optimize-image";
-import { optimizedAndPreview } from "@/src/lib/file/optimized-and-preview";
+import { processMedia } from "@/src/lib/file/process-media";
 import { AppFile } from "@contracts/shared/types/entities-type";
 import { InputGroupButton } from "@latoon/ui/components/input-group";
 import { toast } from "@latoon/ui/components/sonner";
@@ -9,6 +9,8 @@ import { ImageIcon } from "lucide-react";
 import React, { useRef } from "react";
 
 export type Context = "post" | "comment";
+
+const maxFileSizeBytes = 6 * 1024 * 1024;
 
 export type MediaPickerProps = {
   isSubmitting: boolean;
@@ -25,23 +27,25 @@ const MediaPicker = ({
 
   const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
-    if (!files || files.length === 0) return;
 
-    try {
-      const { previews } = await optimizedAndPreview(files, imageRole);
+    const { previews, rejected } = await processMedia(
+      files,
+      imageRole,
+      maxFileSizeBytes,
+    );
 
-      if (!previews?.length) {
-        toast.error("No valid files selected.");
-        return;
-      }
-
-      onMediaChange(previews);
-    } catch (err) {
-      console.error(err);
-      toast.error("Failed to process media.");
-    } finally {
-      e.target.value = "";
+    if (rejected.length) {
+      toast.error(`${rejected.length} file(s) exceed size limit`);
     }
+
+    if (!previews.length) {
+      toast.error("No valid files selected");
+      return;
+    }
+
+    onMediaChange(previews);
+
+    e.target.value = "";
   };
 
   return (

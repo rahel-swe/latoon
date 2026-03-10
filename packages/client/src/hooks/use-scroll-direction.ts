@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, startTransition } from "react";
 
 export type ScrollDirection = "up" | "down" | "none";
 
@@ -6,45 +6,56 @@ export const useScrollDirection = (
   scrollContainerId?: string,
   throttleMs: number = 100,
 ) => {
-  const [scrollDirection, setScrollDirection] = useState<ScrollDirection>();
+  const [scrollDirection, setScrollDirection] =
+    useState<ScrollDirection>("none");
+
+  const lastYRef = useRef<number>(0);
+  const timeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
-    // choose target: prefer ref if mounted, else window
+    // Resolve element now (fall back to window)
     const el: HTMLElement | Window | null =
       document.getElementById(scrollContainerId ?? "app-scroll-container") ??
       window;
     if (!el) return;
 
-    let lastScrollY =
+    const getScrollY = () =>
       el instanceof Window ? window.scrollY : (el as HTMLElement).scrollTop;
-    let ticking = false;
+
+    // initialise lastY
+    lastYRef.current = getScrollY();
 
     const updateDirection = () => {
-      const currentScrollY =
-        el instanceof Window ? window.scrollY : (el as HTMLElement).scrollTop;
-
+      const current = getScrollY();
       const newDirection: ScrollDirection =
-        currentScrollY > lastScrollY
+        current > lastYRef.current
           ? "down"
-          : currentScrollY < lastScrollY
+          : current < lastYRef.current
             ? "up"
             : "none";
 
-      setScrollDirection(newDirection);
-      lastScrollY = currentScrollY;
-      ticking = false;
+      // mark as non-urgent so UI work (like heavy rendering) won't be blocked
+      startTransition(() => setScrollDirection(newDirection));
+
+      lastYRef.current = current;
+      timeoutRef.current = null;
     };
 
     const handleScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        setTimeout(updateDirection, throttleMs);
-      }
+      if (timeoutRef.current == null)
+        // schedule the throttled update
+        timeoutRef.current = window.setTimeout(updateDirection, throttleMs);
     };
 
     el.addEventListener("scroll", handleScroll, { passive: true });
-    return () => el.removeEventListener("scroll", handleScroll);
-  }, [scrollContainerId, throttleMs, setScrollDirection]);
 
-  return { scrollContainerId, scrollDirection };
+    return () => {
+      el.removeEventListener("scroll", handleScroll);
+      if (timeoutRef.current != null) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, [scrollContainerId, throttleMs]);
+
+  return { scrollDirection };
 };

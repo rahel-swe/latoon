@@ -3,10 +3,14 @@
 import PostForm from "./post-form";
 import { usePostEditForm } from "@/src/hooks/use-post-edit";
 import { Post } from "@contracts/shared/types/post-type";
+import { useState } from "react";
 
 const PostEditForm = ({ post }: { post: Post }) => {
-  const { form, commitPostChanges, isUploading, isUpdating } =
-    usePostEditForm(post);
+  const [fileKeysToRemove, setFileKeysToRemove] = useState<string[]>([]);
+  const { form, commitPostChanges, isUploading, isUpdating } = usePostEditForm(
+    post,
+    fileKeysToRemove,
+  );
 
   return (
     <PostForm
@@ -14,6 +18,9 @@ const PostEditForm = ({ post }: { post: Post }) => {
       commitPostChanges={commitPostChanges}
       isUploading={isUploading}
       isUpdating={isUpdating}
+      onSetFileKeysToRemove={(key) =>
+        setFileKeysToRemove((prev) => [...prev, key])
+      }
     />
   );
 };

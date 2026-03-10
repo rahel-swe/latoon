@@ -37,7 +37,7 @@ export const usePostCreate = () => {
 
   const commitPostChanges = form.handleSubmit(async (values) => {
     const payload = await normalizePostPayload({
-      values,
+      payload: values,
       uploadPostMedia,
     });
 

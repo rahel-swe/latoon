@@ -6,20 +6,21 @@ import { Spinner } from "@latoon/ui/components/spinner";
 import { cn } from "@latoon/ui/lib/utils";
 import { useTranslations } from "next-intl";
 import { FormProvider, useFieldArray, UseFormReturn } from "react-hook-form";
-// import PostFormSkeleton from '../skeletons/post-form-skeleton';
 import MediaPreviewList from "./media-preview-list";
 import PostFormContent from "./post-form-content";
 import PostFormFooter from "./post-form-footer";
 
 const PostForm = ({
-  isCreating,
-  isUpdating = false,
-  isUploading = false,
-  commitPostChanges,
   form,
+  commitPostChanges,
+  onSetFileKeysToRemove,
+  isCreating,
+  isUploading = false,
+  isUpdating = false,
 }: {
   form: UseFormReturn<PostFormType>;
   commitPostChanges: () => Promise<void>;
+  onSetFileKeysToRemove?: (key: string) => void;
   isUploading: boolean;
   isCreating?: boolean;
   isUpdating?: boolean;
@@ -59,7 +60,10 @@ const PostForm = ({
           <MediaPreviewList
             isSubmitting={isSubmitting}
             mediaFiles={fields}
-            onRemove={(index) => remove(index)}
+            onRemove={(index, key) => {
+              remove(index);
+              if (key) onSetFileKeysToRemove?.(key);
+            }}
           />
         </div>
 
