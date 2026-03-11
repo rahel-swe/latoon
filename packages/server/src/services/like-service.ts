@@ -1,27 +1,33 @@
 import { LikeModel } from "../models/like-model";
 
 export const likeService = {
-  async likePost(user: string, postId: string) {
+  async likeResource(user: string, resourceId: string, resourceType: string) {
     return LikeModel.findOneAndUpdate(
-      { user, postId },
-      { $set: { user, postId } },
+      { user, resourceId, resourceType },
+      { $set: { user, resourceId, resourceType } },
       { upsert: true, returnDocument: "after" },
     );
   },
 
-  async unlikePost(userId: string, postId: string) {
-    return LikeModel.findOneAndDelete({ user: userId, postId }).lean();
+  async unlikeResource(user: string, resourceId: string, resourceType: string) {
+    return LikeModel.findOneAndDelete({
+      user,
+      resourceId,
+      resourceType,
+    }).lean();
   },
 
-  async deletePostLikes(postId: string) {
-    return LikeModel.deleteMany({ postId }).lean();
+  async getResourceLikes(resourceId: string, resourceType: string) {
+    return LikeModel.find({ resourceId, resourceType })
+      .populate("user", "name image")
+      .lean();
   },
 
-  async getPostLikes(postId: string) {
-    return LikeModel.find({ postId }).populate("user", "name image").lean();
+  async countResourceLikes(resourceId: string, resourceType: string) {
+    return LikeModel.countDocuments({ resourceId, resourceType });
   },
 
-  async countPostLikes(postId: string) {
-    return LikeModel.countDocuments({ postId });
+  async deleteResourceLikes(resourceId: string, resourceType: string) {
+    return LikeModel.deleteMany({ resourceId, resourceType });
   },
 };

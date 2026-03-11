@@ -11,6 +11,7 @@ import { UserModel } from "../models/user-model";
 import { postService } from "../services/post-service";
 import { likeService } from "../services/like-service";
 import type { DateRange } from "@contracts/shared/types/entities-type";
+import { saveService } from "../services/save-service";
 
 export type PostFilterQuery = {
   type?: EventType;
@@ -158,7 +159,8 @@ export const postController = {
         res.status(404).json({ success: false, message: "Post not found" });
         return;
       }
-      await likeService.deletePostLikes(postId);
+      await likeService.deleteResourceLikes(postId, "post");
+      await saveService.deleteResourceSaves(postId, "post");
 
       res.json({ success: true, message: "Post deleted successfully" });
     } catch (error) {

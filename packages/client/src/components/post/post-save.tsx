@@ -1,5 +1,4 @@
 import {
-  usePostSavesQuery,
   useSavePostMutation,
   useUnsavePostMutation,
 } from "@/src/queries/save-query";
@@ -29,8 +28,8 @@ const PostSave = ({
 
   const [isSaved, setIsSaved] = useState(isInitiallySaved ?? false);
 
-  const { mutate: savePost } = useSavePostMutation();
-  const { mutate: unsavePost } = useUnsavePostMutation();
+  const { mutate: savePost } = useSavePostMutation("post");
+  const { mutate: unsavePost } = useUnsavePostMutation("post");
 
   const handleSave = () => {
     const nextSaved = !isSaved;

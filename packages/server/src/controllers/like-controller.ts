@@ -1,82 +1,122 @@
-import type { Response, NextFunction } from 'express';
-import type { AuthenticatedRequest } from '../middleware/auth-middleware';
-import { likeService } from '../services/like-service';
+import type { Response, NextFunction } from "express";
+import type { AuthenticatedRequest } from "../middleware/auth-middleware";
+import { likeService } from "../services/like-service";
+
+type LikeParams = { id?: string; type?: string };
 
 export const likeController = {
-  async likePost(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+  async likeResource(
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction,
+  ) {
     try {
-      const { id: postId }: { id?: string } = req.params;
+      const { id: resourceId, type: resourceType } = req.params as LikeParams;
       const userId = req.user?.id;
 
       if (!userId) {
-        res.json({ success: false, message: 'User id required' });
+        res.status(401).json({ success: false, message: "User id required" });
         return;
       }
 
-      if (!postId) {
-        res.json({ success: false, message: 'Post id required' });
+      if (!resourceId || !resourceType) {
+        res
+          .status(400)
+          .json({ success: false, message: "Resource id and type required" });
         return;
       }
 
-      await likeService.likePost(userId, postId);
-      const count = await likeService.countPostLikes(postId);
+      await likeService.likeResource(userId, resourceId, resourceType);
+
+      const likes = await likeService.getResourceLikes(
+        resourceId,
+        resourceType,
+      );
 
       res
         .status(201)
-        .json({ success: true, message: 'Post liked', likesCount: count });
+        .json({ success: true, message: "Resource liked", data: likes });
     } catch (err) {
       next(err);
     }
   },
 
-  async unlikePost(
+  async unlikeResource(
     req: AuthenticatedRequest,
     res: Response,
     next: NextFunction,
   ) {
     try {
-      const { id: postId }: { id?: string } = req.params;
+      const { id: resourceId, type: resourceType } = req.params as LikeParams;
       const userId = req.user?.id;
 
       if (!userId) {
-        res.json({ success: false, message: 'User id required' });
+        res.status(401).json({ success: false, message: "User id required" });
         return;
       }
 
-      if (!postId) {
-        res.json({ success: false, message: 'Post id required' });
+      if (!resourceId || !resourceType) {
+        res
+          .status(400)
+          .json({ success: false, message: "Resource id and type required" });
         return;
       }
 
-      const deleted = await likeService.unlikePost(userId, postId);
+      const deleted = await likeService.unlikeResource(
+        userId,
+        resourceId,
+        resourceType,
+      );
+
       if (!deleted) {
-        return res
-          .status(404)
-          .json({ success: false, message: 'Like not found' });
+        res.status(404).json({ success: false, message: "Like not found" });
+        return;
       }
 
-      const count = await likeService.countPostLikes(postId);
-      res.json({ success: true, message: 'Post unliked', likesCount: count });
+      const likes = await likeService.getResourceLikes(
+        resourceId,
+        resourceType,
+      );
+
+      res.json({
+        success: true,
+        message: "Resource unliked",
+        data: likes,
+      });
     } catch (err) {
       next(err);
     }
   },
 
-  async getPostLikes(
+  async getResourceLikes(
     req: AuthenticatedRequest,
     res: Response,
     next: NextFunction,
   ) {
     try {
-      const { id: postId }: { id?: string } = req.params;
+      const { id: resourceId, type: resourceType } = req.params as LikeParams;
 
-      if (!postId) {
-        res.json({ success: false, message: 'Post id required' });
+      if (!resourceId || !resourceType) {
+        res
+          .status(400)
+          .json({ success: false, message: "Resource id and type required" });
         return;
       }
 
-      const likes = await likeService.getPostLikes(postId);
-      res.json({ success: true, data: likes });
+      const likes = await likeService.getResourceLikes(
+        resourceId,
+        resourceType,
+      );
+
+      if (!likes) {
+        res.status(404).json({
+          success: false,
+          message: "Likes not found for this resource",
+        });
+        return;
+      }
+
+      res.json({ success: true, message: "All likes", data: likes });
     } catch (err) {
       next(err);
     }

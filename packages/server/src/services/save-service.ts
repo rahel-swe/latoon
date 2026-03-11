@@ -1,27 +1,29 @@
-import { SaveModel } from '../models/save-model';
+import { SaveModel } from "../models/save-model";
 
 export const saveService = {
-  async savePost(user: string, postId: string) {
+  async saveResource(user: string, resourceId: string, resourceType: string) {
     return SaveModel.findOneAndUpdate(
-      { user, postId },
-      { $set: { user, postId } },
-      { upsert: true, returnDocument: 'after' },
+      { user, resourceId, resourceType },
+      { $set: { user, resourceId, resourceType } },
+      { upsert: true, returnDocument: "after" },
     );
   },
 
-  async unsavePost(userId: string, postId: string) {
-    return SaveModel.findOneAndDelete({ user: userId, postId });
+  async unsaveResource(user: string, resourceId: string, resourceType: string) {
+    return SaveModel.findOneAndDelete({ user, resourceId, resourceType });
   },
 
-  async deletePostSaves(postId: string) {
-    return SaveModel.deleteMany({ postId });
+  async getResourceSaves(resourceId: string, resourceType: string) {
+    return SaveModel.find({ resourceId, resourceType })
+      .populate("user", "name image")
+      .lean();
   },
 
-  async getPostSaves(postId: string) {
-    return SaveModel.find({ postId }).populate('user', 'name image').lean();
+  async countResourceSaves(resourceId: string, resourceType: string) {
+    return SaveModel.countDocuments({ resourceId, resourceType });
   },
 
-  async countPostSaves(postId: string) {
-    return SaveModel.countDocuments({ postId });
+  async deleteResourceSaves(resourceId: string, resourceType: string) {
+    return SaveModel.deleteMany({ resourceId, resourceType });
   },
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import { authClient } from "@/src/lib/auth-client";
-import { usePostLikesQuery } from "@/src/queries/like-query";
+import { useResourceLikesQuery } from "@/src/queries/like-query";
 import { usePostSavesQuery } from "@/src/queries/save-query";
 import { CardFooter } from "@latoon/ui/components/card";
 import { cn } from "@latoon/ui/lib/utils";
@@ -19,12 +19,13 @@ interface PostFooterProps {
 }
 
 const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
+  const params = { resourceType: "post", resourceId: postId };
   const {
     data: likesResponse,
     isPending: likesPending,
     isFetching: likesFetching,
-  } = usePostLikesQuery(postId);
-  const { data: saveResponse } = usePostSavesQuery(postId);
+  } = useResourceLikesQuery(params);
+  const { data: saveResponse } = usePostSavesQuery(params);
 
   const { data: userData, isPending: userDataPending } =
     authClient.useSession();

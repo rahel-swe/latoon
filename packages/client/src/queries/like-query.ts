@@ -2,42 +2,53 @@ import apiClient from "@/src/lib/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Like } from "@contracts/shared/types/post-type";
 
-export type LikeResponse = { success: boolean; data: Like[] };
+export type LikeResponse = {
+  success: boolean;
+  message: string;
+  data: Like[];
+};
 
-// Get all likes for a post
-export const usePostLikesQuery = (postId?: string) =>
+type LikeQueryParams = { resourceType: string; resourceId: string };
+
+export const useResourceLikesQuery = ({
+  resourceType,
+  resourceId,
+}: LikeQueryParams) =>
   useQuery<LikeResponse>({
-    queryKey: ["posts", "likes", postId],
+    queryKey: ["likes", resourceType, resourceId],
     queryFn: () =>
-      apiClient.get(`/api/posts/${postId}/likes`).then((res) => res.data),
-    enabled: !!postId,
+      apiClient
+        .get(`/api/likes/${resourceType}/${resourceId}`)
+        .then((res) => res.data),
+    enabled: !!resourceId,
   });
 
-// Like a post
-export const useLikePostMutation = () => {
+export const useLikeResourceMutation = (resourceType: string) => {
   const queryClient = useQueryClient();
-  return useMutation<{ success: boolean; likesCount: number }, Error, string>({
-    mutationKey: ["posts", "like"],
-    mutationFn: (postId: string) =>
-      apiClient.post(`/api/posts/${postId}/likes`).then((res) => res.data),
-    onSuccess: (_, postId) => {
-      // Invalidate likes and post detail
-      queryClient.invalidateQueries({ queryKey: ["posts", "likes", postId] });
-      queryClient.invalidateQueries({ queryKey: ["posts", "detail", postId] });
+
+  return useMutation<LikeResponse, Error, string>({
+    mutationKey: ["likes", resourceType],
+    mutationFn: (resourceId: string) =>
+      apiClient
+        .post(`/api/likes/${resourceType}/${resourceId}`)
+        .then((res) => res.data),
+    onSuccess: (data, resourceId) => {
+      queryClient.setQueryData(["likes", resourceType, resourceId], data);
     },
   });
 };
 
-// Unlike a post
-export const useUnlikePostMutation = () => {
+export const useUnlikeResourceMutation = (resourceType: string) => {
   const queryClient = useQueryClient();
-  return useMutation<{ success: boolean; likesCount: number }, Error, string>({
-    mutationKey: ["posts", "unlike"],
-    mutationFn: (postId: string) =>
-      apiClient.delete(`/api/posts/${postId}/likes`).then((res) => res.data),
-    onSuccess: (_, postId) => {
-      queryClient.invalidateQueries({ queryKey: ["posts", "likes", postId] });
-      queryClient.invalidateQueries({ queryKey: ["posts", "detail", postId] });
+
+  return useMutation<LikeResponse, Error, string>({
+    mutationKey: ["likes", resourceType],
+    mutationFn: (resourceId: string) =>
+      apiClient
+        .delete(`/api/likes/${resourceType}/${resourceId}`)
+        .then((res) => res.data),
+    onSuccess: (data, resourceId) => {
+      queryClient.setQueryData(["likes", resourceType, resourceId], data);
     },
   });
 };

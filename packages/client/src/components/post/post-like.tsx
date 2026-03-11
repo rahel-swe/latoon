@@ -1,6 +1,6 @@
 import {
-  useLikePostMutation,
-  useUnlikePostMutation,
+  useLikeResourceMutation,
+  useUnlikeResourceMutation,
 } from "@/src/queries/like-query";
 import { Like } from "@contracts/shared/types/post-type";
 import { Toggle } from "@latoon/ui/components/toggle";
@@ -24,8 +24,8 @@ const PostLike = ({
 
   const [isLiked, setIsLiked] = useState(isInitiallyLiked ?? false);
 
-  const { mutate: likePost } = useLikePostMutation();
-  const { mutate: unlikePost } = useUnlikePostMutation();
+  const { mutate: likePost } = useLikeResourceMutation("post");
+  const { mutate: unlikePost } = useUnlikeResourceMutation("post");
 
   const handleLike = () => {
     const nextLiked = !isLiked;

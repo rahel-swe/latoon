@@ -36,16 +36,11 @@ export type Post = {
 
 export type Report = {
   _id: string;
-  postId: string;
+  resourceId: string;
+  resourceType: string;
   user: Author;
   reason?: string;
   createdAt: Date;
-};
-
-export type Like = {
-  _id: string;
-  postId: string;
-  user: { _id: string; image?: string; name: string };
 };
 
 export type Comment = {
@@ -57,15 +52,24 @@ export type Comment = {
   createdAt: Date;
 };
 
+export type Like = {
+  _id: string;
+  resourceId: string;
+  resourceType: string;
+  user: { _id: string; image?: string; name: string };
+};
+
 export type Share = {
   _id: string;
-  postId: string;
+  resourceId: string;
+  resourceType: string;
   user: Author;
 };
 
 export type Save = {
   _id: string;
-  postId: string;
+  resourceId: string;
+  resourceType: string;
   user: Author;
 };
 

@@ -1,82 +1,108 @@
-import type { Response, NextFunction } from 'express';
-import type { AuthenticatedRequest } from '../middleware/auth-middleware';
-import { saveService } from '../services/save-service';
+import type { Response, NextFunction } from "express";
+import type { AuthenticatedRequest } from "../middleware/auth-middleware";
+import { saveService } from "../services/save-service";
+
+type SaveParams = { id?: string; type?: string };
 
 export const saveController = {
-  async savePost(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+  async saveResource(
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction,
+  ) {
     try {
-      const { id: postId }: { id?: string } = req.params;
+      const { id: resourceId, type: resourceType } = req.params as SaveParams;
+
       const userId = req.user?.id;
 
       if (!userId) {
-        res.json({ success: false, message: 'User id required' });
+        res.json({ success: false, message: "User id required" });
         return;
       }
 
-      if (!postId) {
-        res.json({ success: false, message: 'Post id required' });
+      if (!resourceId || !resourceType) {
+        res.json({ success: false, message: "Resource id and type required" });
         return;
       }
 
-      await saveService.savePost(userId, postId);
-      const count = await saveService.countPostSaves(postId);
+      await saveService.saveResource(userId, resourceId, resourceType);
+
+      const saves = await saveService.getResourceSaves(
+        resourceId,
+        resourceType,
+      );
 
       res
         .status(201)
-        .json({ success: true, message: 'Post saved', savesCount: count });
+        .json({ success: true, message: "Resource saved", data: saves });
     } catch (err) {
       next(err);
     }
   },
 
-  async unsavePost(
+  async unsaveResource(
     req: AuthenticatedRequest,
     res: Response,
     next: NextFunction,
   ) {
     try {
-      const { id: postId }: { id?: string } = req.params;
+      const { id: resourceId, type: resourceType } = req.params as SaveParams;
       const userId = req.user?.id;
 
       if (!userId) {
-        res.json({ success: false, message: 'User id required' });
+        res.json({ success: false, message: "User id required" });
         return;
       }
 
-      if (!postId) {
-        res.json({ success: false, message: 'Post id required' });
+      if (!resourceId || !resourceType) {
+        res.json({ success: false, message: "Resource id and type required" });
         return;
       }
 
-      const deleted = await saveService.unsavePost(userId, postId);
+      const deleted = await saveService.unsaveResource(
+        userId,
+        resourceId,
+        resourceType,
+      );
       if (!deleted) {
-        return res
-          .status(404)
-          .json({ success: false, message: 'Save not found' });
+        res.status(404).json({ success: false, message: "Save not found" });
+        return;
       }
 
-      const count = await saveService.countPostSaves(postId);
-      res.json({ success: true, message: 'Post unsaved', savesCount: count });
+      const saves = await saveService.getResourceSaves(
+        resourceId,
+        resourceType,
+      );
+
+      res.json({
+        success: true,
+        message: "Resource unsaved",
+        data: saves,
+      });
     } catch (err) {
       next(err);
     }
   },
 
-  async getPostSaves(
+  async getResourceSaves(
     req: AuthenticatedRequest,
     res: Response,
     next: NextFunction,
   ) {
     try {
-      const { id: postId }: { id?: string } = req.params;
+      const { id: resourceId, type: resourceType } = req.params as SaveParams;
 
-      if (!postId) {
-        res.json({ success: false, message: 'Post id required' });
+      if (!resourceId || !resourceType) {
+        res.json({ success: false, message: "Resource id and type required" });
         return;
       }
 
-      const saves = await saveService.getPostSaves(postId);
-      res.json({ success: true, data: saves });
+      const saves = await saveService.getResourceSaves(
+        resourceId,
+        resourceType,
+      );
+
+      res.json({ success: true, message: "All resources saves", data: saves });
     } catch (err) {
       next(err);
     }

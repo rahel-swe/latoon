@@ -2,42 +2,49 @@ import apiClient from "@/src/lib/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Save } from "@contracts/shared/types/post-type";
 
-export type SaveResponse = { success: boolean; data: Save[] };
+export type SaveResponse = { success: boolean; message: string; data: Save[] };
+type SaveQueryParams = { resourceType: string; resourceId: string };
 
 // Get all saves for a post
-export const usePostSavesQuery = (postId?: string) =>
+export const usePostSavesQuery = ({
+  resourceType,
+  resourceId,
+}: SaveQueryParams) =>
   useQuery<SaveResponse>({
-    queryKey: ["posts", "saves", postId],
+    queryKey: ["saves", resourceType, resourceId],
     queryFn: () =>
-      apiClient.get(`/api/posts/${postId}/saves`).then((res) => res.data),
-    enabled: !!postId,
+      apiClient
+        .get(`/api/saves/${resourceType}/${resourceId}`)
+        .then((res) => res.data),
+    enabled: !!resourceId,
   });
 
 // Save a post
-export const useSavePostMutation = () => {
+export const useSavePostMutation = (resourceType: string) => {
   const queryClient = useQueryClient();
-  return useMutation<{ success: boolean; savesCount: number }, Error, string>({
-    mutationKey: ["posts", "save"],
-    mutationFn: (postId: string) =>
-      apiClient.post(`/api/posts/${postId}/saves`).then((res) => res.data),
-    onSuccess: (_, postId) => {
-      // Invalidate saves and post detail
-      queryClient.invalidateQueries({ queryKey: ["posts", "saves", postId] });
-      queryClient.invalidateQueries({ queryKey: ["posts", "detail", postId] });
+  return useMutation<SaveResponse, Error, string>({
+    mutationKey: ["saves", resourceType],
+    mutationFn: (resourceId) =>
+      apiClient
+        .post(`/api/saves/${resourceType}/${resourceId}`)
+        .then((res) => res.data),
+    onSuccess: (data, resourceId) => {
+      queryClient.setQueryData(["saves", resourceType, resourceId], data);
     },
   });
 };
 
 // Unsave a post
-export const useUnsavePostMutation = () => {
+export const useUnsavePostMutation = (resourceType: string) => {
   const queryClient = useQueryClient();
   return useMutation<{ success: boolean; savesCount: number }, Error, string>({
-    mutationKey: ["posts", "unsave"],
-    mutationFn: (postId: string) =>
-      apiClient.delete(`/api/posts/${postId}/saves`).then((res) => res.data),
-    onSuccess: (_, postId) => {
-      queryClient.invalidateQueries({ queryKey: ["posts", "saves", postId] });
-      queryClient.invalidateQueries({ queryKey: ["posts", "detail", postId] });
+    mutationKey: ["saves", resourceType],
+    mutationFn: (resourceId) =>
+      apiClient
+        .delete(`/api/saves/${resourceType}/${resourceId}`)
+        .then((res) => res.data),
+    onSuccess: (data, resourceId) => {
+      queryClient.setQueryData(["saves", resourceType, resourceId], data);
     },
   });
 };
