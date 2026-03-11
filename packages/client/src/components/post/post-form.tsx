@@ -7,7 +7,7 @@ import { cn } from "@latoon/ui/lib/utils";
 import { useTranslations } from "next-intl";
 import { FormProvider, useFieldArray, UseFormReturn } from "react-hook-form";
 import MediaPreviewList from "./media-preview-list";
-import PostFormContent from "./post-form-content";
+import ContentInput from "./content-input";
 import PostFormFooter from "./post-form-footer";
 
 const PostForm = ({
@@ -52,7 +52,7 @@ const PostForm = ({
             "overflow-x-auto app-scrollbar-style scrollbar-w-1 scrollbar-track-rounded-full",
           )}
         >
-          <PostFormContent
+          <ContentInput
             isSubmitting={isSubmitting}
             placeholder={tCreate("PostForm.placeholder")}
           />

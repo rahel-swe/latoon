@@ -58,7 +58,6 @@ const PostCardFooter = ({ postId, hasMedia }: PostFooterProps) => {
         isLikesPending={likesFetching}
         likes={likesResponse?.data}
       />
-      {/* <CommentSection comments={[]} postId={_id} /> */}
     </CardFooter>
   );
 };

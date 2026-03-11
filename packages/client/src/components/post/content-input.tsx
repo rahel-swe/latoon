@@ -1,27 +1,29 @@
 import { useLocaleTextStyle } from "@/src/hooks/locale/use-locale-text-style";
-import { PostFormType } from "@contracts/shared/types/post-type";
 import { Textarea } from "@latoon/ui/components/textarea";
 import { cn } from "@latoon/ui/lib/utils";
-import React from "react";
 import { useFormContext } from "react-hook-form";
 
-const PostFormContent = ({
+const ContentInput = ({
   isSubmitting,
   placeholder,
+  className,
 }: {
   isSubmitting: boolean;
   placeholder: string;
+  className?: string;
 }) => {
   const { localeStyle } = useLocaleTextStyle();
-  const { register, watch } = useFormContext<PostFormType>();
+  const { register, watch } = useFormContext<{ content: string }>();
   const content = watch("content");
+  const style = localeStyle(content);
 
   return (
     <Textarea
-      dir={localeStyle(content).dir}
+      dir={style.dir}
       className={cn(
-        "rounded-4xl border-none min-h-min py-3 dark:bg-transparent focus-visible:border-0 focus-visible:ring-0 resize-none flex-1",
-        localeStyle(content).localeClassName,
+        "rounded-4xl border-0 py-3 dark:bg-transparent focus-visible:border-0 focus-visible:ring-0 resize-none flex-1",
+        style.localeClassName,
+        className,
       )}
       placeholder={placeholder}
       {...register("content")}
@@ -31,4 +33,4 @@ const PostFormContent = ({
   );
 };
 
-export default PostFormContent;
+export default ContentInput;
