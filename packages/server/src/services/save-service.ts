@@ -2,15 +2,26 @@ import { SaveModel } from "../models/save-model";
 
 export const saveService = {
   async saveResource(user: string, resourceId: string, resourceType: string) {
-    return SaveModel.findOneAndUpdate(
+    const result = await SaveModel.findOneAndUpdate(
       { user, resourceId, resourceType },
       { $set: { user, resourceId, resourceType } },
       { upsert: true, returnDocument: "after" },
     );
+    const saves = await saveService.getResourceSaves(resourceId, resourceType);
+
+    return { result, saves };
   },
 
   async unsaveResource(user: string, resourceId: string, resourceType: string) {
-    return SaveModel.findOneAndDelete({ user, resourceId, resourceType });
+    const result = await SaveModel.findOneAndDelete({
+      user,
+      resourceId,
+      resourceType,
+    });
+
+    const saves = await saveService.getResourceSaves(resourceId, resourceType);
+
+    return { result, saves };
   },
 
   async getResourceSaves(resourceId: string, resourceType: string) {

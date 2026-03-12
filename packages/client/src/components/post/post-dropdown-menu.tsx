@@ -16,7 +16,7 @@ import PostMenuDeleteItem from "./post-menu-delete-item";
 import PostMenuEditItem from "./post-menu-edit-item";
 import PostMenuLocationItem from "./post-menu-location-item";
 import PostMenuMarkItem from "./post-menu-mark-item";
-import PostMenuShareItem from "./post-menu-share-item";
+import PostMenuCopyLinkItem from "./post-menu-copy-link-item";
 
 type PostDropdownMenuProps = {
   media?: AppFile[];
@@ -61,7 +61,7 @@ const PostDropdownMenu = ({
         )}
 
         <PostMenuLocationItem location={location} postType={postType} />
-        <PostMenuShareItem postId={postId} />
+        <PostMenuCopyLinkItem postId={postId} />
       </DropdownMenuContent>
     </DropdownMenu>
   );

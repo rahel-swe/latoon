@@ -2,19 +2,32 @@ import { LikeModel } from "../models/like-model";
 
 export const likeService = {
   async likeResource(user: string, resourceId: string, resourceType: string) {
-    return LikeModel.findOneAndUpdate(
+    const result = await LikeModel.findOneAndUpdate(
       { user, resourceId, resourceType },
       { $set: { user, resourceId, resourceType } },
       { upsert: true, returnDocument: "after" },
     );
+    const likes = await likeService.getResourceLikes(resourceId, resourceType);
+
+    return {
+      result,
+      likes,
+    };
   },
 
   async unlikeResource(user: string, resourceId: string, resourceType: string) {
-    return LikeModel.findOneAndDelete({
+    const result = await LikeModel.findOneAndDelete({
       user,
       resourceId,
       resourceType,
     }).lean();
+
+    const likes = await likeService.getResourceLikes(resourceId, resourceType);
+
+    return {
+      result,
+      likes,
+    };
   },
 
   async getResourceLikes(resourceId: string, resourceType: string) {

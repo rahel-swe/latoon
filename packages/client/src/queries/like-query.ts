@@ -41,11 +41,11 @@ export const useLikeResourceMutation = (resourceType: string) => {
 export const useUnlikeResourceMutation = (resourceType: string) => {
   const queryClient = useQueryClient();
 
-  return useMutation<LikeResponse, Error, string>({
+  return useMutation({
     mutationKey: ["likes", resourceType],
     mutationFn: (resourceId: string) =>
       apiClient
-        .delete(`/api/likes/${resourceType}/${resourceId}`)
+        .delete<LikeResponse>(`/api/likes/${resourceType}/${resourceId}`)
         .then((res) => res.data),
     onSuccess: (data, resourceId) => {
       queryClient.setQueryData(["likes", resourceType, resourceId], data);

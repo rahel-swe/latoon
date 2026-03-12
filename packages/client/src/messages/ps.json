@@ -33,7 +33,10 @@
     "active": "فعال",
     "resolved": "حل شوی",
     "all": "ټول",
+    "share": "شریکول",
     "reload": "بیا پورته کړه",
+    "copy": "کاپي",
+    "copyLink": "د لینک کاپي",
 
     "toast": {
       "comingSoon": "دا ځانګړتیا ژر راځي.",
@@ -45,7 +48,7 @@
       "entitySaved": "{entity} خوندي شو!",
       "entityUnsaved": "{entity} لغوه شو!",
       "copyingLink": "د {entity} لینک په حال کې کاپي کېږي…",
-      "linkCopied": "د {entity} لینک کاپي شو!"
+      "linkCopied": " لینک کاپي شو!"
     }
   },
   "Entities": {

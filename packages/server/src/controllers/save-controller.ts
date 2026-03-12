@@ -25,9 +25,8 @@ export const saveController = {
         return;
       }
 
-      await saveService.saveResource(userId, resourceId, resourceType);
-
-      const saves = await saveService.getResourceSaves(
+      const { saves } = await saveService.saveResource(
+        userId,
         resourceId,
         resourceType,
       );
@@ -59,20 +58,16 @@ export const saveController = {
         return;
       }
 
-      const deleted = await saveService.unsaveResource(
+      const { result, saves } = await saveService.unsaveResource(
         userId,
         resourceId,
         resourceType,
       );
-      if (!deleted) {
+
+      if (!result) {
         res.status(404).json({ success: false, message: "Save not found" });
         return;
       }
-
-      const saves = await saveService.getResourceSaves(
-        resourceId,
-        resourceType,
-      );
 
       res.json({
         success: true,
@@ -102,7 +97,11 @@ export const saveController = {
         resourceType,
       );
 
-      res.json({ success: true, message: "All resources saves", data: saves });
+      res.json({
+        success: true,
+        message: "All saves base on resource id and type",
+        data: saves,
+      });
     } catch (err) {
       next(err);
     }

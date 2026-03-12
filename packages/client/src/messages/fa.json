@@ -33,7 +33,11 @@
     "active": "فعال",
     "resolved": "حل‌شده",
     "all": "همه",
+    "share": "اشتراک‌ گذاری",
     "reload": "بارگذاری دوباره",
+    "copy": "کپی",
+    "copyLink": "کپی لینک",
+
     "toast": {
       "comingSoon": "این ویژگی به‌زودی فعال می‌شود.",
       "notAvailable": "این ویژگی در حال حاضر در دسترس نیست.",
@@ -44,7 +48,7 @@
       "entitySaved": "{entity} ذخیره شد!",
       "entityUnsaved": "ذخیره‌سازی {entity} لغو شد!",
       "copyingLink": "در حال کپی کردن لینک {entity}…",
-      "linkCopied": "لینک {entity} کپی شد!"
+      "linkCopied": "لینک کپی شد!"
     }
   },
   "Entities": {

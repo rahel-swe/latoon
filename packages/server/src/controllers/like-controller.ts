@@ -26,9 +26,8 @@ export const likeController = {
         return;
       }
 
-      await likeService.likeResource(userId, resourceId, resourceType);
-
-      const likes = await likeService.getResourceLikes(
+      const { likes } = await likeService.likeResource(
+        userId,
         resourceId,
         resourceType,
       );
@@ -62,21 +61,16 @@ export const likeController = {
         return;
       }
 
-      const deleted = await likeService.unlikeResource(
+      const { likes, result } = await likeService.unlikeResource(
         userId,
         resourceId,
         resourceType,
       );
 
-      if (!deleted) {
+      if (!result) {
         res.status(404).json({ success: false, message: "Like not found" });
         return;
       }
-
-      const likes = await likeService.getResourceLikes(
-        resourceId,
-        resourceType,
-      );
 
       res.json({
         success: true,
@@ -116,7 +110,11 @@ export const likeController = {
         return;
       }
 
-      res.json({ success: true, message: "All likes", data: likes });
+      res.json({
+        success: true,
+        message: "All likes base on resource id and type",
+        data: likes,
+      });
     } catch (err) {
       next(err);
     }

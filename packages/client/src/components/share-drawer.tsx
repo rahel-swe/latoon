@@ -5,18 +5,13 @@ import {
   Drawer,
   DrawerClose,
   DrawerContent,
-  DrawerDescription,
   DrawerFooter,
-  DrawerHeader,
   DrawerTitle,
 } from "@latoon/ui/components/drawer";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@latoon/ui/components/input-group";
-import { Facebook, Linkedin, Mail, MessageCircle, Twitter } from "lucide-react";
+import { Facebook, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import * as React from "react";
+import { XIcon } from "../constants/x-icon";
 import { APP_LINK } from "../lib/api-client";
 import DrawerCloseButton from "./drawer-close-button";
 import CopyLinkButton from "./post/copy-link-button";
@@ -28,7 +23,6 @@ interface ShareDrawerProps {
 }
 
 type SocialPlatform = {
-  label: string;
   icon: React.ReactNode;
   action: (url: string) => void;
 };
@@ -37,8 +31,7 @@ const buildShareUrl = (path: string) => `${APP_LINK}${path}`;
 
 const socialPlatforms: SocialPlatform[] = [
   {
-    label: "Twitter / X",
-    icon: <Twitter className="h-4 w-4" />,
+    icon: <XIcon className="h-4 w-4" />,
     action: (url: string) =>
       window.open(
         `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}`,
@@ -47,7 +40,6 @@ const socialPlatforms: SocialPlatform[] = [
       ),
   },
   {
-    label: "Facebook",
     icon: <Facebook className="h-4 w-4" />,
     action: (url: string) =>
       window.open(
@@ -57,7 +49,6 @@ const socialPlatforms: SocialPlatform[] = [
       ),
   },
   {
-    label: "LinkedIn",
     icon: <Linkedin className="h-4 w-4" />,
     action: (url: string) =>
       window.open(
@@ -67,13 +58,11 @@ const socialPlatforms: SocialPlatform[] = [
       ),
   },
   {
-    label: "Email",
     icon: <Mail className="h-4 w-4" />,
     action: (url: string) =>
       (window.location.href = `mailto:?subject=Check this out&body=${encodeURIComponent(url)}`),
   },
   {
-    label: "WhatsApp",
     icon: <MessageCircle className="h-4 w-4" />,
     action: (url: string) =>
       window.open(
@@ -93,39 +82,25 @@ export const ShareDrawer: React.FC<ShareDrawerProps> = ({
     () => buildShareUrl(contentToShare),
     [contentToShare],
   );
+  const tCommon = useTranslations("Common");
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className={"sm:max-w-2xl sm:mx-auto gap-4 px-6 md:px-12"}>
-        <DrawerHeader>
-          <DrawerTitle>Share this page</DrawerTitle>
-          <DrawerDescription>
-            Copy the link or share it directly to your favorite social
-            platforms.
-          </DrawerDescription>
-        </DrawerHeader>
+      <DrawerContent className={"max-w-lg mx-auto px-6"}>
+        <DrawerTitle className="mb-3 mt-2 mx-auto">
+          {tCommon("share")}
+        </DrawerTitle>
 
-        <InputGroup>
-          <InputGroupInput
-            value={shareUrl}
-            readOnly
-            className="text-xs sm:text-sm "
-          />
-          <InputGroupAddon align="inline-end">
-            <CopyLinkButton link={shareUrl} />
-          </InputGroupAddon>
-        </InputGroup>
-
-        <div className="flex flex-wrap gap-3 justify-center items-center">
-          {socialPlatforms.map((platform) => (
+        <div className="flex flex-wrap gap-4 justify-center items-center">
+          <CopyLinkButton path={shareUrl} variant="outline" size="lg" />
+          {socialPlatforms.map((platform, idx) => (
             <Button
-              key={platform.label}
+              key={idx}
               variant="outline"
-              size="sm"
+              size="lg"
               onClick={() => platform.action(shareUrl)}
             >
               {platform.icon}
-              <span className="truncate">{platform.label}</span>
             </Button>
           ))}
         </div>

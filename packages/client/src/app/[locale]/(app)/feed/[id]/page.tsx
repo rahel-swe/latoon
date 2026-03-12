@@ -1,13 +1,15 @@
 "use client";
 
-import CommentThread from "@/src/components/post/comment-thread";
+import CommentThread, {
+  CommentNodeType,
+} from "@/src/components/post/comment-thread";
 import PostCard from "@/src/components/post/post-card";
 import PostCardSkeleton from "@/src/components/skeletons/post-card-skeleton";
 import { usePostByIdQuery } from "@/src/queries/post-query";
 import { cn } from "@latoon/ui/lib/utils";
 import { useParams } from "next/navigation";
 
-const fakeCommentData: CommentNode[] = [
+const fakeCommentData: CommentNodeType[] = [
   {
     id: "1",
     user: {

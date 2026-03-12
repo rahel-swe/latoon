@@ -25,27 +25,25 @@ const CommentForm = () => {
 
   return (
     <FormProvider {...form}>
-      <div className="w-full max-w-dvw flex items-center gap-2 fixed bottom-0 z-40 bg-background border-t sm:border-0 sm:rounded-xl overflow-hidden sm:static">
-        <div className="sm:rounded-l-xl dark:bg-input/70 w-full flex items-center px-[0.33rem] sm:px-2">
-          <UserAvatar className="size-7.5 rounded-full self-start mt-1.5" />
-          <ContentInput
-            isSubmitting={isSubmitting}
-            placeholder="Add a comment"
-            className="text-sm rounded-none py-3 wrap-break-word scrollbar-none whitespace-pre-wrap ps-1 pe-0 min-h-7 max-h-50 overflow-y-auto"
-          />
-          <Button
-            size={"sm"}
-            type="submit"
-            onClick={handleSubmit(onSend)}
-            variant={"secondary"}
-            className={cn(
-              "dark:bg-background/90 dark:hover:bg-background/50 cursor-pointer self-end mb-1.5",
-            )}
-            disabled={!isValid || isSubmitting}
-          >
-            Send
-          </Button>
-        </div>
+      <div className="dark:bg-input w-[calc(100%-1rem)] flex items-center px-1.5 rounded-lg sm:rounded-full fixed bottom-0 z-40 bg-background sm:static mb-2 ms-2 backdrop-blur-3xl">
+        <UserAvatar className="size-8 self-start mt-[0.4rem]" />
+        <ContentInput
+          isSubmitting={isSubmitting}
+          placeholder="Add a comment"
+          className="text-sm rounded-none py-3 wrap-break-word scrollbar-none whitespace-pre-wrap ps-1 pe-0 min-h-7 max-h-50 overflow-y-auto"
+        />
+        <Button
+          size={"sm"}
+          type="submit"
+          onClick={handleSubmit(onSend)}
+          variant={"secondary"}
+          className={cn(
+            "dark:bg-background/90 dark:hover:bg-background/50 cursor-pointer self-end mb-1.5 rounded-sm",
+          )}
+          disabled={!isValid || isSubmitting}
+        >
+          Send
+        </Button>
       </div>
     </FormProvider>
   );

@@ -36,7 +36,10 @@ declare const messages: {
     "active": "Active",
     "resolved": "Resolved",
     "all": "All",
+    "share": "Share",
     "reload": "Reload",
+    "copy": "Copy",
+    "copyLink": "Copy Link",
     "toast": {
       "comingSoon": "This feature is coming soon.",
       "notAvailable": "This action is not available yet.",
@@ -47,7 +50,7 @@ declare const messages: {
       "entitySaved": "{entity} saved!",
       "entityUnsaved": "{entity} unsaved!",
       "copyingLink": "Copying {entity} link…",
-      "linkCopied": "{entity} link copied!"
+      "linkCopied": "Link copied!"
     }
   },
   "Entities": {
