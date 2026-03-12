@@ -15,7 +15,7 @@ export type EventType =
   | "community_report"
   | "info";
 
-export type PostStatus = "active" | "resolved" | "archived";
+export type EventStatus = "active" | "resolved" | "archived";
 // status: 'draft' | 'pending' | 'upcoming' | 'ongoing' | 'past' | 'cancelled';
 
 export type Post = {
@@ -26,7 +26,7 @@ export type Post = {
   media?: AppFile[];
   author: Author;
   location: Location;
-  status?: PostStatus;
+  status?: EventStatus;
   verified: boolean;
   startDate: Date;
   endDate?: Date;
@@ -46,7 +46,7 @@ export type Report = {
 export type Comment = {
   _id: string;
   postId: string;
-  parentId: string[];
+  parentId?: string;
   author: Author;
   content: string;
   createdAt: Date;

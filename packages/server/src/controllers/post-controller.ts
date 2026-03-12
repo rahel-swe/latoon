@@ -3,7 +3,7 @@ import { PostModel } from "../models/post-model";
 import {
   type EventType,
   type PostFormType,
-  type PostStatus,
+  type EventStatus,
 } from "@contracts/shared/types/post-type";
 import { postSchema } from "@contracts/shared/schemas/post-schema";
 import type { AuthenticatedRequest } from "../middleware/auth-middleware";
@@ -16,7 +16,7 @@ import { saveService } from "../services/save-service";
 export type PostFilterQuery = {
   type?: EventType;
   author?: string;
-  status?: PostStatus;
+  status?: EventStatus;
   search?: string;
   cursor?: string;
   limit?: number;

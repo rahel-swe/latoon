@@ -33,6 +33,7 @@ declare const messages: {
     "close": "Close",
     "loading": "Loading...",
     "retry": "Retry",
+    "send": "Send",
     "active": "Active",
     "resolved": "Resolved",
     "all": "All",
@@ -258,6 +259,9 @@ declare const messages: {
         "markResolved": "Mark Resolved"
       },
       "sharePost": "Share post"
+    },
+    "postComment": {
+      "contentPlaceholder": "Share your thoughts"
     }
   },
   "Map": {

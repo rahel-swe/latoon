@@ -1,13 +1,8 @@
-import type {
-  EventType,
-  PostFormType,
-  PostStatus,
-} from "@contracts/shared/types/post-type";
+import type { PostFormType } from "@contracts/shared/types/post-type";
+import { endOfToday, startOfToday, subDays } from "date-fns";
+import type { PostFilterQuery } from "../controllers/post-controller";
 import { PostModel } from "../models/post-model";
 import { postRepository } from "../repositories/post-repository";
-import { endOfToday, startOfToday, subDays } from "date-fns";
-import type { DateRange } from "@contracts/shared/types/entities-type";
-import type { PostFilterQuery } from "../controllers/post-controller";
 
 export const postService = {
   async createPost(data: PostFormType, authorId: string) {

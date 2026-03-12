@@ -1,10 +1,10 @@
 import cors from "cors";
-import express, { type Request, type Response } from "express";
-import errorMiddleware from "./src/middleware/error-middleware";
-import arcjetMiddleware from "./src/middleware/arcjet-middleware";
+import express from "express";
 import { toNodeHandler } from "better-auth/node";
-import { auth } from "./src/utils/auth";
+
+import errorMiddleware from "./src/middleware/error-middleware";
 import apiRouter from "./src/routes";
+import { auth } from "./src/utils/auth";
 
 const app = express();
 
@@ -15,8 +15,9 @@ const allowedOrigins = ["http://localhost:3000", Bun.env.CLIENT_URL].filter(
 app.use(
   cors({
     origin: allowedOrigins,
-    methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 
@@ -24,10 +25,11 @@ app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json());
 
-// app.use(arcjetMiddleware);
-
 app.get("/health", (_, res) => {
-  res.status(200).json({ status: "ok" });
+  res.status(200).json({
+    success: true,
+    status: "ok",
+  });
 });
 
 app.use("/api", apiRouter);
@@ -37,5 +39,5 @@ app.use(errorMiddleware);
 const PORT = Bun.env.PORT || 3500;
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });

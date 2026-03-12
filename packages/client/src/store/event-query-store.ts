@@ -1,5 +1,5 @@
 import { DateRange } from "@contracts/shared/types/entities-type";
-import type { PostStatus, EventType } from "@contracts/shared/types/post-type";
+import type { EventStatus, EventType } from "@contracts/shared/types/post-type";
 import { create } from "zustand";
 
 export type EventQuery = {
@@ -14,7 +14,7 @@ type EventQueryState = {
   postQuery: EventQuery;
   setSearchText: (searchText: string) => void;
   setType: (type: EventType | "") => void;
-  setStatus?: (status: PostStatus) => void;
+  setStatus?: (status: EventStatus) => void;
   setAuthor?: (authorId: string) => void;
   setDateRange?: (dateRange: DateRange) => void;
 };

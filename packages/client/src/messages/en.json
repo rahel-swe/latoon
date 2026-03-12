@@ -30,6 +30,7 @@
     "close": "Close",
     "loading": "Loading...",
     "retry": "Retry",
+    "send": "Send",
     "active": "Active",
     "resolved": "Resolved",
     "all": "All",
@@ -255,6 +256,9 @@
         "markResolved": "Mark Resolved"
       },
       "sharePost": "Share post"
+    },
+    "postComment": {
+      "contentPlaceholder": "Share your thoughts"
     }
   },
   "Map": {

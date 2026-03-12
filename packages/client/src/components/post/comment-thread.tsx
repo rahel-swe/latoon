@@ -29,7 +29,7 @@ const CommentThread = ({
   onReply,
 }: CommentThreadProps) => {
   return (
-    <div className="sm:gap-y-6 rounded-lg sm:my-2">
+    <div className="flex flex-col items-center px-auto rounded-lg sm:my-2">
       <CommentForm />
       <div className="divide-y divide-border mx-6">
         {nodes.map((node) => (

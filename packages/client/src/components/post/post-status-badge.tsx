@@ -5,12 +5,12 @@ import {
   BadgeHelp,
   type LucideIcon,
 } from "lucide-react";
-import type { PostStatus } from "@contracts/shared/types/post-type";
+import type { EventStatus } from "@contracts/shared/types/post-type";
 import { Badge } from "@latoon/ui/components/badge";
 import { useTranslations } from "next-intl";
 
 const STATUS_BADGE_CONFIG: Record<
-  Exclude<PostStatus, undefined>,
+  Exclude<EventStatus, undefined>,
   {
     icon: LucideIcon;
     baseClass: string;
@@ -38,7 +38,7 @@ const PostStatusBadge = ({
   status,
   hasMedia,
 }: {
-  status?: PostStatus;
+  status?: EventStatus;
   hasMedia: boolean;
 }) => {
   const tCommon = useTranslations("Common");

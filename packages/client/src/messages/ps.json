@@ -23,11 +23,12 @@
     "next": "بل",
     "create": "جوړول",
     "continue": "دوام ورکړه",
-    "cancel": "لغوه کړه",
+    "cancel": "لغوه کول",
     "save": "ساتل",
     "edit": "سمون",
     "delete": "ړنګول",
-    "close": "بند کړه",
+    "close": "بندول",
+    "send": "لېږل",
     "loading": "بار کول...",
     "retry": "بیا هڅه وکړه",
     "active": "فعال",
@@ -251,6 +252,9 @@
         "markResolved": "حل شوی وښایئ"
       },
       "sharePost": "د پوسټ شریکول"
+    },
+    "postComment": {
+      "contentPlaceholder": "خپل فکرونه شريک کړئ"
     }
   },
   "Map": {

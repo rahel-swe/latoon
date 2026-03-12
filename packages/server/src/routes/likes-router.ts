@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { likeController } from "../controllers/like-controller";
-import { Authorize } from "../middleware/auth-middleware";
+import { authorize } from "../middleware/auth-middleware";
 
 const likesRouter = Router();
 
@@ -9,9 +9,9 @@ const likesRouter = Router();
  * :type = post | comment | event | ...
  * :id = resource ID
  */
-likesRouter.post("/:type/:id", Authorize(), likeController.likeResource);
+likesRouter.post("/:type/:id", authorize(), likeController.likeResource);
 
-likesRouter.delete("/:type/:id", Authorize(), likeController.unlikeResource);
+likesRouter.delete("/:type/:id", authorize(), likeController.unlikeResource);
 
 likesRouter.get("/:type/:id", likeController.getResourceLikes);
 

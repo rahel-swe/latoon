@@ -2,7 +2,7 @@
 
 import { authClient } from "@/src/lib/auth-client";
 import type { AppFile, Location } from "@contracts/shared/types/entities-type";
-import type { EventType, PostStatus } from "@contracts/shared/types/post-type";
+import type { EventType, EventStatus } from "@contracts/shared/types/post-type";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,7 +23,7 @@ type PostDropdownMenuProps = {
   authorId: string;
   postId: string;
   postType?: EventType;
-  currentStatus?: PostStatus;
+  currentStatus?: EventStatus;
   location?: Location;
 };
 

@@ -2,7 +2,7 @@
 
 import { useUpdatePostMutation } from "@/src/queries/post-query";
 import { Check } from "lucide-react";
-import type { PostStatus } from "@contracts/shared/types/post-type";
+import type { EventStatus } from "@contracts/shared/types/post-type";
 import { DropdownMenuItem } from "@latoon/ui/components/dropdown-menu";
 import { useTranslations } from "next-intl";
 import { Spinner } from "@latoon/ui/components/spinner";
@@ -12,7 +12,7 @@ const PostMenuMarkItem = ({
   currentStatus,
 }: {
   postId: string;
-  currentStatus?: PostStatus;
+  currentStatus?: EventStatus;
 }) => {
   const { mutate, isPending } = useUpdatePostMutation();
   const tPostMenu = useTranslations("Feed.postMenu");
