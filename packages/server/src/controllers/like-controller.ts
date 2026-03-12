@@ -1,23 +1,13 @@
-import type { Response, NextFunction } from "express";
-import type { AuthenticatedRequest } from "../middleware/auth-middleware";
+import type { Request, Response, NextFunction } from "express";
 import { likeService } from "../services/like-service";
+import { AppError } from "../errors/app-error";
 
 type LikeParams = { id?: string; type?: string };
 
 export const likeController = {
-  async likeResource(
-    req: AuthenticatedRequest,
-    res: Response,
-    next: NextFunction,
-  ) {
+  async likeResource(req: Request, res: Response, next: NextFunction) {
     try {
       const { id: resourceId, type: resourceType } = req.params as LikeParams;
-      const userId = req.user?.id;
-
-      if (!userId) {
-        res.status(401).json({ success: false, message: "User id required" });
-        return;
-      }
 
       if (!resourceId || !resourceType) {
         res
@@ -27,7 +17,6 @@ export const likeController = {
       }
 
       const { likes } = await likeService.likeResource(
-        userId,
         resourceId,
         resourceType,
       );
@@ -40,19 +29,9 @@ export const likeController = {
     }
   },
 
-  async unlikeResource(
-    req: AuthenticatedRequest,
-    res: Response,
-    next: NextFunction,
-  ) {
+  async unlikeResource(req: Request, res: Response, next: NextFunction) {
     try {
       const { id: resourceId, type: resourceType } = req.params as LikeParams;
-      const userId = req.user?.id;
-
-      if (!userId) {
-        res.status(401).json({ success: false, message: "User id required" });
-        return;
-      }
 
       if (!resourceId || !resourceType) {
         res
@@ -62,7 +41,6 @@ export const likeController = {
       }
 
       const { likes, result } = await likeService.unlikeResource(
-        userId,
         resourceId,
         resourceType,
       );
@@ -82,33 +60,17 @@ export const likeController = {
     }
   },
 
-  async getResourceLikes(
-    req: AuthenticatedRequest,
-    res: Response,
-    next: NextFunction,
-  ) {
+  async getResourceLikes(req: Request, res: Response, next: NextFunction) {
     try {
       const { id: resourceId, type: resourceType } = req.params as LikeParams;
 
-      if (!resourceId || !resourceType) {
-        res
-          .status(400)
-          .json({ success: false, message: "Resource id and type required" });
-        return;
-      }
+      if (!resourceId || !resourceType)
+        throw new AppError("Resource id and type required", 400);
 
       const likes = await likeService.getResourceLikes(
         resourceId,
         resourceType,
       );
-
-      if (!likes) {
-        res.status(404).json({
-          success: false,
-          message: "Likes not found for this resource",
-        });
-        return;
-      }
 
       res.json({
         success: true,

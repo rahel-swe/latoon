@@ -5,6 +5,7 @@ import { toNodeHandler } from "better-auth/node";
 import errorMiddleware from "./src/middleware/error-middleware";
 import apiRouter from "./src/routes";
 import { auth } from "./src/utils/auth";
+import { requestContextMiddleware } from "./src/middleware/request-context-middleware";
 
 const app = express();
 
@@ -31,6 +32,8 @@ app.get("/health", (_, res) => {
     status: "ok",
   });
 });
+
+app.use(requestContextMiddleware);
 
 app.use("/api", apiRouter);
 

@@ -1,32 +1,18 @@
-import type { Response, NextFunction } from "express";
-import type { AuthenticatedRequest } from "../middleware/auth-middleware";
+import type { Request, Response, NextFunction } from "express";
 import { saveService } from "../services/save-service";
+import { BadRequestError } from "../errors/bad-request-error";
 
 type SaveParams = { id?: string; type?: string };
 
 export const saveController = {
-  async saveResource(
-    req: AuthenticatedRequest,
-    res: Response,
-    next: NextFunction,
-  ) {
+  async saveResource(req: Request, res: Response, next: NextFunction) {
     try {
       const { id: resourceId, type: resourceType } = req.params as SaveParams;
 
-      const userId = req.user?.id;
-
-      if (!userId) {
-        res.json({ success: false, message: "User id required" });
-        return;
-      }
-
-      if (!resourceId || !resourceType) {
-        res.json({ success: false, message: "Resource id and type required" });
-        return;
-      }
+      if (!resourceId || !resourceType)
+        throw new BadRequestError("Resource id and type required");
 
       const { saves } = await saveService.saveResource(
-        userId,
         resourceId,
         resourceType,
       );
@@ -39,35 +25,17 @@ export const saveController = {
     }
   },
 
-  async unsaveResource(
-    req: AuthenticatedRequest,
-    res: Response,
-    next: NextFunction,
-  ) {
+  async unsaveResource(req: Request, res: Response, next: NextFunction) {
     try {
       const { id: resourceId, type: resourceType } = req.params as SaveParams;
-      const userId = req.user?.id;
 
-      if (!userId) {
-        res.json({ success: false, message: "User id required" });
-        return;
-      }
+      if (!resourceId || !resourceType)
+        throw new BadRequestError("Resource id and type required");
 
-      if (!resourceId || !resourceType) {
-        res.json({ success: false, message: "Resource id and type required" });
-        return;
-      }
-
-      const { result, saves } = await saveService.unsaveResource(
-        userId,
+      const { saves } = await saveService.unsaveResource(
         resourceId,
         resourceType,
       );
-
-      if (!result) {
-        res.status(404).json({ success: false, message: "Save not found" });
-        return;
-      }
 
       res.json({
         success: true,
@@ -79,18 +47,12 @@ export const saveController = {
     }
   },
 
-  async getResourceSaves(
-    req: AuthenticatedRequest,
-    res: Response,
-    next: NextFunction,
-  ) {
+  async getResourceSaves(req: Request, res: Response, next: NextFunction) {
     try {
       const { id: resourceId, type: resourceType } = req.params as SaveParams;
 
-      if (!resourceId || !resourceType) {
-        res.json({ success: false, message: "Resource id and type required" });
-        return;
-      }
+      if (!resourceId || !resourceType)
+        throw new BadRequestError("Resource id and type required");
 
       const saves = await saveService.getResourceSaves(
         resourceId,

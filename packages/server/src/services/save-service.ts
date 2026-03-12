@@ -1,7 +1,15 @@
+import { getRequestContext } from "../context/request-context";
+import { BadRequestError } from "../errors/bad-request-error";
 import { SaveModel } from "../models/save-model";
 
 export const saveService = {
-  async saveResource(user: string, resourceId: string, resourceType: string) {
+  async saveResource(resourceId: string, resourceType: string) {
+    const ctx = getRequestContext();
+
+    if (!ctx.user?.id) throw new BadRequestError("User id required");
+
+    const user = ctx.user.id;
+
     const result = await SaveModel.findOneAndUpdate(
       { user, resourceId, resourceType },
       { $set: { user, resourceId, resourceType } },
@@ -12,7 +20,13 @@ export const saveService = {
     return { result, saves };
   },
 
-  async unsaveResource(user: string, resourceId: string, resourceType: string) {
+  async unsaveResource(resourceId: string, resourceType: string) {
+    const ctx = getRequestContext();
+
+    if (!ctx.user?.id) throw new BadRequestError("User id required");
+
+    const user = ctx.user.id;
+
     const result = await SaveModel.findOneAndDelete({
       user,
       resourceId,

@@ -1,12 +1,20 @@
 import type { PostFormType } from "@contracts/shared/types/post-type";
 import { endOfToday, startOfToday, subDays } from "date-fns";
 import type { PostFilterQuery } from "../controllers/post-controller";
-import { PostModel } from "../models/post-model";
 import { postRepository } from "../repositories/post-repository";
+import { getRequestContext } from "../context/request-context";
+import { AppError } from "../errors/app-error";
+import { NotFoundError } from "../errors/not-found-error";
+import { ForbiddenError } from "../errors/forbidden-error";
+import { BadRequestError } from "../errors/bad-request-error";
 
 export const postService = {
-  async createPost(data: PostFormType, authorId: string) {
-    return postRepository.createPost(data, authorId);
+  async createPost(data: PostFormType) {
+    const ctx = getRequestContext();
+
+    if (!ctx.user?.id) throw new BadRequestError("User id required");
+
+    return postRepository.createPost(data, ctx.user.id);
   },
 
   async getPosts(data: PostFilterQuery) {
@@ -24,17 +32,18 @@ export const postService = {
       const searchStr = String(search).trim();
 
       if (searchStr.length < 7) {
-        // Regex search → no textScore
         filter.content = { $regex: searchStr, $options: "i" };
       } else {
-        // Full-text search → include textScore
         filter.$text = { $search: searchStr };
         projection = { score: { $meta: "textScore" } };
         sort = { score: { $meta: "textScore" }, createdAt: -1 };
       }
     }
 
-    if (cursor) filter.createdAt = { $lt: new Date(cursor as string) };
+    if (cursor) {
+      filter.createdAt = { $lt: new Date(cursor) };
+    }
+
     const posts = await postRepository.getPosts(
       filter,
       projection,
@@ -71,20 +80,18 @@ export const postService = {
       }
     }
 
-    if (dateRange === "today")
+    if (dateRange === "today") {
       filter.createdAt = { $gte: startOfToday(), $lte: endOfToday() };
-    //
-    else if (dateRange === "yesterday")
+    } else if (dateRange === "yesterday") {
       filter.createdAt = {
         $gte: subDays(startOfToday(), 1),
         $lte: subDays(endOfToday(), 1),
       };
-    //
-    else if (dateRange === "last7days")
+    } else if (dateRange === "last7days") {
       filter.createdAt = { $gte: subDays(new Date(), 7) };
-    //
-    else if (dateRange === "last30days")
+    } else if (dateRange === "last30days") {
       filter.createdAt = { $gte: subDays(new Date(), 30) };
+    }
 
     if (cursor) {
       filter.createdAt = {
@@ -99,14 +106,19 @@ export const postService = {
 
     const projection = search ? { score: { $meta: "textScore" } } : {};
 
-    const events = await postRepository.getPosts(filter, {}, sort, limit);
+    const events = await postRepository.getPosts(
+      filter,
+      projection,
+      sort,
+      limit + 1,
+    );
 
     const hasNextPage = events.length > limit;
 
     const eventsData = hasNextPage ? events.slice(0, limit) : events;
 
     const nextCursor = hasNextPage
-      ? events[events.length - 1]?.createdAt.toISOString()
+      ? eventsData[eventsData.length - 1]?.createdAt.toISOString()
       : null;
 
     return {
@@ -117,14 +129,44 @@ export const postService = {
   },
 
   async findPostById(id: string) {
-    return postRepository.findPostById(id);
+    const post = await postRepository.findPostById(id);
+
+    if (!post) {
+      throw new NotFoundError("Post not found");
+    }
+
+    return post;
   },
 
   async updatePost(id: string, data: PostFormType) {
+    const ctx = getRequestContext();
+
+    const post = await postRepository.findPostById(id);
+
+    if (!post) {
+      throw new NotFoundError("Post not found");
+    }
+
+    if (post.author.toString() !== ctx.user?.id) {
+      throw new ForbiddenError("You cannot update this post");
+    }
+
     return postRepository.updatePost(id, data);
   },
 
   async deletePost(id: string) {
-    return PostModel.findByIdAndDelete(id);
+    const ctx = getRequestContext();
+
+    const post = await postRepository.findPostById(id);
+
+    if (!post) {
+      throw new NotFoundError("Post not found");
+    }
+
+    if (post.author.toString() !== ctx.user?.id) {
+      throw new ForbiddenError("You cannot delete this post");
+    }
+
+    return postRepository.deletePost(id);
   },
 };
