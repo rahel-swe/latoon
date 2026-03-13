@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { AppError } from "../errors/app-error";
+import { BadRequestError } from "../errors/bad-request-error";
 
 export interface RequestContext {
   requestId: string;
@@ -15,7 +15,7 @@ export function getRequestContext() {
   const ctx = asyncLocalStorage.getStore();
 
   if (!ctx) {
-    throw new AppError("Request context not available", 400);
+    throw new BadRequestError("Request context not available");
   }
   return ctx;
 }

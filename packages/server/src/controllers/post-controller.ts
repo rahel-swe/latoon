@@ -1,11 +1,11 @@
-import type { Request, Response, NextFunction } from "express";
 import { postSchema } from "@contracts/shared/schemas/post-schema";
-import { postService } from "../services/post-service";
-import { AppError } from "../errors/app-error";
-import { likeService } from "../services/like-service";
-import { saveService } from "../services/save-service";
 import type { DateRange } from "@contracts/shared/types/entities-type";
-import type { EventType, EventStatus } from "@contracts/shared/types/post-type";
+import type { EventStatus, EventType } from "@contracts/shared/types/post-type";
+import { BadRequestError } from "../errors/bad-request-error";
+import { likeService } from "../services/like-service";
+import { postService } from "../services/post-service";
+import { saveService } from "../services/save-service";
+import { asyncHandler } from "../utils/async-handler";
 
 export type PostFilterQuery = {
   type?: EventType;
@@ -18,110 +18,85 @@ export type PostFilterQuery = {
 };
 
 export const postController = {
-  async createPost(req: Request, res: Response, next: NextFunction) {
-    try {
-      const result = postSchema.safeParse(req.body);
+  createPost: asyncHandler(async (req, res) => {
+    const result = postSchema.safeParse(req.body);
 
-      if (!result.success) {
-        throw new AppError(result.error.message, 400);
-      }
+    if (!result.success) throw new BadRequestError(result.error.message);
 
-      const post = await postService.createPost(result.data);
+    const post = await postService.createPost(result.data);
 
-      res.status(201).json({
-        success: true,
-        message: "Post created successfully",
-        data: post,
-      });
-    } catch (error) {
-      next(error);
-    }
-  },
+    res.status(201).json({
+      success: true,
+      message: "Post created successfully",
+      data: post,
+    });
+  }),
 
-  async getPostsFeed(req: Request, res: Response, next: NextFunction) {
-    try {
-      const data = req.query as PostFilterQuery;
+  getPostsFeed: asyncHandler(async (req, res) => {
+    const data = req.query as PostFilterQuery;
 
-      const { posts, nextCursor } = await postService.getPosts(data);
+    const { posts, nextCursor } = await postService.getPosts(data);
 
-      res.json({
-        success: true,
-        data: posts,
-        pagination: {
-          nextCursor,
-          hasNextPage: !!nextCursor,
-        },
-      });
-    } catch (error) {
-      next(error);
-    }
-  },
+    res.json({
+      success: true,
+      data: posts,
+      pagination: {
+        nextCursor,
+        hasNextPage: !!nextCursor,
+      },
+    });
+  }),
 
-  async getEvents(req: Request, res: Response, next: NextFunction) {
-    try {
-      const data = req.query as PostFilterQuery;
+  getEvents: asyncHandler(async (req, res) => {
+    const data = req.query as PostFilterQuery;
 
-      const { eventsData, nextCursor, hasNextPage } =
-        await postService.getEvents(data);
+    const { eventsData, nextCursor, hasNextPage } =
+      await postService.getEvents(data);
 
-      res.json({
-        success: true,
-        data: eventsData,
-        pagination: {
-          nextCursor,
-          hasNextPage,
-        },
-      });
-    } catch (error) {
-      next(error);
-    }
-  },
+    res.json({
+      success: true,
+      data: eventsData,
+      pagination: {
+        nextCursor,
+        hasNextPage,
+      },
+    });
+  }),
 
-  async getPostById(req: Request, res: Response, next: NextFunction) {
-    try {
-      const post = await postService.findPostById(req.params.id as string);
+  getPostById: asyncHandler(async (req, res) => {
+    const post = await postService.findPostById(req.params.id as string);
 
-      res.json({
-        success: true,
-        data: post,
-      });
-    } catch (error) {
-      next(error);
-    }
-  },
+    res.json({
+      success: true,
+      data: post,
+    });
+  }),
 
-  async updatePost(req: Request, res: Response, next: NextFunction) {
-    try {
-      const post = await postService.updatePost(
-        req.params.id as string,
-        req.body,
-      );
+  updatePost: asyncHandler(async (req, res) => {
+    const post = await postService.updatePost(
+      req.params.id as string,
+      req.body,
+    );
 
-      res.json({
-        success: true,
-        message: "Post updated successfully",
-        data: post,
-      });
-    } catch (error) {
-      next(error);
-    }
-  },
+    res.json({
+      success: true,
+      message: "Post updated successfully",
+      data: post,
+    });
+  }),
 
-  async deletePost(req: Request, res: Response, next: NextFunction) {
-    try {
-      const postId = req.params.id as string;
+  deletePost: asyncHandler(async (req, res) => {
+    const postId = req.params.id as string;
 
-      await postService.deletePost(postId);
+    await Promise.all([
+      postService.deletePost(postId),
+      likeService.deleteResourceLikes(postId, "post"),
+      saveService.deleteResourceSaves(postId, "post"),
+    ]);
 
-      await likeService.deleteResourceLikes(postId, "post");
-      await saveService.deleteResourceSaves(postId, "post");
-
-      res.json({
-        success: true,
-        message: "Post deleted successfully",
-      });
-    } catch (error) {
-      next(error);
-    }
-  },
+    res.json({
+      success: true,
+      message: "Post deleted successfully",
+    });
+  }),
 };

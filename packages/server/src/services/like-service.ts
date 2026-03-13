@@ -16,7 +16,7 @@ export const likeService = {
       { $set: { user, resourceId, resourceType } },
       { upsert: true, returnDocument: "after" },
     );
-    const likes = await likeService.getResourceLikes(resourceId, resourceType);
+    const likes = await this.getResourceLikes(resourceId, resourceType);
 
     return {
       result,

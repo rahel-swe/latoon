@@ -4,7 +4,7 @@ import {
   getFileExtension,
 } from "@/src/lib/file/file-utils";
 import { supabaseClient } from "@/src/lib/supabase-client";
-import { FileOperationResult } from "@/src/types/entities-type";
+import { FileOperationResult } from "@/src/types/file-types";
 import type {
   AppFile,
   FileStatus,

@@ -23,6 +23,7 @@ export const useUploadPostMedia = () => {
           if (result.status === "fulfilled" && result.value.success) {
             const uploaded = result.value.file;
 
+            // Return all not uploaded and uploaded files
             return {
               ...file,
               ...uploaded,

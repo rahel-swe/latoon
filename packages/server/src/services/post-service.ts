@@ -12,7 +12,7 @@ export const postService = {
   async createPost(data: PostFormType) {
     const ctx = getRequestContext();
 
-    if (!ctx.user?.id) throw new BadRequestError("User id required");
+    if (!ctx.user?.id) throw new BadRequestError("User id is required");
 
     return postRepository.createPost(data, ctx.user.id);
   },
@@ -163,7 +163,7 @@ export const postService = {
       throw new NotFoundError("Post not found");
     }
 
-    if (post.author.toString() !== ctx.user?.id) {
+    if (post.author._id.toString() !== ctx.user?.id) {
       throw new ForbiddenError("You cannot delete this post");
     }
 

@@ -1,71 +1,53 @@
-import type { Request, Response, NextFunction } from "express";
-import { saveService } from "../services/save-service";
 import { BadRequestError } from "../errors/bad-request-error";
+import { saveService } from "../services/save-service";
+import { asyncHandler } from "../utils/async-handler";
 
 type SaveParams = { id?: string; type?: string };
 
 export const saveController = {
-  async saveResource(req: Request, res: Response, next: NextFunction) {
-    try {
-      const { id: resourceId, type: resourceType } = req.params as SaveParams;
+  saveResource: asyncHandler(async (req, res) => {
+    const { id: resourceId, type: resourceType } = req.params as SaveParams;
 
-      if (!resourceId || !resourceType)
-        throw new BadRequestError("Resource id and type required");
+    if (!resourceId || !resourceType)
+      throw new BadRequestError("Resource id and type required");
 
-      const { saves } = await saveService.saveResource(
-        resourceId,
-        resourceType,
-      );
+    const { saves } = await saveService.saveResource(resourceId, resourceType);
 
-      res
-        .status(201)
-        .json({ success: true, message: "Resource saved", data: saves });
-    } catch (err) {
-      next(err);
-    }
-  },
+    res
+      .status(201)
+      .json({ success: true, message: "Resource saved", data: saves });
+  }),
 
-  async unsaveResource(req: Request, res: Response, next: NextFunction) {
-    try {
-      const { id: resourceId, type: resourceType } = req.params as SaveParams;
+  unsaveResource: asyncHandler(async (req, res) => {
+    const { id: resourceId, type: resourceType } = req.params as SaveParams;
 
-      if (!resourceId || !resourceType)
-        throw new BadRequestError("Resource id and type required");
+    if (!resourceId || !resourceType)
+      throw new BadRequestError("Resource id and type required");
 
-      const { saves } = await saveService.unsaveResource(
-        resourceId,
-        resourceType,
-      );
+    const { saves } = await saveService.unsaveResource(
+      resourceId,
+      resourceType,
+    );
 
-      res.json({
-        success: true,
-        message: "Resource unsaved",
-        data: saves,
-      });
-    } catch (err) {
-      next(err);
-    }
-  },
+    res.json({
+      success: true,
+      message: "Resource unsaved",
+      data: saves,
+    });
+  }),
 
-  async getResourceSaves(req: Request, res: Response, next: NextFunction) {
-    try {
-      const { id: resourceId, type: resourceType } = req.params as SaveParams;
+  getResourceSaves: asyncHandler(async (req, res) => {
+    const { id: resourceId, type: resourceType } = req.params as SaveParams;
 
-      if (!resourceId || !resourceType)
-        throw new BadRequestError("Resource id and type required");
+    if (!resourceId || !resourceType)
+      throw new BadRequestError("Resource id and type required");
 
-      const saves = await saveService.getResourceSaves(
-        resourceId,
-        resourceType,
-      );
+    const saves = await saveService.getResourceSaves(resourceId, resourceType);
 
-      res.json({
-        success: true,
-        message: "All saves base on resource id and type",
-        data: saves,
-      });
-    } catch (err) {
-      next(err);
-    }
-  },
+    res.json({
+      success: true,
+      message: "All saves base on resource id and type",
+      data: saves,
+    });
+  }),
 };

@@ -1,84 +1,55 @@
-import type { Request, Response, NextFunction } from "express";
+import { BadRequestError } from "../errors/bad-request-error";
 import { likeService } from "../services/like-service";
-import { AppError } from "../errors/app-error";
+import { asyncHandler } from "../utils/async-handler";
 
 type LikeParams = { id?: string; type?: string };
 
 export const likeController = {
-  async likeResource(req: Request, res: Response, next: NextFunction) {
-    try {
-      const { id: resourceId, type: resourceType } = req.params as LikeParams;
+  likeResource: asyncHandler(async (req, res) => {
+    const { id: resourceId, type: resourceType } = req.params as LikeParams;
 
-      if (!resourceId || !resourceType) {
-        res
-          .status(400)
-          .json({ success: false, message: "Resource id and type required" });
-        return;
-      }
+    if (!resourceId || !resourceType)
+      throw new BadRequestError("Resource id and type required");
 
-      const { likes } = await likeService.likeResource(
-        resourceId,
-        resourceType,
-      );
+    const { likes } = await likeService.likeResource(resourceId, resourceType);
 
-      res
-        .status(201)
-        .json({ success: true, message: "Resource liked", data: likes });
-    } catch (err) {
-      next(err);
-    }
-  },
+    res
+      .status(201)
+      .json({ success: true, message: "Resource liked", data: likes });
+  }),
 
-  async unlikeResource(req: Request, res: Response, next: NextFunction) {
-    try {
-      const { id: resourceId, type: resourceType } = req.params as LikeParams;
+  unlikeResource: asyncHandler(async (req, res) => {
+    const { id: resourceId, type: resourceType } = req.params as LikeParams;
 
-      if (!resourceId || !resourceType) {
-        res
-          .status(400)
-          .json({ success: false, message: "Resource id and type required" });
-        return;
-      }
+    if (!resourceId || !resourceType)
+      throw new BadRequestError("Resource id and type required");
 
-      const { likes, result } = await likeService.unlikeResource(
-        resourceId,
-        resourceType,
-      );
+    const { likes, result } = await likeService.unlikeResource(
+      resourceId,
+      resourceType,
+    );
 
-      if (!result) {
-        res.status(404).json({ success: false, message: "Like not found" });
-        return;
-      }
+    if (!result) throw new BadRequestError("Like not found");
 
-      res.json({
-        success: true,
-        message: "Resource unliked",
-        data: likes,
-      });
-    } catch (err) {
-      next(err);
-    }
-  },
+    res.json({
+      success: true,
+      message: "Resource unliked",
+      data: likes,
+    });
+  }),
 
-  async getResourceLikes(req: Request, res: Response, next: NextFunction) {
-    try {
-      const { id: resourceId, type: resourceType } = req.params as LikeParams;
+  getResourceLikes: asyncHandler(async (req, res) => {
+    const { id: resourceId, type: resourceType } = req.params as LikeParams;
 
-      if (!resourceId || !resourceType)
-        throw new AppError("Resource id and type required", 400);
+    if (!resourceId || !resourceType)
+      throw new BadRequestError("Resource id and type required");
 
-      const likes = await likeService.getResourceLikes(
-        resourceId,
-        resourceType,
-      );
+    const likes = await likeService.getResourceLikes(resourceId, resourceType);
 
-      res.json({
-        success: true,
-        message: "All likes base on resource id and type",
-        data: likes,
-      });
-    } catch (err) {
-      next(err);
-    }
-  },
+    res.json({
+      success: true,
+      message: "All likes base on resource id and type",
+      data: likes,
+    });
+  }),
 };
