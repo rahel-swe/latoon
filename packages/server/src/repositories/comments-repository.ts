@@ -38,8 +38,12 @@ export const commentsRepository = {
     return CommentModel.findByIdAndUpdate(id, data, { new: true }).lean();
   },
 
-  async delete(id: string) {
+  async deleteOneComment(id: string) {
     return CommentModel.findByIdAndDelete(id).lean();
+  },
+
+  async deletePostComments(postId: string) {
+    return CommentModel.deleteMany({ postId }).lean();
   },
 
   async deleteReplies(parentId: string) {

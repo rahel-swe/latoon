@@ -9,6 +9,7 @@ import { ForbiddenError } from "../errors/forbidden-error";
 import { BadRequestError } from "../errors/bad-request-error";
 import { likeService } from "./like-service";
 import { saveService } from "./save-service";
+import { commentsRepository } from "../repositories/comments-repository";
 
 export const postService = {
   async createPost(data: PostFormType) {
@@ -164,6 +165,7 @@ export const postService = {
       postRepository.deletePost(id),
       likeService.deleteResourceLikes(id, "post"),
       saveService.deleteResourceSaves(id, "post"),
+      commentsRepository.deletePostComments(id),
     ]);
 
     if (!deleted) throw new AppError("Failed to delete post", 500);

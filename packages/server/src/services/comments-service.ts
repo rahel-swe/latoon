@@ -91,7 +91,7 @@ export const commentsService = {
       throw new ForbiddenError("Not allowed to delete this comment");
 
     const deleted = await Promise.all([
-      commentsRepository.delete(id),
+      commentsRepository.deleteOneComment(id),
       likeService.deleteResourceLikes(id, "comment"),
       commentsRepository.deleteReplies(id),
     ]);
