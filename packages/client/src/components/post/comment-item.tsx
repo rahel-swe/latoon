@@ -1,67 +1,92 @@
 import { Comment } from "@contracts/shared/types/post-type";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@latoon/ui/components/avatar";
 import { Button } from "@latoon/ui/components/button";
 
-import { Heart, MessageCircle, MoreHorizontal, Reply } from "lucide-react";
+import { Reply, Trash } from "lucide-react";
 
-import { useState } from "react";
+import { useLocaleDateFormatter } from "@/src/hooks/locale/use-locale-date-formatter";
+import { authClient } from "@/src/lib/auth-client";
+import { useDeleteCommentMutation } from "@/src/queries/comments-query";
+import { useResourceLikesQuery } from "@/src/queries/likes-query";
+import { toast } from "@latoon/ui/components/sonner";
+import { useTranslations } from "next-intl";
+import CustomAvatar from "../custom-avatar";
+import LocaleStyledUserName from "../local-styled-username";
+import ResourceLikeButton from "./resource-like-button";
+import TextContent from "./text-content";
 
 interface CommentItemProps {
   comment: Comment;
+  postId: string;
   maxDepth?: number;
 }
 
-export const CommentItem = ({ comment }: CommentItemProps) => {
-  const [liked, setLiked] = useState(false);
+export const CommentItem = ({ comment, postId }: CommentItemProps) => {
+  const tCommon = useTranslations("Common");
+  const { data: userData, isPending: userDataPending } =
+    authClient.useSession();
+  const { isPending: likesDataPending, data: likesResponse } =
+    useResourceLikesQuery({ resourceId: comment._id, resourceType: "comment" });
+  const { fullDateTime } = useLocaleDateFormatter(comment.createdAt);
+  const { mutate: deleteComment } = useDeleteCommentMutation(postId);
 
   return (
-    <article id={comment._id} className="group flex gap-3 py-4">
-      {/* Avatar */}
-      <Avatar className="h-9 w-9">
-        <AvatarImage src={comment.author.image} />
-        <AvatarFallback>{comment.author.name[0]}</AvatarFallback>
-      </Avatar>
-
+    <article id={comment._id} className="group flex gap-3 px-4 py-2">
       {/* Content */}
-      <div className="flex flex-col flex-1 min-w-0">
-        {/* Header */}
-        <header className="flex items-center gap-2 text-sm">
-          <span className="font-semibold">{comment.author.name}</span>
+      <div className="flex flex-col flex-1">
+        <header className="flex items-center justify-between text-sm">
+          <div className="flex items-center gap-x-2">
+            <CustomAvatar
+              imageUrl={comment.author.image}
+              userName={comment.author.name}
+            />
+            {/* Header */}
+            <LocaleStyledUserName
+              userName={comment.author.name}
+              className="text-xs"
+            />
+          </div>
 
-          <span className="text-muted-foreground text-xs">
-            {comment.createdAt}
-          </span>
-
-          {/* Menu */}
-          <Button variant="ghost" size="icon" className="ml-auto">
-            <MoreHorizontal className="h-4 w-4" />
-          </Button>
+          <span className="text-muted-foreground text-xs">{fullDateTime}</span>
         </header>
 
         {/* Comment text */}
-        <p className="text-sm leading-relaxed text-foreground mt-1">
-          {comment.content}
-        </p>
+        <TextContent text={comment.content} className="mt-2 text-[0.77rem]" />
 
         {/* Actions */}
-        <footer className="flex items-center gap-2 mt-2">
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className=""
-            onClick={() => setLiked(!liked)}
-          >
-            <Heart className={`${liked ? "fill-primary text-primary" : ""}`} />
-          </Button>
+        {likesDataPending || userDataPending ? (
+          <p>Pending...</p>
+        ) : (
+          <footer className="flex items-center justify-between gap-2 mt-2">
+            <div className="flex items-center">
+              <ResourceLikeButton
+                resourceId={comment._id}
+                resourceType="comment"
+                likesData={likesResponse?.data}
+                userId={userData?.user.id}
+                className="hover:bg-transparent"
+                iconClassName="size-4.5"
+              />
 
-          <Button variant="ghost" size="icon-sm" className="">
-            <Reply className="" />
-          </Button>
-        </footer>
+              <Button
+                variant="secondary"
+                size="xs"
+                className=" text-xs font-thin text-muted-foreground cursor-pointer"
+                onClick={() => toast.info(tCommon("toast.comingSoon"))}
+              >
+                <Reply className="" />
+                {tCommon("reply")}
+              </Button>
+            </div>
+            <Button
+              variant={"secondary"}
+              size="icon-sm"
+              className="text-xs font-thin text-muted-foreground cursor-pointer"
+              onClick={() => deleteComment(comment._id)}
+            >
+              <Trash />
+            </Button>
+          </footer>
+        )}
       </div>
     </article>
   );

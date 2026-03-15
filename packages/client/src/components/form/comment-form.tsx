@@ -13,7 +13,7 @@ import { CommentFormType } from "@contracts/shared/types/post-type";
 const CommentForm = ({ postId }: { postId: string }) => {
   const tCommon = useTranslations("Common");
   const tPostComment = useTranslations("Feed.postComment");
-  const { mutate, isPending: isCreating } = useCreateCommentMutation(postId);
+  const { mutate, isPending: isCreating } = useCreateCommentMutation();
 
   const form = useForm({
     resolver: zodResolver(commentSchema),
@@ -39,8 +39,8 @@ const CommentForm = ({ postId }: { postId: string }) => {
       <div
         className={cn(
           "bg-input dark:bg-input backdrop-blur-3xl rounded-lg",
-          "w-[calc(100%-1rem)] flex items-center fixed px-1.5 bottom-0 z-40 mb-2  -translate-x-1/2 inset-s-1/2",
-          "sm:static sm:inset-x-auto sm:translate-x-0 sm:mx-auto sm:w-[80%] sm:rounded-xl",
+          "w-[calc(100%-1rem)] flex items-center fixed px-1.5 bottom-0 z-40 mb-2  -translate-x-1/2 inset-e-1/2 ltr:inset-s-1/2",
+          "sm:static sm:inset-x-auto sm:translate-x-0 sm:mx-auto sm:w-[80%] sm:rounded-xl sm:mt-2",
         )}
       >
         <UserAvatar className="size-8 self-start mt-[0.4rem]" />

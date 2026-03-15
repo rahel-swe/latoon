@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { cn } from '@latoon/ui/lib/utils';
+import { cn } from "@latoon/ui/lib/utils";
 import type {
   FieldError as Error,
   UseFormRegisterReturn,
-} from 'react-hook-form';
-import ShowPasswordButton from './show-password-button';
+} from "react-hook-form";
+import ShowPasswordButton from "./show-password-button";
 import {
   FieldError,
   FieldLabel,
   Field as ShadcnField,
-} from '@latoon/ui/components/field';
-import { Input } from '@latoon/ui/components/input';
-import InputWithIcon from './input-with-icon';
-import { useTranslations } from 'next-intl';
-import type { AuthErrorKeys } from '@contracts/shared/types/auth-types';
+} from "@latoon/ui/components/field";
+import { Input } from "@latoon/ui/components/input";
+import InputWithIcon from "./input-with-icon";
+import { useTranslations } from "next-intl";
+import type { AuthErrorKeys } from "@contracts/shared/types/auth-type";
 
 type FieldProps = {
   fieldName: string;
@@ -45,13 +45,13 @@ const InputField = ({
   disabled,
   icon,
 }: FieldProps) => {
-  const tAuth = useTranslations('Auth');
+  const tAuth = useTranslations("Auth");
   const translatedError = fieldError?.message
     ? tAuth(fieldError.message as AuthErrorKeys)
-    : '';
+    : "";
 
   return (
-    <ShadcnField className={cn('mx-auto gap-1', className)}>
+    <ShadcnField className={cn("mx-auto gap-1", className)}>
       <FieldLabel htmlFor={fieldName}>{fieldLabel}</FieldLabel>
       <div className="relative">
         {icon ? (

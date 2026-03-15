@@ -27,7 +27,7 @@ export default function AppLayout({
         <AppSidebar />
         <main
           className={cn(
-            `flex-1 w-full sm:border sm:rounded-s-[1.8rem] overflow-hidden`,
+            `flex-1 w-full sm:border sm:rounded-ss-[1.8rem] overflow-hidden`,
           )}
         >
           {children}

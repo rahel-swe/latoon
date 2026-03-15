@@ -44,7 +44,10 @@ const PostMediaGrid = ({ media }: { media?: AppFile[] }) => {
             <div
               key={file.key}
               className={`relative ${threeLayout}`}
-              onClick={() => setOpen(true)}
+              onClick={(e) => {
+                e.stopPropagation();
+                setOpen(true);
+              }}
             >
               {count === 1 ? (
                 <div className="relative w-full overflow-hidden max-h-screen">

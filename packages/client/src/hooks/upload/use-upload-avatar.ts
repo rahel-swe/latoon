@@ -1,6 +1,6 @@
 import { uploadFile } from "@/src/services/file/upload-file-service";
 import { authClient } from "@/src/lib/auth-client";
-import { optimizedAndPreview } from "@/src/lib/file/process-media";
+import { processMedia } from "@/src/lib/file/process-media";
 import { useCallback, useState } from "react";
 import { overwriteFile } from "@/src/services/file/overwrite-file-service";
 import { APP_BUCKET, AVATAR_BUCKET } from "@/src/lib/file/file-utils";
@@ -20,11 +20,7 @@ export const useUploadProfileImage = () => {
       setHasError(false);
 
       try {
-        const { previews } = await optimizedAndPreview(
-          files,
-          "avatar",
-          "image",
-        );
+        const { previews } = await processMedia(files, "avatar");
         const file = previews[0];
 
         const { data, error } = await authClient.getSession();

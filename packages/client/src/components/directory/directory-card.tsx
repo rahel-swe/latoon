@@ -1,9 +1,9 @@
 import type {
   Directory,
   DirectoryCategoryType,
-} from '@contracts/shared/types/directory-types';
-import { Button } from '@latoon/ui/components/button';
-import { Badge } from '@latoon/ui/components/badge';
+} from "@contracts/shared/types/directory-type";
+import { Button } from "@latoon/ui/components/button";
+import { Badge } from "@latoon/ui/components/badge";
 import {
   Card,
   CardHeader,
@@ -11,7 +11,7 @@ import {
   CardDescription,
   CardContent,
   CardFooter,
-} from '@latoon/ui/components/card';
+} from "@latoon/ui/components/card";
 import {
   MapPin,
   Phone,
@@ -32,39 +32,39 @@ import {
   AlertCircle,
   Clock,
   Globe2,
-} from 'lucide-react';
-import SocialLinks from './social-links';
+} from "lucide-react";
+import SocialLinks from "./social-links";
 
 const directoryCategoryConfig: Record<
   DirectoryCategoryType,
   { icon: React.ElementType; color: string }
 > = {
-  school: { icon: School, color: 'text-yellow-500' },
-  university: { icon: School, color: 'text-yellow-600' },
-  'police-office': { icon: Shield, color: 'text-blue-500' },
-  'fire-department': { icon: Flame, color: 'text-red-500' },
-  hospital: { icon: HeartPulse, color: 'text-green-500' },
-  'government-office': { icon: Landmark, color: 'text-indigo-500' },
-  library: { icon: BookOpen, color: 'text-purple-500' },
-  transportation: { icon: Bus, color: 'text-orange-500' },
-  'utility-service': { icon: Zap, color: 'text-teal-500' },
-  'emergency-hotline': { icon: PhoneCall, color: 'text-pink-500' },
-  other: { icon: Building2, color: 'text-gray-400' },
+  school: { icon: School, color: "text-yellow-500" },
+  university: { icon: School, color: "text-yellow-600" },
+  "police-office": { icon: Shield, color: "text-blue-500" },
+  "fire-department": { icon: Flame, color: "text-red-500" },
+  hospital: { icon: HeartPulse, color: "text-green-500" },
+  "government-office": { icon: Landmark, color: "text-indigo-500" },
+  library: { icon: BookOpen, color: "text-purple-500" },
+  transportation: { icon: Bus, color: "text-orange-500" },
+  "utility-service": { icon: Zap, color: "text-teal-500" },
+  "emergency-hotline": { icon: PhoneCall, color: "text-pink-500" },
+  other: { icon: Building2, color: "text-gray-400" },
 };
 
 const DirectoryCard = ({ org }: { org: Directory }) => {
   const { icon: Icon, color } =
-    directoryCategoryConfig[org.category] ?? directoryCategoryConfig['other'];
+    directoryCategoryConfig[org.category] ?? directoryCategoryConfig["other"];
 
   const StatusIcon =
-    org.verificationStatus === 'verified' ? CheckCircle : AlertCircle;
+    org.verificationStatus === "verified" ? CheckCircle : AlertCircle;
 
   const statusColor =
-    org.verificationStatus === 'verified'
-      ? 'text-green-400'
-      : org.verificationStatus === 'pending'
-        ? 'text-yellow-400'
-        : 'text-red-500';
+    org.verificationStatus === "verified"
+      ? "text-green-400"
+      : org.verificationStatus === "pending"
+        ? "text-yellow-400"
+        : "text-red-500";
 
   return (
     <Card className="group border shadow-none rounded-xl hover:shadow-md transition-all">
@@ -75,7 +75,7 @@ const DirectoryCard = ({ org }: { org: Directory }) => {
         <div className="flex flex-col gap-1 items-start">
           <CardTitle className="text-base font-semibold">{org.name}</CardTitle>
           <Badge variant="secondary" className="capitalize">
-            {org.category.replace('-', ' ')}
+            {org.category.replace("-", " ")}
           </Badge>
         </div>
         <div className="ml-auto flex items-center gap-1 text-xs">

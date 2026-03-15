@@ -54,12 +54,12 @@ export const useInfiniteRepliesQuery = (parentId: string) => {
   });
 };
 
-export const useCreateCommentMutation = (postId: string) => {
+export const useCreateCommentMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: createComment,
-    onSuccess: () => {
+    onSuccess: (_, { postId }) => {
       queryClient.invalidateQueries({
         queryKey: ["comments", "post", postId],
       });
@@ -67,15 +67,14 @@ export const useCreateCommentMutation = (postId: string) => {
   });
 };
 
-export const useUpdateCommentMutation = (postId: string) => {
+export const useUpdateCommentMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationKey: ["comments", "post", postId],
     mutationFn: updateComment,
-    onSuccess: () => {
+    onSuccess: (_, { id }) => {
       queryClient.invalidateQueries({
-        queryKey: ["comments", "post", postId],
+        queryKey: ["comments", "post", id],
       });
     },
   });
@@ -85,7 +84,6 @@ export const useDeleteCommentMutation = (postId: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationKey: ["comments", "post", postId],
     mutationFn: deleteComment,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["comments", "post", postId] });

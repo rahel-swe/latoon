@@ -32,7 +32,7 @@ const MediaPreviewDialog = ({
           media={media}
           className="sm:max-w-[70%] lg:max-w-[50%]"
         />
-        <DialogClose asChild>
+        <DialogClose asChild onClick={(e) => e.stopPropagation()}>
           <Button
             variant={"outline"}
             size={"icon-lg"}

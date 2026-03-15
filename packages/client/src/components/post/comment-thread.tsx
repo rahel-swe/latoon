@@ -17,7 +17,7 @@ const CommentsList = ({ postId, maxDepth = 5 }: CommentsListProps) => {
   const comments = data?.pages.flatMap((p) => p.data) ?? [];
 
   return (
-    <section className="w-full max-w-2xl mx-auto space-y-6">
+    <section className="w-full max-w-2xl mx-auto space-y-6 mb-12 sm:mb-0">
       {/* Comment form */}
       <CommentForm postId={postId} />
 
@@ -27,6 +27,7 @@ const CommentsList = ({ postId, maxDepth = 5 }: CommentsListProps) => {
           <CommentItem
             key={comment._id}
             comment={comment}
+            postId={postId}
             maxDepth={maxDepth}
           />
         ))}

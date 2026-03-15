@@ -36,6 +36,7 @@ declare const messages: {
     "send": "Send",
     "active": "Active",
     "resolved": "Resolved",
+    "reply": "Reply",
     "all": "All",
     "share": "Share",
     "reload": "Reload",

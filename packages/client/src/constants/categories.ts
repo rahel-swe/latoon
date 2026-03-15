@@ -1,4 +1,4 @@
-import { DirectoryCategoryType } from "@contracts/shared/types/directory-types";
+import { DirectoryCategoryType } from "@contracts/shared/types/directory-type";
 import { EventType } from "@contracts/shared/types/post-type";
 import {
   AlertCircle,

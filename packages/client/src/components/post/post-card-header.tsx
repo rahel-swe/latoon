@@ -1,15 +1,10 @@
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@latoon/ui/components/avatar";
+import { useLocaleDateFormatter } from "@/src/hooks/locale/use-locale-date-formatter";
 import type { Post } from "@contracts/shared/types/post-type";
 import { CardHeader } from "@latoon/ui/components/card";
-import PostDropdownMenu from "./post-dropdown-menu";
+import CustomAvatar from "../custom-avatar";
+import LocaleStyledUserName from "../local-styled-username";
 import EventTypeBadge from "./event-type-badge";
-import { useLocaleDateFormatter } from "@/src/hooks/locale/use-locale-date-formatter";
-import { cn } from "@latoon/ui/lib/utils";
-import { useLocaleTextStyle } from "@/src/hooks/locale/use-locale-text-style";
+import PostDropdownMenu from "./post-dropdown-menu";
 
 interface PostHeaderProps {
   post: Post;
@@ -18,30 +13,20 @@ interface PostHeaderProps {
 const PostCardHeader = ({ post }: PostHeaderProps) => {
   const { author, type, createdAt, status, location } = post;
   const { fullDateTime } = useLocaleDateFormatter(createdAt);
-  const { localeStyle } = useLocaleTextStyle();
 
   return (
     <CardHeader className="flex flex-row items-center justify-between px-2 sm:px-6">
       <div className="flex items-center gap-2">
-        <Avatar className="ms-4 sm:ms-2 size-10">
-          <AvatarImage src={author.image} alt={author._id} />
-          <AvatarFallback
-            dir={localeStyle(post.author.name).dir}
-            className={cn("", localeStyle(post.author.name).localeClassName)}
-          >
-            {author.name.charAt(0)}
-          </AvatarFallback>
-        </Avatar>
+        <CustomAvatar
+          imageUrl={author.image}
+          userName={author.name}
+          className={"ms-4 sm:ms-2 size-10"}
+        />
         <div>
-          <span
-            className={cn(
-              localeStyle(post.author.name).localeClassName,
-              "text-sm font-medium ms-auto",
-            )}
-            dir={localeStyle(post.author.name).dir}
-          >
-            {author.name}
-          </span>
+          <LocaleStyledUserName
+            userName={author.name}
+            className="text-sm ms-auto"
+          />
           <p className="text-xs text-muted-foreground">{fullDateTime}</p>
         </div>
       </div>
