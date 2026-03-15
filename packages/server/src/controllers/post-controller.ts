@@ -2,9 +2,7 @@ import { postSchema } from "@contracts/shared/schemas/post-schema";
 import type { DateRange } from "@contracts/shared/types/entities-type";
 import type { EventStatus, EventType } from "@contracts/shared/types/post-type";
 import { BadRequestError } from "../errors/bad-request-error";
-import { likeService } from "../services/like-service";
 import { postService } from "../services/post-service";
-import { saveService } from "../services/save-service";
 import { asyncHandler } from "../utils/async-handler";
 
 export type PostFilterQuery = {
@@ -88,11 +86,7 @@ export const postController = {
   deletePost: asyncHandler(async (req, res) => {
     const postId = req.params.id as string;
 
-    await Promise.all([
-      postService.deletePost(postId),
-      likeService.deleteResourceLikes(postId, "post"),
-      saveService.deleteResourceSaves(postId, "post"),
-    ]);
+    await postService.deletePost(postId);
 
     res.json({
       success: true,

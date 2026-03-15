@@ -1,6 +1,6 @@
 "use client";
 
-import { useUpdatePostMutation } from "@/src/queries/post-query";
+import { useUpdatePostMutation } from "@/src/queries/posts-query";
 import { Check } from "lucide-react";
 import type { EventStatus } from "@contracts/shared/types/post-type";
 import { DropdownMenuItem } from "@latoon/ui/components/dropdown-menu";

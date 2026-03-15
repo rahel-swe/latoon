@@ -25,7 +25,13 @@ export default function AppLayout({
       <AppTabs />
       <div className="flex relative overflow-x-clip">
         <AppSidebar />
-        <main className={cn(`flex-1 w-full sm:border-s`)}>{children}</main>
+        <main
+          className={cn(
+            `flex-1 w-full sm:border sm:rounded-s-[1.8rem] overflow-hidden`,
+          )}
+        >
+          {children}
+        </main>
       </div>
     </div>
   );

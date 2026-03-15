@@ -26,7 +26,7 @@ export const getPostById = async (
 };
 
 export const createPost = async (data: PostFormType) => {
-  const res = await apiClient.post("/api/posts", data).then((res) => res.data);
+  const res = await apiClient.post("/api/posts", data);
   return res.data;
 };
 

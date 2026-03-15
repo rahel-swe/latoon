@@ -1,48 +1,38 @@
+import { useInfiniteCommentsQuery } from "@/src/queries/comments-query";
 import CommentForm from "../form/comment-form";
-import CommentNode from "./comment-node";
+import CommentItem from "./comment-item";
 
-export interface CommentNodeType {
-  id: string;
-  user: {
-    id: string;
-    name: string;
-    avatar: string;
-  };
-  text: string;
-  createdAt: Date;
-  replies: CommentNodeType[];
-  depth: number; // Computed during render for styling
-  maxDepth: number; // Shared config, e.g., 5
-}
-
-export interface CommentThreadProps {
-  nodes: CommentNodeType[];
-  currentUser: { id: string; name: string; avatar: string };
+export interface CommentsListProps {
   maxDepth?: number;
-  onReply: (parentId: string, text: string) => void;
+  postId: string;
 }
 
-const CommentThread = ({
-  nodes,
-  currentUser,
-  maxDepth = 5,
-  onReply,
-}: CommentThreadProps) => {
+const CommentsList = ({ postId, maxDepth = 5 }: CommentsListProps) => {
+  const { data, isPending } = useInfiniteCommentsQuery(postId);
+
+  if (isPending) {
+    return <p className="text-sm text-muted-foreground">Loading comments...</p>;
+  }
+
+  const comments = data?.pages.flatMap((p) => p.data) ?? [];
+
   return (
-    <div className="flex flex-col items-center px-auto rounded-lg sm:my-2">
-      <CommentForm />
-      <div className="divide-y divide-border mx-6">
-        {nodes.map((node) => (
-          <CommentNode
-            key={node.id}
-            node={node}
-            currentUser={currentUser}
+    <section className="w-full max-w-2xl mx-auto space-y-6">
+      {/* Comment form */}
+      <CommentForm postId={postId} />
+
+      {/* Comments */}
+      <div className="divide-y divide-border">
+        {comments.map((comment) => (
+          <CommentItem
+            key={comment._id}
+            comment={comment}
             maxDepth={maxDepth}
-            onReply={onReply}
           />
         ))}
       </div>
-    </div>
+    </section>
   );
 };
-export default CommentThread;
+
+export default CommentsList;

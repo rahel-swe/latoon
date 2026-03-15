@@ -1,113 +1,72 @@
-// import type { Response } from "express";
-// import { CommentService } from "../services/comment-service";
-// import type { AuthenticatedRequest } from "../middleware/auth-middleware";
+import { commentsService } from "../services/comments-service";
+import { asyncHandler } from "../utils/async-handler";
 
-// export const CommentController = {
-//   async create(req: AuthenticatedRequest, res: Response) {
-//     try {
-//       const userId = req.user?.id;
+export const commentsController = {
+  createComment: asyncHandler(async (req, res) => {
+    const { postId, parentId, content } = req.body;
 
-//       const { postId, parentId, content } = req.body;
+    const comment = await commentsService.createComment({
+      postId,
+      parentId,
+      content,
+    });
 
-//       const comment = await CommentService.createComment({
-//         postId,
-//         parentId,
-//         author: userId,
-//         content,
-//       });
+    return res.status(201).json({
+      success: true,
+      message: "Comment created",
+      data: comment,
+    });
+  }),
 
-//       return res.status(201).json({
-//         success: true,
-//         message: "Comment created",
-//         data: comment,
-//       });
-//     } catch (error: any) {
-//       return res.status(400).json({
-//         success: false,
-//         message: error.message,
-//         data: null,
-//       });
-//     }
-//   },
+  getPostComments: asyncHandler(async (req, res) => {
+    const id = req.params.postId as string;
 
-//   async getPostComments(req: Request, res: Response) {
-//     try {
-//       const { postId } = req.params;
+    const { comments, hasNextPage, nextCursor } =
+      await commentsService.getPostComments(id, req.query);
 
-//       const result = await CommentService.getPostComments(postId, req.query);
+    return res.json({
+      success: true,
+      data: comments,
+      pagination: {
+        nextCursor,
+        hasNextPage,
+      },
+    });
+  }),
 
-//       return res.json({
-//         success: true,
-//         data: result,
-//       });
-//     } catch (error: any) {
-//       return res.status(400).json({
-//         success: false,
-//         message: error.message,
-//         data: null,
-//       });
-//     }
-//   },
+  getReplies: asyncHandler(async (req, res) => {
+    const id = req.params.parentId as string;
 
-//   async getReplies(req: Request, res: Response) {
-//     try {
-//       const { parentId } = req.params;
+    const replies = await commentsService.getReplies(id);
 
-//       const replies = await CommentService.getReplies(parentId);
+    res.json({
+      success: true,
+      data: replies,
+    });
+  }),
 
-//       return res.json({
-//         success: true,
-//         data: replies,
-//       });
-//     } catch (error: any) {
-//       return res.status(400).json({
-//         success: false,
-//         message: error.message,
-//         data: null,
-//       });
-//     }
-//   },
+  updateComment: asyncHandler(async (req, res) => {
+    const id = req.params.commentId as string;
+    const { content } = req.body;
 
-//   async update(req: Request, res: Response) {
-//     try {
-//       const userId = req.user.id;
-//       const { id } = req.params;
-//       const { content } = req.body;
+    const comment = await commentsService.updateComment(id, content);
 
-//       const comment = await CommentService.updateComment(id, userId, content);
+    res.json({
+      success: true,
+      message: "Comment updated",
+      data: comment,
+    });
+  }),
 
-//       return res.json({
-//         success: true,
-//         message: "Comment updated",
-//         data: comment,
-//       });
-//     } catch (error: any) {
-//       return res.status(403).json({
-//         success: false,
-//         message: error.message,
-//         data: null,
-//       });
-//     }
-//   },
+  deleteComment: asyncHandler(async (req, res) => {
+    const id = req.params.commentId as string;
 
-//   async delete(req: Request, res: Response) {
-//     try {
-//       const userId = req.user.id;
-//       const { id } = req.params;
+    await commentsService.deleteComment(id);
 
-//       await CommentService.deleteComment(id, userId);
-
-//       return res.json({
-//         success: true,
-//         message: "Comment deleted",
-//         data: null,
-//       });
-//     } catch (error: any) {
-//       return res.status(403).json({
-//         success: false,
-//         message: error.message,
-//         data: null,
-//       });
-//     }
-//   },
-// };
+    res.json({
+      success: true,
+      message: "Comment deleted",
+      data: null,
+    });
+  }),
+};

@@ -1,14 +1,13 @@
-import { Types } from "mongoose";
+import type { SortOrder } from "@contracts/shared/types/entities-type";
+import type { CommentFormType } from "@contracts/shared/types/post-type";
 import { CommentModel } from "../models/comment-model";
 
-export const CommentRepository = {
-  async create(payload: {
-    postId: Types.ObjectId;
-    parentId?: Types.ObjectId;
-    author: Types.ObjectId;
-    content: string;
-  }) {
-    const comment = await CommentModel.create(payload);
+export const commentsRepository = {
+  async create(payload: CommentFormType, authorId: string) {
+    const comment = await CommentModel.create({
+      ...payload,
+      author: authorId,
+    });
     return comment;
   },
 
@@ -16,55 +15,27 @@ export const CommentRepository = {
     return CommentModel.findById(id).lean();
   },
 
-  async findByPost(
-    postId: string,
-    options: {
-      page: number;
-      limit: number;
-      sort: "asc" | "desc";
-    },
+  async findPostComments(
+    filter: Record<string, any>,
+    sort: Record<string, 1 | -1>,
+    limit: number,
   ) {
-    const { page, limit, sort } = options;
-
-    const skip = (page - 1) * limit;
-
-    const query = {
-      postId,
-      parentId: null,
-    };
-
-    const [comments, total] = await Promise.all([
-      CommentModel.find(query)
-        .sort({ createdAt: sort === "asc" ? 1 : -1 })
-        .skip(skip)
-        .limit(limit)
-        .populate("author", "username avatar")
-        .lean(),
-
-      CommentModel.countDocuments(query),
-    ]);
-
-    return {
-      comments,
-      total,
-      page,
-      pages: Math.ceil(total / limit),
-    };
+    return CommentModel.find(filter)
+      .sort(sort)
+      .limit(limit)
+      .populate("author", "name image")
+      .lean();
   },
 
   async findReplies(parentId: string) {
     return CommentModel.find({ parentId })
       .sort({ createdAt: 1 })
-      .populate("author", "username avatar")
+      .populate("author", "name image")
       .lean();
   },
 
-  async updateContent(id: string, content: string) {
-    return CommentModel.findByIdAndUpdate(
-      id,
-      { content },
-      { new: true },
-    ).lean();
+  async updateComment(id: string, data: { content: string }) {
+    return CommentModel.findByIdAndUpdate(id, data, { new: true }).lean();
   },
 
   async delete(id: string) {

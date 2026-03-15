@@ -1,7 +1,7 @@
 "use client";
 
 import { useMediaQuery } from "@/src/hooks/use-media-query";
-import { useInfinitePostsQuery } from "@/src/queries/post-query";
+import { useInfinitePostsQuery } from "@/src/queries/posts-query";
 import type { Post } from "@contracts/shared/types/post-type";
 import { cn } from "@latoon/ui/lib/utils";
 import InfiniteScroll from "react-infinite-scroll-component";
@@ -34,7 +34,7 @@ const PostsGrid = () => {
     <div
       id="posts-scroll-container"
       className={cn(
-        "sm:h-[calc(100vh-4.5rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pt-18 sm:py-2 sm:px-2  mb-10 sm:mb-0",
+        "sm:h-[calc(100vh-4.5rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pt-16 sm:py-2 sm:px-2  mb-10 sm:mb-0",
       )}
     >
       <InfiniteScroll
@@ -48,7 +48,7 @@ const PostsGrid = () => {
         loader={isFetchingNextPage ? <PostCardSkeleton /> : null}
       >
         {posts.map((post: Post) => (
-          <PostCard key={post._id} post={post} className="sm:mb-3" />
+          <PostCard key={post._id} post={post} className="sm:mb-2" />
         ))}
       </InfiniteScroll>
     </div>

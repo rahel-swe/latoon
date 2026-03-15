@@ -7,6 +7,8 @@ import { AppError } from "../errors/app-error";
 import { NotFoundError } from "../errors/not-found-error";
 import { ForbiddenError } from "../errors/forbidden-error";
 import { BadRequestError } from "../errors/bad-request-error";
+import { likeService } from "./like-service";
+import { saveService } from "./save-service";
 
 export const postService = {
   async createPost(data: PostFormType) {
@@ -130,10 +132,7 @@ export const postService = {
 
   async findPostById(id: string) {
     const post = await postRepository.findPostById(id);
-
-    if (!post) {
-      throw new NotFoundError("Post not found");
-    }
+    if (!post) throw new NotFoundError("Post not found");
 
     return post;
   },
@@ -143,13 +142,10 @@ export const postService = {
 
     const post = await postRepository.findPostById(id);
 
-    if (!post) {
-      throw new NotFoundError("Post not found");
-    }
+    if (!post) throw new NotFoundError("Post not found");
 
-    if (post.author.toString() !== ctx.user?.id) {
+    if (post.author._id.toString() !== ctx.user?.id)
       throw new ForbiddenError("You cannot update this post");
-    }
 
     return postRepository.updatePost(id, data);
   },
@@ -159,14 +155,17 @@ export const postService = {
 
     const post = await postRepository.findPostById(id);
 
-    if (!post) {
-      throw new NotFoundError("Post not found");
-    }
+    if (!post) throw new NotFoundError("Post not found");
 
-    if (post.author._id.toString() !== ctx.user?.id) {
+    if (post.author._id.toString() !== ctx.user?.id)
       throw new ForbiddenError("You cannot delete this post");
-    }
 
-    return postRepository.deletePost(id);
+    const deleted = await Promise.all([
+      postRepository.deletePost(id),
+      likeService.deleteResourceLikes(id, "post"),
+      saveService.deleteResourceSaves(id, "post"),
+    ]);
+
+    if (!deleted) throw new AppError("Failed to delete post", 500);
   },
 };

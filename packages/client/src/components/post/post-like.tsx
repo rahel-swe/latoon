@@ -1,7 +1,7 @@
 import {
   useLikeResourceMutation,
   useUnlikeResourceMutation,
-} from "@/src/queries/like-query";
+} from "@/src/queries/likes-query";
 import { Like } from "@contracts/shared/types/post-type";
 import { Toggle } from "@latoon/ui/components/toggle";
 import { cn } from "@latoon/ui/lib/utils";

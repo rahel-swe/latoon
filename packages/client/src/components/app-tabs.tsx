@@ -30,8 +30,8 @@ const AppTabs = ({ className }: { className?: string }) => {
     <nav
       className={cn(
         "fixed inset-x-0 bottom-0 z-30 sm:hidden",
-        "border-t border-border/60 bg-background/90 backdrop-blur-lg h-18",
-        "rounded-t-4xl transition-all duration-300",
+        "border-t border-border/60 bg-background/90 backdrop-blur-lg h-18 mx-auto",
+        "rounded-t-4xl transition-all duration-300 w-[calc(100%-0.7rem)]",
         className,
         isMobile && scrollDirection === "down" && "translate-y-30",
       )}
@@ -45,7 +45,7 @@ const AppTabs = ({ className }: { className?: string }) => {
                 href={to}
                 prefetch={false}
                 className={cn(
-                  "group flex flex-col items-center justify-center h-full",
+                  "group flex flex-col items-center justify-center mt-3.5",
 
                   isActive(value) ? "text-primary" : "text-muted-foreground",
                 )}

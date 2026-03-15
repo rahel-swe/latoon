@@ -16,7 +16,7 @@ export type CreateOverlayProps = {
 
 const CreateOverlay = ({ triggerSlot }: CreateOverlayProps) => {
   const [open, setOpen] = useState(false);
-  const isMobile = useMediaQuery("(max-width: 40rem)");
+  const isMobile = useMediaQuery("(max-width: 48rem)");
   const { activeTab, currentRoute } = useActiveTab();
   const t = useTranslations("Common");
 

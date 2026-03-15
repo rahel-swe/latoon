@@ -1,7 +1,7 @@
 import {
   useSavePostMutation,
   useUnsavePostMutation,
-} from "@/src/queries/save-query";
+} from "@/src/queries/saves-query";
 import { Save } from "@contracts/shared/types/post-type";
 import { toast } from "@latoon/ui/components/sonner";
 import { Toggle } from "@latoon/ui/components/toggle";

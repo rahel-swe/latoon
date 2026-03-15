@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeletePostMutation } from "@/src/queries/post-query";
+import { useDeletePostMutation } from "@/src/queries/posts-query";
 import { removeFilesFromSupabase } from "@/src/services/file/remove-file-service";
 import type { AppFile } from "@contracts/shared/types/entities-type";
 import { DropdownMenuItem } from "@latoon/ui/components/dropdown-menu";

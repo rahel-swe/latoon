@@ -2,7 +2,7 @@
 
 import { useUploadPostMedia } from "@/src/hooks/upload/use-upload-post-media";
 import { normalizePostPayload } from "@/src/lib/normalize-post-payload";
-import { useUpdatePostMutation } from "@/src/queries/post-query";
+import { useUpdatePostMutation } from "@/src/queries/posts-query";
 import { postSchema } from "@contracts/shared/schemas/post-schema";
 import type { Post, PostFormType } from "@contracts/shared/types/post-type";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -25,7 +25,7 @@ export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
     media: post.media,
     content: post.content,
     location: post.location,
-    status: post.status,
+    status: post.status ?? "active",
   };
 
   const form = useForm<PostFormType>({
@@ -46,7 +46,15 @@ export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
       uploadPostMedia,
     });
 
-    updatePost({ id: post._id, ...payload }, { onSuccess: handleSuccess });
+    updatePost(
+      { id: post._id, ...payload },
+      {
+        onSuccess: handleSuccess,
+        onError(error) {
+          console.log(error.message);
+        },
+      },
+    );
   });
 
   return {

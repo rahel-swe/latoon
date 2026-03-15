@@ -62,7 +62,7 @@ const PostSchema = new Schema(
 
     status: {
       type: String,
-      enum: ["active", "resolved", "archived"],
+      enum: ["active", "resolved"],
       index: true,
       required: false,
     },

@@ -8,6 +8,9 @@ import AppLogo from "./app-logo";
 import SearchInput from "./form/search-input";
 import { useScrollDirection } from "../hooks/use-scroll-direction";
 import { useSearchParams } from "next/navigation";
+import { Button } from "@latoon/ui/components/button";
+import { ChartNoAxesGantt } from "lucide-react";
+import AppTitle from "./app-title";
 
 export const AppHeader = () => {
   const { activeTab, currentRoute } = useActiveTab();
@@ -24,13 +27,26 @@ export const AppHeader = () => {
     <header
       className={cn(
         "flex gap-3 items-center justify-between sm:gap-2",
-        "h-18 px-3 sm:px-6 w-full transition-all duration-300 border-b bg-background/70 backdrop-blur-2xl",
+        "h-18 px-3 sm:px-5  w-full transition-all duration-300 bg-background/0 rounded-b-4xl overflow-hidden",
         "fixed sm:sticky sm:top-0 z-40",
-        isMobile && scrollDirection === "down" && "-translate-y-32",
+        // isMobile && scrollDirection === "down" && "-translate-y-32",
       )}
     >
-      <AppLogo />
-      <SearchInput className="hidden sm:flex ms-10 md:ms-0 me-auto rtl:mr-2" />
+      {isMobile ? (
+        <div className="ms-2">
+          <Button
+            variant={"outline"}
+            size={"icon-lg"}
+            className="cursor-pointer backdrop-blur-2xl"
+          >
+            <ChartNoAxesGantt strokeWidth={3} className="size-4.5" />
+          </Button>
+        </div>
+      ) : (
+        <AppLogo className="hidden sm:flex sm:ms-1.5" />
+      )}
+
+      <SearchInput className="hidden md:flex md:ms-10 lg:ms-4 me-auto rtl:mr-2" />
       <AppHeaderRight />
     </header>
   );

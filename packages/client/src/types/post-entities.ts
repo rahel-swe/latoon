@@ -1,4 +1,4 @@
-import { Post } from "@contracts/shared/types/post-type";
+import { Comment, Post } from "@contracts/shared/types/post-type";
 
 export type PostsFilterQueryType = {
   cursor?: unknown;
@@ -8,6 +8,16 @@ export type PostsFilterQueryType = {
 export type InfinitePostsQueryResponse = {
   success: boolean;
   data: Post[];
+  pagination?: {
+    nextCursor: string | null;
+    hasNextPage: boolean;
+    limit: number;
+  };
+};
+
+export type InfiniteCommentsQueryResponse = {
+  success: boolean;
+  data: Comment[];
   pagination?: {
     nextCursor: string | null;
     hasNextPage: boolean;

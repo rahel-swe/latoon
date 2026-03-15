@@ -1,34 +1,26 @@
 import { Router } from "express";
-// import { commentController } from "../controllers/comment-controller";
-import { Authorize } from "../middleware/auth-middleware";
+// import { commentsController } from "../controllers/comment-controller";
+import { authorize } from "../middleware/auth-middleware";
+import { commentsController } from "../controllers/comments-controller";
 
 const commentsRouter = Router();
 
-// create comment on post
-// commentsRouter.post(
-//   "/posts/:postId/comments",
-//   Authorize(),
-//   commentController.createComment,
-// );
+commentsRouter.post("/", authorize(), commentsController.createComment);
 
-// // get comments for post
-// commentsRouter.get(
-//   "/posts/:postId/comments",
-//   commentController.getPostComments,
-// );
+commentsRouter.get("/:postId", commentsController.getPostComments);
 
-// // update comment
-// commentsRouter.put(
-//   "/comments/:commentId",
-//   Authorize(),
-//   commentController.updateComment,
-// );
+commentsRouter.get("/:parentId", commentsController.getReplies);
 
-// // delete comment
-// commentsRouter.delete(
-//   "/comments/:commentId",
-//   Authorize(),
-//   commentController.deleteComment,
-// );
+commentsRouter.put(
+  "/:commentId",
+  authorize(),
+  commentsController.updateComment,
+);
+
+commentsRouter.delete(
+  "/:commentId",
+  authorize(),
+  commentsController.deleteComment,
+);
 
 export default commentsRouter;

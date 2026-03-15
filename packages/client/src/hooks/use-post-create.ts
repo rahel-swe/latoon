@@ -2,7 +2,7 @@
 
 import { useUploadPostMedia } from "@/src/hooks/upload/use-upload-post-media";
 import { normalizePostPayload } from "@/src/lib/normalize-post-payload";
-import { useCreatePostMutation } from "@/src/queries/post-query";
+import { useCreatePostMutation } from "@/src/queries/posts-query";
 import { postSchema } from "@contracts/shared/schemas/post-schema";
 import type { PostFormType } from "@contracts/shared/types/post-type";
 import { zodResolver } from "@hookform/resolvers/zod";

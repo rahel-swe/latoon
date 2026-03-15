@@ -26,39 +26,33 @@ export const postRepository = {
   },
 
   async findPostById(id: string) {
-    return PostModel.findById(id).populate("author", "name image").lean();
+    return PostModel.findById(id).populate("author", "name image _id").lean();
   },
 
-  async updatePost(
-    id: string,
-    { event, content, location, media, status, type }: PostFormType,
-  ) {
-    return PostModel.findByIdAndUpdate(
-      id,
-      event
-        ? {
-            event,
-            content,
-            location,
-            media,
-            type,
-            status,
-          }
-        : {
-            event,
-            content,
-            location,
-            media,
-            $unset: {
-              type: "",
-              status: "",
-            },
-          },
-      {
-        returnDocument: "after",
-        runValidators: true,
-      },
-    ).lean();
+  async updatePost(id: string, data: Partial<PostFormType>) {
+    const update: any = {};
+    const $set: Record<string, any> = {};
+    const $unset: Record<string, any> = {};
+
+    for (const [key, value] of Object.entries(data))
+      if (value !== undefined) $set[key] = value;
+
+    // If post becomes non-event → remove event-only fields
+    if (data.event === false) {
+      delete $set.type;
+      delete $set.status;
+
+      $unset.type = "";
+      $unset.status = "";
+    }
+
+    if (Object.keys($set).length) update.$set = $set;
+    if (Object.keys($unset).length) update.$unset = $unset;
+
+    return PostModel.findByIdAndUpdate(id, update, {
+      returnDocument: "after",
+      runValidators: true,
+    }).lean();
   },
 
   async deletePost(id: string) {

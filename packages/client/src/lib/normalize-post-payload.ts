@@ -45,8 +45,6 @@ export const normalizePostPayload = async ({
   const normalizedPayload: PostFormType = {
     ...payload,
     media: [...existingMedia, ...filteredLocalMedia],
-    type: payload.event ? payload.type : undefined,
-    status: payload.event ? payload.status : undefined,
   };
 
   return {

@@ -6,24 +6,32 @@ import { cn } from "@latoon/ui/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { commentSchema } from "@contracts/shared/schemas/comment-schema";
 import { useTranslations } from "next-intl";
+import { useCreateCommentMutation } from "@/src/queries/comments-query";
+import { Spinner } from "@latoon/ui/components/spinner";
+import { CommentFormType } from "@contracts/shared/types/post-type";
 
-const CommentForm = () => {
+const CommentForm = ({ postId }: { postId: string }) => {
   const tCommon = useTranslations("Common");
   const tPostComment = useTranslations("Feed.postComment");
+  const { mutate, isPending: isCreating } = useCreateCommentMutation(postId);
+
   const form = useForm({
     resolver: zodResolver(commentSchema),
     defaultValues: {
       content: "",
+      postId,
     },
     mode: "onChange",
   });
   const {
     handleSubmit,
+    reset,
     formState: { isValid, isSubmitting },
   } = form;
 
-  const onSend = (values: { content: string }) => {
-    console.log(values);
+  const onSend = async ({ content, postId }: CommentFormType) => {
+    mutate({ content, postId });
+    reset();
   };
 
   return (
@@ -52,6 +60,7 @@ const CommentForm = () => {
           disabled={!isValid || isSubmitting}
         >
           {tCommon("send")}
+          {isCreating && <Spinner />}
         </Button>
       </div>
     </FormProvider>

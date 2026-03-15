@@ -1,5 +1,7 @@
 export type DateRange = "today" | "yesterday" | "last7days" | "last30days";
 
+export type SortOrder = "asc" | "desc";
+
 export type Author = {
   _id: string;
   name: string;

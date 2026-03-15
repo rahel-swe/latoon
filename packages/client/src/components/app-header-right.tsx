@@ -2,7 +2,7 @@
 
 import { authClient } from "@/src/lib/auth-client";
 import { Button } from "@latoon/ui/components/button";
-import { Search, Bell } from "lucide-react";
+import { Search, Bell, Settings } from "lucide-react";
 import Link from "next/link";
 import ProfileMenu from "./profile-menu";
 import LocaleSwitcher from "./locale-switcher";
@@ -27,9 +27,14 @@ const AppHeaderRight = () => {
           </Button>
         </div>
       ) : (
-        <div className="flex items-center gap-x-2 sm:gap-x-3">
-          <LocaleSwitcher className="dark:border-0 hidden [@media(min-width:27rem)]:flex" />
-          <Link href={"/search"} className="sm:hidden">
+        <div className="flex items-center gap-x-2 sm:gap-x-3 border sm:border-0 sm:bg-transparent backdrop-blur-3xl px-3 sm:px-0 py-1.5 rounded-full bg-secondary/40">
+          <LocaleSwitcher className="dark:border-0 hidden sm:flex" />
+          <Link href={"/settings"} className="hidden sm:block">
+            <Button variant={"secondary"} size="icon-lg">
+              <Settings className="size-4.5" />
+            </Button>
+          </Link>
+          <Link href={"/search"} className="md:hidden">
             <Button variant={"secondary"} size="icon-lg">
               <Search className="size-4.5" />
             </Button>

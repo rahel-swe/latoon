@@ -2,8 +2,8 @@
 
 import { authClient } from "@/src/lib/auth-client";
 import { useAuthFormStore } from "@/src/store/auth-form-store";
-import { signUpFormSchema } from "@contracts/shared/schemas/auth-schemas";
-import { signUpFormType } from "@contracts/shared/types/auth-types";
+import { signUpFormSchema } from "@contracts/shared/schemas/auth-schema";
+import { signUpFormType } from "@contracts/shared/types/auth-type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@latoon/ui/components/button";
 import {

@@ -1,8 +1,8 @@
 "use client";
 
 import { authClient } from "@/src/lib/auth-client";
-import { useResourceLikesQuery } from "@/src/queries/like-query";
-import { usePostSavesQuery } from "@/src/queries/save-query";
+import { useResourceLikesQuery } from "@/src/queries/likes-query";
+import { usePostSavesQuery } from "@/src/queries/saves-query";
 import { CardFooter } from "@latoon/ui/components/card";
 import { cn } from "@latoon/ui/lib/utils";
 import PostCardFooterSkeleton from "../skeletons/post-card-footer-skeleton";

@@ -1,6 +1,7 @@
 import type z from "zod";
 import type { postSchema } from "../schemas/post-schema";
 import type { AppFile, Author, Location } from "./entities-type";
+import type { commentSchema } from "../schemas/comment-schema";
 
 export type EventType =
   | "traffic"
@@ -74,3 +75,5 @@ export type Save = {
 };
 
 export type PostFormType = z.infer<typeof postSchema>;
+
+export type CommentFormType = z.infer<typeof commentSchema>;

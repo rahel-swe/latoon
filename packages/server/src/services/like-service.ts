@@ -1,5 +1,4 @@
 import { getRequestContext } from "../context/request-context";
-import { AppError } from "../errors/app-error";
 import { BadRequestError } from "../errors/bad-request-error";
 import { LikeModel } from "../models/like-model";
 
@@ -7,7 +6,7 @@ export const likeService = {
   async likeResource(resourceId: string, resourceType: string) {
     const ctx = getRequestContext();
 
-    if (!ctx.user?.id) throw new AppError("User id required", 400);
+    if (!ctx.user?.id) throw new BadRequestError("User id required");
 
     const user = ctx.user.id;
 
