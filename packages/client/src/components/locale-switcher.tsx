@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   Select,
@@ -8,28 +8,28 @@ import {
   SelectGroup,
   SelectValue,
   SelectLabel,
-} from '@latoon/ui/components/select';
-import { cn } from '@latoon/ui/lib/utils';
+} from "@latoon/ui/components/select";
+import { cn } from "@latoon/ui/lib/utils";
 
-import { AnimatePresence, motion } from 'framer-motion';
-import { detectLanguageScript } from '@/src/lib/language-detector';
-import { useLocaleSwitcher } from '@/src/hooks/locale/use-locale-switcher';
+import { AnimatePresence, motion } from "framer-motion";
+import { detectLanguageScript } from "@/src/lib/language-detector";
+import { useLocaleSwitcher } from "@/src/hooks/locale/use-locale-switcher";
 
 const LocaleSwitcher = ({ className }: { className?: string }) => {
-  const { locale, groupLabel, labels, localesList,  onLocaleChange } =
+  const { locale, groupLabel, labels, localesList, onLocaleChange } =
     useLocaleSwitcher();
 
   return (
     <Select onValueChange={onLocaleChange} value={locale}>
       <SelectTrigger
-        className={cn('backdrop-blur-xl py-5 dark:border-border ', className)}
+        className={cn("backdrop-blur-xl py-5 dark:border-border", className)}
       >
         <SelectValue>{labels[locale].itemLabel}</SelectValue>
       </SelectTrigger>
 
       <SelectContent
         className={cn(
-          'bg-background/10 backdrop-blur-xl border-border/50 dark:border-border',
+          "bg-background/10 backdrop-blur-xl border-border/50 dark:border-border",
         )}
       >
         <SelectGroup>
@@ -39,12 +39,12 @@ const LocaleSwitcher = ({ className }: { className?: string }) => {
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 4 }}
-              transition={{ duration: 0.25, ease: 'easeInOut' }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
             >
               <SelectLabel
                 className={cn(
-                  'text-foreground/70 dark:text-muted-foreground min-w-40 text-center',
-                  detectLanguageScript(groupLabel) ? 'font-arb' : 'font-sans',
+                  "text-foreground/70 dark:text-muted-foreground min-w-40 text-center",
+                  detectLanguageScript(groupLabel) ? "font-arb" : "font-sans",
                 )}
               >
                 {groupLabel}
@@ -58,8 +58,8 @@ const LocaleSwitcher = ({ className }: { className?: string }) => {
               key={cur}
               className={
                 detectLanguageScript(labels[cur].itemLabel)
-                  ? 'font-arb'
-                  : 'font-sans'
+                  ? "font-arb"
+                  : "font-sans"
               }
             >
               {labels[cur].itemLabel}

@@ -10,14 +10,14 @@ const PostDetailsHeader = () => {
   });
 
   return (
-    <div className="sm:hidden flex items-center justify-between pb-1.5 px-2">
+    <div className="sm:hidden flex items-center justify-between pb-1.5 ps-5 pe-2.5">
       <Button
         variant={"outline"}
         size={"icon-lg"}
+        className="cursor-pointer backdrop-blur-3xl border bg-secondary/20 border-border/50 hover:bg-secondary/30 size-11.5"
         onClick={() => router.back()}
-        className="ms-2"
       >
-        <ArrowLeft className="rtl:rotate-180" />
+        <ArrowLeft className="rtl:rotate-180 size-5" />
       </Button>
       <AppHeaderRight />
     </div>

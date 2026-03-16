@@ -70,7 +70,7 @@ export const CommentItem = ({ comment, postId }: CommentItemProps) => {
               <Button
                 variant="secondary"
                 size="xs"
-                className=" text-xs font-thin text-muted-foreground cursor-pointer"
+                className=" text-xs font-thin text-muted-foreground cursor-pointer w-18 h-6"
                 onClick={() => toast.info(tCommon("toast.comingSoon"))}
               >
                 <Reply className="" />

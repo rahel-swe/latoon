@@ -74,7 +74,7 @@ export const useDeletePostMutation = () => {
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ["posts", "feed"] });
       queryClient.invalidateQueries({ queryKey: ["posts", "update", id] });
-      queryClient.invalidateQueries({ queryKey: ["events", id] });
+      queryClient.invalidateQueries({ queryKey: ["events"] });
     },
   });
 };

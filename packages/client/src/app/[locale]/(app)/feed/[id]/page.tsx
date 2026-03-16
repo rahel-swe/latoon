@@ -25,7 +25,7 @@ const PostDetailsPage = () => {
   return (
     <div
       className={cn(
-        "sm:h-[calc(100vh-4.5rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 py-2 sm:px-2",
+        "sm:h-[calc(100vh-4.5rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 py-2.5 sm:px-2",
       )}
     >
       <PostDetailsHeader />
