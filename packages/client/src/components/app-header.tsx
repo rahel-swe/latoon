@@ -33,7 +33,7 @@ export const AppHeader = () => {
     <header
       className={cn(
         "flex gap-3 items-center justify-between sm:gap-2",
-        "h-18 ps-3 pe-6 sm:px-5  w-full transition-all duration-300 bg-background/0 rounded-b-4xl overflow-hidden",
+        "h-18 ps-5 pe-2.5 sm:px-5  w-full transition-all duration-300 bg-background/0 rounded-b-4xl overflow-hidden",
         "fixed sm:sticky sm:top-0 z-40",
         // isMobile && scrollDirection === "down" && "-translate-y-32",
       )}
@@ -43,7 +43,7 @@ export const AppHeader = () => {
           <Button
             variant={"outline"}
             size={"icon-lg"}
-            className="cursor-pointer rounded-full size-11.5 ms-2"
+            className="cursor-pointer rounded-full size-11.5"
           >
             <ChartNoAxesGantt strokeWidth={3} className="size-5" />
           </Button>

@@ -46,25 +46,23 @@ const CommentForm = ({ postId }: { postId: string }) => {
     <FormProvider {...form}>
       <div
         className={cn(
-          "bg-input dark:bg-input backdrop-blur-3xl rounded-lg",
-          "w-[calc(100%-1rem)] flex items-center fixed px-1.5 bottom-0 z-40 mb-2  -translate-x-1/2 inset-e-1/2 ltr:inset-s-1/2",
+          "bg-input dark:bg-input backdrop-blur-3xl rounded-xl",
+          "w-[calc(100%-0.5rem)] flex items-center fixed px-1.5 bottom-0 z-40 mb-1  -translate-x-1/2 inset-e-1/2 ltr:inset-s-1/2",
           "sm:static sm:inset-x-auto sm:translate-x-0 sm:mx-auto sm:w-[80%] sm:rounded-xl sm:mt-2",
         )}
       >
-        <UserAvatar className="size-8 self-start mt-[0.4rem]" />
+        <UserAvatar className="size-8 rounded-full self-start mt-[0.4rem]" />
         <ContentInput
           isSubmitting={isSubmitting}
           placeholder={tPostComment("contentPlaceholder")}
-          className="text-sm rounded-none py-3 wrap-break-word scrollbar-none whitespace-pre-wrap ps-1 pe-0 min-h-7 max-h-50 overflow-y-auto"
+          className="text-sm rounded-none py-3 wrap-break-word scrollbar-none whitespace-pre-wrap ps-1.5 pe-0 min-h-7 max-h-50 overflow-y-auto"
         />
         <Button
           size={"sm"}
           type="submit"
           onClick={handleSubmit(onSend)}
           variant={"secondary"}
-          className={cn(
-            "dark:bg-background/90 dark:hover:bg-background/50 cursor-pointer self-end mb-1.5 rounded-sm",
-          )}
+          className={cn("cursor-pointer self-end mb-1.5")}
           disabled={!isValid || isSubmitting}
         >
           {tCommon("send")}
