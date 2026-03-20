@@ -8,7 +8,7 @@ import ProfileMenu from "./profile-menu";
 
 const AppHeaderRight = () => {
   return (
-    <div className="flex items-center gap-x-2 sm:gap-x-0 border border-border/50 sm:border-0 sm:bg-transparent backdrop-blur-3xl px-3 sm:px-0 py-1.5 rounded-full bg-secondary/40">
+    <div className="flex items-center gap-x-2 sm:gap-x-0 border sm:border-0 sm:bg-transparent backdrop-blur-3xl px-3 sm:px-0 py-1.5 rounded-full bg-secondary/50 divide-x">
       <LocaleSwitcher className="hidden sm:flex dark:bg-transparent me-2" />
       <Link href={"/settings"} className="hidden sm:block">
         <Button
@@ -16,7 +16,7 @@ const AppHeaderRight = () => {
           size="icon-lg"
           className="hover:bg-secondary/30"
         >
-          <Settings className="size-5" />
+          <Settings className="size-6" />
         </Button>
       </Link>
       <Link href={"/search"} className="md:hidden">
@@ -25,7 +25,7 @@ const AppHeaderRight = () => {
           size="icon-lg"
           className="hover:bg-secondary/30"
         >
-          <Search className="size-5" />
+          <Search className="size-6" />
         </Button>
       </Link>
 
@@ -35,7 +35,7 @@ const AppHeaderRight = () => {
           size="icon-lg"
           className="hover:bg-secondary/30"
         >
-          <Bell className="size-5" />
+          <Bell className="size-6" />
         </Button>
       </Link>
       <ProfileMenu className="sm:ms-1.5" />

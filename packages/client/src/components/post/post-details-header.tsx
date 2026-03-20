@@ -14,7 +14,7 @@ const PostDetailsHeader = () => {
       <Button
         variant={"outline"}
         size={"icon-lg"}
-        className="cursor-pointer backdrop-blur-3xl border bg-secondary/20 border-border/50 hover:bg-secondary/30 size-11.5"
+        className="cursor-pointer rounded-full size-11.5"
         onClick={() => router.back()}
       >
         <ArrowLeft className="rtl:rotate-180 size-5" />

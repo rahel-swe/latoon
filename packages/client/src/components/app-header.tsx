@@ -43,7 +43,7 @@ export const AppHeader = () => {
           <Button
             variant={"outline"}
             size={"icon-lg"}
-            className="cursor-pointer backdrop-blur-3xl border bg-secondary/20 border-border/50 hover:bg-secondary/30 size-11.5 ms-2"
+            className="cursor-pointer rounded-full size-11.5 ms-2"
           >
             <ChartNoAxesGantt strokeWidth={3} className="size-5" />
           </Button>

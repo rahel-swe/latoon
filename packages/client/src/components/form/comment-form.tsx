@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { useCreateCommentMutation } from "@/src/queries/comments-query";
 import { Spinner } from "@latoon/ui/components/spinner";
 import { CommentFormType } from "@contracts/shared/types/post-type";
+import { toast } from "@latoon/ui/components/sonner";
 
 const CommentForm = ({ postId }: { postId: string }) => {
   const tCommon = useTranslations("Common");
@@ -30,8 +31,15 @@ const CommentForm = ({ postId }: { postId: string }) => {
   } = form;
 
   const onSend = async ({ content, postId }: CommentFormType) => {
-    mutate({ content, postId });
-    reset();
+    mutate(
+      { content, postId },
+      {
+        onSuccess() {
+          toast.success("Your comment was added!");
+          reset();
+        },
+      },
+    );
   };
 
   return (
