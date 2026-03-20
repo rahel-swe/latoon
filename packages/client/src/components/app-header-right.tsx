@@ -8,8 +8,12 @@ import ProfileMenu from "./profile-menu";
 
 const AppHeaderRight = () => {
   return (
-    <div className="flex items-center gap-x-2 sm:gap-x-0 border sm:border-0 sm:bg-transparent backdrop-blur-3xl px-3 sm:px-0 py-1.5 rounded-full bg-secondary/50 divide-x">
-      <LocaleSwitcher className="hidden sm:flex dark:bg-transparent me-2" />
+    <div className="flex items-center gap-x-2 sm:gap-x-0 border sm:border-0 sm:bg-transparent backdrop-blur-xl px-3 sm:px-0 py-1.5 rounded-full bg-secondary/50 divide-x">
+      <LocaleSwitcher
+        className="hidden sm:flex dark:bg-transparent me-2"
+        showIcon={true}
+        showLabel={true}
+      />
       <Link href={"/settings"} className="hidden sm:block">
         <Button
           variant={"ghost"}

@@ -1,9 +1,9 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import "tailwindcss";
+@import "tw-animate-css";
 
 @plugin 'tailwind-scrollbar' {
   nocompatible: true;
-  preferredstrategy: 'pseudoelements';
+  preferredstrategy: "pseudoelements";
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -51,6 +51,10 @@
 }
 
 @layer base {
+  @view-transition {
+    navigation: auto;
+  }
+
   * {
     @apply border-border outline-ring/50 scroll-smooth;
   }
@@ -60,7 +64,7 @@
   }
 
   .welcome-bg {
-    background-image: url('/welcome_lg.png');
+    background-image: url("/welcome_lg.png");
     background-position: 70% 20%;
     background-size: cover;
   }

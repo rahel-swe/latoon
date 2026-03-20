@@ -14,8 +14,17 @@ import { cn } from "@latoon/ui/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { detectLanguageScript } from "@/src/lib/language-detector";
 import { useLocaleSwitcher } from "@/src/hooks/locale/use-locale-switcher";
+import { Languages } from "lucide-react";
 
-const LocaleSwitcher = ({ className }: { className?: string }) => {
+const LocaleSwitcher = ({
+  className,
+  showIcon = false,
+  showLabel = true,
+}: {
+  className?: string;
+  showIcon?: boolean;
+  showLabel?: boolean;
+}) => {
   const { locale, groupLabel, labels, localesList, onLocaleChange } =
     useLocaleSwitcher();
 
@@ -24,7 +33,10 @@ const LocaleSwitcher = ({ className }: { className?: string }) => {
       <SelectTrigger
         className={cn("backdrop-blur-xl py-5 dark:border-border", className)}
       >
-        <SelectValue>{labels[locale].itemLabel}</SelectValue>
+        <SelectValue>
+          {showLabel && labels[locale].itemLabel}
+          {showIcon && <Languages className="size-5.5" />}
+        </SelectValue>
       </SelectTrigger>
 
       <SelectContent
