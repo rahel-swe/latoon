@@ -63,7 +63,7 @@ const CommentForm = ({ postId }: { postId: string }) => {
           onClick={handleSubmit(onSend)}
           variant={"secondary"}
           className={cn("cursor-pointer self-end mb-1.5")}
-          disabled={!isValid || isSubmitting}
+          disabled={!isValid || isSubmitting || isCreating}
         >
           {tCommon("send")}
           {isCreating && <Spinner />}
