@@ -1,6 +1,6 @@
-const EmergencyPage = () => {
+const HelpPage = () => {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col pt-14 sm:pt-0">
       <header className="ms-4 mt-4">
         <h1 className="text-2xl font-semibold">Help</h1>
       </header>
@@ -10,4 +10,4 @@ const EmergencyPage = () => {
   );
 };
 
-export default EmergencyPage;
+export default HelpPage;
