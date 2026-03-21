@@ -23,7 +23,7 @@ const PostsGrid = () => {
 
   const posts = useMemo(() => data?.pages.flatMap((p) => p.data) ?? [], [data]);
 
-  if (isPending) return <PostCardSkeleton />;
+  if (isPending) return <PostCardSkeleton className="pt-14" />;
 
   if (isError)
     return (
@@ -34,7 +34,7 @@ const PostsGrid = () => {
     <div
       id="posts-scroll-container"
       className={cn(
-        "sm:h-[calc(100vh-4.5rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pt-16 sm:py-2 sm:px-2  mb-10 sm:mb-0",
+        "sm:h-[calc(100vh-4rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pt-16 sm:py-2 sm:px-2  mb-10 sm:mb-0",
       )}
     >
       <InfiniteScroll

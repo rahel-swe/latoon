@@ -12,14 +12,14 @@ const EventsPage = () => {
     isFetchingNextPage,
   } = useInfiniteEventQuery();
 
-  if (isPending) return <p>Loading events...</p>;
+  if (isPending) return <p className="col-span-2">Loading events...</p>;
 
   if (error) return <p>{error.message}</p>;
 
   const events = data?.pages.flatMap((page) => page.data) ?? [];
 
   return (
-    <div className="sm:mt-0 h-screen sm:sm:mt-0 sm:h-[calc(100vh-4.5rem)] md:col-span-2 relative">
+    <div className="sm:mt-0 h-screen sm:h-[calc(100vh-4rem)] md:col-span-2 relative">
       <EventsMap events={events as Event[]} className="md:border-e-4" />
       <Button
         variant={"outline"}

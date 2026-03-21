@@ -6,7 +6,7 @@ import Link from "next/link";
 import LocaleSwitcher from "./locale-switcher";
 import ProfileMenu from "./profile-menu";
 
-const AppHeaderRight = () => {
+const AppHeaderEnd = () => {
   return (
     <div className="flex items-center gap-x-2 sm:gap-x-0 border sm:border-0 sm:bg-transparent backdrop-blur-xl px-3 sm:px-0 py-1.5 rounded-full bg-secondary/50 divide-x">
       <LocaleSwitcher
@@ -47,4 +47,4 @@ const AppHeaderRight = () => {
   );
 };
 
-export default AppHeaderRight;
+export default AppHeaderEnd;

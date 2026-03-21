@@ -30,7 +30,7 @@ const AppTabs = ({ className }: { className?: string }) => {
     <nav
       className={cn(
         "fixed inset-x-0 bottom-0 z-30 sm:hidden",
-        "border-t border-border/60 bg-background/90 backdrop-blur-lg h-18 mx-auto",
+        "border-t border-border/60 bg-background/70 backdrop-blur-lg h-18 mx-auto",
         "rounded-t-4xl transition-all duration-300 w-[calc(100%-0.7rem)]",
         className,
         isMobile && scrollDirection === "down" && "translate-y-30",

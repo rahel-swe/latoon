@@ -8,7 +8,7 @@ import { useActiveTab } from "../hooks/use-active-tab";
 import { useMediaQuery } from "../hooks/use-media-query";
 import { useScrollDirection } from "../hooks/use-scroll-direction";
 import { authClient } from "../lib/auth-client";
-import AppHeaderRight from "./app-header-right";
+import AppHeaderEnd from "./app-header-end";
 import AppLogo from "./app-logo";
 import AuthButtons from "./auth-buttons";
 import SearchInput from "./form/search-input";
@@ -33,7 +33,7 @@ export const AppHeader = () => {
     <header
       className={cn(
         "flex gap-3 items-center justify-between sm:gap-2",
-        "h-18 ps-5 pe-2.5 sm:px-5  w-full transition-all duration-300 bg-background/0 rounded-b-4xl overflow-hidden",
+        "h-18 ps-5 pe-2.5 sm:px-5 w-full transition-all",
         "fixed sm:sticky sm:top-0 z-40",
         // isMobile && scrollDirection === "down" && "-translate-y-32",
       )}
@@ -53,7 +53,7 @@ export const AppHeader = () => {
       )}
 
       <SearchInput className="hidden md:flex md:ms-10 lg:ms-4 me-auto rtl:mr-2" />
-      {data?.user ? <AppHeaderRight /> : <AuthButtons />}
+      {data?.user ? <AppHeaderEnd /> : <AuthButtons />}
     </header>
   );
 };

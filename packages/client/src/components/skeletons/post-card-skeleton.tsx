@@ -11,7 +11,7 @@ const PostCardSkeleton = ({ className }: { className?: string }) => {
   return (
     <div
       className={cn(
-        "col-span-3 h-[calc(100dvh-6rem)] pt-18 pb-2 sm:pt-2 sm:px-2",
+        "col-span-3 h-[calc(100dvh-6rem)] pb-2 sm:pt-2 sm:px-2",
         className,
       )}
     >

@@ -2,7 +2,7 @@
 
 import CommentsList from "@/src/components/post/comment-thread";
 import PostCard from "@/src/components/post/post-card";
-import PostDetailsHeader from "@/src/components/post/post-details-header";
+import DetailsPageHeader from "@/src/components/post/details-page-header";
 import PostCardSkeleton from "@/src/components/skeletons/post-card-skeleton";
 import { usePostByIdQuery } from "@/src/queries/posts-query";
 import { cn } from "@latoon/ui/lib/utils";
@@ -25,10 +25,10 @@ const PostDetailsPage = () => {
   return (
     <div
       className={cn(
-        "sm:h-[calc(100vh-4.5rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 py-2.5 sm:px-2",
+        "sm:h-[calc(100vh-4rem)] sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pb-2.5 sm:pt-2.5 sm:px-2",
       )}
     >
-      <PostDetailsHeader />
+      <DetailsPageHeader />
       <PostCard post={postData} />
       <CommentsList postId={id} />
     </div>

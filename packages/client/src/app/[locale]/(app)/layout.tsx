@@ -18,7 +18,7 @@ export default function AppLayout({
 
   return (
     <div
-      className="flex flex-col max-h-dvh overflow-y-auto   app-scrollbar-style scrollbar-w-0 sm:scrollbar-w-2"
+      className="flex flex-col max-h-dvh overflow-y-auto app-scrollbar-style scrollbar-w-0 sm:scrollbar-w-2"
       id="app-scroll-container"
     >
       <AppHeader />
@@ -27,7 +27,7 @@ export default function AppLayout({
         <AppSidebar />
         <main
           className={cn(
-            `flex-1 w-full sm:border sm:rounded-ss-[1.8rem] overflow-hidden`,
+            `flex-1 w-full sm:border-s sm:border-t sm:rounded-ss-[1.8rem] overflow-hidden`,
           )}
         >
           {children}
