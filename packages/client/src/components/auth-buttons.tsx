@@ -7,7 +7,7 @@ const AuthButtons = () => {
 
   return (
     <div className="flex items-center gap-2">
-      <Button asChild variant="outline" className="px-5 backdrop-blur-2xl">
+      <Button asChild variant="outline" className="px-5">
         <Link href="/sign-in">{t("signIn.submit")}</Link>
       </Button>
       <Button asChild className="px-4">

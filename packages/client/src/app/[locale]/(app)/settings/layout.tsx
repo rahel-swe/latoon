@@ -3,5 +3,9 @@ export default function SettingsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="flex items-center justify-center">{children}</div>;
+  return (
+    <div className="sm:h-[calc(100vh-4rem)] sm:overflow-y-auto app-scrollbar-style scrollbar-w-0 sm:scrollbar-w-2">
+      {children}
+    </div>
+  );
 }

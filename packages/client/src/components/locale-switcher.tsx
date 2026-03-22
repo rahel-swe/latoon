@@ -21,17 +21,11 @@ const LocaleSwitcher = ({ className }: { className?: string }) => {
 
   return (
     <Select onValueChange={onLocaleChange} value={locale}>
-      <SelectTrigger
-        className={cn("backdrop-blur-xl py-5 dark:border-border", className)}
-      >
+      <SelectTrigger className={cn("py-5 dark:border-border", className)}>
         <SelectValue>{labels[locale].itemLabel}</SelectValue>
       </SelectTrigger>
 
-      <SelectContent
-        className={cn(
-          "bg-background/10 backdrop-blur-xl border-border/50 dark:border-border",
-        )}
-      >
+      <SelectContent className={cn("border-border/50 dark:border-border")}>
         <SelectGroup>
           <AnimatePresence mode="wait">
             <motion.div

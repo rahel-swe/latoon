@@ -1,12 +1,12 @@
-import ModeToggle from './toggle-mode';
-import { cn } from '@latoon/ui/lib/utils';
-import AppLogo from './app-logo';
+import { cn } from "@latoon/ui/lib/utils";
+import AppLogo from "./app-logo";
+import { ModeToggle } from "./mode-toggle";
 
 const AuthHeader = ({ className }: { className?: string }) => {
   return (
     <div
       className={cn(
-        'grid place-items-center w-full absolute top-5 px-6',
+        "grid place-items-center w-full absolute top-5 px-6",
         className,
       )}
     >

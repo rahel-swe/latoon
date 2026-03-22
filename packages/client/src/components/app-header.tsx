@@ -1,8 +1,6 @@
 "use client";
 
-import { Button } from "@latoon/ui/components/button";
 import { cn } from "@latoon/ui/lib/utils";
-import { ChartNoAxesGantt } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useActiveTab } from "../hooks/use-active-tab";
 import { useMediaQuery } from "../hooks/use-media-query";
@@ -13,6 +11,7 @@ import AppLogo from "./app-logo";
 import AuthButtons from "./auth-buttons";
 import SearchInput from "./form/search-input";
 import AppHeaderSkeleton from "./skeletons/app-header-skeleton";
+import AppDropdownMenu from "./app-dropdown-menu";
 
 export const AppHeader = () => {
   const { activeTab, currentRoute } = useActiveTab();
@@ -39,15 +38,7 @@ export const AppHeader = () => {
       )}
     >
       {isMobile ? (
-        <div className="">
-          <Button
-            variant={"outline"}
-            size={"icon-lg"}
-            className="cursor-pointer rounded-full size-11.5"
-          >
-            <ChartNoAxesGantt strokeWidth={3} className="size-5" />
-          </Button>
-        </div>
+        <AppDropdownMenu />
       ) : (
         <AppLogo className="hidden sm:flex sm:ms-1.5" />
       )}

@@ -1,7 +1,7 @@
-import { ModeToggle } from '../mode-toggle';
+import { ModeToggle } from "../mode-toggle";
 
 const AppearanceSettings = () => {
-  return <ModeToggle shouldLabelShow={true} className="md:justify-end" />;
+  return <ModeToggle showLabel={true} className="md:justify-end" />;
 };
 
 export default AppearanceSettings;
