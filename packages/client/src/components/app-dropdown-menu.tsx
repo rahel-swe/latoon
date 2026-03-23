@@ -25,6 +25,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AppMenuThemeItem from "./app-menu-theme-item";
 import { useState } from "react";
+import LocaleSwitcher from "./locale-switcher";
+import AppMenuLanguageSwitcherItem from "./app-menu-language-switcher-item";
 
 const APP_MENU_ITEMS = [
   { title: "Your Profile", url: "/users", icon: User },
@@ -62,8 +64,10 @@ const AppDropdownMenu = ({ className }: { className?: string }) => {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="ms-4.5 min-w-44">
-        <AppMenuThemeItem />
+        <AppMenuLanguageSwitcherItem />
+        <MenubarSeparator />
 
+        <AppMenuThemeItem />
         <MenubarSeparator />
 
         {APP_MENU_ITEMS.map(({ title, url, icon: Icon }) => (

@@ -4,7 +4,10 @@
     "logoAlt": "د لټون لوګو",
 
     "Header": {
-      "searchPlaceholder": "پوسټونه ولټوئ..."
+      "searchPlaceholder": "پوسټونه ولټوئ...",
+      "notifications": {
+        "title": "خبرتیاوې"
+      }
     },
     "NotFoundPage": {
       "title": "۴۰۴",

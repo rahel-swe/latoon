@@ -6,7 +6,7 @@ const AppMenuThemeItem = () => {
       <span className="text-sm text-muted-foreground">Theme</span>
       <ModeToggle
         className="gap-1 w-min rounded-sm"
-        labelClassName="px-1.5 py-0.5 text-sm border-none"
+        labelClassName="px-1 py-0.5 text-sm border-none"
         showLabel={false}
         iconSize={15}
       />

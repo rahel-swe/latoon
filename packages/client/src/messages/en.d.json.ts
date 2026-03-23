@@ -7,7 +7,10 @@ declare const messages: {
     "logoAlt": "Latoon logo",
 
     "Header": {
-      "searchPlaceholder": "Search posts..."
+      "searchPlaceholder": "Search posts...",
+      "notifications": {
+        "title": "Notifications"
+      }
     },
     "NotFoundPage": {
       "title": "404",

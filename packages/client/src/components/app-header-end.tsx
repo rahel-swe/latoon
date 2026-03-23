@@ -1,10 +1,11 @@
 "use client";
 
 import { Button } from "@latoon/ui/components/button";
-import { Bell, Search, Settings } from "lucide-react";
+import { Search, Settings } from "lucide-react";
 import Link from "next/link";
 import LocaleSwitcher from "./locale-switcher";
 import UserAvatar from "./user-avatar";
+import NotificationsDrawer from "./notifications-drawer";
 
 const AppHeaderEnd = () => {
   return (
@@ -29,16 +30,8 @@ const AppHeaderEnd = () => {
         </Button>
       </Link>
 
-      <Link href={"/notifications"}>
-        <Button
-          variant={"ghost"}
-          size="icon-lg"
-          className="dark:hover:bg-secondary/0 hover:bg-secondary/0 text-muted-foreground"
-        >
-          <Bell className="size-6" />
-        </Button>
-      </Link>
-      <UserAvatar className="scale-125 sm:scale-115 sm:ms-1.5 translate-x-1.5 sm:translate-x-0 rounded-full" />
+      <NotificationsDrawer />
+      <UserAvatar className="scale-125 sm:scale-115 sm:ms-1.5 ltr:translate-x-1.5 rtl:-translate-x-1.5 sm:translate-x-0 rounded-full" />
     </div>
   );
 };
