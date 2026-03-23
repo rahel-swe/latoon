@@ -1,31 +1,28 @@
-'use client';
+"use client";
 
-import { useQueryClient } from '@tanstack/react-query';
-import { Pencil } from 'lucide-react';
-import { DropdownMenuItem } from '@latoon/ui/components/dropdown-menu';
-import { useTranslations } from 'next-intl';
-import { useRouter as useNextIntlRouter } from '@/src/i18n/navigation';
-import { useRouter } from '@bprogress/next/app';
+import { useBProgressRouter } from "@/src/hooks/use-bprogress-router";
+import { DropdownMenuItem } from "@latoon/ui/components/dropdown-menu";
+import { useQueryClient } from "@tanstack/react-query";
+import { Pencil } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 const PostMenuEditItem = ({ postId }: { postId: string }) => {
-  const t = useTranslations('Common');
+  const t = useTranslations("Common");
 
   const queryClient = useQueryClient();
-  const router = useRouter({
-    customRouter: useNextIntlRouter,
-  });
+  const router = useBProgressRouter();
 
   return (
     <DropdownMenuItem
       onClick={() => {
         queryClient.invalidateQueries({
-          queryKey: ['posts', 'detail', postId],
+          queryKey: ["posts", "detail", postId],
         });
         router.push(`/create/post/${postId}`);
       }}
     >
       <Pencil />
-      {t('edit')}
+      {t("edit")}
     </DropdownMenuItem>
   );
 };

@@ -1,18 +1,17 @@
 "use client";
 
+import { Post } from "@contracts/shared/types/post-type";
 import {
   Map,
   MapControls,
   MapMarker,
   MarkerContent,
 } from "@latoon/ui/components/map";
-import { useTranslations } from "next-intl";
-import { Post } from "@contracts/shared/types/post-type";
 import { cn } from "@latoon/ui/lib/utils";
+import { useTranslations } from "next-intl";
+import { useBProgressRouter } from "../hooks/use-bprogress-router";
 import EventLocationMarker from "./event-location-marker";
 import { Coordinates } from "./location-map";
-import { useRouter as useNextIntlRouter } from "@/src/i18n/navigation";
-import { useRouter } from "@bprogress/next/app";
 
 export type Event = Required<Post>;
 
@@ -22,9 +21,7 @@ type EventsMapProps = {
 };
 
 const EventsMap = ({ events, className }: EventsMapProps) => {
-  const router = useRouter({
-    customRouter: useNextIntlRouter,
-  });
+  const router = useBProgressRouter();
   const tMap = useTranslations("Map");
   const center: Coordinates = [67.01679856239866, 34.452628733368456];
 

@@ -7,13 +7,10 @@ import { postSchema } from "@contracts/shared/schemas/post-schema";
 import type { PostFormType } from "@contracts/shared/types/post-type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type Resolver, useForm } from "react-hook-form";
-import { useRouter as useNextIntlRouter } from "@/src/i18n/navigation";
-import { useRouter } from "@bprogress/next/app";
+import { useBProgressRouter } from "./use-bprogress-router";
 
 export const usePostCreate = () => {
-  const router = useRouter({
-    customRouter: useNextIntlRouter,
-  });
+  const router = useBProgressRouter();
   const { uploadPostMedia, isUploading } = useUploadPostMedia();
   const { mutate: createPost, isPending: isCreating } = useCreatePostMutation();
 

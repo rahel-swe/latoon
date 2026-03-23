@@ -1,12 +1,9 @@
+import { useBProgressRouter } from "@/src/hooks/use-bprogress-router";
 import { Button } from "@latoon/ui/components/button";
-import { useRouter as useNextIntlRouter } from "@/src/i18n/navigation";
 import { MessageCircle } from "lucide-react";
-import { useRouter } from "@bprogress/next/app";
 
 const PostCommentButton = ({ postId }: { postId: string }) => {
-  const router = useRouter({
-    customRouter: useNextIntlRouter,
-  });
+  const router = useBProgressRouter();
   return (
     <Button
       variant="ghost"

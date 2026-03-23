@@ -1,10 +1,9 @@
+import { useBProgressRouter } from "@/src/hooks/use-bprogress-router";
 import type { Post } from "@contracts/shared/types/post-type";
 import { CardContent } from "@latoon/ui/components/card";
-import TextContent from "./text-content";
 import PostMediaGrid from "./post-media-grid";
 import PostStatusBadge from "./post-status-badge";
-import { useRouter as useNextIntlRouter } from "@/src/i18n/navigation";
-import { useRouter } from "@bprogress/next/app";
+import TextContent from "./text-content";
 
 interface PostBodyProps {
   post: Post;
@@ -13,9 +12,7 @@ interface PostBodyProps {
 const PostBody = ({ post }: PostBodyProps) => {
   const { content, media, status } = post;
   const hasMedia = Boolean(media?.length);
-  const router = useRouter({
-    customRouter: useNextIntlRouter,
-  });
+  const router = useBProgressRouter();
 
   return (
     <CardContent
