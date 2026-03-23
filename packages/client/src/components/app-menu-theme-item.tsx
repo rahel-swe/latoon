@@ -2,7 +2,7 @@ import { ModeToggle } from "./mode-toggle";
 
 const AppMenuThemeItem = () => {
   return (
-    <div className="flex items-center justify-between mx-auto px-1.5 py-1 gap-x-2">
+    <div className="flex items-center justify-between mx-auto ps-1.5 py-1 gap-x-2">
       <span className="text-sm text-muted-foreground">Theme</span>
       <ModeToggle
         className="gap-1 w-min rounded-sm"

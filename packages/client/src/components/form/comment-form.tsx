@@ -53,7 +53,7 @@ const CommentForm = ({ postId }: { postId: string }) => {
       >
         <UserAvatar className="size-8 rounded-full self-start mt-[0.4rem]" />
         <ContentInput
-          isSubmitting={isSubmitting}
+          isSending={isSubmitting || isCreating}
           placeholder={tPostComment("contentPlaceholder")}
           className="text-sm rounded-none py-3 wrap-break-word scrollbar-none whitespace-pre-wrap ps-1.5 pe-0 min-h-7 max-h-50 overflow-y-auto"
         />

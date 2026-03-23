@@ -53,7 +53,7 @@ const PostForm = ({
           )}
         >
           <ContentInput
-            isSubmitting={isSubmitting}
+            isSending={isSubmitting}
             placeholder={tCreate("PostForm.placeholder")}
           />
 

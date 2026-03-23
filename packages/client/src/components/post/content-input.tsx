@@ -4,11 +4,11 @@ import { cn } from "@latoon/ui/lib/utils";
 import { useFormContext } from "react-hook-form";
 
 const ContentInput = ({
-  isSubmitting,
+  isSending,
   placeholder,
   className,
 }: {
-  isSubmitting: boolean;
+  isSending: boolean;
   placeholder: string;
   className?: string;
 }) => {
@@ -27,7 +27,7 @@ const ContentInput = ({
       )}
       placeholder={placeholder}
       {...register("content")}
-      disabled={isSubmitting}
+      disabled={isSending}
       maxLength={1500}
     />
   );

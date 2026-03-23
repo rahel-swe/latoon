@@ -19,13 +19,11 @@ import {
   LogOut,
   Settings,
   User,
-  X,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AppMenuThemeItem from "./app-menu-theme-item";
 import { useState } from "react";
-import LocaleSwitcher from "./locale-switcher";
 import AppMenuLanguageSwitcherItem from "./app-menu-language-switcher-item";
 
 const APP_MENU_ITEMS = [
@@ -55,11 +53,10 @@ const AppDropdownMenu = ({ className }: { className?: string }) => {
           size={"icon-lg"}
           className={cn("cursor-pointer rounded-full size-12", className)}
         >
-          {open ? (
-            <X strokeWidth={3} className="size-5" />
-          ) : (
-            <ChartNoAxesGantt strokeWidth={3} className="size-5" />
-          )}
+          <ChartNoAxesGantt
+            strokeWidth={3}
+            className={cn("size-5", open ? "rotate-y-180" : "rotate-y-0")}
+          />
         </Button>
       </DropdownMenuTrigger>
 
@@ -82,7 +79,6 @@ const AppDropdownMenu = ({ className }: { className?: string }) => {
         ))}
 
         <DropdownMenuSeparator />
-
         <DropdownMenuItem
           onClick={async () => {
             await authClient.signOut();
