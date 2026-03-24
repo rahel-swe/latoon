@@ -1,13 +1,17 @@
 import {
+  BookmarkCheck,
   BookOpenText,
-  LifeBuoy,
+  CircleGauge,
+  CircleHelp,
   Droplets,
+  LifeBuoy,
   LucideIcon,
   Map,
+  Newspaper,
+  UserCog,
 } from "lucide-react";
 import { HomeIcon } from "./home-icon";
 import { StatusIcon } from "./status-icon";
-import { UserKey } from "./user-key";
 
 export type Tabs =
   | "posts"
@@ -16,23 +20,32 @@ export type Tabs =
   | "status"
   | "learn"
   | "service"
-  | "admin";
+  | "admin"
+  | "profile"
+  | "bookmarks"
+  | "dashboard"
+  | "settings"
+  | "help-support";
 
 export const SIDEBAR_ITEMS: {
   value: Tabs;
   to: string;
   icon: LucideIcon;
 }[] = [
-  { value: "feed" as "posts", to: "/feed", icon: HomeIcon },
-  {
-    value: "help",
-    to: "/help",
-    icon: Droplets,
-  },
-  { value: "status", to: "/status", icon: StatusIcon },
+  { value: "posts", to: "/feed", icon: Newspaper },
+
+  { value: "help", to: "/help", icon: Droplets },
+
   { value: "learn", to: "/learn", icon: BookOpenText },
   { value: "service", to: "/service", icon: LifeBuoy },
-  { value: "admin", to: "/admin", icon: UserKey },
+
+  { value: "dashboard", to: "/dashboard", icon: CircleGauge },
+
+  { value: "admin", to: "/admin", icon: UserCog },
+  { value: "bookmarks", to: "/bookmarks", icon: BookmarkCheck },
+  { value: "help-support", to: "/help-support", icon: CircleHelp },
+
+  // { value: "settings", to: "/settings", icon: Settings },
 ];
 
 export const TABS_ITEMS: {
@@ -47,7 +60,7 @@ export const TABS_ITEMS: {
     to: "/help",
     icon: Droplets,
   },
-  { value: "status", to: "/status", icon: StatusIcon },
+  // { value: "status", to: "/status", icon: StatusIcon },
   { value: "learn", to: "/learn", icon: BookOpenText },
   { value: "service", to: "/service", icon: LifeBuoy },
 ];

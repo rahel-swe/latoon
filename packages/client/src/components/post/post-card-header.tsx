@@ -15,7 +15,7 @@ const PostCardHeader = ({ post }: PostHeaderProps) => {
   const { fullDateTime } = useLocaleDateFormatter(createdAt);
 
   return (
-    <CardHeader className="flex flex-row items-center justify-between px-2 sm:px-6">
+    <CardHeader className="flex flex-row items-center justify-between px-2 sm:px-4">
       <div className="flex items-center gap-2">
         <CustomAvatar
           imageUrl={author.image}

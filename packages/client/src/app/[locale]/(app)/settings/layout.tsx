@@ -4,7 +4,7 @@ export default function SettingsLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="sm:h-[calc(100vh-4rem)] sm:overflow-y-auto app-scrollbar-style scrollbar-w-0 sm:scrollbar-w-2">
+    <div className="sm:h-[calc(100dvh-4.5rem)] sm:overflow-y-auto app-scrollbar-style scrollbar-w-0 sm:scrollbar-w-2">
       {children}
     </div>
   );

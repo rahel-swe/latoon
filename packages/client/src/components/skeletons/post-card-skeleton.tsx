@@ -9,12 +9,7 @@ import { cn } from "@latoon/ui/lib/utils";
 
 const PostCardSkeleton = ({ className }: { className?: string }) => {
   return (
-    <div
-      className={cn(
-        "col-span-3 h-[calc(100dvh-6rem)] pb-2 sm:pt-2 sm:px-2",
-        className,
-      )}
-    >
+    <div className={cn("col-span-3 h-auto pb-2 sm:pt-2 sm:px-2", className)}>
       <Card className={cn("w-full border-0 sm:border", className)}>
         {/* Header */}
         <CardHeader className="flex flex-row items-center justify-between space-y-0">

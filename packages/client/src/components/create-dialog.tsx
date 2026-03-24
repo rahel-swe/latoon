@@ -4,24 +4,22 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@latoon/ui/components/dialog";
 import Link from "next/link";
 
 import { ItemGroup } from "@latoon/ui/components/item";
 import { CREATE_ITEMS, CreateType } from "@/src/constants/create-items";
 import CreateItem from "./create-item";
-import { CreateOverlayProps } from "./create-overlay";
 import { useTranslations } from "next-intl";
+import CreateTriggerButton from "./create-trigger-button";
 
-type CreateDialogProps = CreateOverlayProps & {
+type CreateDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onItemClick: (type: CreateType) => void;
 };
 
 const CreateDialog = ({
-  triggerSlot,
   open,
   onOpenChange,
   onItemClick,
@@ -31,7 +29,7 @@ const CreateDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger asChild>{triggerSlot}</DialogTrigger>
+      <CreateTriggerButton modal="dialog" />
       <DialogContent className="">
         <DialogHeader>
           <DialogTitle>{tCommon("create")}</DialogTitle>

@@ -45,6 +45,9 @@ declare const messages: {
     "reload": "Reload",
     "copy": "Copy",
     "copyLink": "Copy Link",
+    "language": "Language",
+    "theme": "Theme",
+
     "toast": {
       "comingSoon": "This feature is coming soon.",
       "notAvailable": "This action is not available yet.",
@@ -79,7 +82,12 @@ declare const messages: {
     "learn": "Learn",
     "service": "Service",
     "admin": "Admin",
-    "homeLink": "Take me home"
+    "homeLink": "Take me home",
+    "profile": "Profile",
+    "bookmarks": "Bookmarks",
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "help-support": "Help & Support"
   },
 
   "WelcomePage": {
@@ -156,7 +164,8 @@ declare const messages: {
       "agreement": "By continuing, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
     },
 
-    "or": "OR"
+    "or": "OR",
+    "signOut": "Sign Out"
   },
   "Create": {
     "titles": {

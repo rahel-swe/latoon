@@ -16,32 +16,33 @@ import {
   ChartNoAxesGantt,
   CircleGauge,
   CircleQuestionMark,
-  LogOut,
   Settings,
   User,
 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import AppMenuThemeItem from "./app-menu-theme-item";
 import { useState } from "react";
 import AppMenuLanguageSwitcherItem from "./app-menu-language-switcher-item";
+import { useTranslations } from "next-intl";
+import SignOutButton from "./sign-out-button";
 
 const APP_MENU_ITEMS = [
-  { title: "Your Profile", url: "/users", icon: User },
-  { title: "Saved", url: "/saved-items", icon: BookmarkCheck },
-  { title: "Dashboard", url: "/dashboard", icon: CircleGauge },
-  { title: "Settings", url: "/settings", icon: Settings },
+  { value: "profile", url: "/users", icon: User },
+  { value: "bookmarks", url: "/bookmarks", icon: BookmarkCheck },
+  { value: "dashboard", url: "/dashboard", icon: CircleGauge },
+  { value: "settings", url: "/settings", icon: Settings },
   {
-    title: " Help & Support",
-    url: "/get-help",
+    value: "help-support",
+    url: "/help-support",
     icon: CircleQuestionMark,
   },
-];
+] as const;
 
 const AppDropdownMenu = ({ className }: { className?: string }) => {
-  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const tNavigation = useTranslations("Navigation");
   const { data, isPending } = authClient.useSession();
+  const tAuth = useTranslations("Auth");
 
   if (isPending) return <p>Pending...</p>;
 
@@ -55,7 +56,10 @@ const AppDropdownMenu = ({ className }: { className?: string }) => {
         >
           <ChartNoAxesGantt
             strokeWidth={3}
-            className={cn("size-5", open ? "rotate-y-180" : "rotate-y-0")}
+            className={cn(
+              "size-5 rtl:scale-x-[-1]",
+              open ? "rotate-y-180" : "rotate-y-0",
+            )}
           />
         </Button>
       </DropdownMenuTrigger>
@@ -67,28 +71,20 @@ const AppDropdownMenu = ({ className }: { className?: string }) => {
         <AppMenuThemeItem />
         <MenubarSeparator />
 
-        {APP_MENU_ITEMS.map(({ title, url, icon: Icon }) => (
+        {APP_MENU_ITEMS.map(({ value, url, icon: Icon }) => (
           <Link
-            key={title}
+            key={value}
             href={url === "/users" ? url + `/${data?.user.id}` : url}
           >
             <DropdownMenuItem className="text-sm py-2 rounded-xl">
-              <Icon className="size-5.5" /> {title}
+              <Icon className="size-5.5" /> {tNavigation(value)}
             </DropdownMenuItem>
           </Link>
         ))}
 
         <DropdownMenuSeparator />
-        <DropdownMenuItem
-          onClick={async () => {
-            await authClient.signOut();
-            router.replace("/sign-in");
-          }}
-          variant="destructive"
-          className="text-sm"
-        >
-          <LogOut className="size-5.5" /> Sign Out
-        </DropdownMenuItem>
+
+        <SignOutButton title={tAuth("signOut")} />
       </DropdownMenuContent>
     </DropdownMenu>
   );

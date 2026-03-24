@@ -10,11 +10,7 @@ import { useActiveTab } from "../hooks/use-active-tab";
 import CreateDialog from "./create-dialog";
 import { CreateDrawer } from "./create-drawer";
 
-export type CreateOverlayProps = {
-  triggerSlot: React.ReactNode;
-};
-
-const CreateOverlay = ({ triggerSlot }: CreateOverlayProps) => {
+const CreateOverlay = () => {
   const [open, setOpen] = useState(false);
   const isMobile = useMediaQuery("(max-width: 48rem)");
   const { activeTab, currentRoute } = useActiveTab();
@@ -31,13 +27,11 @@ const CreateOverlay = ({ triggerSlot }: CreateOverlayProps) => {
   return !isMobile ? (
     <CreateDialog
       open={open}
-      triggerSlot={triggerSlot}
       onOpenChange={setOpen}
       onItemClick={handleItemClick}
     />
   ) : (
     <CreateDrawer
-      triggerSlot={triggerSlot}
       open={open}
       onOpenChange={setOpen}
       onItemClick={handleItemClick}
