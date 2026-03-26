@@ -25,7 +25,7 @@ const PostDetailsPage = () => {
   return (
     <div
       className={cn(
-        "sm:h-full sm:min-h-0 sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pb-2.5 sm:pt-2.5 sm:px-2",
+        "sm:h-full sm:min-h-0 sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pb-2.5 sm:px-2",
       )}
     >
       <PageNavigationHeader title="Post Details" />

@@ -4,9 +4,11 @@ import { cn } from "@latoon/ui/lib/utils";
 import { useMediaQuery } from "../hooks/use-media-query";
 import { DrawerTrigger } from "@latoon/ui/components/drawer";
 import { DialogTrigger } from "@latoon/ui/components/dialog";
+import { useTranslations } from "next-intl";
 
 const CreateTriggerButton = () => {
   const isMobile = useMediaQuery("(max-width: 640px)");
+  const tCommon = useTranslations("Common");
 
   return (
     <>
@@ -14,9 +16,10 @@ const CreateTriggerButton = () => {
         <DrawerTrigger asChild>
           <Button
             variant={"outline"}
-            className={cn("py-6 shrink-0 rounded-xl")}
+            className={cn("py-6 shrink-0 rounded-full  bg-secondary/50")}
           >
-            <Plus className="size-6" />
+            {tCommon("create")}
+            {/* <Plus className="size-5" /> */}
           </Button>
         </DrawerTrigger>
       ) : (

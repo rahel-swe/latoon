@@ -25,9 +25,11 @@ export default function AppLayout({
         <AppTabs />
         <AppSidebar />
 
-        <div className="flex flex-col min-h-0 flex-1 sm:overflow-hidden relative">
+        <div className="flex flex-col min-h-0 flex-1 sm:overflow-hidden sm:pe-1 sm:pb-1">
           <AppHeader />
-          <main className="flex-1 min-h-0  sm:overflow-hidden">{children}</main>
+          <main className="flex-1 min-h-0  sm:overflow-hidden sm:rounded-xl sm:border">
+            {children}
+          </main>
         </div>
       </div>
     </ScrollProvider>

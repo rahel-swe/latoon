@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { useBProgressRouter } from "../hooks/use-bprogress-router";
 
 type PageNavigationHeaderProps = {
+  className?: string;
   title?: string;
   titleClassName?: string;
   showBackButton?: boolean;
@@ -14,6 +15,7 @@ type PageNavigationHeaderProps = {
 };
 
 const PageNavigationHeader = ({
+  className,
   title,
   titleClassName,
   showBackButton = true,
@@ -23,7 +25,9 @@ const PageNavigationHeader = ({
   const tCommon = useTranslations("Common");
 
   return (
-    <div className="flex items-center justify-between px-2.5 pt-2.5">
+    <div
+      className={cn("flex items-center justify-between px-4 py-4", className)}
+    >
       {showBackButton && (
         <Button
           variant="secondary"

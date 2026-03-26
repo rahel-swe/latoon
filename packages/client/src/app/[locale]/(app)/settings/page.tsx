@@ -55,13 +55,11 @@ const SettingsPage = () => {
   return (
     <div className="px-4 pb-4 pt-2 mx-auto md:px-6 max-w-225 w-full">
       <header className="mb-5">
-        <h1 className="text-2xl font-semibold">
-          <PageNavigationHeader
-            title="Settings"
-            titleClassName="text-2xl font-semibold"
-            backButtonClassName="sm:hidden"
-          />
-        </h1>
+        <PageNavigationHeader
+          title="Settings"
+          titleClassName="text-2xl font-semibold"
+          backButtonClassName="sm:hidden"
+        />
       </header>
 
       <Accordion type="single" collapsible className="grid gap-4">

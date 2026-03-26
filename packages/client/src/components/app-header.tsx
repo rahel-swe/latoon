@@ -29,12 +29,12 @@ export const AppHeader = () => {
     <header
       className={cn(
         "flex gap-3 items-center justify-between sm:gap-2",
-        "h-18 ps-3.5 pe-2.5 sm:px-5 w-full transition-all sm:border-b",
+        "h-18 ps-3.5 pe-2.5 sm:px-5 w-full transition-all ",
         "fixed sm:sticky sm:top-0 z-40",
         isDetailsPage && "sticky",
       )}
     >
-      <AppDropdownMenu />
+      {isMobile && <AppDropdownMenu />}
       <SearchInput className="hidden sm:flex me-auto rtl:mr-2" />
       <AppHeaderContent
         isAuthenticated={isAuthenticated}

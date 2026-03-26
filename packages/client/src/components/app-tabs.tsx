@@ -43,16 +43,16 @@ const AppTabs = ({ className }: { className?: string }) => {
       }}
       className={cn(
         "fixed inset-x-0 bottom-2 z-30 sm:hidden",
-        "h-18 flex items-center mx-2 gap-x-2",
+        "h-16 flex items-center mx-2 gap-x-1",
         className,
       )}
       aria-label="Main navigation"
     >
       <ul
-        className="mx-auto flex items-stretch justify-between rounded-full w-[calc(100%-0.7rem)] h-full px-2 flex-1
+        className="mx-auto flex items-stretch justify-between rounded-full h-full px-2 flex-1
   border border-border/50
-  bg-background/60 backdrop-blur-2xl
-  shadow-[0_8px_30px_rgba(0,0,0,0.12)]"
+  bg-secondary/50 backdrop-blur-2xl
+  shadow-sm"
         id="tab-indicator"
       >
         {TABS_ITEMS.map(({ value, to, icon: Icon }) => {
@@ -62,7 +62,7 @@ const AppTabs = ({ className }: { className?: string }) => {
                 href={to}
                 prefetch={false}
                 className={cn(
-                  "group flex flex-col items-center justify-center mt-3.5",
+                  "group flex flex-col items-center justify-center mt-3",
 
                   isActive(value) ? "text-primary" : "text-muted-foreground",
                 )}

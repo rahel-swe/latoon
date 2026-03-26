@@ -37,7 +37,7 @@ const AppSidebar = () => {
   return (
     <div
       className={cn(
-        "hidden sm:flex sm:flex-col h-full min-h-0 w-16 items-center py-4 gap-y-4 border-e",
+        "hidden sm:flex sm:flex-col h-full min-h-0 w-16 items-center py-4 gap-y-4",
       )}
     >
       <AppLogo title={false} className="mt-1" />
