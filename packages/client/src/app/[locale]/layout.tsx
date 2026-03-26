@@ -41,12 +41,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       data-scroll-behavior="smooth"
       className={`${eng.variable} ${arb.variable} ${sans.variable}`}
     >
-      <body
-        suppressHydrationWarning
-        // lang={locale}
-        // dir={direction}
-        className={fonts[locale].className}
-      >
+      <body suppressHydrationWarning className={`${fonts[locale].className}`}>
         <NextIntlClientProvider>
           <ThemeProvider>
             <ProgressProvider>

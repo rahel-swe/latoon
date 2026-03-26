@@ -29,7 +29,7 @@ const CreateDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <CreateTriggerButton modal="dialog" />
+      <CreateTriggerButton />
       <DialogContent className="">
         <DialogHeader>
           <DialogTitle>{tCommon("create")}</DialogTitle>

@@ -12,7 +12,7 @@ import { CreateDrawer } from "./create-drawer";
 
 const CreateOverlay = () => {
   const [open, setOpen] = useState(false);
-  const isMobile = useMediaQuery("(max-width: 48rem)");
+  const isMobile = useMediaQuery("(max-width: 640px)");
   const { activeTab, currentRoute } = useActiveTab();
   const t = useTranslations("Common");
 

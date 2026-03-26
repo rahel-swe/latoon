@@ -1,5 +1,5 @@
-import AuthHeader from '@/src/components/auth-header';
-import { SignInForm } from '@/src/components/form/sign-in-form';
+import AuthHeader from "@/src/components/auth-header";
+import { SignInForm } from "@/src/components/form/sign-in-form";
 
 export default function SignInPage() {
   return (

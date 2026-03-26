@@ -10,7 +10,7 @@ import { cn } from "@latoon/ui/lib/utils";
 
 const DirectoryPage = () => {
   return (
-    <div className="w-full sm:h-[calc(100dvh-4.5rem)] overflow-y-auto pt-14 sm:pt-0">
+    <div className="w-full overflow-hidden pt-14 sm:pt-0 sm:h-full sm:min-h-0 sm:overflow-y-auto">
       <SingleSelectFilter onValueChange={() => {}} selectedValue={"all"}>
         {directoryCategoriesSelectItems.map((option) => (
           <div key={option.value}>

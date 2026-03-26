@@ -31,7 +31,7 @@ export function CreateDrawer({
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <CreateTriggerButton modal="drawer" />
+      <CreateTriggerButton />
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>{tCommon("create")}</DrawerTitle>

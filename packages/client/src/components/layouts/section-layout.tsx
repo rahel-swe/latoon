@@ -19,7 +19,7 @@ const SectionLayout = ({
   return (
     <div
       className={cn(
-        'w-full max-w-3xl [@media(min-width:calc(53.6rem))]:border-x min-h-[calc(100dvh-4.5rem)] pb-6 relative mx-auto',
+        'w-full max-w-3xl [@media(min-width:calc(53.6rem))]:border-x min-h-0 h-full pb-6 relative mx-auto',
         className,
       )}
     >

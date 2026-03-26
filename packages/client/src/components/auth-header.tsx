@@ -12,7 +12,7 @@ const AuthHeader = ({ className }: { className?: string }) => {
     >
       <div className="flex items-center justify-between w-full">
         <AppLogo />
-        <ModeToggle className="" />
+        <ModeToggle iconSize={15} />
       </div>
     </div>
   );

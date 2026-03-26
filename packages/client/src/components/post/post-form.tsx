@@ -41,11 +41,7 @@ const PostForm = ({
 
   return (
     <FormProvider {...form}>
-      <div
-        className={cn(
-          "min-h-[calc(100dvh-4.5rem)] sm:min-h-[calc(100dvh-8.9rem)]",
-        )}
-      >
+      <div className={cn("min-h-0 h-full sm:min-h-[calc(100dvh-8.9rem)]")}>
         <div
           className={cn(
             "max-h-[calc(100dvh-10.5rem)] sm:max-h-[calc(100dvh-15rem)]",

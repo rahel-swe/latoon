@@ -13,14 +13,14 @@ const EventsPage = () => {
   } = useInfiniteEventQuery();
 
   if (isPending) return <p className="col-span-2">Loading events...</p>;
-
   if (error) return <p>{error.message}</p>;
 
   const events = data?.pages.flatMap((page) => page.data) ?? [];
 
   return (
-    <div className="sm:mt-0 h-screen sm:h-[calc(100dvh-4.5rem)] md:col-span-2 relative">
+    <div className="h-full min-h-0 md:col-span-2 relative overflow-hidden">
       <EventsMap events={events as Event[]} className="md:border-e-4" />
+
       <Button
         variant={"outline"}
         className="absolute inset-s-6 top-6 bg-secondary/15 backdrop-blur-sm"

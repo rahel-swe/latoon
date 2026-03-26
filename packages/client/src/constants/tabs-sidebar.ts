@@ -8,6 +8,7 @@ import {
   LucideIcon,
   Map,
   Newspaper,
+  Settings,
   UserCog,
 } from "lucide-react";
 import { HomeIcon } from "./home-icon";
@@ -45,7 +46,7 @@ export const SIDEBAR_ITEMS: {
   { value: "bookmarks", to: "/bookmarks", icon: BookmarkCheck },
   { value: "help-support", to: "/help-support", icon: CircleHelp },
 
-  // { value: "settings", to: "/settings", icon: Settings },
+  { value: "settings", to: "/settings", icon: Settings },
 ];
 
 export const TABS_ITEMS: {

@@ -26,8 +26,12 @@ const EventsMap = ({ events, className }: EventsMapProps) => {
   const center: Coordinates = [67.01679856239866, 34.452628733368456];
 
   return (
-    <Map center={center} zoom={4.5} className={cn("min-h-100", className)}>
-      <MapControls showFullscreen showZoom className={"h-[calc(100%-3rem)]"} />
+    <Map center={center} zoom={4.5} className={cn("h-full w-full", className)}>
+      <MapControls
+        showFullscreen
+        showZoom
+        className="h-full pt-14 sm:h-min sm:pt-0"
+      />
 
       {events.map((e) => (
         <MapMarker

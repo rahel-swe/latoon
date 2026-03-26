@@ -11,7 +11,7 @@ const FeedLayout = ({ children }: { children: ReactNode }) => {
 
   if (!isMobile)
     return (
-      <div className="w-full hidden md:grid md:grid-cols-5">
+      <div className="hidden sm:grid h-full min-h-0 w-full md:grid-cols-5">
         <EventsPage />
         {children}
       </div>

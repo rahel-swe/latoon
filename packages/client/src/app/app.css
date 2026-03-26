@@ -67,6 +67,7 @@
     background-image: url("/welcome_lg.png");
     background-position: 70% 20%;
     background-size: cover;
+    background-repeat: no-repeat;
   }
 
   /* Number Input up and down icons hide */
