@@ -23,7 +23,6 @@ export type Tabs =
   | "service"
   | "admin"
   | "profile"
-  | "bookmarks"
   | "dashboard"
   | "settings"
   | "help-support"
