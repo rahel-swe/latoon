@@ -2,22 +2,16 @@
 
 import { SIDEBAR_ITEMS } from "@/src/constants/tabs-sidebar";
 import { useMediaQuery } from "@/src/hooks/use-media-query";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@latoon/ui/components/tooltip";
 import { cn } from "@latoon/ui/lib/utils";
+import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useSearchParams, useSelectedLayoutSegment } from "next/navigation";
 import { Link } from "../i18n/navigation";
 import CreateOverlay from "./create-overlay";
 import SignOutButton from "./sign-out-button";
-import { motion } from "framer-motion";
-import AppLogo from "./app-logo";
 
 const AppSidebar = () => {
-  const t = useTranslations("Navigation");
+  const tNavigation = useTranslations("Navigation");
   const isMobile = useMediaQuery("(max-width:640px)");
 
   const searchParams = useSearchParams();
@@ -30,9 +24,7 @@ const AppSidebar = () => {
     return segment === value;
   };
 
-  if (isMobile && view === "map") return null;
-
-  if (isMobile) return null;
+  if (isMobile || (isMobile && view === "map")) return null;
 
   return (
     <div
@@ -40,7 +32,6 @@ const AppSidebar = () => {
         "hidden sm:flex sm:flex-col h-full min-h-0 w-16 items-center py-4 gap-y-4",
       )}
     >
-      <AppLogo title={false} className="mt-1" />
       <div className="mt-2">
         <CreateOverlay />
       </div>
@@ -53,44 +44,36 @@ const AppSidebar = () => {
           const active = isActive(value);
 
           return (
-            <Tooltip key={value}>
-              <TooltipTrigger asChild>
-                <Link href={to} className="relative">
-                  {/* Indicator */}
-                  {active && (
-                    <motion.span
-                      layoutId="sidebar-indicator"
-                      className="absolute -right-2 h-6 w-1 rounded-full bg-primary"
-                      transition={{
-                        type: "spring",
-                        stiffness: 500,
-                        damping: 35,
-                      }}
-                    />
-                  )}
+            <Link key={value} href={to} className="relative">
+              {/* Indicator */}
+              {active && (
+                <motion.span
+                  layoutId="sidebar-indicator"
+                  className="absolute -inset-s-2 h-6 w-1 rounded-full bg-primary"
+                  transition={{
+                    type: "spring",
+                    stiffness: 500,
+                    damping: 35,
+                  }}
+                />
+              )}
 
-                  <div
-                    className={cn(
-                      "transition-all duration-200",
-                      active ? "text-foreground" : "text-muted-foreground",
-                    )}
-                  >
-                    <Icon className="size-6" />
-                  </div>
-                </Link>
-              </TooltipTrigger>
-
-              <TooltipContent side="right">
-                {t(value === "posts" ? "feed" : value)}
-              </TooltipContent>
-            </Tooltip>
+              <div
+                className={cn(
+                  "transition-all duration-200 text-center flex flex-col items-center gap-0.5",
+                  active ? "text-foreground" : "text-muted-foreground",
+                )}
+              >
+                <Icon className="size-6" />
+                <span className="text-[0.6rem] ">
+                  {tNavigation(value === "posts" ? "feed" : value)}
+                </span>
+              </div>
+            </Link>
           );
         })}
       </div>
-      <SignOutButton
-        iconClassName="size-4"
-        className="min-h-10 min-w-10 rounded-full w-min"
-      />
+      <SignOutButton iconClassName="size-4" className="w-min" />
     </div>
   );
 };

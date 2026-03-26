@@ -16,7 +16,7 @@ const PostCard = ({ post, className }: PostCardProps) => {
   return (
     <Card
       className={cn(
-        "border-0 rounded-none border-b sm:border sm:rounded-xl gap-3 py-4.5",
+        "border-0 rounded-none border-b sm:border sm:rounded-lg gap-3 py-4.5",
         className,
       )}
     >

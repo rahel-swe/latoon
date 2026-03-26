@@ -28,7 +28,7 @@ import SignOutButton from "./sign-out-button";
 
 const APP_MENU_ITEMS = [
   { value: "profile", url: "/users", icon: User },
-  { value: "bookmarks", url: "/bookmarks", icon: BookmarkCheck },
+  { value: "saved-items", url: "/saved-items", icon: BookmarkCheck },
   { value: "dashboard", url: "/dashboard", icon: CircleGauge },
   { value: "settings", url: "/settings", icon: Settings },
   {

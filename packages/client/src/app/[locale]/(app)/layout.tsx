@@ -20,14 +20,14 @@ export default function AppLayout({
     <ScrollProvider>
       <div
         id="app-scroll-container"
-        className="flex h-dvh min-h-0 overflow-y-auto sm:scrollbar-w-2"
+        className="flex flex-col h-dvh min-h-0 overflow-y-auto sm:scrollbar-w-2"
       >
+        <AppHeader />
         <AppTabs />
-        <AppSidebar />
 
-        <div className="flex flex-col min-h-0 flex-1 sm:overflow-hidden sm:pe-1 sm:pb-1">
-          <AppHeader />
-          <main className="flex-1 min-h-0  sm:overflow-hidden sm:rounded-xl sm:border">
+        <div className="flex min-h-0 flex-1 sm:overflow-hidden">
+          <AppSidebar />
+          <main className="flex-1 min-h-0  sm:overflow-hidden sm:rounded-ss-xl sm:border-s sm:border-t">
             {children}
           </main>
         </div>

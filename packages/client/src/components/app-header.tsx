@@ -9,6 +9,8 @@ import AppHeaderContent from "./app-header-content";
 import SearchInput from "./form/search-input";
 import AppHeaderSkeleton from "./skeletons/app-header-skeleton";
 import AppDropdownMenu from "./app-dropdown-menu";
+import AppLogo from "./app-logo";
+
 
 export const AppHeader = () => {
   const { activeTab, currentRoute } = useActiveTab();
@@ -33,9 +35,11 @@ export const AppHeader = () => {
         "fixed sm:sticky sm:top-0 z-40",
         isDetailsPage && "sticky",
       )}
-    >
+    > 
+   {!isMobile &&  <AppLogo className="mt-1" titleClassnName="" />}
+
       {isMobile && <AppDropdownMenu />}
-      <SearchInput className="hidden sm:flex me-auto rtl:mr-2" />
+      <SearchInput className="hidden md:flex me-auto rtl:mr-2" />
       <AppHeaderContent
         isAuthenticated={isAuthenticated}
         isDetailsPage={isDetailsPage}

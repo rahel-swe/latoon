@@ -19,12 +19,11 @@ const CreateTriggerButton = () => {
             className={cn("py-6 shrink-0 rounded-full  bg-secondary/50")}
           >
             {tCommon("create")}
-            {/* <Plus className="size-5" /> */}
           </Button>
         </DrawerTrigger>
       ) : (
-        <DialogTrigger asChild>
-          <Button size="icon">
+        <DialogTrigger className="hidden sm:flex" asChild>
+          <Button size="icon" className="rounded-[0.7rem]">
             <Plus className="size-5" />
           </Button>
         </DialogTrigger>

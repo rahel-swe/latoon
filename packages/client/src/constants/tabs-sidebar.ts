@@ -26,7 +26,8 @@ export type Tabs =
   | "bookmarks"
   | "dashboard"
   | "settings"
-  | "help-support";
+  | "help-support"
+  | "saved-items";
 
 export const SIDEBAR_ITEMS: {
   value: Tabs;
@@ -43,10 +44,10 @@ export const SIDEBAR_ITEMS: {
   { value: "dashboard", to: "/dashboard", icon: CircleGauge },
 
   { value: "admin", to: "/admin", icon: UserCog },
-  { value: "bookmarks", to: "/bookmarks", icon: BookmarkCheck },
+  { value: "saved-items", to: "/saved-items", icon: BookmarkCheck },
   { value: "help-support", to: "/help-support", icon: CircleHelp },
 
-  { value: "settings", to: "/settings", icon: Settings },
+  // { value: "settings", to: "/settings", icon: Settings },
 ];
 
 export const TABS_ITEMS: {

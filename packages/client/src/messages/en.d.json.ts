@@ -84,7 +84,7 @@ declare const messages: {
     "admin": "Admin",
     "homeLink": "Take me home",
     "profile": "Profile",
-    "bookmarks": "Bookmarks",
+    "saved-items": "Saved Items",
     "dashboard": "Dashboard",
     "settings": "Settings",
     "help-support": "Help & Support"

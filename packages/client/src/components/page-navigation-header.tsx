@@ -25,7 +25,7 @@ const PageNavigationHeader = ({
   const tCommon = useTranslations("Common");
 
   return (
-    <div
+    <header
       className={cn("flex items-center justify-between px-4 py-4", className)}
     >
       {showBackButton && (
@@ -42,7 +42,7 @@ const PageNavigationHeader = ({
       {title && (
         <h4 className={cn("text-xl font-semibold", titleClassName)}>{title}</h4>
       )}
-    </div>
+    </header>
   );
 };
 

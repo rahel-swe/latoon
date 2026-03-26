@@ -50,9 +50,9 @@ const AppTabs = ({ className }: { className?: string }) => {
     >
       <ul
         className="mx-auto flex items-stretch justify-between rounded-full h-full px-2 flex-1
-  border border-border/50
+  border
   bg-secondary/50 backdrop-blur-2xl
-  shadow-sm"
+ "
         id="tab-indicator"
       >
         {TABS_ITEMS.map(({ value, to, icon: Icon }) => {
