@@ -1,7 +1,7 @@
 import { Comment } from "@contracts/shared/types/post-type";
 import { Button } from "@latoon/ui/components/button";
 
-import { Reply, Trash } from "lucide-react";
+import { Pencil, Reply, Trash } from "lucide-react";
 
 import { useLocaleDateFormatter } from "@/src/hooks/locale/use-locale-date-formatter";
 import { authClient } from "@/src/lib/auth-client";
@@ -77,14 +77,26 @@ export const CommentItem = ({ comment, postId }: CommentItemProps) => {
                 {tCommon("reply")}
               </Button>
             </div>
-            <Button
-              variant={"secondary"}
-              size="icon-sm"
-              className="text-xs font-thin text-muted-foreground cursor-pointer"
-              onClick={() => deleteComment(comment._id)}
-            >
-              <Trash />
-            </Button>
+            {userData?.user.id === comment.author._id && (
+              <div className="flex items-center gap-x-4">
+                <Button
+                  variant={"secondary"}
+                  size="icon-sm"
+                  className="text-xs font-thin text-muted-foreground cursor-pointer"
+                  onClick={() => toast.info(tCommon("toast.comingSoon"))}
+                >
+                  <Pencil />
+                </Button>
+                <Button
+                  variant={"secondary"}
+                  size="icon-sm"
+                  className="text-xs font-thin text-muted-foreground cursor-pointer"
+                  onClick={() => deleteComment(comment._id)}
+                >
+                  <Trash />
+                </Button>
+              </div>
+            )}
           </footer>
         )}
       </div>
