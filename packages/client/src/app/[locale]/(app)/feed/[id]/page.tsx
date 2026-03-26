@@ -1,5 +1,6 @@
 "use client";
 
+import PageNavigationHeader from "@/src/components/page-navigation-header";
 import CommentsList from "@/src/components/post/comment-thread";
 import PostCard from "@/src/components/post/post-card";
 import PostCardSkeleton from "@/src/components/skeletons/post-card-skeleton";
@@ -27,6 +28,7 @@ const PostDetailsPage = () => {
         "sm:h-full sm:min-h-0 sm:overflow-y-auto sm:col-span-3 app-scrollbar-style scrollbar-w-0 md:scrollbar-w-2 pb-2.5 sm:pt-2.5 sm:px-2",
       )}
     >
+      <PageNavigationHeader title="Post Details" />
       <PostCard post={postData} />
       <CommentsList postId={id} />
     </div>

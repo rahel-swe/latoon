@@ -6,9 +6,9 @@ import { useActiveTab } from "../hooks/use-active-tab";
 import { useMediaQuery } from "../hooks/use-media-query";
 import { authClient } from "../lib/auth-client";
 import AppHeaderContent from "./app-header-content";
-import AppHeaderStart from "./app-header-start";
 import SearchInput from "./form/search-input";
 import AppHeaderSkeleton from "./skeletons/app-header-skeleton";
+import AppDropdownMenu from "./app-dropdown-menu";
 
 export const AppHeader = () => {
   const { activeTab, currentRoute } = useActiveTab();
@@ -21,7 +21,7 @@ export const AppHeader = () => {
   const isMapViewOnMobile = isMobile && view === "map";
   const isAuthenticated = Boolean(data?.user);
 
-  if (isMapViewOnMobile) return null;
+  if (isMapViewOnMobile || isDetailsPage) return null;
 
   if (isPending) return <AppHeaderSkeleton />;
 
@@ -34,7 +34,7 @@ export const AppHeader = () => {
         isDetailsPage && "sticky",
       )}
     >
-      <AppHeaderStart isMobile={isMobile} isDetailsPage={isDetailsPage} />
+      <AppDropdownMenu />
       <SearchInput className="hidden sm:flex me-auto rtl:mr-2" />
       <AppHeaderContent
         isAuthenticated={isAuthenticated}

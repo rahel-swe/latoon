@@ -1,3 +1,4 @@
+import PageNavigationHeader from "@/src/components/page-navigation-header";
 import AppearanceSettings from "@/src/components/settings/appearance-settings";
 import NotificationSettings from "@/src/components/settings/notification-settings";
 import PrivacySettings from "@/src/components/settings/privacy-settings";
@@ -52,9 +53,15 @@ const settingsConfig: SettingConfig[] = [
 
 const SettingsPage = () => {
   return (
-    <div className="px-4 py-4 mx-auto md:px-6 max-w-225 w-full">
-      <header className="mb-5 ml-2">
-        <h1 className="text-2xl font-semibold">Settings</h1>
+    <div className="px-4 pb-4 pt-2 mx-auto md:px-6 max-w-225 w-full">
+      <header className="mb-5">
+        <h1 className="text-2xl font-semibold">
+          <PageNavigationHeader
+            title="Settings"
+            titleClassName="text-2xl font-semibold"
+            backButtonClassName="sm:hidden"
+          />
+        </h1>
       </header>
 
       <Accordion type="single" collapsible className="grid gap-4">
