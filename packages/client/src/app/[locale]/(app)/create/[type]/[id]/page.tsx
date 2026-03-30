@@ -1,6 +1,6 @@
 import PostEditForm from "@/src/components/post/post-edit-form";
 import { CreateType } from "@/src/constants/create-items";
-import CreateLayout from "@/src/components/layouts/create-layout";
+import CreateHeader from "@/src/components/create-header";
 import { baseURL } from "@/src/lib/api-client";
 import { Post } from "@contracts/shared/types/post-type";
 import { cookies } from "next/headers";
@@ -46,9 +46,10 @@ const CreatePage = async ({ params }: { params: Promise<CreateParams> }) => {
   const Component = pickComponent({ data: data.data })[type];
 
   return (
-    <CreateLayout type={type} mode="edit">
+    <>
+      <CreateHeader type={type} mode="edit" />
       {Component}
-    </CreateLayout>
+    </>
   );
 };
 

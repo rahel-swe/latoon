@@ -54,11 +54,7 @@ const settingsConfig: SettingConfig[] = [
 const SettingsPage = () => {
   return (
     <div className="pb-4 mx-auto md:px-6 max-w-225 w-full">
-      <PageNavigationHeader
-        title="Settings"
-        titleClassName="text-2xl font-semibold"
-        backButtonClassName="sm:hidden"
-      />
+      <PageNavigationHeader title="Settings" backButtonClassName="sm:hidden" />
 
       <Accordion type="single" collapsible className="grid gap-4 px-4">
         {settingsConfig.map((item) => (

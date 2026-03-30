@@ -20,7 +20,7 @@ export default function AppLayout({
     <ScrollProvider>
       <div
         id="app-scroll-container"
-        className="flex flex-col h-dvh min-h-0 overflow-y-auto sm:scrollbar-w-2"
+        className="flex flex-col h-dvh min-h-0 overflow-y-auto"
       >
         <AppHeader />
         <AppTabs />

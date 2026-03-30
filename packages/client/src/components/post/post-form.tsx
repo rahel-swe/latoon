@@ -41,43 +41,40 @@ const PostForm = ({
 
   return (
     <FormProvider {...form}>
-      <div className={cn("min-h-0 h-full sm:min-h-[calc(100dvh-8.9rem)]")}>
-        <div
-          className={cn(
-            "max-h-[calc(100dvh-10.5rem)] sm:max-h-[calc(100dvh-15rem)]",
-            "overflow-x-auto app-scrollbar-style scrollbar-w-1 scrollbar-track-rounded-full",
-          )}
-        >
-          <ContentInput
-            isSending={isSubmitting}
-            placeholder={tCreate("PostForm.placeholder")}
-          />
+      <div
+        className={cn(
+          "overflow-y-auto flex-1 app-scrollbar-style scrollbar-w-1 scrollbar-track-rounded-full",
+        )}
+      >
+        <ContentInput
+          isSending={isSubmitting}
+          placeholder={tCreate("PostForm.placeholder")}
+        />
 
-          <MediaPreviewList
-            isSubmitting={isSubmitting}
-            mediaFiles={fields}
-            onRemove={(index, key) => {
-              remove(index);
-              if (key) onSetFileKeysToRemove?.(key);
-            }}
-          />
-        </div>
-
-        <Button
-          className="absolute top-4 inset-e-4"
-          disabled={!isValid || isSubmitting || !isDirty}
-          onClick={commitPostChanges}
-        >
-          {tCreate("submitButton.post")}
-          {isSubmitting && <Spinner strokeWidth={3} />}
-        </Button>
-
-        <PostFormFooter
+        <MediaPreviewList
           isSubmitting={isSubmitting}
-          onMediaChange={prepend}
-          contentLength={watch("content")?.length ?? 0}
+          mediaFiles={fields}
+          onRemove={(index, key) => {
+            remove(index);
+            if (key) onSetFileKeysToRemove?.(key);
+          }}
         />
       </div>
+
+      <Button
+        className="absolute top-4 inset-e-4"
+        disabled={!isValid || isSubmitting || !isDirty}
+        onClick={commitPostChanges}
+      >
+        {tCreate("submitButton.post")}
+        {isSubmitting && <Spinner strokeWidth={3} />}
+      </Button>
+
+      <PostFormFooter
+        isSubmitting={isSubmitting}
+        onMediaChange={prepend}
+        contentLength={watch("content")?.length ?? 0}
+      />
     </FormProvider>
   );
 };

@@ -1,6 +1,6 @@
 import PostCreateForm from "@/src/components/post/post-create-form";
 import { CreateType } from "@/src/constants/create-items";
-import CreateLayout from "@/src/components/layouts/create-layout";
+import CreateHeader from "@/src/components/create-header";
 
 const pickComponent = {
   post: <PostCreateForm />,
@@ -18,9 +18,10 @@ const CreatePage = async ({ params }: Props) => {
   const Component = pickComponent[type];
 
   return (
-    <CreateLayout type={type} mode={"new"}>
+    <>
+      <CreateHeader type={type} mode={"new"} />
       {Component}
-    </CreateLayout>
+    </>
   );
 };
 

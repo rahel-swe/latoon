@@ -1,11 +1,14 @@
+import PageNavigationHeader from "@/src/components/page-navigation-header";
+
 const SavePage = () => {
   return (
-    <div className="flex flex-col pt-14 sm:pt-0">
-      <header className="ms-4 mt-4">
-        <h1 className="text-2xl font-semibold">Saved Content</h1>
-      </header>
+    <div className="pb-4 mx-auto md:px-6">
+      <PageNavigationHeader
+        title="Saved Content"
+        backButtonClassName="sm:hidden"
+      />
 
-      <h2 className="mx-auto mt-32 text-xl">Saved Content Page</h2>
+      <h2 className="mt-32 text-xl text-center">Saved Content Page</h2>
     </div>
   );
 };

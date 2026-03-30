@@ -15,7 +15,7 @@ const PostCardSkeleton = ({ className }: { className?: string }) => {
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           {/* Left side: profile image + name/date */}
           <div className="flex items-center gap-2">
-            <Avatar className="size-12">
+            <Avatar className="size-11">
               <Skeleton className="h-full w-full rounded-full" />
             </Avatar>
             <div className="flex flex-col gap-1">

@@ -40,7 +40,9 @@ const PageNavigationHeader = ({
         </Button>
       )}
       {title && (
-        <h4 className={cn("text-xl font-semibold", titleClassName)}>{title}</h4>
+        <h4 className={cn("text-2xl font-semibold", titleClassName)}>
+          {title}
+        </h4>
       )}
     </header>
   );

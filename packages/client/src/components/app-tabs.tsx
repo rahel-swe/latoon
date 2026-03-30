@@ -27,17 +27,18 @@ const AppTabs = ({ className }: { className?: string }) => {
 
   const isActive = (value: Tabs) =>
     currentRoute === "feed" ? view === value : activeTab.value === value;
+  const shouldHide = isMobile && scrollDirection === "down";
 
   return (
     <motion.nav
       initial={false}
       animate={{
-        y: isMobile && scrollDirection === "down" ? 100 : 0,
-        opacity: isMobile && scrollDirection === "down" ? 0.8 : 1,
-        scale: isMobile && scrollDirection === "down" ? 0.96 : 1,
+        y: shouldHide ? 100 : 0,
+        opacity: shouldHide ? 0.8 : 1,
+        scale: shouldHide ? 0.96 : 1,
       }}
       transition={{
-        y: { type: "spring", stiffness: 260, damping: 25 },
+        y: { type: "spring", stiffness: 360, damping: 25 },
         opacity: { duration: 0.2 },
         scale: { duration: 0.25 },
       }}
@@ -85,7 +86,7 @@ const AppTabs = ({ className }: { className?: string }) => {
                       layoutId="tab-indicator"
                       transition={{
                         type: "spring",
-                        stiffness: 500,
+                        stiffness: 700,
                         damping: 35,
                       }}
                       className="mb-0.5 h-1 w-4 rounded-full bg-primary"
