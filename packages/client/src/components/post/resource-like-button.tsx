@@ -25,8 +25,6 @@ const ResourceLikeButton = ({
 
   const [likesCount, setLikesCount] = useState(likesEngage?.count ?? 0);
 
-  console.log(likesEngage);
-
   const { mutate: likePost } = useLikeResourceMutation(resourceType);
   const { mutate: unlikePost } = useUnlikeResourceMutation(resourceType);
 
