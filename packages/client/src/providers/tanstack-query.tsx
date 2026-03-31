@@ -20,7 +20,7 @@ export default function QueryProvider({
           queries: {
             staleTime: 1000 * 60 * 5, // 5min
             gcTime: 1000 * 60 * 10, // 10min
-            refetchOnWindowFocus: false,
+            refetchOnWindowFocus: true,
             refetchOnMount: "always",
           },
         },

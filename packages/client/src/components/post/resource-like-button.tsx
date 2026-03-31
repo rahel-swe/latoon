@@ -1,3 +1,4 @@
+import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
 import {
   useLikeResourceMutation,
   useUnlikeResourceMutation,
@@ -23,6 +24,8 @@ const ResourceLikeButton = ({
   className?: string;
   iconClassName?: string;
 }) => {
+  const { formatNumber } = useLocaleNumberFormatter();
+
   const isInitiallyLiked = useMemo(
     () => likesData?.some((like) => like.user._id === userId),
     [likesData, userId],
@@ -50,11 +53,14 @@ const ResourceLikeButton = ({
       onPressedChange={handleLike}
       aria-label={isLiked ? "Unlike resource" : "Like resource"}
       className={cn(
-        "cursor-pointer data-[state=on]:bg-transparent  data-[state=on]:*:[svg]:stroke-destructive data-[state=on]:*:[svg]:fill-destructive active:scale-115 transition-transform ease-in-out",
+        "cursor-pointer data-[state=on]:bg-transparent  data-[state=on]:*:[svg]:stroke-destructive data-[state=on]:*:[svg]:fill-destructive active:scale-115 transition-transform ease-in-out gap-1",
         className,
       )}
     >
       <Heart className={cn("size-5", iconClassName)} />
+      {likesData && likesData.length > 0 && (
+        <span>{formatNumber(likesData.length)}</span>
+      )}
     </Toggle>
   );
 };

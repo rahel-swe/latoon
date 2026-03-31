@@ -1,22 +1,18 @@
 import {
   useInfiniteQuery,
   useMutation,
+  useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
 import {
   createComment,
   deleteComment,
   getComments,
-  getReplies,
+  getCommentsEngage,
+  getCommentsReplies,
   updateComment,
 } from "../services/comments-service";
 import { InfiniteCommentsQueryResponse } from "../types/post-entities";
-
-export type CommentResponse = {
-  success: boolean;
-  message?: string;
-  data: Comment[];
-};
 
 export const useInfiniteCommentsQuery = (postId: string) => {
   return useInfiniteQuery<InfiniteCommentsQueryResponse>({
@@ -40,7 +36,7 @@ export const useInfiniteRepliesQuery = (parentId: string) => {
   return useInfiniteQuery<InfiniteCommentsQueryResponse>({
     queryKey: ["comments", "replies", parentId],
     queryFn: async ({ pageParam = null }) => {
-      const { data } = await getReplies(
+      const { data } = await getCommentsReplies(
         {
           cursor: pageParam,
         },
@@ -53,6 +49,13 @@ export const useInfiniteRepliesQuery = (parentId: string) => {
       lastPage.pagination?.nextCursor ?? undefined,
   });
 };
+
+export const useCommentsEngageQuery = (postId: string, parentId?: string) =>
+  useQuery({
+    queryKey: ["comments", "post", postId, parentId],
+    queryFn: () => getCommentsEngage(postId, parentId),
+    enabled: !!postId,
+  });
 
 export const useCreateCommentMutation = () => {
   const queryClient = useQueryClient();

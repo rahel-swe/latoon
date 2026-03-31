@@ -56,7 +56,8 @@ export const useUploadProfileImage = () => {
             image: result.file.url,
             imageKey: result.file.key,
           });
-        else
+
+        if (target === "cover")
           await authClient.updateUser({
             coverIamge: result.file.url,
             coverIamgeKey: result.file.key,

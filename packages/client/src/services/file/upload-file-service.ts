@@ -5,7 +5,7 @@ import {
   StorageFolders,
 } from "@/src/lib/file/file-utils";
 import { supabaseClient } from "@/src/lib/supabase-client";
-import { FileOperationResult } from "@/src/types/file-types";
+import { FileOperationResult } from "@/src/types/file-entities";
 import type {
   AppFile,
   FileStatus,

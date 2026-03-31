@@ -41,7 +41,7 @@ const PostCardFooter = ({ postId, hasMedia }: PostCardFooterProps) => {
         <PostSave postId={postId} userId={userId} saveData={savesData} />
       </div>
 
-      <LikesAvatars isLikesPending={likesFetching} likes={likesData} />
+      <LikesAvatars isLikesPending={isPending} likes={likesData} />
     </CardFooter>
   );
 };

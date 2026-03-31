@@ -57,6 +57,22 @@ export const commentsService = {
     };
   },
 
+  async getPostCommentsEngage(postId: string, parentId: string | null) {
+    const ctx = getRequestContext();
+
+    const hasUserCommented = await commentsRepository.findHasUserCommented(
+      postId,
+      parentId,
+      ctx.user?.id,
+    );
+    const count = await commentsRepository.countPostComments(postId, parentId);
+
+    return {
+      count,
+      hasUserCommented,
+    };
+  },
+
   async getReplies(parentId: string) {
     return commentsRepository.findReplies(parentId);
   },

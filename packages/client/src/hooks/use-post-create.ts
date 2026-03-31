@@ -1,7 +1,7 @@
 "use client";
 
 import { useUploadPostMedia } from "@/src/hooks/upload/use-upload-post-media";
-import { normalizePostPayload } from "@/src/lib/normalize-post-payload";
+import { useNormalizePostPayload } from "@/src/hooks/use-normalize-post-payload";
 import { useCreatePostMutation } from "@/src/queries/posts-query";
 import { postSchema } from "@contracts/shared/schemas/post-schema";
 import type { PostFormType } from "@contracts/shared/types/post-type";
@@ -15,6 +15,7 @@ export const usePostCreate = () => {
   const { uploadPostMedia, isUploading } = useUploadPostMedia();
   const { mutate: createPost, isPending: isCreating } = useCreatePostMutation();
   const [createMessage, setCreateMessage] = useState("");
+  const normalizePostPayload = useNormalizePostPayload();
 
   const defaultValues: PostFormType = {
     event: false,

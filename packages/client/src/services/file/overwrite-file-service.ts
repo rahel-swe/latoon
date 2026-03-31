@@ -1,7 +1,7 @@
 import { supabaseClient } from "@/src/lib/supabase-client";
 import { AppFile, FileType } from "@contracts/shared/types/entities-type";
 import { APP_BUCKET, cacheBustedUrl } from "@/src/lib/file/file-utils";
-import { FileOperationResult } from "@/src/types/file-types";
+import { FileOperationResult } from "@/src/types/file-entities";
 
 type OverwriteFileParams = {
   fileKey: string;

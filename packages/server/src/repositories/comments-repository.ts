@@ -17,7 +17,7 @@ export const commentsRepository = {
 
   async findPostComments(
     filter: Record<string, any>,
-    sort: Record<string, 1 | -1>,
+    sort: Record<string, number>,
     limit: number,
   ) {
     return CommentModel.find(filter)
@@ -25,6 +25,22 @@ export const commentsRepository = {
       .limit(limit)
       .populate("author", "name image")
       .lean();
+  },
+
+  async countPostComments(postId: string, parentId: string | null) {
+    return CommentModel.countDocuments({ postId, parentId });
+  },
+
+  async findHasUserCommented(
+    postId: string,
+    parentId: string | null,
+    userId?: string,
+  ) {
+    return CommentModel.exists({
+      postId,
+      parentId,
+      author: userId,
+    });
   },
 
   async findReplies(parentId: string) {

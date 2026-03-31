@@ -21,6 +21,8 @@ export const useResourceLikesQuery = ({
         .get(`/api/likes/${resourceType}/${resourceId}`)
         .then((res) => res.data),
     enabled: !!resourceId,
+    staleTime: 1000 * 7, // 7 seconds
+    refetchInterval: 1000 * 10, // 10 seconds
   });
 
 export const useLikeResourceMutation = (resourceType: string) => {

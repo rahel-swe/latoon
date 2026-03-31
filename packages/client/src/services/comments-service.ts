@@ -1,6 +1,9 @@
 import apiClient from "@/src/lib/api-client";
 import { CommentFormType } from "@contracts/shared/types/post-type";
-import { CommentResponse } from "../queries/comments-query";
+import {
+  CommentMetaDataResponse as CommentEngageResponse,
+  CommentResponse,
+} from "../types/comment-entities";
 
 export const getComments = (
   params: { cursor?: unknown } = {},
@@ -10,7 +13,18 @@ export const getComments = (
     params,
   });
 
-export const getReplies = (
+export const getCommentsEngage = async (postId: string, parentId?: string) => {
+  const res = await apiClient.get<CommentEngageResponse>(
+    `/api/comments/${postId}/engage`,
+    {
+      params: { parentId: parentId ?? null },
+    },
+  );
+
+  return res.data;
+};
+
+export const getCommentsReplies = (
   params: {
     cursor?: unknown;
   } = {},

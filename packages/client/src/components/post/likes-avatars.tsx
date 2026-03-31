@@ -29,8 +29,8 @@ const LikesAvatars = ({
           <Avatar size="sm" key={idx} className="rounded-full bg-primary/20" />
         ))}
 
-        <AvatarGroupCount className="text-xs text-center py-auto">
-          +{formatNumber(0)}
+        <AvatarGroupCount className="text-[0.6rem] pt-0.5">
+          {formatNumber(0)}
         </AvatarGroupCount>
       </AvatarGroup>
     );
@@ -49,7 +49,9 @@ const LikesAvatars = ({
         </Avatar>
       ))}
       {likes.length > 3 && (
-        <AvatarGroupCount>+{likes.length - 3}</AvatarGroupCount>
+        <AvatarGroupCount className="text-[0.6rem] pt-0.5">
+          {formatNumber(likes.length - 3)}
+        </AvatarGroupCount>
       )}
     </AvatarGroup>
   );

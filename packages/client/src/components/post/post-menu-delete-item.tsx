@@ -22,10 +22,12 @@ const PostMenuDeleteItem = ({
 
   const deletePost = async () => {
     try {
-      await mutateAsync(postId);
-      await removeFilesFromSupabase(APP_BUCKET, totalMediaKeys);
+      await Promise.all([
+        removeFilesFromSupabase(APP_BUCKET, totalMediaKeys),
+        mutateAsync(postId),
+      ]);
 
-      toast.info("Your post was deleted successfully");
+      toast.success("Your post was deleted successfully");
     } catch (error) {
       toast.error(`Failed to delete post`);
       console.log(error);

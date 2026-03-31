@@ -1,7 +1,7 @@
 "use client";
 
 import { useUploadPostMedia } from "@/src/hooks/upload/use-upload-post-media";
-import { normalizePostPayload } from "@/src/lib/normalize-post-payload";
+import { useNormalizePostPayload } from "@/src/hooks/use-normalize-post-payload";
 import { useUpdatePostMutation } from "@/src/queries/posts-query";
 import { postSchema } from "@contracts/shared/schemas/post-schema";
 import type { Post, PostFormType } from "@contracts/shared/types/post-type";
@@ -17,6 +17,7 @@ export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
   const { mutate: updatePost, isPending: isUpdating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
   const [editMessage, setEditMessage] = useState("");
+  const normalizePostPayload = useNormalizePostPayload();
 
   const defaultValues: PostFormType = {
     event: post.event,
