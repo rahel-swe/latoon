@@ -9,12 +9,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { type Resolver, useForm } from "react-hook-form";
 import { useBProgressRouter } from "./use-bprogress-router";
+import { useState } from "react";
 
 export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
   const router = useBProgressRouter();
   const { uploadPostMedia, isUploading } = useUploadPostMedia();
   const { mutate: updatePost, isPending: isUpdating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
+  const [editMessage, setEditMessage] = useState("");
 
   const defaultValues: PostFormType = {
     event: post.event,
@@ -34,14 +36,20 @@ export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
   const handleSuccess = () => {
     router.replace("/feed");
     queryClient.invalidateQueries({ queryKey: ["posts", "detail", post._id] });
+    setEditMessage("Post updated successfully!");
   };
 
   const commitPostChanges = form.handleSubmit(async (values) => {
-    const payload = await normalizePostPayload({
+    const { payload, success, message } = await normalizePostPayload({
       payload: values,
       fileKeysToRemove,
       uploadPostMedia,
     });
+
+    if (!success) {
+      setEditMessage(message || "Failed to update post. Please try again.");
+      return;
+    }
 
     updatePost(
       { id: post._id, ...payload },
@@ -56,6 +64,7 @@ export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
 
   return {
     form,
+    editMessage,
     commitPostChanges,
     isUploading,
     isUpdating,

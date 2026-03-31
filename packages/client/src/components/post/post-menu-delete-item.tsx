@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_BUCKET } from "@/src/lib/file/file-utils";
 import { useDeletePostMutation } from "@/src/queries/posts-query";
 import { removeFilesFromSupabase } from "@/src/services/file/remove-file-service";
 import type { AppFile } from "@contracts/shared/types/entities-type";
@@ -22,7 +23,7 @@ const PostMenuDeleteItem = ({
   const deletePost = async () => {
     try {
       await mutateAsync(postId);
-      await removeFilesFromSupabase("app_files", totalMediaKeys);
+      await removeFilesFromSupabase(APP_BUCKET, totalMediaKeys);
 
       toast.info("Your post was deleted successfully");
     } catch (error) {

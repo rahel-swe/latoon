@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { uploadFile } from "@/src/services/file/upload-file-service";
 import type { AppFile } from "@contracts/shared/types/entities-type";
-import { APP_BUCKET } from "@/src/lib/file/file-utils";
+import { APP_BUCKET, STORAGE_FOLDERS } from "@/src/lib/file/file-utils";
 
 export const useUploadPostMedia = () => {
   const [isUploading, setIsUploading] = useState(false);
@@ -14,7 +14,13 @@ export const useUploadPostMedia = () => {
 
       try {
         const results = await Promise.allSettled(
-          mediaFiles.map((f) => uploadFile(f, APP_BUCKET + "/posts_media")),
+          mediaFiles.map((f) =>
+            uploadFile({
+              incomingFile: f,
+              bucket: APP_BUCKET,
+              storageFolder: STORAGE_FOLDERS.postsMedia,
+            }),
+          ),
         );
 
         return mediaFiles.map((file, idx) => {

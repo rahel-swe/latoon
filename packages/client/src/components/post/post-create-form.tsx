@@ -4,12 +4,14 @@ import { usePostCreate } from "@/src/hooks/use-post-create";
 import PostForm from "./post-form";
 
 const PostCreateForm = () => {
-  const { form, commitPostChanges, isUploading, isCreating } = usePostCreate();
+  const { form, commitPostChanges, createMessage, isUploading, isCreating } =
+    usePostCreate();
 
   return (
     <PostForm
       form={form}
       commitPostChanges={commitPostChanges}
+      toastMessage={createMessage}
       isUploading={isUploading}
       isCreating={isCreating}
     />

@@ -3,12 +3,19 @@ import { AppFile, FileType } from "@contracts/shared/types/entities-type";
 import { APP_BUCKET, cacheBustedUrl } from "@/src/lib/file/file-utils";
 import { FileOperationResult } from "@/src/types/file-types";
 
-export const overwriteFile = async (
-  fileKey: string,
-  incomingFile: AppFile,
-  type: FileType,
-  bucket: string = APP_BUCKET,
-): Promise<FileOperationResult> => {
+type OverwriteFileParams = {
+  fileKey: string;
+  incomingFile: AppFile;
+  type: FileType;
+  bucket?: string;
+};
+
+export const overwriteFile = async ({
+  fileKey,
+  incomingFile,
+  type,
+  bucket = APP_BUCKET,
+}: OverwriteFileParams): Promise<FileOperationResult> => {
   if (!incomingFile.file)
     return {
       success: false,
@@ -35,9 +42,6 @@ export const overwriteFile = async (
       .from(bucket)
       .getPublicUrl(fileKey);
 
-    if (incomingFile.url.startsWith("blob:"))
-      URL.revokeObjectURL(incomingFile.url);
-
     const publicUrl = cacheBustedUrl(publicUrlData.publicUrl);
 
     if (!publicUrlData.publicUrl)
@@ -55,7 +59,7 @@ export const overwriteFile = async (
       file: {
         incomingFileKey: incomingFile.key,
         file: incomingFile.file,
-        key: uploadData.path,
+        key: uploadData!.path,
         url: publicUrl,
         status: "uploaded",
         type,

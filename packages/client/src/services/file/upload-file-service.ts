@@ -2,6 +2,7 @@ import {
   APP_BUCKET,
   generateFileKey,
   getFileExtension,
+  StorageFolders,
 } from "@/src/lib/file/file-utils";
 import { supabaseClient } from "@/src/lib/supabase-client";
 import { FileOperationResult } from "@/src/types/file-types";
@@ -10,11 +11,19 @@ import type {
   FileStatus,
 } from "@contracts/shared/types/entities-type";
 
-export const uploadFile = async (
-  incomingFile: AppFile,
-  bucket: string = APP_BUCKET,
-  cacheTime: string = "31536000",
-): Promise<FileOperationResult> => {
+type UploadFileParams = {
+  incomingFile: AppFile;
+  bucket?: string;
+  storageFolder: StorageFolders;
+  cacheTime?: string;
+};
+
+export const uploadFile = async ({
+  incomingFile,
+  bucket = APP_BUCKET,
+  storageFolder,
+  cacheTime = "31536000",
+}: UploadFileParams): Promise<FileOperationResult> => {
   if (!incomingFile.file)
     return {
       success: false,
@@ -25,10 +34,11 @@ export const uploadFile = async (
   try {
     const ext = getFileExtension(incomingFile.file?.name);
     const targetKey = generateFileKey(ext);
+    const filePath = `${storageFolder}/${targetKey}`;
 
     const { error, data: uploadData } = await supabaseClient.storage
       .from(bucket)
-      .upload(targetKey, incomingFile.file, {
+      .upload(filePath, incomingFile.file, {
         cacheControl: cacheTime,
       });
 
@@ -41,7 +51,7 @@ export const uploadFile = async (
 
     const { data: publicUrlData } = supabaseClient.storage
       .from(bucket)
-      .getPublicUrl(targetKey);
+      .getPublicUrl(filePath);
 
     if (!publicUrlData.publicUrl)
       return {

@@ -9,22 +9,28 @@ import { FormProvider, useFieldArray, UseFormReturn } from "react-hook-form";
 import MediaPreviewList from "./media-preview-list";
 import ContentInput from "./content-input";
 import PostFormFooter from "./post-form-footer";
+import { toast } from "@latoon/ui/components/sonner";
+import { useEffect } from "react";
+
+type PostFormProps = {
+  form: UseFormReturn<PostFormType>;
+  commitPostChanges: () => Promise<void>;
+  onSetFileKeysToRemove?: (key: string) => void;
+  toastMessage?: string;
+  isUploading: boolean;
+  isCreating?: boolean;
+  isUpdating?: boolean;
+};
 
 const PostForm = ({
   form,
   commitPostChanges,
   onSetFileKeysToRemove,
+  toastMessage,
   isCreating,
   isUploading = false,
   isUpdating = false,
-}: {
-  form: UseFormReturn<PostFormType>;
-  commitPostChanges: () => Promise<void>;
-  onSetFileKeysToRemove?: (key: string) => void;
-  isUploading: boolean;
-  isCreating?: boolean;
-  isUpdating?: boolean;
-}) => {
+}: PostFormProps) => {
   const tCreate = useTranslations("Create");
 
   const {
@@ -36,6 +42,10 @@ const PostForm = ({
     name: "media",
     control,
   });
+
+  useEffect(() => {
+    if (toastMessage) toast.info(toastMessage, { duration: 3000 });
+  }, [toastMessage]);
 
   const isSubmitting = isUploading || isCreating || isUpdating;
 

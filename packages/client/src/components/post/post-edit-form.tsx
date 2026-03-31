@@ -7,15 +7,14 @@ import { useState } from "react";
 
 const PostEditForm = ({ post }: { post: Post }) => {
   const [fileKeysToRemove, setFileKeysToRemove] = useState<string[]>([]);
-  const { form, commitPostChanges, isUploading, isUpdating } = usePostEditForm(
-    post,
-    fileKeysToRemove,
-  );
+  const { form, commitPostChanges, editMessage, isUploading, isUpdating } =
+    usePostEditForm(post, fileKeysToRemove);
 
   return (
     <PostForm
       form={form}
       commitPostChanges={commitPostChanges}
+      toastMessage={editMessage}
       isUploading={isUploading}
       isUpdating={isUpdating}
       onSetFileKeysToRemove={(key) =>

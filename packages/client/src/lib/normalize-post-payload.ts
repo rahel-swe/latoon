@@ -1,31 +1,47 @@
 import type { PostFormType } from "@contracts/shared/types/post-type";
 import type { AppFile } from "@contracts/shared/types/entities-type";
-import { toast } from "@latoon/ui/components/sonner";
 import { APP_BUCKET } from "./file/file-utils";
 import { removeFilesFromSupabase } from "../services/file/remove-file-service";
+
+type NormalizeParams = {
+  payload: PostFormType;
+  fileKeysToRemove?: string[];
+  uploadPostMedia: (files: AppFile[]) => Promise<AppFile[] | null>;
+};
+
+type ReturnNormalize = {
+  payload: PostFormType;
+  success: boolean;
+  message?: string;
+};
 
 export const normalizePostPayload = async ({
   payload,
   fileKeysToRemove,
   uploadPostMedia,
-}: {
-  payload: PostFormType;
-  fileKeysToRemove?: string[];
-  uploadPostMedia: (files: AppFile[]) => Promise<AppFile[] | null>;
-}): Promise<PostFormType> => {
+}: NormalizeParams): Promise<ReturnNormalize> => {
   const media = payload.media;
 
-  if (!media) {
-    toast.info("Media not exist to upload");
-    return { ...payload };
-  }
+  if (!media)
+    return {
+      payload: { ...payload },
+      success: true,
+      message: "No media to upload",
+    };
 
   // Remove files on submit from storage too while the preview files controll react field array
-  if (fileKeysToRemove && fileKeysToRemove.length > 0)
-    await removeFilesFromSupabase(
-      APP_BUCKET + "/posts_media",
+  if (fileKeysToRemove && fileKeysToRemove.length > 0) {
+    const { success, error } = await removeFilesFromSupabase(
+      APP_BUCKET,
       fileKeysToRemove,
     );
+    if (!success)
+      return {
+        payload: { ...payload },
+        success,
+        message: error,
+      };
+  }
 
   const isMediaNew = (m: AppFile) => m.url.startsWith("blob");
 
@@ -48,6 +64,8 @@ export const normalizePostPayload = async ({
   };
 
   return {
-    ...normalizedPayload,
+    payload: { ...normalizedPayload },
+    success: true,
+    message: "Payload normalized successfully",
   };
 };
