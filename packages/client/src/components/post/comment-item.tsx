@@ -6,7 +6,9 @@ import { Pencil, Reply, Trash } from "lucide-react";
 import { useLocaleDateFormatter } from "@/src/hooks/locale/use-locale-date-formatter";
 import { authClient } from "@/src/lib/auth-client";
 import { useDeleteCommentMutation } from "@/src/queries/comments-query";
-import { useResourceLikesQuery } from "@/src/queries/likes-query";
+import {
+  useLikesEngageQuery,
+} from "@/src/queries/likes-query";
 import { toast } from "@latoon/ui/components/sonner";
 import { useTranslations } from "next-intl";
 import CustomAvatar from "../custom-avatar";
@@ -24,8 +26,8 @@ export const CommentItem = ({ comment, postId }: CommentItemProps) => {
   const tCommon = useTranslations("Common");
   const { data: userData, isPending: userDataPending } =
     authClient.useSession();
-  const { isPending: likesDataPending, data: likesResponse } =
-    useResourceLikesQuery({ resourceId: comment._id, resourceType: "comment" });
+  const { isPending: likesEngagePending, data: likesEngage } =
+    useLikesEngageQuery({ resourceId: comment._id, resourceType: "comment" });
   const { fullDateTime } = useLocaleDateFormatter(comment.createdAt);
   const { mutate: deleteComment } = useDeleteCommentMutation(postId);
 
@@ -53,7 +55,7 @@ export const CommentItem = ({ comment, postId }: CommentItemProps) => {
         <TextContent text={comment.content} className="mt-2 text-[0.77rem]" />
 
         {/* Actions */}
-        {likesDataPending || userDataPending ? (
+        {likesEngagePending || userDataPending ? (
           <p>Pending...</p>
         ) : (
           <footer className="flex items-center justify-between gap-2 mt-2">
@@ -61,8 +63,7 @@ export const CommentItem = ({ comment, postId }: CommentItemProps) => {
               <ResourceLikeButton
                 resourceId={comment._id}
                 resourceType="comment"
-                likesEngage={likesResponse?.data}
-                userId={userData?.user.id}
+                likesEngage={likesEngage?.data}
                 className="hover:bg-transparent"
                 iconClassName="size-4.5"
               />

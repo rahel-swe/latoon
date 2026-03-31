@@ -35,7 +35,7 @@ const ResourceLikeButton = ({
     const nextLiked = !prevLiked;
 
     setIsLiked(nextLiked);
-    setLikesCount((prev) => Math.max(0, prev + (nextLiked ? 1 : -1)));
+    setLikesCount(nextLiked ? likesCount + 1 : likesCount - 1);
 
     const mutation = nextLiked ? likePost : unlikePost;
 
