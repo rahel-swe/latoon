@@ -14,7 +14,7 @@ commentsRouter.get(
   commentsController.getPostCommentsEngage,
 );
 
-commentsRouter.get("/:parentId", commentsController.getReplies);
+commentsRouter.get("/replies/:parentId", commentsController.getReplies);
 
 commentsRouter.put(
   "/:commentId",

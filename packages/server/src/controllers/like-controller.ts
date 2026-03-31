@@ -9,7 +9,7 @@ export const likeController = {
     const { id: resourceId, type: resourceType } = req.params as LikeParams;
 
     if (!resourceId || !resourceType)
-      throw new BadRequestError("Resource id and type required");
+      throw new BadRequestError("Resource id and type are required");
 
     const { likes } = await likeService.likeResource(resourceId, resourceType);
 
@@ -18,11 +18,31 @@ export const likeController = {
       .json({ success: true, message: "Resource liked", data: likes });
   }),
 
+  getPostLikesEngage: asyncHandler(async (req, res) => {
+    const { id: resourceId, type: resourceType } = req.params as LikeParams;
+
+    if (!resourceId || !resourceType)
+      throw new BadRequestError("Resource id and type are required");
+
+    const { count, hasUserLiked } = await likeService.getPostLikesEngage(
+      resourceId,
+      resourceType,
+    );
+
+    return res.json({
+      success: true,
+      data: {
+        count,
+        hasUserLiked,
+      },
+    });
+  }),
+
   unlikeResource: asyncHandler(async (req, res) => {
     const { id: resourceId, type: resourceType } = req.params as LikeParams;
 
     if (!resourceId || !resourceType)
-      throw new BadRequestError("Resource id and type required");
+      throw new BadRequestError("Resource id and type are required");
 
     const { likes, result } = await likeService.unlikeResource(
       resourceId,
@@ -42,7 +62,7 @@ export const likeController = {
     const { id: resourceId, type: resourceType } = req.params as LikeParams;
 
     if (!resourceId || !resourceType)
-      throw new BadRequestError("Resource id and type required");
+      throw new BadRequestError("Resource id and type are required");
 
     const likes = await likeService.getResourceLikes(resourceId, resourceType);
 

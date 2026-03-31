@@ -9,7 +9,7 @@ export type CommentEngage = {
   hasUserCommented: boolean;
 };
 
-export type CommentMetaDataResponse = {
+export type CommentEngageResponse = {
   success: boolean;
   data: CommentEngage;
 };

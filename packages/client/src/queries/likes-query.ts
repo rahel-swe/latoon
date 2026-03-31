@@ -1,12 +1,6 @@
 import apiClient from "@/src/lib/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Like } from "@contracts/shared/types/post-type";
-
-export type LikeResponse = {
-  success: boolean;
-  message: string;
-  data: Like[];
-};
+import { LikeResponse, LikesEngageResponse } from "../types/likes-entities";
 
 type LikeQueryParams = { resourceType: string; resourceId: string };
 
@@ -25,6 +19,23 @@ export const useResourceLikesQuery = ({
     refetchInterval: 1000 * 10, // 10 seconds
   });
 
+export const useLikesEngageQuery = ({
+  resourceType,
+  resourceId,
+}: LikeQueryParams) =>
+  useQuery({
+    queryKey: ["likes", resourceType, resourceId, "engage"],
+    queryFn: () =>
+      apiClient
+        .get<LikesEngageResponse>(
+          `/api/likes/${resourceType}/${resourceId}/engage`,
+        )
+        .then((res) => res.data),
+    enabled: !!resourceId,
+    staleTime: 1000 * 7, // 7 seconds
+    refetchInterval: 1000 * 10, // 10 seconds
+  });
+
 export const useLikeResourceMutation = (resourceType: string) => {
   const queryClient = useQueryClient();
 
@@ -36,6 +47,9 @@ export const useLikeResourceMutation = (resourceType: string) => {
         .then((res) => res.data),
     onSuccess: (data, resourceId) => {
       queryClient.setQueryData(["likes", resourceType, resourceId], data);
+      queryClient.invalidateQueries({
+        queryKey: ["likes", resourceType, resourceId, "engage"],
+      });
     },
   });
 };
@@ -51,6 +65,10 @@ export const useUnlikeResourceMutation = (resourceType: string) => {
         .then((res) => res.data),
     onSuccess: (data, resourceId) => {
       queryClient.setQueryData(["likes", resourceType, resourceId], data);
+
+      queryClient.invalidateQueries({
+        queryKey: ["likes", resourceType, resourceId, "engage"],
+      });
     },
   });
 };

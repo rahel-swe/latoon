@@ -1,49 +1,51 @@
-import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
 import {
   useLikeResourceMutation,
   useUnlikeResourceMutation,
 } from "@/src/queries/likes-query";
-import { Like } from "@contracts/shared/types/post-type";
+import { LikesEngage } from "@/src/types/likes-entities";
 import { Toggle } from "@latoon/ui/components/toggle";
 import { cn } from "@latoon/ui/lib/utils";
 import { Heart } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 const ResourceLikeButton = ({
   resourceId,
-  likesData,
+  likesEngage,
   resourceType,
-  userId,
   className,
   iconClassName,
 }: {
   resourceId: string;
   resourceType: "post" | "comment";
-  likesData?: Like[];
-  userId?: string;
+  likesEngage?: LikesEngage;
   className?: string;
   iconClassName?: string;
 }) => {
-  const { formatNumber } = useLocaleNumberFormatter();
+  const [isLiked, setIsLiked] = useState(likesEngage?.hasUserLiked ?? false);
 
-  const isInitiallyLiked = useMemo(
-    () => likesData?.some((like) => like.user._id === userId),
-    [likesData, userId],
-  );
+  const [likesCount, setLikesCount] = useState(likesEngage?.count ?? 0);
 
-  const [isLiked, setIsLiked] = useState(isInitiallyLiked ?? false);
+  console.log(likesEngage);
 
   const { mutate: likePost } = useLikeResourceMutation(resourceType);
   const { mutate: unlikePost } = useUnlikeResourceMutation(resourceType);
 
   const handleLike = () => {
-    const nextLiked = !isLiked;
+    const prevLiked = isLiked;
+    const prevCount = likesCount;
+
+    const nextLiked = !prevLiked;
+
     setIsLiked(nextLiked);
+    setLikesCount((prev) => Math.max(0, prev + (nextLiked ? 1 : -1)));
 
     const mutation = nextLiked ? likePost : unlikePost;
 
     mutation(resourceId, {
-      onError: () => setIsLiked(!nextLiked),
+      onError: () => {
+        setIsLiked(prevLiked);
+        setLikesCount(prevCount);
+      },
     });
   };
 
@@ -53,14 +55,19 @@ const ResourceLikeButton = ({
       onPressedChange={handleLike}
       aria-label={isLiked ? "Unlike resource" : "Like resource"}
       className={cn(
-        "cursor-pointer data-[state=on]:bg-transparent  data-[state=on]:*:[svg]:stroke-destructive data-[state=on]:*:[svg]:fill-destructive active:scale-115 transition-transform ease-in-out gap-1",
+        "cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground active:scale-115 transition-transform ease-in-out gap-1",
         className,
       )}
     >
-      <Heart className={cn("size-5", iconClassName)} />
-      {likesData && likesData.length > 0 && (
-        <span>{formatNumber(likesData.length)}</span>
-      )}
+      <Heart
+        className={cn(
+          "size-5 text-destructive",
+          isLiked ? "text-destructive" : "text-foreground",
+          iconClassName,
+        )}
+        fill={isLiked ? "currentColor" : "none"}
+      />
+      {likesEngage && <span className="text-xs">{likesCount}</span>}
     </Toggle>
   );
 };

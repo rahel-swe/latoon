@@ -23,6 +23,24 @@ export const likeService = {
     };
   },
 
+  async getPostLikesEngage(resourceId: string, resourceType: string) {
+    const ctx = getRequestContext();
+    const count = await likeService.countResourceLikes(
+      resourceId,
+      resourceType,
+    );
+    const hasUserLiked = await likeService.findHasUserLiked(
+      resourceId,
+      resourceType,
+      ctx.user?.id,
+    );
+
+    return {
+      count,
+      hasUserLiked: Boolean(hasUserLiked),
+    };
+  },
+
   async unlikeResource(resourceId: string, resourceType: string) {
     const ctx = getRequestContext();
 
@@ -52,6 +70,18 @@ export const likeService = {
 
   async countResourceLikes(resourceId: string, resourceType: string) {
     return LikeModel.countDocuments({ resourceId, resourceType });
+  },
+
+  async findHasUserLiked(
+    resourceId: string,
+    resourceType: string,
+    userId?: string,
+  ) {
+    return LikeModel.exists({
+      resourceId,
+      resourceType,
+      user: userId,
+    });
   },
 
   async deleteResourceLikes(resourceId: string, resourceType: string) {

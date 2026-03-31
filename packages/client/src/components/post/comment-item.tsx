@@ -61,7 +61,7 @@ export const CommentItem = ({ comment, postId }: CommentItemProps) => {
               <ResourceLikeButton
                 resourceId={comment._id}
                 resourceType="comment"
-                likesData={likesResponse?.data}
+                likesEngage={likesResponse?.data}
                 userId={userData?.user.id}
                 className="hover:bg-transparent"
                 iconClassName="size-4.5"

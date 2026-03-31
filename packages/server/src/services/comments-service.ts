@@ -69,7 +69,7 @@ export const commentsService = {
 
     return {
       count,
-      hasUserCommented,
+      hasUserCommented: Boolean(hasUserCommented),
     };
   },
 

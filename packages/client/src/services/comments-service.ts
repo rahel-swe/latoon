@@ -1,7 +1,7 @@
 import apiClient from "@/src/lib/api-client";
 import { CommentFormType } from "@contracts/shared/types/post-type";
 import {
-  CommentMetaDataResponse as CommentEngageResponse,
+  CommentEngageResponse as CommentEngageResponse,
   CommentResponse,
 } from "../types/comment-entities";
 

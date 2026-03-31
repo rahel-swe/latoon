@@ -16,8 +16,17 @@ interface PostCardFooterProps {
 }
 
 const PostCardFooter = ({ postId, hasMedia }: PostCardFooterProps) => {
-  const { isPending, userData, likesData, savesData, likesFetching } =
-    usePostFooterQuery({ resourceId: postId, resourceType: "post" });
+  const {
+    isPending,
+    userData,
+    likesData,
+    savesData,
+    likesEngage,
+    commentsEngage,
+  } = usePostFooterQuery({
+    resourceParams: { resourceId: postId, resourceType: "post" },
+    postId,
+  });
 
   if (isPending)
     return <PostCardFooterSkeleton className={hasMedia ? "mt-2" : ""} />;
@@ -32,11 +41,10 @@ const PostCardFooter = ({ postId, hasMedia }: PostCardFooterProps) => {
         <ResourceLikeButton
           resourceId={postId}
           resourceType="post"
-          likesData={likesData}
-          userId={userId}
+          likesEngage={likesEngage?.data}
         />
 
-        <PostCommentButton postId={postId} />
+        <PostCommentButton postId={postId} commentEngage={commentsEngage} />
         <PostShareButton postId={postId} />
         <PostSave postId={postId} userId={userId} saveData={savesData} />
       </div>
