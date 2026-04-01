@@ -5,7 +5,7 @@ import { BadRequestError } from "../errors/bad-request-error";
 import { ForbiddenError } from "../errors/forbidden-error";
 import { NotFoundError } from "../errors/not-found-error";
 import { commentsRepository } from "../repositories/comments-repository";
-import { likeService } from "./like-service";
+import { likesService } from "./likes-service";
 
 export const commentsService = {
   async createComment(payload: CommentFormType) {
@@ -108,7 +108,7 @@ export const commentsService = {
 
     const deleted = await Promise.all([
       commentsRepository.deleteOneComment(id),
-      likeService.deleteResourceLikes(id, "comment"),
+      likesService.deleteResourceLikes(id, "comment"),
       commentsRepository.deleteReplies(id),
     ]);
 

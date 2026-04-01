@@ -7,7 +7,7 @@ import PostCardFooterSkeleton from "../skeletons/post-card-footer-skeleton";
 import LikesAvatars from "./likes-avatars";
 import PostCommentButton from "./post-comment-button";
 import ResourceLikeButton from "./resource-like-button";
-import PostSave from "./post-save";
+import ResourceSaveButton from "./resource-save-button";
 import PostShareButton from "./post-share-button";
 
 interface PostCardFooterProps {
@@ -16,22 +16,14 @@ interface PostCardFooterProps {
 }
 
 const PostCardFooter = ({ postId, hasMedia }: PostCardFooterProps) => {
-  const {
-    isPending,
-    userData,
-    likesData,
-    savesData,
-    likesEngage,
-    commentsEngage,
-  } = usePostFooterQuery({
-    resourceParams: { resourceId: postId, resourceType: "post" },
-    postId,
-  });
+  const { isPending, likesData, likesEngage, savesEngage, commentsEngage } =
+    usePostFooterQuery({
+      resourceParams: { resourceId: postId, resourceType: "post" },
+      postId,
+    });
 
   if (isPending)
     return <PostCardFooterSkeleton className={hasMedia ? "mt-2" : ""} />;
-
-  const userId = userData?.user.id;
 
   return (
     <CardFooter
@@ -41,12 +33,15 @@ const PostCardFooter = ({ postId, hasMedia }: PostCardFooterProps) => {
         <ResourceLikeButton
           resourceId={postId}
           resourceType="post"
-          likesEngage={likesEngage?.data}
+          likesEngage={likesEngage!.data}
         />
-
         <PostCommentButton postId={postId} commentEngage={commentsEngage} />
         <PostShareButton postId={postId} />
-        <PostSave postId={postId} userId={userId} saveData={savesData} />
+        <ResourceSaveButton
+          resourceId={postId}
+          resourceType={"post"}
+          savesEngage={savesEngage!.data}
+        />
       </div>
 
       <LikesAvatars isLikesPending={isPending} likes={likesData} />

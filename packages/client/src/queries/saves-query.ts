@@ -1,50 +1,45 @@
-import apiClient from "@/src/lib/api-client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Save } from "@contracts/shared/types/post-type";
+import {
+  getResourceEngageSaves,
+  SaveQueryParams,
+  saveResource,
+  unsaveResource,
+} from "../services/saves-service";
+import { ResourceType } from "@contracts/shared/types/resource-type";
 
-export type SaveResponse = { success: boolean; message: string; data: Save[] };
-type SaveQueryParams = { resourceType: string; resourceId: string };
-
-// Get all saves for a post
-export const usePostSavesQuery = ({
+export const useSavesEngageQuery = ({
   resourceType,
   resourceId,
 }: SaveQueryParams) =>
-  useQuery<SaveResponse>({
-    queryKey: ["saves", resourceType, resourceId],
-    queryFn: () =>
-      apiClient
-        .get(`/api/saves/${resourceType}/${resourceId}`)
-        .then((res) => res.data),
+  useQuery({
+    queryKey: ["saves", resourceType, resourceId, "engage"],
+    queryFn: () => getResourceEngageSaves(resourceType, resourceId),
     enabled: !!resourceId,
   });
 
-// Save a post
-export const useSavePostMutation = (resourceType: string) => {
+export const useSaveResourceMutation = (resourceType: ResourceType) => {
   const queryClient = useQueryClient();
-  return useMutation<SaveResponse, Error, string>({
+
+  return useMutation<unknown, Error, string>({
     mutationKey: ["saves", resourceType],
-    mutationFn: (resourceId) =>
-      apiClient
-        .post(`/api/saves/${resourceType}/${resourceId}`)
-        .then((res) => res.data),
-    onSuccess: (data, resourceId) => {
-      queryClient.setQueryData(["saves", resourceType, resourceId], data);
+    mutationFn: (resourceId) => saveResource(resourceType, resourceId),
+    onSuccess: (_, resourceId) => {
+      queryClient.invalidateQueries({
+        queryKey: ["saves", resourceType, resourceId, "engage"],
+      });
     },
   });
 };
 
-// Unsave a post
-export const useUnsavePostMutation = (resourceType: string) => {
+export const useUnsaveResourceMutation = (resourceType: ResourceType) => {
   const queryClient = useQueryClient();
-  return useMutation<{ success: boolean; savesCount: number }, Error, string>({
+  return useMutation<unknown, Error, string>({
     mutationKey: ["saves", resourceType],
-    mutationFn: (resourceId) =>
-      apiClient
-        .delete(`/api/saves/${resourceType}/${resourceId}`)
-        .then((res) => res.data),
-    onSuccess: (data, resourceId) => {
-      queryClient.setQueryData(["saves", resourceType, resourceId], data);
+    mutationFn: (resourceId) => unsaveResource(resourceType, resourceId),
+    onSuccess: (_, resourceId) => {
+      queryClient.invalidateQueries({
+        queryKey: ["saves", resourceType, resourceId, "engage"],
+      });
     },
   });
 };

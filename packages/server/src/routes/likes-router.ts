@@ -4,21 +4,20 @@ import { authorize } from "../middleware/auth-middleware";
 
 const likesRouter = Router();
 
-/**
- * Like a resource (idempotent)
- * :type = post | comment | event | ...
- * :id = resource ID
- */
 likesRouter.post("/:type/:id", authorize(), likeController.likeResource);
 
 likesRouter.delete("/:type/:id", authorize(), likeController.unlikeResource);
 
 likesRouter.get(
   "/:type/:id/engage",
-  authorize(),
-  likeController.getPostLikesEngage,
+  authorize({ allowAnonymous: true }),
+  likeController.getResourceLikesEngage,
 );
 
-likesRouter.get("/:type/:id", likeController.getResourceLikes);
+likesRouter.get(
+  "/:type/:id",
+  authorize({ allowAnonymous: true }),
+  likeController.getResourceLikes,
+);
 
 export default likesRouter;

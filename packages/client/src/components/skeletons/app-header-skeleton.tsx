@@ -22,7 +22,7 @@ const AppHeaderSkeleton = () => {
 
         <Skeleton className="h-10 w-10 rounded-md" />
 
-        <Skeleton className="size-10 scale-125 sm:scale-115 sm:ms-1.5 translate-x-1.5 sm:translate-x-0 rounded-full" />
+        <Skeleton className="size-10 scale-125 sm:scale-115 sm:ms-1.5 ltr:translate-x-1.5 rtl:-translate-x-1.5 sm:translate-x-0 rounded-full" />
       </div>
     </div>
   );

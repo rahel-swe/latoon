@@ -1,8 +1,9 @@
+import type { ResourceType } from "@contracts/shared/types/resource-type";
 import { BadRequestError } from "../errors/bad-request-error";
-import { likeService } from "../services/like-service";
+import { likesService } from "../services/likes-service";
 import { asyncHandler } from "../utils/async-handler";
 
-type LikeParams = { id?: string; type?: string };
+type LikeParams = { id?: string; type?: ResourceType };
 
 export const likeController = {
   likeResource: asyncHandler(async (req, res) => {
@@ -11,20 +12,20 @@ export const likeController = {
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type are required");
 
-    const { likes } = await likeService.likeResource(resourceId, resourceType);
+    const { likes } = await likesService.likeResource(resourceId, resourceType);
 
     res
       .status(201)
       .json({ success: true, message: "Resource liked", data: likes });
   }),
 
-  getPostLikesEngage: asyncHandler(async (req, res) => {
+  getResourceLikesEngage: asyncHandler(async (req, res) => {
     const { id: resourceId, type: resourceType } = req.params as LikeParams;
 
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type are required");
 
-    const { count, hasUserLiked } = await likeService.getPostLikesEngage(
+    const { count, hasUserLiked } = await likesService.getResourceLikesEngage(
       resourceId,
       resourceType,
     );
@@ -44,7 +45,7 @@ export const likeController = {
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type are required");
 
-    const { likes, result } = await likeService.unlikeResource(
+    const { likes, result } = await likesService.unlikeResource(
       resourceId,
       resourceType,
     );
@@ -64,7 +65,7 @@ export const likeController = {
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type are required");
 
-    const likes = await likeService.getResourceLikes(resourceId, resourceType);
+    const likes = await likesService.getResourceLikes(resourceId, resourceType);
 
     res.json({
       success: true,

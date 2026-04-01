@@ -6,9 +6,7 @@ import { Pencil, Reply, Trash } from "lucide-react";
 import { useLocaleDateFormatter } from "@/src/hooks/locale/use-locale-date-formatter";
 import { authClient } from "@/src/lib/auth-client";
 import { useDeleteCommentMutation } from "@/src/queries/comments-query";
-import {
-  useLikesEngageQuery,
-} from "@/src/queries/likes-query";
+import { useLikesEngageQuery } from "@/src/queries/likes-query";
 import { toast } from "@latoon/ui/components/sonner";
 import { useTranslations } from "next-intl";
 import CustomAvatar from "../custom-avatar";
@@ -32,7 +30,7 @@ export const CommentItem = ({ comment, postId }: CommentItemProps) => {
   const { mutate: deleteComment } = useDeleteCommentMutation(postId);
 
   return (
-    <article id={comment._id} className="group flex gap-3 px-4 py-2">
+    <article id={comment._id} className="flex gap-3 px-4 py-2">
       {/* Content */}
       <div className="flex flex-col flex-1">
         <header className="flex items-center justify-between text-sm">
@@ -63,7 +61,7 @@ export const CommentItem = ({ comment, postId }: CommentItemProps) => {
               <ResourceLikeButton
                 resourceId={comment._id}
                 resourceType="comment"
-                likesEngage={likesEngage?.data}
+                likesEngage={likesEngage!.data}
                 className="hover:bg-transparent"
                 iconClassName="size-4.5"
               />

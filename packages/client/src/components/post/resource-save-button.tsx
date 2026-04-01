@@ -1,0 +1,93 @@
+import {
+  useSaveResourceMutation,
+  useUnsaveResourceMutation,
+} from "@/src/queries/saves-query";
+import { Toggle } from "@latoon/ui/components/toggle";
+import { cn } from "@latoon/ui/lib/utils";
+import { Bookmark } from "lucide-react";
+import { useState } from "react";
+import { toast } from "@latoon/ui/components/sonner";
+import { useTranslations } from "next-intl";
+import { ResourceType } from "@contracts/shared/types/resource-type";
+import { SaveEngage } from "@/src/services/saves-service";
+import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
+
+const ResourceSaveButton = ({
+  resourceId,
+  resourceType,
+  savesEngage,
+  className,
+  iconClassName,
+}: {
+  resourceId: string;
+  resourceType: ResourceType;
+  savesEngage: SaveEngage;
+  className?: string;
+  iconClassName?: string;
+}) => {
+  const tToast = useTranslations("Common.toast");
+  const tEntity = useTranslations("Entities");
+
+  const { formatNumber } = useLocaleNumberFormatter();
+
+  const [savesCount, setSavesCount] = useState(savesEngage?.count);
+  const [isSaved, setIsSaved] = useState(savesEngage?.hasUserSaved ?? false);
+
+  const { mutate: save, isPending: savePending } =
+    useSaveResourceMutation(resourceType);
+  const { mutate: unsave, isPending: unsavePending } =
+    useUnsaveResourceMutation(resourceType);
+
+  const handleSave = () => {
+    if (savePending || unsavePending) return;
+
+    const prevSaved = isSaved;
+    const nextSaved = !prevSaved;
+
+    setIsSaved(nextSaved);
+    setSavesCount((prev) => Math.max(0, nextSaved ? prev + 1 : prev - 1));
+
+    const mutation = nextSaved ? save : unsave;
+
+    mutation(resourceId, {
+      onSuccess: () => {
+        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+        nextSaved
+          ? toast.success(
+              tToast("entitySaved", { entity: tEntity(resourceType) }),
+            )
+          : toast.success(
+              tToast("entityUnsaved", { entity: tEntity(resourceType) }),
+            );
+      },
+      onError: () => {
+        setIsSaved(prevSaved);
+        setSavesCount((prev) => Math.max(0, prevSaved ? prev + 1 : prev - 1));
+
+        toast.error(tToast("error"));
+      },
+    });
+  };
+
+  return (
+    <Toggle
+      pressed={isSaved}
+      onPressedChange={handleSave}
+      aria-label={isSaved ? "Unsave resource" : "Save resource"}
+      className={cn(
+        "cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent gap-1",
+        className,
+      )}
+    >
+      <Bookmark
+        className={cn("size-5 transition-transform ease-in-out", iconClassName)}
+        fill={isSaved ? "currentColor" : "none"}
+      />
+      {savesCount ? (
+        <span className="text-xs">{formatNumber(savesCount)}</span>
+      ) : null}
+    </Toggle>
+  );
+};
+
+export default ResourceSaveButton;

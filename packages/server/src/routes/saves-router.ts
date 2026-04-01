@@ -4,17 +4,23 @@ import { authorize } from "../middleware/auth-middleware";
 
 const savesRouter = Router();
 
-/**
- * Save a resource (idempotent)
- * :type = post | event | ...
- * :id = resource ID
- */
-
 savesRouter.post("/:type/:id", authorize(), saveController.saveResource);
 
 savesRouter.delete("/:type/:id", authorize(), saveController.unsaveResource);
 
-savesRouter.get("/:type/:id", authorize(), saveController.getResourceSaves);
+savesRouter.get(
+  "/:type/:id",
+  authorize({
+    allowAnonymous: true,
+  }),
+  saveController.getResourceSaves,
+);
+
+savesRouter.get(
+  "/:type/:id/engage",
+  authorize({ allowAnonymous: true }),
+  saveController.getResourceSavesEngage,
+);
 
 // savesRouter.get("/users/me", authorize(), saveController.getAllMySaves);
 

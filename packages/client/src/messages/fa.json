@@ -61,6 +61,7 @@
   "Entities": {
     "post": "پست",
     "comment": "نظر",
+    "reply": "جواب",
     "document": "سند",
     "directory": "دایرکتوری",
     "help": "کمک",

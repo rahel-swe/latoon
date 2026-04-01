@@ -39,10 +39,7 @@ export const AppHeader = () => {
 
       {isMobile && <AppDropdownMenu />}
       <SearchInput className="hidden md:flex me-auto rtl:mr-2 md:max-w-90" />
-      <AppHeaderContent
-        isAuthenticated={isAuthenticated}
-        isDetailsPage={isDetailsPage}
-      />
+      <AppHeaderContent isAuthenticated={isAuthenticated} />
     </header>
   );
 };

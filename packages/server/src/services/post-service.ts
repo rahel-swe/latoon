@@ -7,7 +7,7 @@ import { AppError } from "../errors/app-error";
 import { NotFoundError } from "../errors/not-found-error";
 import { ForbiddenError } from "../errors/forbidden-error";
 import { BadRequestError } from "../errors/bad-request-error";
-import { likeService } from "./like-service";
+import { likesService } from "./likes-service";
 import { saveService } from "./save-service";
 import { commentsRepository } from "../repositories/comments-repository";
 
@@ -163,7 +163,7 @@ export const postService = {
 
     const deleted = await Promise.all([
       postRepository.deletePost(id),
-      likeService.deleteResourceLikes(id, "post"),
+      likesService.deleteResourceLikes(id, "post"),
       saveService.deleteResourceSaves(id, "post"),
       commentsRepository.deletePostComments(id),
     ]);

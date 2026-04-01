@@ -64,6 +64,7 @@ declare const messages: {
   "Entities": {
     "post": "Post",
     "comment": "Comment",
+    "reply": "Reply",
     "document": "Document",
     "directory": "Directory",
     "help": "Help",

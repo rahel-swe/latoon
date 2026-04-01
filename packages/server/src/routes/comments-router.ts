@@ -6,15 +6,23 @@ const commentsRouter = Router();
 
 commentsRouter.post("/", authorize(), commentsController.createComment);
 
-commentsRouter.get("/:postId", commentsController.getPostComments);
+commentsRouter.get(
+  "/:postId",
+  authorize({ allowAnonymous: true }),
+  commentsController.getPostComments,
+);
 
 commentsRouter.get(
   "/:postId/engage",
-  authorize(),
+  authorize({ allowAnonymous: true }),
   commentsController.getPostCommentsEngage,
 );
 
-commentsRouter.get("/replies/:parentId", commentsController.getReplies);
+commentsRouter.get(
+  "/replies/:parentId",
+  authorize({ allowAnonymous: true }),
+  commentsController.getReplies,
+);
 
 commentsRouter.put(
   "/:commentId",

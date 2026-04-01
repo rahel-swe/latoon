@@ -9,7 +9,11 @@ postsRouter.get("/", postController.getPostsFeed);
 postsRouter.get("/events", postController.getEvents);
 
 // single post
-postsRouter.get("/:id", authorize(), postController.getPostById);
+postsRouter.get(
+  "/:id",
+  authorize({ allowAnonymous: true }),
+  postController.getPostById,
+);
 
 // post CRUD (auth + ownership)
 postsRouter.post("/", authorize(), postController.createPost);

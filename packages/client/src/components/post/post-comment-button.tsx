@@ -31,7 +31,7 @@ const PostCommentButton = ({
         className="size-4.5"
         fill={hasUserCommented ? "currentColor" : "none"}
       />
-      <span className="text-xs">{formatNumber(count)}</span>
+      {count ? <span className="text-xs">{formatNumber(count)}</span> : null}
     </Button>
   );
 };

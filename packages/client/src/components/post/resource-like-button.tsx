@@ -1,11 +1,14 @@
+import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
 import {
   useLikeResourceMutation,
   useUnlikeResourceMutation,
 } from "@/src/queries/likes-query";
 import { LikesEngage } from "@/src/types/likes-entities";
+import { toast } from "@latoon/ui/components/sonner";
 import { Toggle } from "@latoon/ui/components/toggle";
 import { cn } from "@latoon/ui/lib/utils";
 import { Heart } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 const ResourceLikeButton = ({
@@ -17,25 +20,31 @@ const ResourceLikeButton = ({
 }: {
   resourceId: string;
   resourceType: "post" | "comment";
-  likesEngage?: LikesEngage;
+  likesEngage: LikesEngage;
   className?: string;
   iconClassName?: string;
 }) => {
+  const tToast = useTranslations("Common.toast");
+  const { formatNumber } = useLocaleNumberFormatter();
   const [isLiked, setIsLiked] = useState(likesEngage?.hasUserLiked ?? false);
 
-  const [likesCount, setLikesCount] = useState(likesEngage?.count ?? 0);
+  const [likesCount, setLikesCount] = useState(likesEngage?.count);
 
-  const { mutate: likePost } = useLikeResourceMutation(resourceType);
-  const { mutate: unlikePost } = useUnlikeResourceMutation(resourceType);
+  const { mutate: likePost, isPending: likePostPending } =
+    useLikeResourceMutation(resourceType);
+  const { mutate: unlikePost, isPending: unlikePostPending } =
+    useUnlikeResourceMutation(resourceType);
 
   const handleLike = () => {
+    if (likePostPending || unlikePostPending) return;
+
     const prevLiked = isLiked;
     const prevCount = likesCount;
 
     const nextLiked = !prevLiked;
 
     setIsLiked(nextLiked);
-    setLikesCount(nextLiked ? likesCount + 1 : likesCount - 1);
+    setLikesCount((prev) => Math.max(0, nextLiked ? prev + 1 : prev - 1));
 
     const mutation = nextLiked ? likePost : unlikePost;
 
@@ -43,6 +52,8 @@ const ResourceLikeButton = ({
       onError: () => {
         setIsLiked(prevLiked);
         setLikesCount(prevCount);
+
+        toast.error(tToast("error"));
       },
     });
   };
@@ -53,19 +64,22 @@ const ResourceLikeButton = ({
       onPressedChange={handleLike}
       aria-label={isLiked ? "Unlike resource" : "Like resource"}
       className={cn(
-        "cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground active:scale-115 transition-transform ease-in-out gap-1",
+        "group cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground gap-1",
         className,
       )}
     >
       <Heart
         className={cn(
-          "size-5 text-destructive",
-          isLiked ? "text-destructive" : "text-foreground",
+          "size-5",
+          "transition-transform ease-in-out group-active:scale-140",
+          isLiked && "text-destructive",
           iconClassName,
         )}
         fill={isLiked ? "currentColor" : "none"}
       />
-      {likesEngage && <span className="text-xs">{likesCount}</span>}
+      {likesCount ? (
+        <span className="text-xs">{formatNumber(likesCount)}</span>
+      ) : null}
     </Toggle>
   );
 };

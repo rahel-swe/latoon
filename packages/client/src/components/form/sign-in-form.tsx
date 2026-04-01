@@ -103,12 +103,12 @@ export function SignInForm() {
                 <Button
                   variant="ghost"
                   disabled={isSubmitting}
-                  className="text-xs text  absolute -top-3 text-foreground end-0 dark:hover:bg-transparent"
+                  className="text-xs text  absolute -top-3 text-foreground inset-e-0 dark:hover:bg-transparent"
                 >
                   <Link
                     href="#"
                     onClick={() => toast.info("This feature is coming soon")}
-                    className="border-b hover:text-blue-400 transition-[color]"
+                    className="border-b hover:opacity-70 transition-[color]"
                   >
                     {tAuth("signIn.forgotPassword")}
                   </Link>
