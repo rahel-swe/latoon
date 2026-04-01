@@ -1,5 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { LikeQueryParams, LikeResponse } from "../types/likes-entities";
+import {
+  LikeQueryParams,
+  LikeResponse,
+  LikesEngageResponse,
+} from "../types/likes-entities";
 import {
   getResourceLikes,
   getLikesEngage,
@@ -24,12 +28,13 @@ export const useLikesEngageQuery = ({
   resourceType,
   resourceId,
 }: LikeQueryParams) =>
-  useQuery({
+  useQuery<LikesEngageResponse>({
     queryKey: ["likes", resourceType, resourceId, "engage"],
     queryFn: () => getLikesEngage(resourceType, resourceId),
-    enabled: !!resourceId,
-    staleTime: 1000 * 7, // 7 seconds
-    refetchInterval: 1000 * 10, // 10 seconds
+    enabled: Boolean(resourceId),
+    staleTime: 1000 * 7,
+    refetchInterval: 1000 * 10,
+    refetchIntervalInBackground: true,
   });
 
 export const useLikeResourceMutation = (resourceType: ResourceType) => {
