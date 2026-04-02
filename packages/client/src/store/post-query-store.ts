@@ -1,12 +1,12 @@
 import { create } from "zustand";
 
-export type PostQuery = {
+export type PostQueryType = {
   search?: string;
   author?: string;
 };
 
 type PostQueryState = {
-  postQuery: PostQuery;
+  postQuery: PostQueryType;
   setSearchText: (searchText: string) => void;
   setAuthor?: (authorId: string) => void;
 };

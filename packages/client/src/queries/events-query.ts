@@ -2,12 +2,13 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { InfinitePostsQueryResponse } from "../types/post-entities";
 import { getEvents } from "../services/post-service";
 import { useEventQueryStore } from "../store/event-query-store";
+import { feedKeys } from "./query-keys/feed-key";
 
 export const useInfiniteEventQuery = () => {
   const eventQuery = useEventQueryStore((s) => s.postQuery);
 
   return useInfiniteQuery<InfinitePostsQueryResponse>({
-    queryKey: ["events", eventQuery.search, eventQuery.dateRange],
+    queryKey: feedKeys.list({ ...eventQuery, type: "event" }),
     queryFn: async ({ pageParam = null }) => {
       const { data } = await getEvents({
         cursor: pageParam,

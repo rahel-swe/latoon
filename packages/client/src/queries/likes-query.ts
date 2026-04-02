@@ -11,13 +11,14 @@ import {
   unlikeResource,
 } from "../services/likes-service";
 import { ResourceType } from "@contracts/shared/types/resource-type";
+import { likesKeys } from "./query-keys/likes-key";
 
 export const useResourceLikesQuery = ({
   resourceType,
   resourceId,
 }: LikeQueryParams) =>
   useQuery<LikesResponse>({
-    queryKey: ["likes", resourceType, resourceId],
+    queryKey: likesKeys.list(resourceType, resourceId),
     queryFn: () => getResourceLikes(resourceType, resourceId),
     enabled: !!resourceId,
     staleTime: 1000 * 5, // 5 seconds
@@ -29,7 +30,7 @@ export const useLikesSummaryQuery = ({
   resourceId,
 }: LikeQueryParams) =>
   useQuery<LikesSummaryResponse>({
-    queryKey: ["likes", resourceType, resourceId, "summary"],
+    queryKey: likesKeys.summary(resourceType, resourceId),
     queryFn: () => getLikesSummary(resourceType, resourceId),
     enabled: !!resourceId,
     staleTime: 1000 * 5,
@@ -40,13 +41,13 @@ export const useLikeResourceMutation = (resourceType: ResourceType) => {
   const queryClient = useQueryClient();
 
   return useMutation<LikesResponse, Error, string>({
-    mutationKey: ["likes", resourceType],
+    mutationKey: likesKeys.mutation(resourceType, "like"),
     mutationFn: (resourceId: string) => likeResource(resourceType, resourceId),
     onSuccess: (data, resourceId) => {
-      queryClient.setQueryData(["likes", resourceType, resourceId], data);
+      queryClient.setQueryData(likesKeys.list(resourceType, resourceId), data);
 
       queryClient.setQueryData<LikesSummaryResponse>(
-        ["likes", resourceType, resourceId, "summary"],
+        likesKeys.summary(resourceType, resourceId),
         (oldData) => {
           if (!oldData) return data;
 
@@ -67,14 +68,14 @@ export const useUnlikeResourceMutation = (resourceType: ResourceType) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationKey: ["likes", resourceType],
+    mutationKey: likesKeys.mutation(resourceType, "unlike"),
     mutationFn: (resourceId: string) =>
       unlikeResource(resourceType, resourceId),
     onSuccess: (data, resourceId) => {
-      queryClient.setQueryData(["likes", resourceType, resourceId], data);
+      queryClient.setQueryData(likesKeys.list(resourceType, resourceId), data);
 
       queryClient.setQueryData<LikesSummaryResponse>(
-        ["likes", resourceType, resourceId, "summary"],
+        likesKeys.summary(resourceType, resourceId),
         (oldData) => {
           if (!oldData) return data;
 

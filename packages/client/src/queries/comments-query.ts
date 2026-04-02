@@ -13,10 +13,11 @@ import {
   updateComment,
 } from "../services/comments-service";
 import { InfiniteCommentsQueryResponse } from "../types/post-entities";
+import { commentsKeys } from "./query-keys/comments-key";
 
 export const useInfiniteCommentsQuery = (postId: string) => {
   return useInfiniteQuery<InfiniteCommentsQueryResponse>({
-    queryKey: ["comments", "post", postId],
+    queryKey: commentsKeys.list(postId),
     queryFn: async ({ pageParam = null }) => {
       const { data } = await getComments(
         {
@@ -34,7 +35,7 @@ export const useInfiniteCommentsQuery = (postId: string) => {
 
 export const useInfiniteRepliesQuery = (parentId: string) => {
   return useInfiniteQuery<InfiniteCommentsQueryResponse>({
-    queryKey: ["comments", "replies", parentId],
+    queryKey: commentsKeys.replies(parentId),
     queryFn: async ({ pageParam = null }) => {
       const { data } = await getCommentsReplies(
         {
@@ -47,12 +48,15 @@ export const useInfiniteRepliesQuery = (parentId: string) => {
     initialPageParam: null,
     getNextPageParam: (lastPage) =>
       lastPage.pagination?.nextCursor ?? undefined,
+
+    staleTime: 1000 * 5,
+    refetchInterval: 1000 * 7,
   });
 };
 
 export const useCommentsSummaryQuery = (postId: string, parentId?: string) =>
   useQuery({
-    queryKey: ["comments", "post", "summary", postId, parentId],
+    queryKey: commentsKeys.summary(postId, parentId),
     queryFn: () => getCommentsSummary(postId, parentId),
     enabled: !!postId,
     staleTime: 1000 * 5,
@@ -63,13 +67,14 @@ export const useCreateCommentMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
+    mutationKey: commentsKeys.mutation("create"),
     mutationFn: createComment,
     onSuccess: (_, { postId }) => {
       queryClient.invalidateQueries({
-        queryKey: ["comments", "post", postId],
+        queryKey: commentsKeys.list(postId),
       });
       queryClient.invalidateQueries({
-        queryKey: ["comments", "post", "summary", postId],
+        queryKey: commentsKeys.summary(postId),
       });
     },
   });
@@ -79,10 +84,11 @@ export const useUpdateCommentMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
+    mutationKey: commentsKeys.mutation("update"),
     mutationFn: updateComment,
     onSuccess: (_, { id }) => {
       queryClient.invalidateQueries({
-        queryKey: ["comments", "post", id],
+        queryKey: commentsKeys.list(id),
       });
     },
   });
@@ -92,11 +98,12 @@ export const useDeleteCommentMutation = (postId: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
+    mutationKey: commentsKeys.mutation("delete"),
     mutationFn: deleteComment,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["comments", "post", postId] });
+      queryClient.invalidateQueries({ queryKey: commentsKeys.list(postId) });
       queryClient.invalidateQueries({
-        queryKey: ["comments", "post", "summary", postId],
+        queryKey: commentsKeys.summary(postId),
       });
     },
   });
