@@ -9,6 +9,7 @@ import { ForbiddenError } from "../errors/forbidden-error";
 import { BadRequestError } from "../errors/bad-request-error";
 import { likesService } from "./likes-service";
 import { saveService } from "./save-service";
+import { shareService } from "./share-service";
 import { commentsRepository } from "../repositories/comments-repository";
 
 export const postService = {
@@ -165,6 +166,7 @@ export const postService = {
       postRepository.deletePost(id),
       likesService.deleteResourceLikes(id, "post"),
       saveService.deleteResourceSaves(id, "post"),
+      shareService.deleteResourceShares(id, "post"),
       commentsRepository.deletePostComments(id),
     ]);
 
