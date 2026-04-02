@@ -52,7 +52,7 @@ export const useInfiniteRepliesQuery = (parentId: string) => {
 
 export const useCommentsSummaryQuery = (postId: string, parentId?: string) =>
   useQuery({
-    queryKey: ["comments", "post", postId, parentId],
+    queryKey: ["comments", "post", "summary", postId, parentId],
     queryFn: () => getCommentsSummary(postId, parentId),
     enabled: !!postId,
     staleTime: 1000 * 5,
@@ -67,6 +67,9 @@ export const useCreateCommentMutation = () => {
     onSuccess: (_, { postId }) => {
       queryClient.invalidateQueries({
         queryKey: ["comments", "post", postId],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["comments", "post", "summary", postId],
       });
     },
   });
@@ -92,6 +95,9 @@ export const useDeleteCommentMutation = (postId: string) => {
     mutationFn: deleteComment,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["comments", "post", postId] });
+      queryClient.invalidateQueries({
+        queryKey: ["comments", "post", "summary", postId],
+      });
     },
   });
 };

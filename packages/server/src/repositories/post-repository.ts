@@ -1,13 +1,16 @@
 import type { PostFormType } from "@contracts/shared/types/post-type";
 import { PostModel } from "../models/post-model";
 import { UserModel } from "../models/user-model";
+import { normalizePostInput } from "../utils/normalize-post-payload";
 
 export const postRepository = {
   async createPost(data: PostFormType, authorId: string) {
     new UserModel();
 
+    const normalized = normalizePostInput(data);
+
     return PostModel.create({
-      ...data,
+      ...normalized,
       author: authorId,
     });
   },
@@ -30,22 +33,27 @@ export const postRepository = {
   },
 
   async updatePost(id: string, data: Partial<PostFormType>) {
-    const update: any = {};
+    const normalized = normalizePostInput(data);
+
     const $set: Record<string, any> = {};
     const $unset: Record<string, any> = {};
 
-    for (const [key, value] of Object.entries(data))
+    for (const [key, value] of Object.entries(normalized))
       if (value !== undefined) $set[key] = value;
+
+    $set.verified = false;
 
     // If post becomes non-event → remove event-only fields
     if (data.event === false) {
       delete $set.type;
       delete $set.status;
 
+      $set.verified = false;
       $unset.type = "";
       $unset.status = "";
     }
 
+    const update: any = {};
     if (Object.keys($set).length) update.$set = $set;
     if (Object.keys($unset).length) update.$unset = $unset;
 
