@@ -1,57 +1,31 @@
 import type { ResourceType } from "@contracts/shared/types/resource-type";
+import type { ShareChannel } from "@contracts/shared/types/post-type";
 import { BadRequestError } from "../errors/bad-request-error";
 import { shareService } from "../services/share-service";
 import { asyncHandler } from "../utils/async-handler";
 
 type ShareParams = { id?: string; type?: ResourceType };
+type ShareBody = { channel?: ShareChannel };
 
 export const shareController = {
   shareResource: asyncHandler(async (req, res) => {
     const { id: resourceId, type: resourceType } = req.params as ShareParams;
+    const { channel } = req.body as ShareBody;
 
-    if (!resourceId || !resourceType)
-      throw new BadRequestError("Resource id and type required");
+    if (!resourceId || !resourceType || !channel)
+      throw new BadRequestError("Resource id, type and channel required");
 
-    const { shares } = await shareService.shareResource(resourceId, resourceType);
-    const { count, hasUserShared } = await shareService.getResourceSummary(
+    const { count } = await shareService.shareResource(
       resourceId,
       resourceType,
+      channel,
     );
 
     res.status(201).json({
       success: true,
       message: "Resource shared",
       data: {
-        shares,
         count,
-        hasUserShared,
-      },
-    });
-  }),
-
-  unshareResource: asyncHandler(async (req, res) => {
-    const { id: resourceId, type: resourceType } = req.params as ShareParams;
-
-    if (!resourceId || !resourceType)
-      throw new BadRequestError("Resource id and type required");
-
-    const { shares } = await shareService.unshareResource(
-      resourceId,
-      resourceType,
-    );
-
-    const { count, hasUserShared } = await shareService.getResourceSummary(
-      resourceId,
-      resourceType,
-    );
-
-    res.json({
-      success: true,
-      message: "Resource unshared",
-      data: {
-        shares,
-        count,
-        hasUserShared,
       },
     });
   }),
@@ -63,7 +37,7 @@ export const shareController = {
       throw new BadRequestError("Resource id and type required");
 
     const shares = await shareService.getResourceShares(resourceId, resourceType);
-    const { count, hasUserShared } = await shareService.getResourceSummary(
+    const { count } = await shareService.getResourceSummary(
       resourceId,
       resourceType,
     );
@@ -74,7 +48,6 @@ export const shareController = {
       data: {
         shares,
         count,
-        hasUserShared,
       },
     });
   }),
@@ -85,16 +58,12 @@ export const shareController = {
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type are required");
 
-    const { count, hasUserShared } = await shareService.getResourceSummary(
-      resourceId,
-      resourceType,
-    );
+    const { count } = await shareService.getResourceSummary(resourceId, resourceType);
 
     return res.json({
       success: true,
       data: {
         count,
-        hasUserShared,
       },
     });
   }),

@@ -1,29 +1,20 @@
 import type { ResourceType } from "@contracts/shared/types/resource-type";
+import type { ShareChannel } from "@contracts/shared/types/post-type";
 import { ShareModel } from "../models/share-model";
 
 export const sharesRepository = {
-  async findOne(
+  async create(
     userId: string,
     resourceId: string,
     resourceType: ResourceType,
+    channel: ShareChannel,
   ) {
-    return ShareModel.findOne({ user: userId, resourceId, resourceType });
-  },
-
-  async upsert(userId: string, resourceId: string, resourceType: ResourceType) {
-    return ShareModel.findOneAndUpdate(
-      { user: userId, resourceId, resourceType },
-      { $set: { user: userId, resourceId, resourceType } },
-      { upsert: true, returnDocument: "after" },
-    );
-  },
-
-  async delete(userId: string, resourceId: string, resourceType: ResourceType) {
-    return ShareModel.findOneAndDelete({
+    return ShareModel.create({
       user: userId,
       resourceId,
       resourceType,
-    }).lean();
+      channel,
+    });
   },
 
   async deleteMany(resourceId: string, resourceType: ResourceType) {
@@ -34,18 +25,10 @@ export const sharesRepository = {
     return ShareModel.countDocuments({ resourceId, resourceType });
   },
 
-  async exists(
-    userId: string | undefined,
-    resourceId: string,
-    resourceType: ResourceType,
-  ) {
-    if (!userId) return false;
-    return ShareModel.exists({ user: userId, resourceId, resourceType });
-  },
-
   async findAll(resourceId: string, resourceType: ResourceType) {
     return ShareModel.find({ resourceId, resourceType })
       .populate("user", "name image")
+      .sort({ createdAt: -1 })
       .lean();
   },
 };

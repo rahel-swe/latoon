@@ -1,5 +1,6 @@
 "use client";
 
+import type { ShareChannel } from "@contracts/shared/types/post-type";
 import { Button } from "@latoon/ui/components/button";
 import {
   Drawer,
@@ -20,9 +21,12 @@ interface ShareDrawerProps {
   contentToShare: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onShare?: (channel: ShareChannel) => void;
+  isSharing?: boolean;
 }
 
 type SocialPlatform = {
+  channel: ShareChannel;
   icon: React.ReactNode;
   action: (url: string) => void;
 };
@@ -31,6 +35,7 @@ const buildShareUrl = (path: string) => `${APP_LINK}${path}`;
 
 const socialPlatforms: SocialPlatform[] = [
   {
+    channel: "twitter",
     icon: <XIcon className="h-4 w-4" />,
     action: (url: string) =>
       window.open(
@@ -40,6 +45,7 @@ const socialPlatforms: SocialPlatform[] = [
       ),
   },
   {
+    channel: "facebook",
     icon: <Facebook className="h-4 w-4" />,
     action: (url: string) =>
       window.open(
@@ -49,6 +55,7 @@ const socialPlatforms: SocialPlatform[] = [
       ),
   },
   {
+    channel: "linkedin",
     icon: <Linkedin className="h-4 w-4" />,
     action: (url: string) =>
       window.open(
@@ -58,11 +65,13 @@ const socialPlatforms: SocialPlatform[] = [
       ),
   },
   {
+    channel: "email",
     icon: <Mail className="h-4 w-4" />,
     action: (url: string) =>
       (window.location.href = `mailto:?subject=Check this out&body=${encodeURIComponent(url)}`),
   },
   {
+    channel: "whatsapp",
     icon: <MessageCircle className="h-4 w-4" />,
     action: (url: string) =>
       window.open(
@@ -77,6 +86,8 @@ export const ShareDrawer: React.FC<ShareDrawerProps> = ({
   contentToShare,
   open,
   onOpenChange,
+  onShare,
+  isSharing = false,
 }) => {
   const shareUrl = React.useMemo(
     () => buildShareUrl(contentToShare),
@@ -92,13 +103,23 @@ export const ShareDrawer: React.FC<ShareDrawerProps> = ({
         </DrawerTitle>
 
         <div className="flex flex-wrap gap-4 justify-center items-center">
-          <CopyLinkButton path={shareUrl} variant="outline" size="lg" />
+          <CopyLinkButton
+            path={shareUrl}
+            variant="outline"
+            size="lg"
+            disabled={isSharing}
+            onCopied={() => onShare?.("copy_link")}
+          />
           {socialPlatforms.map((platform, idx) => (
             <Button
               key={idx}
               variant="outline"
               size="lg"
-              onClick={() => platform.action(shareUrl)}
+              disabled={isSharing}
+              onClick={() => {
+                platform.action(shareUrl);
+                onShare?.(platform.channel);
+              }}
             >
               {platform.icon}
             </Button>

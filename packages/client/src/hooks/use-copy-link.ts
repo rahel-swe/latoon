@@ -9,8 +9,10 @@ export const useCopyLink = () => {
       setIsLinkCopied(true);
 
       setTimeout(() => setIsLinkCopied(false), 2000);
+      return true;
     } catch (err) {
       console.error("Failed to copy:", err);
+      return false;
     }
   };
 

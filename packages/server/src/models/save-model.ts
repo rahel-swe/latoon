@@ -6,7 +6,6 @@ const saveSchema = new Schema(
     resourceId: { type: Schema.Types.ObjectId, required: true, index: true },
     resourceType: {
       type: String,
-      enum: ["post"],
       required: true,
       index: true,
     },

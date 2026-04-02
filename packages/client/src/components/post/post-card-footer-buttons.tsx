@@ -1,6 +1,6 @@
 import PostCardFooterButtonsSkeleton from "../skeletons/post-card-footer-buttons-skeleton";
 import PostCommentButton from "./post-comment-button";
-import PostShareButton from "./post-share-button";
+import PostShareButton from "./resource-share-button";
 import ResourceLikeButton from "./resource-like-button";
 import ResourceSaveButton from "./resource-save-button";
 import {
@@ -19,7 +19,7 @@ const PostCardFooterButtons = ({
   postId,
   hasMedia,
 }: PostCardFooterButtonsProps) => {
-  const { isPending, likesSummary, savesSummary, commentsSummary } =
+  const { isPending, likesSummary, savesSummary, sharesSummary, commentsSummary } =
     usePostFooterSummaryQuery({
       resourceParams,
       postId,
@@ -36,10 +36,15 @@ const PostCardFooterButtons = ({
         likesSummary={likesSummary!.data}
       />
       <PostCommentButton postId={postId} commentSummary={commentsSummary} />
-      <PostShareButton postId={postId} />
+      <PostShareButton
+        resourceId={resourceParams.resourceId}
+        resourceType={resourceParams.resourceType}
+        contentToShare={`/feed/${postId}`}
+        sharesSummary={sharesSummary!.data}
+      />
       <ResourceSaveButton
         resourceId={postId}
-        resourceType={"post"}
+        resourceType={resourceParams.resourceType}
         savesSummary={savesSummary!.data}
       />
     </div>

@@ -6,8 +6,6 @@ const sharesRouter = Router();
 
 sharesRouter.post("/:type/:id", authorize(), shareController.shareResource);
 
-sharesRouter.delete("/:type/:id", authorize(), shareController.unshareResource);
-
 sharesRouter.get(
   "/:type/:id",
   authorize({

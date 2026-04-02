@@ -24,6 +24,8 @@ type Props = {
     | "icon-sm"
     | "icon-lg";
   className?: string;
+  disabled?: boolean;
+  onCopied?: () => void;
 };
 
 const CopyLinkButton = ({
@@ -31,22 +33,27 @@ const CopyLinkButton = ({
   variant = "ghost",
   size = "icon",
   className,
+  disabled = false,
+  onCopied,
 }: Props) => {
   const tCommon = useTranslations("Common.toast");
-  const tEntity = useTranslations("Entities");
   const { handleCopyLink, isLinkCopied } = useCopyLink();
 
   useEffect(() => {
     if (isLinkCopied) toast.success(tCommon("linkCopied"));
-  }, [isLinkCopied, tCommon, tEntity]);
+  }, [isLinkCopied, tCommon]);
 
   return (
     <Button
-      onClick={() => handleCopyLink(path)}
+      onClick={async () => {
+        const copied = await handleCopyLink(path);
+        if (copied) onCopied?.();
+      }}
       aria-label="Copy link"
       size={size}
       variant={variant}
       className={className}
+      disabled={disabled}
     >
       {isLinkCopied ? (
         <CheckCheck className="size-4.5" />

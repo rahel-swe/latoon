@@ -2,10 +2,13 @@ import cors from "cors";
 import express from "express";
 import { toNodeHandler } from "better-auth/node";
 
+import { ensureShareIndexes } from "./src/models/share-model";
 import errorMiddleware from "./src/middleware/error-middleware";
 import apiRouter from "./src/routes";
 import { auth } from "./src/utils/auth";
 import { requestContextMiddleware } from "./src/middleware/request-context-middleware";
+
+await ensureShareIndexes();
 
 const app = express();
 

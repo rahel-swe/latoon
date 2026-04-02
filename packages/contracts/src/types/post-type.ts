@@ -65,7 +65,17 @@ export type Share = {
   resourceId: string;
   resourceType: string;
   user: Author;
+  channel: ShareChannel;
+  createdAt: Date;
 };
+
+export type ShareChannel =
+  | "copy_link"
+  | "twitter"
+  | "facebook"
+  | "linkedin"
+  | "email"
+  | "whatsapp";
 
 export type Save = {
   _id: string;
