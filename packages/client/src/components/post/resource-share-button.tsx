@@ -25,18 +25,27 @@ const ResourceShareButton = ({
   iconClassName?: string;
 }) => {
   const [open, setOpen] = useState(false);
-  const [sharesCount, setSharesCount] = useState(sharesSummary?.count ?? 0);
+  const [optimisticCount, setOptimisticCount] = useState<number | null>(null);
 
   const { formatNumber } = useLocaleNumberFormatter();
   const { mutate: share, isPending: sharePending } =
     useShareResourceMutation(resourceType);
 
+  const sharesCount = optimisticCount ?? sharesSummary?.count ?? 0;
+
   const handleShare = (channel: ShareChannel) => {
+    const previousCount = sharesCount;
+
+    setOptimisticCount(previousCount + 1);
+
     share(
       { resourceId, channel },
       {
         onSuccess: (data) => {
-          setSharesCount(data.data.count);
+          setOptimisticCount(data.data.count);
+        },
+        onError: () => {
+          setOptimisticCount(previousCount);
         },
       },
     );
@@ -50,14 +59,12 @@ const ResourceShareButton = ({
         size="icon"
         onClick={() => setOpen(true)}
         aria-label="Share resource"
-        className={cn("cursor-pointer hover:bg-transparent gap-1", className)}
+        className={cn(
+          "cursor-pointer hover:bg-transparent gap-1 rounded-full px-2 hover:text-foreground",
+          className,
+        )}
       >
-        <Share2
-          className={cn(
-            "size-5 transition-transform ease-in-out",
-            iconClassName,
-          )}
-        />
+        <Share2 className={cn("size-5", iconClassName)} />
         {sharesCount ? (
           <span className="text-xs">{formatNumber(sharesCount)}</span>
         ) : null}

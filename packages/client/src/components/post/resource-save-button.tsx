@@ -11,7 +11,6 @@ import { useTranslations } from "next-intl";
 import { ResourceType } from "@contracts/shared/types/resource-type";
 import { SaveSummary } from "@/src/services/saves-service";
 import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
-import { useEffect } from "react";
 
 const ResourceSaveButton = ({
   resourceId,
@@ -31,13 +30,14 @@ const ResourceSaveButton = ({
 
   const { formatNumber } = useLocaleNumberFormatter();
 
-  const [savesCount, setSavesCount] = useState(savesSummary?.count);
-  const [isSaved, setIsSaved] = useState(savesSummary?.hasUserSaved ?? false);
+  const [optimisticState, setOptimisticState] = useState<{
+    isSaved: boolean;
+    savesCount: number;
+  } | null>(null);
 
-  useEffect(() => {
-    setSavesCount(savesSummary?.count);
-    setIsSaved(savesSummary?.hasUserSaved ?? false);
-  }, [savesSummary?.count, savesSummary?.hasUserSaved]);
+  const savesCount = optimisticState?.savesCount ?? savesSummary?.count;
+  const isSaved =
+    optimisticState?.isSaved ?? savesSummary?.hasUserSaved ?? false;
 
   const { mutate: save, isPending: savePending } =
     useSaveResourceMutation(resourceType);
@@ -48,15 +48,19 @@ const ResourceSaveButton = ({
     if (savePending || unsavePending) return;
 
     const prevSaved = isSaved;
+    const prevCount = savesCount;
     const nextSaved = !prevSaved;
 
-    setIsSaved(nextSaved);
-    setSavesCount((prev) => Math.max(0, nextSaved ? prev + 1 : prev - 1));
+    setOptimisticState({
+      isSaved: nextSaved,
+      savesCount: Math.max(0, (prevCount ?? 0) + (nextSaved ? 1 : -1)),
+    });
 
     const mutation = nextSaved ? save : unsave;
 
     mutation(resourceId, {
       onSuccess: () => {
+        setOptimisticState(null);
         // eslint-disable-next-line @typescript-eslint/no-unused-expressions
         nextSaved
           ? toast.success(
@@ -67,8 +71,10 @@ const ResourceSaveButton = ({
             );
       },
       onError: () => {
-        setIsSaved(prevSaved);
-        setSavesCount((prev) => Math.max(0, prevSaved ? prev + 1 : prev - 1));
+        setOptimisticState({
+          isSaved: prevSaved,
+          savesCount: prevCount ?? 0,
+        });
 
         toast.error(tToast("error"));
       },
@@ -81,7 +87,7 @@ const ResourceSaveButton = ({
       onPressedChange={handleSave}
       aria-label={isSaved ? "Unsave resource" : "Save resource"}
       className={cn(
-        "cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent gap-1",
+        "cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground gap-1",
         className,
       )}
     >

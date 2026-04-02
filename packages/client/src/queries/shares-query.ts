@@ -25,10 +25,39 @@ export const useSharesSummaryQuery = ({
 export const useShareResourceMutation = (resourceType: ResourceType) => {
   const queryClient = useQueryClient();
 
-  return useMutation<ShareResponse, Error, { resourceId: string; channel: ShareChannel }>({
+  return useMutation<
+    ShareResponse,
+    Error,
+    { resourceId: string; channel: ShareChannel }
+  >({
     mutationKey: sharesKeys.mutation(resourceType, "share"),
     mutationFn: ({ resourceId, channel }) =>
       shareResource(resourceType, resourceId, channel),
+    onMutate: async ({ resourceId }) => {
+      await queryClient.cancelQueries({
+        queryKey: sharesKeys.summary(resourceType, resourceId),
+      });
+
+      const previousSummary = queryClient.getQueryData<SharesSummaryResponse>(
+        sharesKeys.summary(resourceType, resourceId),
+      );
+
+      queryClient.setQueryData<SharesSummaryResponse>(
+        sharesKeys.summary(resourceType, resourceId),
+        (oldData) => {
+          if (!oldData) return oldData;
+
+          return {
+            ...oldData,
+            data: {
+              count: oldData.data.count + 1,
+            },
+          };
+        },
+      );
+
+      return { previousSummary };
+    },
     onSuccess: (data, { resourceId }) => {
       queryClient.setQueryData<SharesSummaryResponse>(
         sharesKeys.summary(resourceType, resourceId),
@@ -43,6 +72,11 @@ export const useShareResourceMutation = (resourceType: ResourceType) => {
           };
         },
       );
+    },
+    onSettled: (_data, _error, { resourceId }) => {
+      queryClient.invalidateQueries({
+        queryKey: sharesKeys.summary(resourceType, resourceId),
+      });
     },
   });
 };

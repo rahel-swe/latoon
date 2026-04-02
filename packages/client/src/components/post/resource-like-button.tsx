@@ -9,7 +9,7 @@ import { Toggle } from "@latoon/ui/components/toggle";
 import { cn } from "@latoon/ui/lib/utils";
 import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const ResourceLikeButton = ({
   resourceId,
@@ -26,14 +26,13 @@ const ResourceLikeButton = ({
 }) => {
   const tToast = useTranslations("Common.toast");
   const { formatNumber } = useLocaleNumberFormatter();
-  const [isLiked, setIsLiked] = useState(likesSummary?.hasUserLiked ?? false);
+  const [optimisticState, setOptimisticState] = useState<{
+    isLiked: boolean;
+    likesCount: number;
+  } | null>(null);
 
-  const [likesCount, setLikesCount] = useState(likesSummary?.count);
-
-  useEffect(() => {
-    setIsLiked(likesSummary?.hasUserLiked ?? false);
-    setLikesCount(likesSummary?.count);
-  }, [likesSummary?.count, likesSummary?.hasUserLiked]);
+  const isLiked = optimisticState?.isLiked ?? (likesSummary?.hasUserLiked ?? false);
+  const likesCount = optimisticState?.likesCount ?? likesSummary?.count;
 
   const { mutate: likePost, isPending: likePostPending } =
     useLikeResourceMutation(resourceType);
@@ -48,15 +47,22 @@ const ResourceLikeButton = ({
 
     const nextLiked = !prevLiked;
 
-    setIsLiked(nextLiked);
-    setLikesCount((prev) => Math.max(0, nextLiked ? prev + 1 : prev - 1));
+    setOptimisticState({
+      isLiked: nextLiked,
+      likesCount: Math.max(0, (prevCount ?? 0) + (nextLiked ? 1 : -1)),
+    });
 
     const mutation = nextLiked ? likePost : unlikePost;
 
     mutation(resourceId, {
+      onSuccess: () => {
+        setOptimisticState(null);
+      },
       onError: () => {
-        setIsLiked(prevLiked);
-        setLikesCount(prevCount);
+        setOptimisticState({
+          isLiked: prevLiked,
+          likesCount: prevCount ?? 0,
+        });
 
         toast.error(tToast("error"));
       },

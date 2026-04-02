@@ -19,31 +19,37 @@ const PostCardFooterButtons = ({
   postId,
   hasMedia,
 }: PostCardFooterButtonsProps) => {
-  const { isPending, likesSummary, savesSummary, sharesSummary, commentsSummary } =
-    usePostFooterSummaryQuery({
-      resourceParams,
-      postId,
-    });
+  const resourceId = resourceParams.resourceId;
+  const {
+    isPending,
+    likesSummary,
+    savesSummary,
+    sharesSummary,
+    commentsSummary,
+  } = usePostFooterSummaryQuery({
+    resourceParams,
+    postId,
+  });
 
   if (isPending)
     return <PostCardFooterButtonsSkeleton className={hasMedia ? "mt-2" : ""} />;
 
   return (
-    <div className="flex items-center border rounded-full px-2 py-0.5">
+    <div className="flex items-center rounded-full border px-2 py-0.5">
       <ResourceLikeButton
-        resourceId={postId}
+        resourceId={resourceId}
         resourceType="post"
         likesSummary={likesSummary!.data}
       />
       <PostCommentButton postId={postId} commentSummary={commentsSummary} />
       <PostShareButton
-        resourceId={resourceParams.resourceId}
+        resourceId={resourceId}
         resourceType={resourceParams.resourceType}
         contentToShare={`/feed/${postId}`}
         sharesSummary={sharesSummary!.data}
       />
       <ResourceSaveButton
-        resourceId={postId}
+        resourceId={resourceId}
         resourceType={resourceParams.resourceType}
         savesSummary={savesSummary!.data}
       />
