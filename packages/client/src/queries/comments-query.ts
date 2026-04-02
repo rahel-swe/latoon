@@ -30,6 +30,8 @@ export const useInfiniteCommentsQuery = (postId: string) => {
     initialPageParam: null,
     getNextPageParam: (lastPage) =>
       lastPage.pagination?.nextCursor ?? undefined,
+    staleTime: 1000 * 5,
+    refetchInterval: 1000 * 7,
   });
 };
 

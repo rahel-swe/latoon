@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import { ResourceType } from "@contracts/shared/types/resource-type";
 import { SaveSummary } from "@/src/services/saves-service";
 import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
+import { useEffect } from "react";
 
 const ResourceSaveButton = ({
   resourceId,
@@ -32,6 +33,11 @@ const ResourceSaveButton = ({
 
   const [savesCount, setSavesCount] = useState(savesSummary?.count);
   const [isSaved, setIsSaved] = useState(savesSummary?.hasUserSaved ?? false);
+
+  useEffect(() => {
+    setSavesCount(savesSummary?.count);
+    setIsSaved(savesSummary?.hasUserSaved ?? false);
+  }, [savesSummary?.count, savesSummary?.hasUserSaved]);
 
   const { mutate: save, isPending: savePending } =
     useSaveResourceMutation(resourceType);

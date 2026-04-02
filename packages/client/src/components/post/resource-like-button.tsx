@@ -9,7 +9,7 @@ import { Toggle } from "@latoon/ui/components/toggle";
 import { cn } from "@latoon/ui/lib/utils";
 import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const ResourceLikeButton = ({
   resourceId,
@@ -29,6 +29,11 @@ const ResourceLikeButton = ({
   const [isLiked, setIsLiked] = useState(likesSummary?.hasUserLiked ?? false);
 
   const [likesCount, setLikesCount] = useState(likesSummary?.count);
+
+  useEffect(() => {
+    setIsLiked(likesSummary?.hasUserLiked ?? false);
+    setLikesCount(likesSummary?.count);
+  }, [likesSummary?.count, likesSummary?.hasUserLiked]);
 
   const { mutate: likePost, isPending: likePostPending } =
     useLikeResourceMutation(resourceType);
