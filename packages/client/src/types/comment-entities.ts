@@ -4,12 +4,12 @@ export type CommentResponse = {
   data: Comment[];
 };
 
-export type CommentEngage = {
+export type CommentSummary = {
   count: number;
   hasUserCommented: boolean;
 };
 
-export type CommentEngageResponse = {
+export type CommentSummaryResponse = {
   success: boolean;
-  data: CommentEngage;
+  data: CommentSummary;
 };

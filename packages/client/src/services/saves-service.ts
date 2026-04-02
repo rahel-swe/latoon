@@ -1,11 +1,19 @@
 import apiClient from "@/src/lib/api-client";
+import { Save } from "@contracts/shared/types/post-type";
 import { ResourceType } from "@contracts/shared/types/resource-type";
 
-export type SaveEngage = { count: number; hasUserSaved: boolean };
+export type SaveSummary = { count: number; hasUserSaved: boolean };
 
-export type SavesEngageResponse = {
+export type SaveResponse = {
   success: boolean;
-  data: SaveEngage;
+  data: {
+    saves: Save[];
+  } & SaveSummary;
+};
+
+export type SavesSummaryResponse = {
+  success: boolean;
+  data: SaveSummary;
 };
 
 export type SaveQueryParams = {
@@ -13,12 +21,12 @@ export type SaveQueryParams = {
   resourceId: string;
 };
 
-export const getResourceEngageSaves = async (
+export const getResourceSummarySaves = async (
   resourceType: ResourceType,
   resourceId: string,
 ) => {
-  const res = await apiClient.get<SavesEngageResponse>(
-    `/api/saves/${resourceType}/${resourceId}/engage`,
+  const res = await apiClient.get<SavesSummaryResponse>(
+    `/api/saves/${resourceType}/${resourceId}/summary`,
   );
   return res.data;
 };
@@ -27,7 +35,7 @@ export const saveResource = async (
   resourceType: ResourceType,
   resourceId: string,
 ) => {
-  const res = await apiClient.post<SavesEngageResponse>(
+  const res = await apiClient.post<SaveResponse>(
     `/api/saves/${resourceType}/${resourceId}`,
   );
   return res.data;
@@ -37,7 +45,7 @@ export const unsaveResource = async (
   resourceType: ResourceType,
   resourceId: string,
 ) => {
-  const res = await apiClient.delete<SavesEngageResponse>(
+  const res = await apiClient.delete<SaveResponse>(
     `/api/saves/${resourceType}/${resourceId}`,
   );
   return res.data;

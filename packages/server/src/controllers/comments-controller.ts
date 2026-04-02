@@ -34,12 +34,12 @@ export const commentsController = {
     });
   }),
 
-  getPostCommentsEngage: asyncHandler(async (req, res) => {
+  getPostCommentsSummary: asyncHandler(async (req, res) => {
     const id = req.params.postId as string;
     const parentId = req.query.parentId as string | null;
 
     const { count, hasUserCommented } =
-      await commentsService.getPostCommentsEngage(id, parentId);
+      await commentsService.getPostCommentsSummary(id, parentId);
 
     return res.json({
       success: true,

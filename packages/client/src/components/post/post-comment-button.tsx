@@ -1,20 +1,20 @@
 import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
 import { useBProgressRouter } from "@/src/hooks/use-bprogress-router";
-import { CommentEngage } from "@/src/types/comment-entities";
+import { CommentSummary } from "@/src/types/comment-entities";
 import { Button } from "@latoon/ui/components/button";
 import { MessageCircle } from "lucide-react";
 
 const PostCommentButton = ({
   postId,
-  commentEngage,
+  commentSummary,
 }: {
   postId: string;
-  commentEngage?: CommentEngage;
+  commentSummary?: CommentSummary;
 }) => {
   const router = useBProgressRouter();
   const { formatNumber } = useLocaleNumberFormatter();
 
-  const { count, hasUserCommented } = commentEngage ?? {
+  const { count, hasUserCommented } = commentSummary ?? {
     count: 0,
     hasUserCommented: false,
   };

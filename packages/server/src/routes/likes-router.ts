@@ -9,9 +9,9 @@ likesRouter.post("/:type/:id", authorize(), likeController.likeResource);
 likesRouter.delete("/:type/:id", authorize(), likeController.unlikeResource);
 
 likesRouter.get(
-  "/:type/:id/engage",
+  "/:type/:id/summary",
   authorize({ allowAnonymous: true }),
-  likeController.getResourceLikesEngage,
+  likeController.getResourceLikesSummary,
 );
 
 likesRouter.get(

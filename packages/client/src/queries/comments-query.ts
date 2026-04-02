@@ -8,7 +8,7 @@ import {
   createComment,
   deleteComment,
   getComments,
-  getCommentsEngage,
+  getCommentsSummary,
   getCommentsReplies,
   updateComment,
 } from "../services/comments-service";
@@ -50,11 +50,13 @@ export const useInfiniteRepliesQuery = (parentId: string) => {
   });
 };
 
-export const useCommentsEngageQuery = (postId: string, parentId?: string) =>
+export const useCommentsSummaryQuery = (postId: string, parentId?: string) =>
   useQuery({
     queryKey: ["comments", "post", postId, parentId],
-    queryFn: () => getCommentsEngage(postId, parentId),
+    queryFn: () => getCommentsSummary(postId, parentId),
     enabled: !!postId,
+    staleTime: 1000 * 5,
+    refetchInterval: 1000 * 7,
   });
 
 export const useCreateCommentMutation = () => {

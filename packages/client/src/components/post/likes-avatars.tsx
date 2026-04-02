@@ -9,20 +9,29 @@ import {
 import AvatarsGroupSkeleton from "../skeletons/avatars-group-skeleton";
 import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
 import { useLocaleTextStyle } from "@/src/hooks/locale/use-locale-text-style";
+import { useResourceLikesQuery } from "@/src/queries/likes-query";
+import { ResourceParams } from "@/src/hooks/use-post-footer-summary-query";
 
-const LikesAvatars = ({
-  likes,
-  isLikesPending,
-}: {
-  likes?: Like[];
-  isLikesPending: boolean;
-}) => {
+type LikesAvatarsProps = {
+  resourceParams: ResourceParams;
+  hasMedia: boolean;
+};
+
+const LikesAvatars = ({ resourceParams, hasMedia }: LikesAvatarsProps) => {
+  const { data: likesResponse, isPending } =
+    useResourceLikesQuery(resourceParams);
+
   const { formatNumber } = useLocaleNumberFormatter();
   const { localeStyle } = useLocaleTextStyle();
 
-  if (isLikesPending) return <AvatarsGroupSkeleton />;
+  const data = likesResponse?.data;
 
-  if (!likes || likes?.length < 1)
+  if (isPending)
+    return <AvatarsGroupSkeleton className={hasMedia ? "mt-2" : ""} />;
+
+  const likes = data?.likes as Like[];
+
+  if (!data || data.count < 1)
     return (
       <AvatarGroup className="flex -space-x-2">
         {Array.from({ length: 3 }).map((_, idx) => (

@@ -52,7 +52,10 @@ export const likesService = {
     );
   },
 
-  async getResourceLikesEngage(resourceId: string, resourceType: ResourceType) {
+  async getResourceLikesSummary(
+    resourceId: string,
+    resourceType: ResourceType,
+  ) {
     const count = await likesRepository.count(resourceId, resourceType);
     const hasUserLiked = await this.findHasUserLiked(resourceId, resourceType);
 

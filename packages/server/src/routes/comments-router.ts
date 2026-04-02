@@ -13,9 +13,9 @@ commentsRouter.get(
 );
 
 commentsRouter.get(
-  "/:postId/engage",
+  "/:postId/summary",
   authorize({ allowAnonymous: true }),
-  commentsController.getPostCommentsEngage,
+  commentsController.getPostCommentsSummary,
 );
 
 commentsRouter.get(

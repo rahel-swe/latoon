@@ -6,18 +6,20 @@ export type LikeQueryParams = {
   resourceId: string;
 };
 
-export type LikeResponse = {
-  success: boolean;
-  message: string;
-  data: Like[];
-};
-
-export type LikesEngage = {
+export type LikesSummary = {
   count: number;
   hasUserLiked: boolean;
 };
 
-export type LikesEngageResponse = {
+export type LikesResponse = {
   success: boolean;
-  data: LikesEngage;
+  message: string;
+  data: {
+    likes: Like[];
+  } & LikesSummary;
+};
+
+export type LikesSummaryResponse = {
+  success: boolean;
+  data: LikesSummary;
 };

@@ -13,19 +13,29 @@ export const likeController = {
       throw new BadRequestError("Resource id and type are required");
 
     const { likes } = await likesService.likeResource(resourceId, resourceType);
+    const { count, hasUserLiked } = await likesService.getResourceLikesSummary(
+      resourceId,
+      resourceType,
+    );
 
-    res
-      .status(201)
-      .json({ success: true, message: "Resource liked", data: likes });
+    res.status(201).json({
+      success: true,
+      message: "Resource liked",
+      data: {
+        likes,
+        count,
+        hasUserLiked,
+      },
+    });
   }),
 
-  getResourceLikesEngage: asyncHandler(async (req, res) => {
+  getResourceLikesSummary: asyncHandler(async (req, res) => {
     const { id: resourceId, type: resourceType } = req.params as LikeParams;
 
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type are required");
 
-    const { count, hasUserLiked } = await likesService.getResourceLikesEngage(
+    const { count, hasUserLiked } = await likesService.getResourceLikesSummary(
       resourceId,
       resourceType,
     );
@@ -45,17 +55,23 @@ export const likeController = {
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type are required");
 
-    const { likes, result } = await likesService.unlikeResource(
+    const { likes } = await likesService.unlikeResource(
+      resourceId,
+      resourceType,
+    );
+    const { count, hasUserLiked } = await likesService.getResourceLikesSummary(
       resourceId,
       resourceType,
     );
 
-    if (!result) throw new BadRequestError("Like not found");
-
     res.json({
       success: true,
       message: "Resource unliked",
-      data: likes,
+      data: {
+        likes,
+        count,
+        hasUserLiked,
+      },
     });
   }),
 
@@ -66,11 +82,19 @@ export const likeController = {
       throw new BadRequestError("Resource id and type are required");
 
     const likes = await likesService.getResourceLikes(resourceId, resourceType);
+    const { count, hasUserLiked } = await likesService.getResourceLikesSummary(
+      resourceId,
+      resourceType,
+    );
 
     res.json({
       success: true,
       message: "All likes base on resource id and type",
-      data: likes,
+      data: {
+        likes,
+        count,
+        hasUserLiked,
+      },
     });
   }),
 };

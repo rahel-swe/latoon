@@ -9,19 +9,19 @@ import { useState } from "react";
 import { toast } from "@latoon/ui/components/sonner";
 import { useTranslations } from "next-intl";
 import { ResourceType } from "@contracts/shared/types/resource-type";
-import { SaveEngage } from "@/src/services/saves-service";
+import { SaveSummary } from "@/src/services/saves-service";
 import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
 
 const ResourceSaveButton = ({
   resourceId,
   resourceType,
-  savesEngage,
+  savesSummary,
   className,
   iconClassName,
 }: {
   resourceId: string;
   resourceType: ResourceType;
-  savesEngage: SaveEngage;
+  savesSummary: SaveSummary;
   className?: string;
   iconClassName?: string;
 }) => {
@@ -30,8 +30,8 @@ const ResourceSaveButton = ({
 
   const { formatNumber } = useLocaleNumberFormatter();
 
-  const [savesCount, setSavesCount] = useState(savesEngage?.count);
-  const [isSaved, setIsSaved] = useState(savesEngage?.hasUserSaved ?? false);
+  const [savesCount, setSavesCount] = useState(savesSummary?.count);
+  const [isSaved, setIsSaved] = useState(savesSummary?.hasUserSaved ?? false);
 
   const { mutate: save, isPending: savePending } =
     useSaveResourceMutation(resourceType);

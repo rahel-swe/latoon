@@ -3,7 +3,7 @@ import {
   useLikeResourceMutation,
   useUnlikeResourceMutation,
 } from "@/src/queries/likes-query";
-import { LikesEngage } from "@/src/types/likes-entities";
+import { LikesSummary } from "@/src/types/likes-entities";
 import { toast } from "@latoon/ui/components/sonner";
 import { Toggle } from "@latoon/ui/components/toggle";
 import { cn } from "@latoon/ui/lib/utils";
@@ -13,22 +13,22 @@ import { useState } from "react";
 
 const ResourceLikeButton = ({
   resourceId,
-  likesEngage,
+  likesSummary,
   resourceType,
   className,
   iconClassName,
 }: {
   resourceId: string;
   resourceType: "post" | "comment";
-  likesEngage: LikesEngage;
+  likesSummary: LikesSummary;
   className?: string;
   iconClassName?: string;
 }) => {
   const tToast = useTranslations("Common.toast");
   const { formatNumber } = useLocaleNumberFormatter();
-  const [isLiked, setIsLiked] = useState(likesEngage?.hasUserLiked ?? false);
+  const [isLiked, setIsLiked] = useState(likesSummary?.hasUserLiked ?? false);
 
-  const [likesCount, setLikesCount] = useState(likesEngage?.count);
+  const [likesCount, setLikesCount] = useState(likesSummary?.count);
 
   const { mutate: likePost, isPending: likePostPending } =
     useLikeResourceMutation(resourceType);

@@ -51,7 +51,7 @@ export const saveService = {
     );
   },
 
-  async getResourceEngage(resourceId: string, resourceType: ResourceType) {
+  async getResourceSummary(resourceId: string, resourceType: ResourceType) {
     const count = await savesRepository.count(resourceId, resourceType);
     const hasUserSaved = await this.findHasUserSaved(resourceId, resourceType);
 

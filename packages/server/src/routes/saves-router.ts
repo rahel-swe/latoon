@@ -17,9 +17,9 @@ savesRouter.get(
 );
 
 savesRouter.get(
-  "/:type/:id/engage",
+  "/:type/:id/summary",
   authorize({ allowAnonymous: true }),
-  saveController.getResourceSavesEngage,
+  saveController.getResourceSavesSummary,
 );
 
 // savesRouter.get("/users/me", authorize(), saveController.getAllMySaves);

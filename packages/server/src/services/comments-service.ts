@@ -57,7 +57,7 @@ export const commentsService = {
     };
   },
 
-  async getPostCommentsEngage(postId: string, parentId: string | null) {
+  async getPostCommentsSummary(postId: string, parentId: string | null) {
     const ctx = getRequestContext();
 
     const hasUserCommented = await commentsRepository.findHasUserCommented(

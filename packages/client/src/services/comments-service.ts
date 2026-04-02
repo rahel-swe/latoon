@@ -1,7 +1,7 @@
 import apiClient from "@/src/lib/api-client";
 import { CommentFormType } from "@contracts/shared/types/post-type";
 import {
-  CommentEngageResponse as CommentEngageResponse,
+  CommentSummaryResponse as CommentSummaryResponse,
   CommentResponse,
 } from "../types/comment-entities";
 
@@ -13,9 +13,9 @@ export const getComments = (
     params,
   });
 
-export const getCommentsEngage = async (postId: string, parentId?: string) => {
-  const res = await apiClient.get<CommentEngageResponse>(
-    `/api/comments/${postId}/engage`,
+export const getCommentsSummary = async (postId: string, parentId?: string) => {
+  const res = await apiClient.get<CommentSummaryResponse>(
+    `/api/comments/${postId}/summary`,
     {
       params: { parentId: parentId ?? null },
     },
