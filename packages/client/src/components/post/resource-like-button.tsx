@@ -31,7 +31,8 @@ const ResourceLikeButton = ({
     likesCount: number;
   } | null>(null);
 
-  const isLiked = optimisticState?.isLiked ?? (likesSummary?.hasUserLiked ?? false);
+  const isLiked =
+    optimisticState?.isLiked ?? likesSummary?.hasUserLiked ?? false;
   const likesCount = optimisticState?.likesCount ?? likesSummary?.count;
 
   const { mutate: likePost, isPending: likePostPending } =
@@ -75,7 +76,7 @@ const ResourceLikeButton = ({
       onPressedChange={handleLike}
       aria-label={isLiked ? "Unlike resource" : "Like resource"}
       className={cn(
-        "group cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground gap-1",
+        "group cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground gap-1 px-0",
         className,
       )}
     >

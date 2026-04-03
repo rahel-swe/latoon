@@ -60,7 +60,7 @@ const ResourceShareButton = ({
         onClick={() => setOpen(true)}
         aria-label="Share resource"
         className={cn(
-          "cursor-pointer hover:bg-transparent gap-1 rounded-full px-2 hover:text-foreground",
+          "cursor-pointer hover:bg-transparent gap-1 rounded-full hover:text-foreground",
           className,
         )}
       >

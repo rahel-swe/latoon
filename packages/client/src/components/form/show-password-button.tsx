@@ -1,10 +1,10 @@
-import { Eye, EyeClosed } from 'lucide-react';
-import { useAuthFormStore } from '@/src/store/auth-form-store';
-import { Button } from '@latoon/ui/components/button';
+import { Eye, EyeClosed } from "lucide-react";
+import { useAuthStore } from "@/src/store/auth-store";
+import { Button } from "@latoon/ui/components/button";
 
 const ShowPasswordButton = () => {
-  const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
-  const onShowPassword = useAuthFormStore((s) => s.setShowPassword);
+  const isShowPassword = useAuthStore((s) => s.isShowPassword);
+  const onShowPassword = useAuthStore((s) => s.setShowPassword);
 
   return (
     <Button

@@ -1,7 +1,7 @@
 import AppLogo from "@/src/components/app-logo";
 import AuthFooter from "@/src/components/auth-footer";
 import LocaleSwitcher from "@/src/components/locale-switcher";
-import OAuthProviders from "@/src/components/oauth-providers";
+import AuthProvidersButtons from "@/src/components/auth-providers-buttons";
 import { Locale, LocaleParams } from "@/src/types/locale-type";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -33,7 +33,7 @@ const WelcomePage = ({ params }: { params: LocaleParams }) => {
             <p className="text-sm hidden md:block">{tWelcome("description")}</p>
           </div>
 
-          <OAuthProviders className="mx-auto md:m-0 max-w-90 dark:text-white" />
+          <AuthProvidersButtons className="mx-auto md:m-0 max-w-90 dark:text-white" />
 
           <AuthFooter showSignUp={false} className="mx-auto md:m-0" />
         </div>

@@ -67,7 +67,7 @@ const DirectoryCard = ({ org }: { org: Directory }) => {
         : "text-red-500";
 
   return (
-    <Card className="group border shadow-none rounded-xl hover:shadow-md transition-all">
+    <Card className="group border shadow-none rounded-xl hover:shadow-md transition-all shrink-0">
       <CardHeader className="flex items-start gap-3 px-4">
         <div className="rounded-md p-2 bg-muted">
           <Icon className={`w-6 h-6 ${color}`} />

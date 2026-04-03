@@ -1,7 +1,7 @@
 "use client";
 
 import { authClient } from "@/src/lib/auth-client";
-import { useAuthFormStore } from "@/src/store/auth-form-store";
+import { useAuthStore } from "@/src/store/auth-store";
 import { signUpFormSchema } from "@contracts/shared/schemas/auth-schema";
 import { signUpFormType } from "@contracts/shared/types/auth-type";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -33,7 +33,7 @@ export function SignUpForm() {
     mode: "onChange",
   });
   const router = useRouter();
-  const isShowPassword = useAuthFormStore((s) => s.isShowPassword);
+  const isShowPassword = useAuthStore((s) => s.isShowPassword);
   const tAuth = useTranslations("Auth");
   const locale = useLocale();
 

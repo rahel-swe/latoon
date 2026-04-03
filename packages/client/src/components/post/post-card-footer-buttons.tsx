@@ -35,7 +35,7 @@ const PostCardFooterButtons = ({
     return <PostCardFooterButtonsSkeleton className={hasMedia ? "mt-2" : ""} />;
 
   return (
-    <div className="flex items-center rounded-full border px-2 py-0.5">
+    <div className="flex items-center rounded-full border gap-0.5 px-3 py-0.5">
       <ResourceLikeButton
         resourceId={resourceId}
         resourceType="post"

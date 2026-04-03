@@ -25,7 +25,7 @@ const PostCommentButton = ({
       size="icon"
       aria-label="Comment on post"
       onClick={() => router.push(`/feed/${postId}`)}
-      className="gap-1 dark:hover:bg-transparent"
+      className="cursor-pointer gap-1 dark:hover:bg-transparent"
     >
       <MessageCircle
         className="size-4.5"
