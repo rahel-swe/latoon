@@ -9,7 +9,7 @@ interface PostBodyProps {
   post: Post;
 }
 
-const PostBody = ({ post }: PostBodyProps) => {
+const PostCardBody = ({ post }: PostBodyProps) => {
   const { content, media, status } = post;
   const hasMedia = Boolean(media?.length);
   const router = useBProgressRouter();
@@ -28,4 +28,4 @@ const PostBody = ({ post }: PostBodyProps) => {
   );
 };
 
-export default PostBody;
+export default PostCardBody;

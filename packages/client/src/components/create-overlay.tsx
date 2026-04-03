@@ -1,10 +1,13 @@
 "use client";
 
+import { authClient } from "@/src/lib/auth-client";
 import { useMediaQuery } from "@/src/hooks/use-media-query";
 import { toast } from "@latoon/ui/components/sonner";
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import AuthRequiredDrawer from "./auth-required-drawer";
+import TriggerCreateButton from "./trigger-create-button";
 import { CreateType } from "../constants/create-items";
 import { useActiveTab } from "../hooks/use-active-tab";
 import CreateDialog from "./create-dialog";
@@ -15,6 +18,7 @@ const CreateOverlay = () => {
   const isMobile = useMediaQuery("(max-width: 640px)");
   const { activeTab, currentRoute } = useActiveTab();
   const t = useTranslations("Common");
+  const { data, isPending } = authClient.useSession();
 
   const handleItemClick = (type: CreateType) => {
     if (type !== "post") toast.info(t("toast.comingSoon"));
@@ -23,6 +27,16 @@ const CreateOverlay = () => {
   };
 
   if (isMobile && !activeTab && currentRoute !== "feed") return null;
+  if (isPending) return null;
+
+  if (!data?.user)
+    return (
+      <AuthRequiredDrawer
+        open={open}
+        onOpenChange={setOpen}
+        trigger={<TriggerCreateButton />}
+      />
+    );
 
   return !isMobile ? (
     <CreateDialog

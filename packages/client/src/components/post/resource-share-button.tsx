@@ -1,4 +1,5 @@
 import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
+import { useAuthRequiredAction } from "@/src/hooks/use-auth-required-action";
 import { useShareResourceMutation } from "@/src/queries/shares-query";
 import { ShareSummary } from "@/src/services/shares-service";
 import { Button } from "@latoon/ui/components/button";
@@ -7,6 +8,7 @@ import { ShareChannel } from "@contracts/shared/types/post-type";
 import { ResourceType } from "@contracts/shared/types/resource-type";
 import { Share2 } from "lucide-react";
 import { useState } from "react";
+import AuthRequiredDrawer from "../auth-required-drawer";
 import ShareDrawer from "../share-drawer";
 
 const ResourceShareButton = ({
@@ -24,16 +26,20 @@ const ResourceShareButton = ({
   className?: string;
   iconClassName?: string;
 }) => {
-  const [open, setOpen] = useState(false);
+  const [openShareDrawer, setOpenShareDrawer] = useState(false);
   const [optimisticCount, setOptimisticCount] = useState<number | null>(null);
 
   const { formatNumber } = useLocaleNumberFormatter();
   const { mutate: share, isPending: sharePending } =
     useShareResourceMutation(resourceType);
+  const { requireAuth, openAuthDrawer, setOpenAuthDrawer } =
+    useAuthRequiredAction();
 
   const sharesCount = optimisticCount ?? sharesSummary?.count ?? 0;
 
   const handleShare = (channel: ShareChannel) => {
+    if (!requireAuth(true)) return;
+
     const previousCount = sharesCount;
 
     setOptimisticCount(previousCount + 1);
@@ -57,7 +63,7 @@ const ResourceShareButton = ({
         type="button"
         variant="ghost"
         size="icon"
-        onClick={() => setOpen(true)}
+        onClick={() => setOpenShareDrawer(true)}
         aria-label="Share resource"
         className={cn(
           "cursor-pointer hover:bg-transparent gap-1 rounded-full hover:text-foreground",
@@ -71,10 +77,14 @@ const ResourceShareButton = ({
       </Button>
       <ShareDrawer
         contentToShare={contentToShare}
-        open={open}
-        onOpenChange={setOpen}
+        open={openShareDrawer}
+        onOpenChange={setOpenShareDrawer}
         onShare={handleShare}
         isSharing={sharePending}
+      />
+      <AuthRequiredDrawer
+        open={openAuthDrawer}
+        onOpenChange={setOpenAuthDrawer}
       />
     </>
   );

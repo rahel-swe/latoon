@@ -35,8 +35,9 @@ export const AppHeader = () => {
         isDetailsPage && "sticky",
       )}
     >
-      {!isMobile ||
-        (!data?.user && <AppLogo className="mt-1" titleClassnName="" />)}
+      {(!isMobile || !data?.user) && (
+        <AppLogo className="mt-1" titleClassnName="" />
+      )}
 
       {isMobile && data?.user && <AppDropdownMenu />}
       <SearchInput className="hidden md:flex me-auto rtl:mr-2 md:max-w-90" />

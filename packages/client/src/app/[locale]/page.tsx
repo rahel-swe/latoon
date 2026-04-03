@@ -33,7 +33,7 @@ const WelcomePage = ({ params }: { params: LocaleParams }) => {
             <p className="text-sm hidden md:block">{tWelcome("description")}</p>
           </div>
 
-          <AuthProvidersButtons className="mx-auto md:m-0 max-w-90 dark:text-white" />
+          <AuthProvidersButtons className="mx-auto md:m-0 dark:text-white" />
 
           <AuthFooter showSignUp={false} className="mx-auto md:m-0" />
         </div>

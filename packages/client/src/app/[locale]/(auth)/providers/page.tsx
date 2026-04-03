@@ -13,7 +13,7 @@ const ProvidersPage = () => {
         <Field className="text-center mt-20 mb-12">
           <h1 className="text-4xl font-semibold">{t("providers.title")}</h1>
         </Field>
-        <AuthProvidersButtons className="gap-7" />
+        <AuthProvidersButtons />
         <AuthFooter showSignUp={false} className="mt-8" />
       </div>
     </div>

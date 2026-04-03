@@ -166,7 +166,11 @@ declare const messages: {
     },
 
     "or": "OR",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "required": {
+      "title": "Sign in to continue",
+      "description": "You need to login or create an account to use this feature."
+    }
   },
   "Create": {
     "titles": {

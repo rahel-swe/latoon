@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   Drawer,
   DrawerContent,
@@ -5,35 +6,40 @@ import {
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
+  DrawerTrigger,
 } from "@latoon/ui/components/drawer";
-
 import { useTranslations } from "next-intl";
 import AuthProvidersButtons from "./auth-providers-buttons";
-import CreateTriggerButton from "./create-trigger-button";
 import DrawerCloseButton from "./drawer-close-button";
 
 type AuthRequiredDrawerProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  title?: string;
+  description?: string;
+  trigger?: ReactNode;
 };
 
 const AuthRequiredDrawer = ({
   open,
   onOpenChange,
+  title,
+  description,
+  trigger,
 }: AuthRequiredDrawerProps) => {
-  const tCommon = useTranslations("Common");
-  const tCreate = useTranslations("Create.CreateItem");
+  const tRequired = useTranslations("Auth.required");
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <CreateTriggerButton />
-      <DrawerContent>
+      {trigger ? <DrawerTrigger asChild>{trigger}</DrawerTrigger> : null}
+      <DrawerContent className="max-w-lg mx-auto">
         <DrawerHeader>
-          <DrawerTitle>{tCommon("create")}</DrawerTitle>
-
-          <DrawerDescription>{tCreate("description")}</DrawerDescription>
+          <DrawerTitle>{title ?? tRequired("title")}</DrawerTitle>
+          <DrawerDescription>
+            {description ?? tRequired("description")}
+          </DrawerDescription>
         </DrawerHeader>
-        <AuthProvidersButtons />
+        <AuthProvidersButtons className={"mx-auto"} />
         <DrawerFooter>
           <DrawerCloseButton />
         </DrawerFooter>
@@ -41,4 +47,5 @@ const AuthRequiredDrawer = ({
     </Drawer>
   );
 };
+
 export default AuthRequiredDrawer;

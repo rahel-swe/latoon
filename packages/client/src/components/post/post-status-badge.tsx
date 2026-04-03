@@ -55,7 +55,7 @@ const PostStatusBadge = ({
   return (
     <div
       className={cn(
-        hasMedia ? "absolute bottom-6 inset-e-10" : " mt-2 ms-auto",
+        hasMedia ? "absolute bottom-5 inset-e-10" : " mt-2 ms-auto",
         "flex items-center gap-1 capitalizes pt-2",
       )}
     >

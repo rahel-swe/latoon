@@ -1,6 +1,6 @@
 import type { Post } from "@contracts/shared/types/post-type";
 import { Card } from "@latoon/ui/components//card";
-import PostBody from "./post-body";
+import PostCardBody from "./post-card-body";
 import PostCardFooter from "./post-card-footer";
 import PostCardHeader from "./post-card-header";
 import { cn } from "@latoon/ui/lib/utils";
@@ -21,7 +21,7 @@ const PostCard = ({ post, className }: PostCardProps) => {
       )}
     >
       <PostCardHeader post={post} />
-      <PostBody post={post} />
+      <PostCardBody post={post} />
       <PostCardFooter postId={post._id} hasMedia={hasMedia} />
     </Card>
   );

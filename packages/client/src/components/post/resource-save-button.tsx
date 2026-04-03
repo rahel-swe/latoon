@@ -2,6 +2,7 @@ import {
   useSaveResourceMutation,
   useUnsaveResourceMutation,
 } from "@/src/queries/saves-query";
+import { useAuthRequiredAction } from "@/src/hooks/use-auth-required-action";
 import { Toggle } from "@latoon/ui/components/toggle";
 import { cn } from "@latoon/ui/lib/utils";
 import { Bookmark } from "lucide-react";
@@ -11,6 +12,7 @@ import { useTranslations } from "next-intl";
 import { ResourceType } from "@contracts/shared/types/resource-type";
 import { SaveSummary } from "@/src/services/saves-service";
 import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
+import AuthRequiredDrawer from "../auth-required-drawer";
 
 const ResourceSaveButton = ({
   resourceId,
@@ -43,9 +45,12 @@ const ResourceSaveButton = ({
     useSaveResourceMutation(resourceType);
   const { mutate: unsave, isPending: unsavePending } =
     useUnsaveResourceMutation(resourceType);
+  const { requireAuth, openAuthDrawer, setOpenAuthDrawer } =
+    useAuthRequiredAction();
 
   const handleSave = () => {
     if (savePending || unsavePending) return;
+    if (!requireAuth()) return;
 
     const prevSaved = isSaved;
     const prevCount = savesCount;
@@ -82,23 +87,29 @@ const ResourceSaveButton = ({
   };
 
   return (
-    <Toggle
-      pressed={isSaved}
-      onPressedChange={handleSave}
-      aria-label={isSaved ? "Unsave resource" : "Save resource"}
-      className={cn(
-        "cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground px-0 gap-1",
-        className,
-      )}
-    >
-      <Bookmark
-        className={cn("size-5", iconClassName)}
-        fill={isSaved ? "currentColor" : "none"}
+    <>
+      <Toggle
+        pressed={isSaved}
+        onPressedChange={handleSave}
+        aria-label={isSaved ? "Unsave resource" : "Save resource"}
+        className={cn(
+          "cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground px-0 gap-1",
+          className,
+        )}
+      >
+        <Bookmark
+          className={cn("size-5", iconClassName)}
+          fill={isSaved ? "currentColor" : "none"}
+        />
+        {savesCount ? (
+          <span className="text-xs">{formatNumber(savesCount)}</span>
+        ) : null}
+      </Toggle>
+      <AuthRequiredDrawer
+        open={openAuthDrawer}
+        onOpenChange={setOpenAuthDrawer}
       />
-      {savesCount ? (
-        <span className="text-xs">{formatNumber(savesCount)}</span>
-      ) : null}
-    </Toggle>
+    </>
   );
 };
 

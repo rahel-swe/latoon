@@ -1,48 +1,47 @@
-import { createAuthClient } from 'better-auth/react';
+import { createAuthClient } from "better-auth/react";
 import {
   inferAdditionalFields,
   usernameClient,
-} from 'better-auth/client/plugins';
+} from "better-auth/client/plugins";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 export const authClient = createAuthClient({
   baseURL: BASE_URL,
-
   fetchOptions: {
-    credentials: 'include',
+    credentials: "include",
   },
   plugins: [
     usernameClient(),
     inferAdditionalFields({
       user: {
         imageKey: {
-          type: 'string',
+          type: "string",
           required: false,
         },
         coverIamge: {
-          type: 'string',
+          type: "string",
           required: false,
         },
         coverIamgeKey: {
-          type: 'string',
+          type: "string",
           required: false,
         },
         phoneNumber: {
-          type: 'string',
+          type: "string",
           required: false,
         },
 
         location: {
-          type: 'string',
+          type: "string",
           required: false,
         },
         role: {
-          type: 'string',
+          type: "string",
           required: false,
         },
         verificationStatus: {
-          type: 'string',
+          type: "string",
           required: false,
         },
       },

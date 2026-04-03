@@ -1,6 +1,7 @@
 "use client";
 
-import { authClient } from "@/src/lib/auth-client";
+import AuthRequiredDrawer from "@/src/components/auth-required-drawer";
+import { useAuthRequiredAction } from "@/src/hooks/use-auth-required-action";
 import type { AppFile, Location } from "@contracts/shared/types/entities-type";
 import type { EventType, EventStatus } from "@contracts/shared/types/post-type";
 import {
@@ -35,8 +36,14 @@ const PostDropdownMenu = ({
   postType,
   location,
 }: PostDropdownMenuProps) => {
-  const { data, isPending } = authClient.useSession();
   const tCommon = useTranslations("Common.toast");
+  const {
+    openAuthDrawer,
+    setOpenAuthDrawer,
+    isPending,
+    isAuthenticated,
+    user,
+  } = useAuthRequiredAction();
 
   if (isPending) return;
 
@@ -46,13 +53,22 @@ const PostDropdownMenu = ({
         <MoreVertical className="size-5" />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="me-6 sm:me-12 lg:me-16">
-        {data?.user.id !== authorId && (
-          <DropdownMenuItem onClick={() => toast.info(tCommon("comingSoon"))}>
+        {user?.id !== authorId && (
+          <DropdownMenuItem
+            onClick={() => {
+              if (!isAuthenticated) {
+                setOpenAuthDrawer(true);
+                return;
+              }
+
+              toast.info(tCommon("comingSoon"));
+            }}
+          >
             <Flag /> Report
           </DropdownMenuItem>
         )}
 
-        {data?.user.id === authorId && (
+        {user?.id === authorId && (
           <div>
             <PostMenuMarkItem postId={postId} currentStatus={currentStatus} />
             <PostMenuEditItem postId={postId} />
@@ -63,6 +79,10 @@ const PostDropdownMenu = ({
         <PostMenuLocationItem location={location} postType={postType} />
         <PostMenuCopyLinkItem postId={postId} />
       </DropdownMenuContent>
+      <AuthRequiredDrawer
+        open={openAuthDrawer}
+        onOpenChange={setOpenAuthDrawer}
+      />
     </DropdownMenu>
   );
 };

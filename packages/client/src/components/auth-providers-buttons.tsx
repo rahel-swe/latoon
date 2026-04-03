@@ -9,18 +9,21 @@ const AuthProvidersButtons = ({ className }: { className?: string }) => {
   const tAuth = useTranslations("Auth");
 
   return (
-    <FieldGroup className={cn("gap-4", className)}>
-      <OAuthButton provider={tAuth("providers.facebook")} Icon={Facebook} />
-      <OAuthButton provider={tAuth("providers.google")} Icon={Chrome} />
+    <FieldGroup className={cn("gap-4 max-w-xs", className)}>
+      <OAuthButton
+        className="w-full"
+        provider={tAuth("providers.facebook")}
+        Icon={Facebook}
+      />
+      <OAuthButton
+        className="w-full"
+        provider={tAuth("providers.google")}
+        Icon={Chrome}
+      />
       <FieldSeparator>{tAuth("or")}</FieldSeparator>
 
       <Link href="/sign-up" className="w-full">
-        <OAuthButton
-          variant="outline"
-          Icon={Mail}
-          provider={tAuth("providers.email")}
-          className="w-full backdrop-blur-sm"
-        />
+        <OAuthButton Icon={Mail} provider={tAuth("providers.email")} />
       </Link>
     </FieldGroup>
   );

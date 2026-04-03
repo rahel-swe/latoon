@@ -1,4 +1,5 @@
 import { useLocaleNumberFormatter } from "@/src/hooks/locale/use-locale-number-formatter";
+import { useAuthRequiredAction } from "@/src/hooks/use-auth-required-action";
 import {
   useLikeResourceMutation,
   useUnlikeResourceMutation,
@@ -10,6 +11,7 @@ import { cn } from "@latoon/ui/lib/utils";
 import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import AuthRequiredDrawer from "../auth-required-drawer";
 
 const ResourceLikeButton = ({
   resourceId,
@@ -39,9 +41,12 @@ const ResourceLikeButton = ({
     useLikeResourceMutation(resourceType);
   const { mutate: unlikePost, isPending: unlikePostPending } =
     useUnlikeResourceMutation(resourceType);
+  const { requireAuth, openAuthDrawer, setOpenAuthDrawer } =
+    useAuthRequiredAction();
 
   const handleLike = () => {
     if (likePostPending || unlikePostPending) return;
+    if (!requireAuth()) return;
 
     const prevLiked = isLiked;
     const prevCount = likesCount;
@@ -71,28 +76,34 @@ const ResourceLikeButton = ({
   };
 
   return (
-    <Toggle
-      pressed={isLiked}
-      onPressedChange={handleLike}
-      aria-label={isLiked ? "Unlike resource" : "Like resource"}
-      className={cn(
-        "group cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground gap-1 px-0",
-        className,
-      )}
-    >
-      <Heart
+    <>
+      <Toggle
+        pressed={isLiked}
+        onPressedChange={handleLike}
+        aria-label={isLiked ? "Unlike resource" : "Like resource"}
         className={cn(
-          "size-5",
-          "transition-transform ease-in-out group-active:scale-140",
-          isLiked && "text-destructive",
-          iconClassName,
+          "group cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground gap-1 px-0",
+          className,
         )}
-        fill={isLiked ? "currentColor" : "none"}
+      >
+        <Heart
+          className={cn(
+            "size-5",
+            "transition-transform ease-in-out group-active:scale-140",
+            isLiked && "text-destructive",
+            iconClassName,
+          )}
+          fill={isLiked ? "currentColor" : "none"}
+        />
+        {likesCount ? (
+          <span className="text-xs">{formatNumber(likesCount)}</span>
+        ) : null}
+      </Toggle>
+      <AuthRequiredDrawer
+        open={openAuthDrawer}
+        onOpenChange={setOpenAuthDrawer}
       />
-      {likesCount ? (
-        <span className="text-xs">{formatNumber(likesCount)}</span>
-      ) : null}
-    </Toggle>
+    </>
   );
 };
 
