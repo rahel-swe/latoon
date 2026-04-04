@@ -1,3 +1,5 @@
+"use client";
+
 import { useLocaleDateFormatter } from "@/src/hooks/locale/use-locale-date-formatter";
 import type { Post } from "@contracts/shared/types/post-type";
 import { CardHeader } from "@latoon/ui/components/card";

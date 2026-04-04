@@ -1,10 +1,10 @@
-import { betterAuth, isProduction } from 'better-auth';
-import { mongodbAdapter } from 'better-auth/adapters/mongodb';
-import { getClient } from '../database/db';
-import { sendEmail } from './email';
-import { loadTemplate } from './load-templates';
-import { nextCookies } from 'better-auth/next-js';
-import { username } from 'better-auth/plugins';
+import { betterAuth, isProduction } from "better-auth";
+import { mongodbAdapter } from "better-auth/adapters/mongodb";
+import { getClient } from "../database/db";
+import { sendEmail } from "./email";
+import { loadTemplate } from "./load-templates";
+import { nextCookies } from "better-auth/next-js";
+import { username } from "better-auth/plugins";
 
 const client = await getClient();
 
@@ -20,25 +20,16 @@ export const auth = betterAuth({
 
   trustedOrigins: [
     Bun.env.CLIENT_URL,
-    'http://localhost:3000',
-    'http://localhost:5173',
-    'http://localhost:4173',
-    'latoon-ma://*',
-    ...(process.env.NODE_ENV === 'development'
-      ? [
-          'exp://',
-          'exp://**',
-          'exp://192.168.*.*:*/**',
-          'http://localhost:3000',
-        ]
-      : []),
+    "http://localhost:3000",
+    "latoon-ma://*",
   ],
   advanced: {
     defaultCookieAttributes: {
-      sameSite: isProduction ? 'none' : 'lax',
+      sameSite: isProduction ? "none" : "lax",
       secure: isProduction ? true : false,
       httpOnly: true,
     },
+    cookiePrefix: "latoon-auth.session_token",
     useSecureCookies: isProduction,
   },
 
@@ -48,10 +39,10 @@ export const auth = betterAuth({
     sendVerificationEmail: async ({ user, url }, request) => {
       void sendEmail({
         to: user.email,
-        subject: 'Verify your email address',
-        html: loadTemplate('verify-email-template.html')
-          .replace('{{name}}', user.name || 'there')
-          .replace('{{url}}', url),
+        subject: "Verify your email address",
+        html: loadTemplate("verify-email-template.html")
+          .replace("{{name}}", user.name || "there")
+          .replace("{{url}}", url),
       });
     },
     autoSignInAfterVerification: true,
@@ -66,39 +57,39 @@ export const auth = betterAuth({
   },
 
   user: {
-    modelName: 'users',
+    modelName: "users",
     additionalFields: {
       role: {
-        type: 'string',
+        type: "string",
         input: false,
         required: false,
       },
       username: {
-        type: 'string',
+        type: "string",
         required: false,
       },
       phoneNumber: {
-        type: 'string',
+        type: "string",
         required: false,
       },
       imageKey: {
-        type: 'string',
+        type: "string",
         required: false,
       },
       coverIamge: {
-        type: 'string',
+        type: "string",
         required: false,
       },
       coverIamgeKey: {
-        type: 'string',
+        type: "string",
         required: false,
       },
       verificationStatus: {
-        type: 'string',
+        type: "string",
         required: false,
       },
       location: {
-        type: 'string',
+        type: "string",
         required: false,
       },
     },
@@ -108,8 +99,8 @@ export const auth = betterAuth({
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      accessType: 'offline',
-      prompt: 'select_account consent',
+      accessType: "offline",
+      prompt: "select_account consent",
       mapProfileToUser: (profile) => ({
         name: profile.name,
         emailVerified: profile.email_verified,

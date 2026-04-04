@@ -1,3 +1,5 @@
+"use client";
+
 import { Like } from "@contracts/shared/types/post-type";
 import {
   AvatarGroup,

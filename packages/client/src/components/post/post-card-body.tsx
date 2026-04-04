@@ -1,3 +1,5 @@
+"use client";
+
 import { useBProgressRouter } from "@/src/hooks/use-bprogress-router";
 import type { Post } from "@contracts/shared/types/post-type";
 import { CardContent } from "@latoon/ui/components/card";

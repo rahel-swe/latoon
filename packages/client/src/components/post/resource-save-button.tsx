@@ -93,12 +93,15 @@ const ResourceSaveButton = ({
         onPressedChange={handleSave}
         aria-label={isSaved ? "Unsave resource" : "Save resource"}
         className={cn(
-          "cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground px-0 gap-1",
+          "group cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground px-0 gap-1",
           className,
         )}
       >
         <Bookmark
-          className={cn("size-5", iconClassName)}
+          className={cn(
+            "size-5 transition-transform ease-in-out group-active:scale-140",
+            iconClassName,
+          )}
           fill={isSaved ? "currentColor" : "none"}
         />
         {savesCount ? (

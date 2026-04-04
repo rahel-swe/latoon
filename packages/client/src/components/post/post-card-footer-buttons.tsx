@@ -1,3 +1,5 @@
+"use client";
+
 import PostCardFooterButtonsSkeleton from "../skeletons/post-card-footer-buttons-skeleton";
 import PostCommentButton from "./post-comment-button";
 import PostShareButton from "./resource-share-button";

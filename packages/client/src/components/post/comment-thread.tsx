@@ -1,3 +1,5 @@
+'use client';
+
 import { useInfiniteCommentsQuery } from "@/src/queries/comments-query";
 import CommentForm from "../form/comment-form";
 import CommentItem from "./comment-item";

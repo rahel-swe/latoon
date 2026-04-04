@@ -1,20 +1,17 @@
+import CreateHeader from "@/src/components/create-header";
 import PostEditForm from "@/src/components/post/post-edit-form";
 import { CreateType } from "@/src/constants/create-items";
-import CreateHeader from "@/src/components/create-header";
-import { baseURL } from "@/src/lib/api-client";
+import { serverApiGet } from "@/src/lib/server-api";
 import { Post } from "@contracts/shared/types/post-type";
-import { cookies } from "next/headers";
 
-// Explicit URL mapping
-const pickUrl = (id: string) => ({
-  post: `${baseURL}/api/posts/${id}`,
-  verify: `${baseURL}/api/verify/${id}`,
-  help: `${baseURL}/api/help`,
-  directory: `${baseURL}/api/directory/${id}`,
+const pickPath = (id: string) => ({
+  post: `/api/posts/${id}`,
+  verify: `/api/verify/${id}`,
+  help: `/api/help`,
+  directory: `/api/directory/${id}`,
 });
 
-// Explicit component mapping
-const pickComponent = ({ data }: { data: Post }) => ({
+const RENDERERS = ({ data }: { data: Post }) => ({
   post: <PostEditForm post={data} />,
   verify: <div>Verify Item Form</div>,
   help: <div>Quick Help UI</div>,
@@ -27,28 +24,20 @@ type CreateParams = {
 };
 
 const CreatePage = async ({ params }: { params: Promise<CreateParams> }) => {
-  const cookieStore = await cookies();
   const { type, id } = await params;
 
-  const cookieHeader = cookieStore.toString();
-  const url = pickUrl(id)[type];
-  const res = await fetch(url, {
-    cache: "no-store",
-    headers: {
-      Cookie: cookieHeader,
+  const path = pickPath(id)[type];
+  const data = await serverApiGet<Post>({
+    path,
+    options: {
+      auth: true,
     },
   });
-
-  if (!res.ok) throw new Error(`Failed to fetch ${type} data for id=${id}`);
-
-  const data: { data: Post } = await res.json();
-
-  const Component = pickComponent({ data: data.data })[type];
 
   return (
     <>
       <CreateHeader type={type} mode="edit" />
-      {Component}
+      {RENDERERS({ data: data })[type]}
     </>
   );
 };

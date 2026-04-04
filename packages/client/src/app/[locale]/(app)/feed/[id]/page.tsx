@@ -1,26 +1,19 @@
-"use client";
-
 import PageNavigationHeader from "@/src/components/page-navigation-header";
 import CommentsList from "@/src/components/post/comment-thread";
 import PostCard from "@/src/components/post/post-card";
-import PostCardSkeleton from "@/src/components/skeletons/post-card-skeleton";
-import { usePostByIdQuery } from "@/src/queries/posts-query";
+import { serverApiGet } from "@/src/lib/server-api";
+import { Post } from "@contracts/shared/types/post-type";
 import { cn } from "@latoon/ui/lib/utils";
-import { useParams } from "next/navigation";
 
-const PostDetailsPage = () => {
-  const { id } = useParams<{ id: string }>();
-
-  const { data, isPending, error } = usePostByIdQuery(id as string);
-
-  if (isPending) return <PostCardSkeleton className="sm:pt-2" />;
-
-  if (error)
-    return (
-      <p className="text-center text-red-400 py-4 text-lg">{error?.message}</p>
-    );
-
-  const postData = data.data;
+const PostDetailsPage = async ({ params }: { params: { id: string } }) => {
+  const { id } = await params;
+  const data = await serverApiGet<Post>({
+    path: `/api/posts/${id}`,
+    options: {
+      auth: false,
+      cache: "force-cache",
+    },
+  });
 
   return (
     <div
@@ -29,7 +22,7 @@ const PostDetailsPage = () => {
       )}
     >
       <PageNavigationHeader title="Post Details" />
-      <PostCard post={postData} />
+      <PostCard post={data} />
       <CommentsList postId={id} />
     </div>
   );
