@@ -6,7 +6,6 @@ const AUTH_COOKIE_NAME = "better-auth.session_token";
 type ServerApiOptions = Omit<RequestInit, "body"> & {
   auth?: boolean;
   cache?: RequestCache;
-  body?: unknown;
 };
 
 export async function serverApiGet<T>({
@@ -16,7 +15,7 @@ export async function serverApiGet<T>({
   path: string;
   options: ServerApiOptions;
 }): Promise<T> {
-  const { auth, cache = "no-store", headers, body, ...rest } = options;
+  const { auth, cache = "no-store", headers, ...rest } = options;
 
   let finalHeaders: HeadersInit = {
     "Content-Type": "application/json",
@@ -40,7 +39,6 @@ export async function serverApiGet<T>({
     ...rest,
     cache,
     headers: finalHeaders,
-    body: body ? JSON.stringify(body) : undefined,
   });
 
   if (!res.ok) {
