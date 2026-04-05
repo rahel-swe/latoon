@@ -44,16 +44,13 @@ const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
 
   const response: any = {
     success: false,
+    status,
     message,
   };
 
-  if (details && status < 500) {
-    response.details = details;
-  }
+  if (details && status < 500) response.details = details;
 
-  if (requestId) {
-    res.setHeader("X-Request-Id", requestId);
-  }
+  if (requestId) res.setHeader("X-Request-Id", requestId);
 
   res.status(status).json(response);
 };

@@ -12,7 +12,7 @@ import { saveService } from "./save-service";
 import { shareService } from "./share-service";
 import { commentsRepository } from "../repositories/comments-repository";
 
-export const postService = {
+export const postsService = {
   async createPost(data: PostFormType) {
     const ctx = getRequestContext();
 

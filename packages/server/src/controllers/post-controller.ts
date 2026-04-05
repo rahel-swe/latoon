@@ -2,7 +2,7 @@ import { postSchema } from "@contracts/shared/schemas/post-schema";
 import type { DateRange } from "@contracts/shared/types/entities-type";
 import type { EventStatus, EventType } from "@contracts/shared/types/post-type";
 import { BadRequestError } from "../errors/bad-request-error";
-import { postService } from "../services/post-service";
+import { postsService } from "../services/posts-service";
 import { asyncHandler } from "../utils/async-handler";
 
 export type PostFilterQuery = {
@@ -21,7 +21,7 @@ export const postController = {
 
     if (!result.success) throw new BadRequestError(result.error.message);
 
-    const post = await postService.createPost(result.data);
+    const post = await postsService.createPost(result.data);
 
     res.status(201).json({
       success: true,
@@ -33,7 +33,7 @@ export const postController = {
   getPostsFeed: asyncHandler(async (req, res) => {
     const data = req.query as PostFilterQuery;
 
-    const { posts, nextCursor } = await postService.getPosts(data);
+    const { posts, nextCursor } = await postsService.getPosts(data);
 
     res.json({
       success: true,
@@ -49,7 +49,7 @@ export const postController = {
     const data = req.query as PostFilterQuery;
 
     const { eventsData, nextCursor, hasNextPage } =
-      await postService.getEvents(data);
+      await postsService.getEvents(data);
 
     res.json({
       success: true,
@@ -62,7 +62,7 @@ export const postController = {
   }),
 
   getPostById: asyncHandler(async (req, res) => {
-    const post = await postService.findPostById(req.params.id as string);
+    const post = await postsService.findPostById(req.params.id as string);
 
     res.json({
       success: true,
@@ -71,7 +71,7 @@ export const postController = {
   }),
 
   updatePost: asyncHandler(async (req, res) => {
-    const post = await postService.updatePost(
+    const post = await postsService.updatePost(
       req.params.id as string,
       req.body,
     );
@@ -86,7 +86,7 @@ export const postController = {
   deletePost: asyncHandler(async (req, res) => {
     const postId = req.params.id as string;
 
-    await postService.deletePost(postId);
+    await postsService.deletePost(postId);
 
     res.json({
       success: true,

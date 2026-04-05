@@ -1,12 +1,12 @@
 {
   "name": "server",
-  "module": "index.ts",
+  "module": "server.ts",
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "bun run --watch index.ts",
-    "start": "bun run ./build/index.js",
-    "build": "bun build index.ts --outdir ./build --target=bun"
+    "dev": "bun run --watch server.ts",
+    "start": "bun run ./build/server.js",
+    "build": "bun build server.ts --outdir ./build --target=bun"
   },
   "dependencies": {
     "@arcjet/bun": "^1.0.0-beta.15",

@@ -1,55 +1,67 @@
 import { cookies } from "next/headers";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL!;
-const AUTH_COOKIE_NAME = "better-auth.session_token";
+export const AUTH_COOKIE_NAME = "latoon-auth.session_token";
 
 type ServerApiOptions = Omit<RequestInit, "body"> & {
   auth?: boolean;
   cache?: RequestCache;
 };
 
-export async function serverApiGet<T>({
-  path,
-  options = {},
-}: {
+type ServerApiParams = {
   path: string;
-  options: ServerApiOptions;
-}): Promise<T> {
-  const { auth, cache = "no-store", headers, ...rest } = options;
+  options?: ServerApiOptions;
+};
 
-  let finalHeaders: HeadersInit = {
+// build headers
+async function buildHeaders(options: ServerApiOptions): Promise<HeadersInit> {
+  const { auth, headers } = options;
+
+  const baseHeaders: HeadersInit = {
     "Content-Type": "application/json",
     ...headers,
   };
 
-  // attach auth cookie only when needed
-  if (auth) {
-    const cookieStore = await cookies();
-    const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
+  if (!auth) return baseHeaders;
 
-    if (token) {
-      finalHeaders = {
-        ...finalHeaders,
-        Cookie: `${AUTH_COOKIE_NAME}=${token}`,
-      };
-    }
+  const cookieStore = await cookies();
+  const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
+
+  if (!token) return baseHeaders;
+
+  return {
+    ...baseHeaders,
+    Cookie: `${AUTH_COOKIE_NAME}=${token}`,
+  };
+}
+
+// handle response
+async function handleResponse<T>(res: Response): Promise<T> {
+  const json = await res.json();
+
+  if (!res.ok) {
+    const message = json?.message || `Request failed: ${res.status}`;
+    console.log(json);
+    throw new Error(message);
   }
+
+  return json.data;
+}
+
+// main function
+export async function serverApiGet<T>({
+  path,
+  options = {},
+}: ServerApiParams): Promise<T> {
+  const { cache = "no-store", ...rest } = options;
+
+  const headers = await buildHeaders(options);
 
   const res = await fetch(`${BASE_URL}${path}`, {
     ...rest,
     cache,
-    headers: finalHeaders,
+    headers,
   });
 
-  if (!res.ok) {
-    let errorMessage = `Request failed: ${res.status}`;
-
-    const errorData = await res.json();
-    errorMessage = errorData?.message || errorMessage;
-
-    throw new Error(errorMessage);
-  }
-
-  const { data } = await res.json();
-  return data;
+  return handleResponse<T>(res);
 }

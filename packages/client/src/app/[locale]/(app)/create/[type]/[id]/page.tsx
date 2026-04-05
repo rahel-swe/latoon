@@ -11,7 +11,7 @@ const pickPath = (id: string) => ({
   directory: `/api/directory/${id}`,
 });
 
-const RENDERERS = ({ data }: { data: Post }) => ({
+const RENDERER_FORM = ({ data }: { data: Post }) => ({
   post: <PostEditForm post={data} />,
   verify: <div>Verify Item Form</div>,
   help: <div>Quick Help UI</div>,
@@ -29,15 +29,12 @@ const CreatePage = async ({ params }: { params: Promise<CreateParams> }) => {
   const path = pickPath(id)[type];
   const data = await serverApiGet<Post>({
     path,
-    options: {
-      auth: true,
-    },
   });
 
   return (
     <>
       <CreateHeader type={type} mode="edit" />
-      {RENDERERS({ data: data })[type]}
+      {RENDERER_FORM({ data: data })[type]}
     </>
   );
 };

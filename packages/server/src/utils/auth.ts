@@ -29,7 +29,7 @@ export const auth = betterAuth({
       secure: isProduction ? true : false,
       httpOnly: true,
     },
-    cookiePrefix: "latoon-auth.session_token",
+    cookiePrefix: "latoon-auth",
     useSecureCookies: isProduction,
   },
 
