@@ -12,7 +12,7 @@ import {
   getPostById,
   getPosts,
   updatePost,
-} from "@/src/services/post-service";
+} from "@/src/services/posts-service";
 import { InfinitePostsQueryResponse } from "../types/post-entities";
 import { feedKeys } from "./query-keys/feed-key";
 

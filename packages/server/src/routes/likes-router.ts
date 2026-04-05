@@ -1,23 +1,23 @@
 import { Router } from "express";
-import { likeController } from "../controllers/like-controller";
+import { likesController } from "../controllers/likes-controller";
 import { authorize } from "../middleware/auth-middleware";
 
 const likesRouter = Router();
 
-likesRouter.post("/:type/:id", authorize(), likeController.likeResource);
+likesRouter.post("/:type/:id", authorize(), likesController.likeResource);
 
-likesRouter.delete("/:type/:id", authorize(), likeController.unlikeResource);
+likesRouter.delete("/:type/:id", authorize(), likesController.unlikeResource);
 
 likesRouter.get(
   "/:type/:id/summary",
   authorize({ allowAnonymous: true }),
-  likeController.getResourceLikesSummary,
+  likesController.getResourceLikesSummary,
 );
 
 likesRouter.get(
   "/:type/:id",
   authorize({ allowAnonymous: true }),
-  likeController.getResourceLikes,
+  likesController.getResourceLikes,
 );
 
 export default likesRouter;

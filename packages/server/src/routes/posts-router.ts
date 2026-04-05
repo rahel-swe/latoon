@@ -1,23 +1,23 @@
 import { Router } from "express";
-import { postController } from "../controllers/post-controller";
+import { postsController } from "../controllers/posts-controller";
 import { authorize } from "../middleware/auth-middleware";
 
 const postsRouter = Router();
 
 // public feeds
-postsRouter.get("/", postController.getPostsFeed);
-postsRouter.get("/events", postController.getEvents);
+postsRouter.get("/", postsController.getPostsFeed);
+postsRouter.get("/events", postsController.getEvents);
 
 // single post
 postsRouter.get(
   "/:id",
   authorize({ allowAnonymous: true }),
-  postController.getPostById,
+  postsController.getPostById,
 );
 
 // post CRUD (auth + ownership)
-postsRouter.post("/", authorize(), postController.createPost);
-postsRouter.put("/:id", authorize(), postController.updatePost);
-postsRouter.delete("/:id", authorize(), postController.deletePost);
+postsRouter.post("/", authorize(), postsController.createPost);
+postsRouter.put("/:id", authorize(), postsController.updatePost);
+postsRouter.delete("/:id", authorize(), postsController.deletePost);
 
 export default postsRouter;

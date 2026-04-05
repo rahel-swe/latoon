@@ -1,7 +1,7 @@
 import type { ResourceType } from "@contracts/shared/types/resource-type";
 import type { ShareChannel } from "@contracts/shared/types/post-type";
 import { BadRequestError } from "../errors/bad-request-error";
-import { shareService } from "../services/share-service";
+import { sharesService } from "../services/shares-service";
 import { asyncHandler } from "../utils/async-handler";
 
 type ShareParams = { id?: string; type?: ResourceType };
@@ -15,7 +15,7 @@ export const shareController = {
     if (!resourceId || !resourceType || !channel)
       throw new BadRequestError("Resource id, type and channel required");
 
-    const { count } = await shareService.shareResource(
+    const { count } = await sharesService.shareResource(
       resourceId,
       resourceType,
       channel,
@@ -36,8 +36,11 @@ export const shareController = {
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type required");
 
-    const shares = await shareService.getResourceShares(resourceId, resourceType);
-    const { count } = await shareService.getResourceSummary(
+    const shares = await sharesService.getResourceShares(
+      resourceId,
+      resourceType,
+    );
+    const { count } = await sharesService.getResourceSummary(
       resourceId,
       resourceType,
     );
@@ -58,7 +61,10 @@ export const shareController = {
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type are required");
 
-    const { count } = await shareService.getResourceSummary(resourceId, resourceType);
+    const { count } = await sharesService.getResourceSummary(
+      resourceId,
+      resourceType,
+    );
 
     return res.json({
       success: true,

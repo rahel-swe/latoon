@@ -10,7 +10,7 @@ function requireUserId() {
   return ctx.user.id;
 }
 
-export const shareService = {
+export const sharesService = {
   async shareResource(
     resourceId: string,
     resourceType: ResourceType,

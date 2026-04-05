@@ -15,7 +15,7 @@ export type PostFilterQuery = {
   dateRange?: DateRange;
 };
 
-export const postController = {
+export const postsController = {
   createPost: asyncHandler(async (req, res) => {
     const result = postSchema.safeParse(req.body);
 

@@ -1,6 +1,6 @@
 import type { ResourceType } from "@contracts/shared/types/resource-type";
 import { BadRequestError } from "../errors/bad-request-error";
-import { saveService } from "../services/save-service";
+import { savesService } from "../services/saves-service";
 import { asyncHandler } from "../utils/async-handler";
 
 type SaveParams = { id?: string; type?: ResourceType };
@@ -12,8 +12,8 @@ export const saveController = {
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type required");
 
-    const { saves } = await saveService.saveResource(resourceId, resourceType);
-    const { count, hasUserSaved } = await saveService.getResourceSummary(
+    const { saves } = await savesService.saveResource(resourceId, resourceType);
+    const { count, hasUserSaved } = await savesService.getResourceSummary(
       resourceId,
       resourceType,
     );
@@ -35,12 +35,12 @@ export const saveController = {
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type required");
 
-    const { saves } = await saveService.unsaveResource(
+    const { saves } = await savesService.unsaveResource(
       resourceId,
       resourceType,
     );
 
-    const { count, hasUserSaved } = await saveService.getResourceSummary(
+    const { count, hasUserSaved } = await savesService.getResourceSummary(
       resourceId,
       resourceType,
     );
@@ -62,8 +62,8 @@ export const saveController = {
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type required");
 
-    const saves = await saveService.getResourceSaves(resourceId, resourceType);
-    const { count, hasUserSaved } = await saveService.getResourceSummary(
+    const saves = await savesService.getResourceSaves(resourceId, resourceType);
+    const { count, hasUserSaved } = await savesService.getResourceSummary(
       resourceId,
       resourceType,
     );
@@ -85,7 +85,7 @@ export const saveController = {
     if (!resourceId || !resourceType)
       throw new BadRequestError("Resource id and type are required");
 
-    const { count, hasUserSaved } = await saveService.getResourceSummary(
+    const { count, hasUserSaved } = await savesService.getResourceSummary(
       resourceId,
       resourceType,
     );

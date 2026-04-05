@@ -9,7 +9,7 @@ function requireUserId() {
   return ctx.user.id;
 }
 
-export const saveService = {
+export const savesService = {
   async saveResource(resourceId: string, resourceType: ResourceType) {
     const userId = requireUserId();
 

@@ -3,7 +3,7 @@ import { PostModel } from "../models/post-model";
 import { UserModel } from "../models/user-model";
 import { normalizePostInput } from "../utils/normalize-post-payload";
 
-export const postRepository = {
+export const postsRepository = {
   async createPost(data: PostFormType, authorId: string) {
     new UserModel();
 

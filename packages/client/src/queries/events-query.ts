@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { InfinitePostsQueryResponse } from "../types/post-entities";
-import { getEvents } from "../services/post-service";
+import { getEvents } from "../services/posts-service";
 import { useEventQueryStore } from "../store/event-query-store";
 import { feedKeys } from "./query-keys/feed-key";
 

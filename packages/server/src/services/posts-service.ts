@@ -1,15 +1,15 @@
 import type { PostFormType } from "@contracts/shared/types/post-type";
 import { endOfToday, startOfToday, subDays } from "date-fns";
-import type { PostFilterQuery } from "../controllers/post-controller";
-import { postRepository } from "../repositories/post-repository";
+import type { PostFilterQuery } from "../controllers/posts-controller";
+import { postsRepository } from "../repositories/posts-repository";
 import { getRequestContext } from "../context/request-context";
 import { AppError } from "../errors/app-error";
 import { NotFoundError } from "../errors/not-found-error";
 import { ForbiddenError } from "../errors/forbidden-error";
 import { BadRequestError } from "../errors/bad-request-error";
 import { likesService } from "./likes-service";
-import { saveService } from "./save-service";
-import { shareService } from "./share-service";
+import { savesService } from "./saves-service";
+import { sharesService } from "./shares-service";
 import { commentsRepository } from "../repositories/comments-repository";
 
 export const postsService = {
@@ -18,7 +18,7 @@ export const postsService = {
 
     if (!ctx.user?.id) throw new BadRequestError("User id is required");
 
-    return postRepository.createPost(data, ctx.user.id);
+    return postsRepository.createPost(data, ctx.user.id);
   },
 
   async getPosts(data: PostFilterQuery) {
@@ -48,7 +48,7 @@ export const postsService = {
       filter.createdAt = { $lt: new Date(cursor) };
     }
 
-    const posts = await postRepository.getPosts(
+    const posts = await postsRepository.getPosts(
       filter,
       projection,
       sort,
@@ -110,7 +110,7 @@ export const postsService = {
 
     const projection = search ? { score: { $meta: "textScore" } } : {};
 
-    const events = await postRepository.getPosts(
+    const events = await postsRepository.getPosts(
       filter,
       projection,
       sort,
@@ -133,7 +133,7 @@ export const postsService = {
   },
 
   async findPostById(id: string) {
-    const post = await postRepository.findPostById(id);
+    const post = await postsRepository.findPostById(id);
     if (!post) throw new NotFoundError("Post not found");
 
     return post;
@@ -142,20 +142,20 @@ export const postsService = {
   async updatePost(id: string, data: PostFormType) {
     const ctx = getRequestContext();
 
-    const post = await postRepository.findPostById(id);
+    const post = await postsRepository.findPostById(id);
 
     if (!post) throw new NotFoundError("Post not found");
 
     if (post.author._id.toString() !== ctx.user?.id)
       throw new ForbiddenError("You cannot update this post");
 
-    return postRepository.updatePost(id, data);
+    return postsRepository.updatePost(id, data);
   },
 
   async deletePost(id: string) {
     const ctx = getRequestContext();
 
-    const post = await postRepository.findPostById(id);
+    const post = await postsRepository.findPostById(id);
 
     if (!post) throw new NotFoundError("Post not found");
 
@@ -163,10 +163,10 @@ export const postsService = {
       throw new ForbiddenError("You cannot delete this post");
 
     const deleted = await Promise.all([
-      postRepository.deletePost(id),
+      postsRepository.deletePost(id),
       likesService.deleteResourceLikes(id, "post"),
-      saveService.deleteResourceSaves(id, "post"),
-      shareService.deleteResourceShares(id, "post"),
+      savesService.deleteResourceSaves(id, "post"),
+      sharesService.deleteResourceShares(id, "post"),
       commentsRepository.deletePostComments(id),
     ]);
 

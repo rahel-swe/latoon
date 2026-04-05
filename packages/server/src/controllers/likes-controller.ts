@@ -5,7 +5,7 @@ import { asyncHandler } from "../utils/async-handler";
 
 type LikeParams = { id?: string; type?: ResourceType };
 
-export const likeController = {
+export const likesController = {
   likeResource: asyncHandler(async (req, res) => {
     const { id: resourceId, type: resourceType } = req.params as LikeParams;
 
