@@ -23,7 +23,7 @@ const PostsGrid = () => {
 
   const posts = useMemo(() => data?.pages.flatMap((p) => p.data) ?? [], [data]);
 
-  if (isPending) return <PostCardSkeleton className="pt-14" />;
+  if (isPending) return <PostCardSkeleton className="mt-16 sm:mt-0  sm:py-2" />;
 
   if (isError)
     return (

@@ -9,8 +9,13 @@ import { cn } from "@latoon/ui/lib/utils";
 
 const PostCardSkeleton = ({ className }: { className?: string }) => {
   return (
-    <div className={cn("col-span-3 h-auto pb-2 sm:pt-2 sm:px-2", className)}>
-      <Card className={cn("w-full border-0 sm:border", className)}>
+    <div
+      className={cn(
+        "col-span-3 min-h-0 flex-1 pb-2 sm:pt-2 sm:px-2",
+        className,
+      )}
+    >
+      <Card className={cn("w-full h-full border-0 sm:border", className)}>
         {/* Header */}
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           {/* Left side: profile image + name/date */}
@@ -35,10 +40,10 @@ const PostCardSkeleton = ({ className }: { className?: string }) => {
         </CardHeader>
 
         {/* Body: text + media */}
-        <CardContent className="space-y-3 flex flex-col">
+        <CardContent className="space-y-3 h-full flex flex-col">
           <Skeleton className="h-4 w-full shrink" /> {/* text line */}
           <Skeleton className="h-4 w-3/4 shrink" /> {/* text line */}
-          <Skeleton className="h-[calc(100dvh-27rem)] sm:h-[calc(100dvh-25rem)] md:h-[calc(100dvh-21.5rem)] w-full rounded-md" />
+          <Skeleton className="min-h-60 h-full flex-1 w-full rounded-md" />
           {/* media */}
         </CardContent>
 
