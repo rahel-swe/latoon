@@ -4,9 +4,11 @@ import commentsRouter from "./comments-router";
 import likesRouter from "./likes-router";
 import savesRouter from "./saves-router";
 import sharesRouter from "./shares-router";
+import usersRouter from "./users-router";
 
 const apiRouter = Router();
 
+apiRouter.use("/users", usersRouter);
 apiRouter.use("/posts", postsRouter);
 apiRouter.use("/comments", commentsRouter);
 apiRouter.use("/likes", likesRouter);

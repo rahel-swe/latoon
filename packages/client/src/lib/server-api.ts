@@ -40,9 +40,7 @@ async function handleResponse<T>(res: Response): Promise<T> {
   const json = await res.json();
 
   if (!res.ok) {
-    const message = json?.message || `Request failed: ${res.status}`;
-    console.log(json);
-    throw new Error(message);
+    console.log(json, res.status);
   }
 
   return json.data;

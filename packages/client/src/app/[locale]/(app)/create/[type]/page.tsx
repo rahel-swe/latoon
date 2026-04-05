@@ -1,8 +1,12 @@
 import PostCreateForm from "@/src/components/post/post-create-form";
 import { CreateType } from "@/src/constants/create-items";
 import CreateHeader from "@/src/components/create-header";
+import { serverApiGet } from "@/src/lib/server-api";
+import { redirect } from "@/src/i18n/navigation";
+import { getLocale } from "next-intl/server";
+import { User } from "better-auth";
 
-const pickComponent = {
+const RENDER_FORM = {
   post: <PostCreateForm />,
   verify: <div>Verify Item Form</div>,
   help: <div>Quick Help UI</div>,
@@ -14,13 +18,25 @@ type Props = {
 };
 
 const CreatePage = async ({ params }: Props) => {
+  const locale = await getLocale();
   const { type } = await params;
-  const Component = pickComponent[type];
+  const user = await serverApiGet<User>({
+    path: "/api/users/me",
+    options: {
+      auth: true,
+    },
+  });
+
+  if (!user)
+    redirect({
+      href: "/sign-in?reason=auth",
+      locale,
+    });
 
   return (
     <>
       <CreateHeader type={type} mode={"new"} />
-      {Component}
+      {RENDER_FORM[type]}
     </>
   );
 };

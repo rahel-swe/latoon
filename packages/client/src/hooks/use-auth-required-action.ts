@@ -20,7 +20,7 @@ export const useAuthRequiredAction = () => {
   };
 
   return {
-    isAuthenticated: Boolean(data?.user),
+    isAuthenticated: Boolean(data?.user) && !isPending,
     isPending,
     user: data?.user,
     openAuthDrawer,
