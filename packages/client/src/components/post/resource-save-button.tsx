@@ -87,13 +87,13 @@ const ResourceSaveButton = ({
   };
 
   return (
-    <>
+    <div className="flex items-center">
       <Toggle
         pressed={isSaved}
         onPressedChange={handleSave}
         aria-label={isSaved ? "Unsave resource" : "Save resource"}
         className={cn(
-          "group cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground px-0 gap-1",
+          "group cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground min-w-6 px-0",
           className,
         )}
       >
@@ -104,15 +104,15 @@ const ResourceSaveButton = ({
           )}
           fill={isSaved ? "currentColor" : "none"}
         />
-        {savesCount ? (
-          <span className="text-xs">{formatNumber(savesCount)}</span>
-        ) : null}
       </Toggle>
+      {savesCount ? (
+        <span className="text-xs">{formatNumber(savesCount)}</span>
+      ) : null}
       <AuthRequiredDrawer
         open={openAuthDrawer}
         onOpenChange={setOpenAuthDrawer}
       />
-    </>
+    </div>
   );
 };
 

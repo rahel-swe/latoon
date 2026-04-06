@@ -4,23 +4,22 @@ import { cn } from "@latoon/ui/lib/utils";
 import { useSearchParams } from "next/navigation";
 import { useActiveTab } from "../hooks/use-active-tab";
 import { useMediaQuery } from "../hooks/use-media-query";
-import { authClient } from "../lib/auth-client";
 import AppHeaderContent from "./app-header-content";
 import SearchInput from "./form/search-input";
 import AppHeaderSkeleton from "./skeletons/app-header-skeleton";
 import AppDropdownMenu from "./app-dropdown-menu";
 import AppLogo from "./app-logo";
+import { useAuthRequiredAction } from "../hooks/use-auth-required-action";
 
 export const AppHeader = () => {
   const { activeTab, currentRoute } = useActiveTab();
   const isMobile = useMediaQuery("(max-width:40rem)");
-  const { isPending, data } = authClient.useSession();
+  const { isAuthenticated, isPending } = useAuthRequiredAction();
   const searchParams = useSearchParams();
   const view = searchParams.get("view");
 
   const isDetailsPage = isMobile && !activeTab && currentRoute !== "feed";
   const isMapViewOnMobile = isMobile && view === "map";
-  const isAuthenticated = Boolean(data?.user);
 
   if (isMapViewOnMobile || isDetailsPage) return null;
 
@@ -35,11 +34,11 @@ export const AppHeader = () => {
         isDetailsPage && "sticky",
       )}
     >
-      {(!isMobile || !data?.user) && (
+      {(!isMobile || !isAuthenticated) && (
         <AppLogo className="mt-1" titleClassnName="" />
       )}
 
-      {isMobile && data?.user && <AppDropdownMenu />}
+      {isMobile && isAuthenticated && <AppDropdownMenu />}
       <SearchInput className="hidden md:flex me-auto rtl:mr-2 md:max-w-90" />
       <AppHeaderContent isAuthenticated={isAuthenticated} />
     </header>

@@ -5,8 +5,16 @@ import { authorize } from "../middleware/auth-middleware";
 const postsRouter = Router();
 
 // public feeds
-postsRouter.get("/", postsController.getPostsFeed);
-postsRouter.get("/events", postsController.getEvents);
+postsRouter.get(
+  "/",
+  authorize({ allowAnonymous: true }),
+  postsController.getPostsFeed,
+);
+postsRouter.get(
+  "/events",
+  authorize({ allowAnonymous: true }),
+  postsController.getEvents,
+);
 
 // single post
 postsRouter.get(

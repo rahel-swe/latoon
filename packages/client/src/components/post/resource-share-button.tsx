@@ -58,7 +58,7 @@ const ResourceShareButton = ({
   };
 
   return (
-    <>
+    <div className="flex items-center">
       <Button
         type="button"
         variant="ghost"
@@ -66,15 +66,15 @@ const ResourceShareButton = ({
         onClick={() => setOpenShareDrawer(true)}
         aria-label="Share resource"
         className={cn(
-          "cursor-pointer hover:bg-transparent gap-1 rounded-full hover:text-foreground",
+          "cursor-pointer hover:bg-transparent min-w-6 w-min rounded-full hover:text-foreground",
           className,
         )}
       >
         <Share2 className={cn("size-5", iconClassName)} />
-        {sharesCount ? (
-          <span className="text-xs">{formatNumber(sharesCount)}</span>
-        ) : null}
       </Button>
+      {sharesCount ? (
+        <span className="text-xs">{formatNumber(sharesCount)}</span>
+      ) : null}
       <ShareDrawer
         contentToShare={contentToShare}
         open={openShareDrawer}
@@ -86,7 +86,7 @@ const ResourceShareButton = ({
         open={openAuthDrawer}
         onOpenChange={setOpenAuthDrawer}
       />
-    </>
+    </div>
   );
 };
 

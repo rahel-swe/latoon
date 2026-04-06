@@ -20,19 +20,21 @@ const PostCommentButton = ({
   };
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      aria-label="Comment on post"
-      onClick={() => router.push(`/feed/${postId}`)}
-      className="cursor-pointer gap-1 dark:hover:bg-transparent"
-    >
-      <MessageCircle
-        className="size-4.5"
-        fill={hasUserCommented ? "currentColor" : "none"}
-      />
+    <div className="flex items-center">
+      <Button
+        variant="ghost"
+        size={"icon"}
+        aria-label="Comment on post"
+        onClick={() => router.push(`/feed/${postId}`)}
+        className="cursor-pointer min-w-6 w-min dark:hover:bg-transparent"
+      >
+        <MessageCircle
+          className="size-4.5"
+          fill={hasUserCommented ? "currentColor" : "none"}
+        />
+      </Button>
       {count ? <span className="text-xs">{formatNumber(count)}</span> : null}
-    </Button>
+    </div>
   );
 };
 

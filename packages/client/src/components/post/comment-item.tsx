@@ -49,15 +49,13 @@ export const CommentItem = ({ comment, postId }: CommentItemProps) => {
           <span className="text-muted-foreground text-xs">{fullDateTime}</span>
         </header>
 
-        {/* Comment text */}
-        <TextContent text={comment.content} className="mt-2 text-[0.77rem]" />
+        <TextContent text={comment.content} className="mt-2 text-sm" />
 
-        {/* Actions */}
         {likesSummaryPending || userDataPending ? (
           <p>Pending...</p>
         ) : (
           <footer className="flex items-center justify-between gap-2 mt-2">
-            <div className="flex items-center">
+            <div className="flex items-center gap-2">
               <ResourceLikeButton
                 resourceId={comment._id}
                 resourceType="comment"

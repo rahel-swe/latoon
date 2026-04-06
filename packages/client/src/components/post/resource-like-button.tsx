@@ -76,13 +76,13 @@ const ResourceLikeButton = ({
   };
 
   return (
-    <>
+    <div className="flex items-center">
       <Toggle
         pressed={isLiked}
         onPressedChange={handleLike}
         aria-label={isLiked ? "Unlike resource" : "Like resource"}
         className={cn(
-          "group cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground gap-1 px-0",
+          "group cursor-pointer data-[state=on]:bg-transparent hover:bg-transparent hover:text-foreground min-w-6 px-0",
           className,
         )}
       >
@@ -95,15 +95,15 @@ const ResourceLikeButton = ({
           )}
           fill={isLiked ? "currentColor" : "none"}
         />
-        {likesCount ? (
-          <span className="text-xs">{formatNumber(likesCount)}</span>
-        ) : null}
       </Toggle>
+      {likesCount ? (
+        <span className="text-xs">{formatNumber(likesCount)}</span>
+      ) : null}
       <AuthRequiredDrawer
         open={openAuthDrawer}
         onOpenChange={setOpenAuthDrawer}
       />
-    </>
+    </div>
   );
 };
 

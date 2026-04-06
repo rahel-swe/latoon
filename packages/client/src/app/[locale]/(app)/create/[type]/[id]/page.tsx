@@ -28,25 +28,27 @@ type CreateParams = {
 
 const CreatePage = async ({ params }: { params: Promise<CreateParams> }) => {
   const { type, id } = await params;
-  const locale = await getLocale();
+  // const locale = await getLocale();
 
   const path = pickPath(id)[type];
   const post = await serverApiGet<Post>({
     path,
   });
 
-  const user = await serverApiGet<User>({
-    path: "/api/users/me",
-    options: {
-      auth: true,
-    },
-  });
+  // *** In Production not seding cookies but in Development do
 
-  if (user.id !== post.author._id)
-    redirect({
-      href: "/feed?reason=auth",
-      locale,
-    });
+  // const user = await serverApiGet<User>({
+  //   path: "/api/users/me",
+  //   options: {
+  //     auth: true,
+  //   },
+  // });
+
+  // if (user.id !== post.author._id)
+  //   redirect({
+  //     href: "/feed?reason=auth",
+  //     locale,
+  //   });
 
   return (
     <>
