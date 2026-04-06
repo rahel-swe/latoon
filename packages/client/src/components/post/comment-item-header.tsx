@@ -3,7 +3,7 @@ import LocaleStyledUserName from "../local-styled-username";
 
 interface CommentItemHeaderProps {
   authorName: string;
-  authorImage?: string;
+  authorImage: string;
   fullDateTime: string;
 }
 
