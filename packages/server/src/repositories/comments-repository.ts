@@ -51,7 +51,9 @@ export const commentsRepository = {
   },
 
   async updateComment(id: string, data: { content: string }) {
-    return CommentModel.findByIdAndUpdate(id, data, { new: true }).lean();
+    return CommentModel.findByIdAndUpdate(id, data, {
+      returnDocument: "after",
+    }).lean();
   },
 
   async deleteOneComment(id: string) {

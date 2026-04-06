@@ -39,8 +39,16 @@ export const createComment = async (data: CommentFormType) => {
   return res.data;
 };
 
-export const updateComment = async ({ id, ...data }: { id: string }) => {
-  const res = await apiClient.put(`/api/comments/${id}`, data);
+export const updateComment = async ({
+  id,
+  content,
+}: {
+  id: string;
+  postId: string;
+  parentId?: string;
+  content: CommentFormType["content"];
+}) => {
+  const res = await apiClient.put(`/api/comments/${id}`, { content });
   return res.data;
 };
 

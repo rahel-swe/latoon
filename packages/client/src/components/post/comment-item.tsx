@@ -1,18 +1,14 @@
-import { Comment } from "@contracts/shared/types/post-type";
-import { Button } from "@latoon/ui/components/button";
+"use client";
 
-import { Pencil, Reply, Trash } from "lucide-react";
-
+import type { Comment } from "@contracts/shared/types/post-type";
+import { useState } from "react";
 import { useLocaleDateFormatter } from "@/src/hooks/locale/use-locale-date-formatter";
-import { authClient } from "@/src/lib/auth-client";
-import { useDeleteCommentMutation } from "@/src/queries/comments-query";
-import { useLikesSummaryQuery } from "@/src/queries/likes-query";
-import { toast } from "@latoon/ui/components/sonner";
-import { useTranslations } from "next-intl";
-import CustomAvatar from "../custom-avatar";
-import LocaleStyledUserName from "../local-styled-username";
-import ResourceLikeButton from "./resource-like-button";
-import TextContent from "./text-content";
+import { useCommentItemState } from "@/src/hooks/use-comment-item-state";
+import CommentSkeleton from "../skeletons/comment-skeleton";
+import CommentEditForm from "../form/comment-edit-form";
+import CommentItemActions from "./comment-item-actions";
+import CommentItemHeader from "./comment-item-header";
+import LocaleAwareTextContent from "../locale-aware-text-content";
 
 interface CommentItemProps {
   comment: Comment;
@@ -21,81 +17,49 @@ interface CommentItemProps {
 }
 
 export const CommentItem = ({ comment, postId }: CommentItemProps) => {
-  const tCommon = useTranslations("Common");
-  const { data: userData, isPending: userDataPending } =
-    authClient.useSession();
-  const { isPending: likesSummaryPending, data: likesSummary } =
-    useLikesSummaryQuery({ resourceId: comment._id, resourceType: "comment" });
+  const [isEditing, setIsEditing] = useState(false);
   const { fullDateTime } = useLocaleDateFormatter(comment.createdAt);
-  const { mutate: deleteComment } = useDeleteCommentMutation(postId);
+  const {
+    currentUserId,
+    sessionPending,
+    likesPending,
+    likesSummaryResponse,
+    deleteComment,
+    deletePending,
+  } = useCommentItemState(comment._id, postId);
+
+  if (sessionPending || likesPending || deletePending)
+    return <CommentSkeleton />;
 
   return (
     <article id={comment._id} className="flex gap-3 px-4 py-2">
-      {/* Content */}
       <div className="flex flex-col flex-1">
-        <header className="flex items-center justify-between text-sm">
-          <div className="flex items-center gap-x-2">
-            <CustomAvatar
-              imageUrl={comment.author.image}
-              userName={comment.author.name}
-            />
-            {/* Header */}
-            <LocaleStyledUserName
-              userName={comment.author.name}
-              className="text-xs"
-            />
-          </div>
+        <CommentItemHeader
+          authorName={comment.author.name}
+          authorImage={comment.author.image}
+          fullDateTime={fullDateTime}
+        />
 
-          <span className="text-muted-foreground text-xs">{fullDateTime}</span>
-        </header>
-
-        <TextContent text={comment.content} className="mt-2 text-sm" />
-
-        {likesSummaryPending || userDataPending ? (
-          <p>Pending...</p>
+        {isEditing ? (
+          <CommentEditForm
+            comment={comment}
+            onCancel={setIsEditing}
+            onSuccess={setIsEditing}
+          />
         ) : (
-          <footer className="flex items-center justify-between gap-2 mt-2">
-            <div className="flex items-center gap-2">
-              <ResourceLikeButton
-                resourceId={comment._id}
-                resourceType="comment"
-                likesSummary={likesSummary!.data}
-                className="hover:bg-transparent"
-                iconClassName="size-4.5"
-              />
-
-              <Button
-                variant="secondary"
-                size="xs"
-                className=" text-xs font-thin text-muted-foreground cursor-pointer w-18 h-6"
-                onClick={() => toast.info(tCommon("toast.comingSoon"))}
-              >
-                <Reply className="" />
-                {tCommon("reply")}
-              </Button>
-            </div>
-            {userData?.user.id === comment.author._id && (
-              <div className="flex items-center gap-x-4">
-                <Button
-                  variant={"secondary"}
-                  size="icon-sm"
-                  className="text-xs font-thin text-muted-foreground cursor-pointer"
-                  onClick={() => toast.info(tCommon("toast.comingSoon"))}
-                >
-                  <Pencil />
-                </Button>
-                <Button
-                  variant={"secondary"}
-                  size="icon-sm"
-                  className="text-xs font-thin text-muted-foreground cursor-pointer"
-                  onClick={() => deleteComment(comment._id)}
-                >
-                  <Trash />
-                </Button>
-              </div>
-            )}
-          </footer>
+          <LocaleAwareTextContent
+            text={comment.content}
+            className="mt-2 text-sm"
+          />
         )}
+
+        <CommentItemActions
+          comment={comment}
+          isOwner={currentUserId === comment.author._id}
+          likesSummary={likesSummaryResponse!.data}
+          onDelete={() => deleteComment(comment._id)}
+          onEdit={() => setIsEditing(true)}
+        />
       </div>
     </article>
   );

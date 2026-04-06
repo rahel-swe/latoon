@@ -1,25 +1,27 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
-import { cn } from "@latoon/ui/lib/utils";
 import { useLocaleTextStyle } from "@/src/hooks/locale/use-locale-text-style";
+import { cn } from "@latoon/ui/lib/utils";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
 
-interface TextContentProps {
+interface LocaleAwareTextContentProps {
   text: string;
   maxChars?: number;
   className?: string;
 }
 
-export default function TextContent({
+const LocaleAwareTextContent = ({
   text,
   maxChars = 170,
   className,
-}: TextContentProps) {
+}: LocaleAwareTextContentProps) => {
   const [expanded, setExpanded] = useState(false);
   const { localeStyle } = useLocaleTextStyle();
+  const tCommon = useTranslations("Common");
 
   const locale = localeStyle(text);
+
   const isTruncated = text.length > maxChars;
   const displayText =
     isTruncated && !expanded ? `${text.slice(0, maxChars)} ` : text;
@@ -44,19 +46,13 @@ export default function TextContent({
         <span
           onClick={toggle}
           aria-expanded={expanded}
-          className="mt-1 cursor-pointer whitespace-nowrap border-b text-sky-400"
+          className="cursor-pointer text-sky-300"
         >
-          {expanded ? (
-            <>
-              Less <ChevronUp size={15} className="inline" />
-            </>
-          ) : (
-            <>
-              More <ChevronDown size={15} className="inline" />
-            </>
-          )}
+          {expanded ? tCommon("less") : tCommon("more")}
         </span>
       )}
     </p>
   );
-}
+};
+
+export default LocaleAwareTextContent;

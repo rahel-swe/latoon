@@ -1,3 +1,4 @@
+import { CommentFormType } from "@contracts/shared/types/post-type";
 import {
   useInfiniteQuery,
   useMutation,
@@ -14,6 +15,13 @@ import {
 } from "../services/comments-service";
 import { InfiniteCommentsQueryResponse } from "../types/post-entities";
 import { commentsKeys } from "./query-keys/comments-key";
+
+type UpdateCommentMutationInput = {
+  id: string;
+  postId: string;
+  parentId?: string;
+  content: CommentFormType["content"];
+};
 
 export const useInfiniteCommentsQuery = (postId: string) => {
   return useInfiniteQuery<InfiniteCommentsQueryResponse>({
@@ -88,9 +96,11 @@ export const useUpdateCommentMutation = () => {
   return useMutation({
     mutationKey: commentsKeys.mutation("update"),
     mutationFn: updateComment,
-    onSuccess: (_, { id }) => {
+    onSuccess: (_, { postId, parentId }: UpdateCommentMutationInput) => {
       queryClient.invalidateQueries({
-        queryKey: commentsKeys.list(id),
+        queryKey: parentId
+          ? commentsKeys.replies(parentId)
+          : commentsKeys.list(postId),
       });
     },
   });

@@ -44,6 +44,8 @@
     "copyLink": "د لینک کاپي",
     "language": "ژبه",
     "theme": "حالت",
+    "more": "نور",
+    "less": "لږ",
 
     "toast": {
       "comingSoon": "دا ځانګړتیا ژر راځي.",
@@ -271,7 +273,11 @@
       "sharePost": "د پوسټ شریکول"
     },
     "postComment": {
-      "contentPlaceholder": "خپل فکرونه شريک کړئ"
+      "contentPlaceholder": "خپل فکرونه شريک کړئ",
+      "editPlaceholder": "خپله تبصره تازه کړئ",
+      "createSuccess": "ستاسو تبصره اضافه شوه!",
+      "updateSuccess": "ستاسو تبصره تازه شوه!",
+      "updateError": "ستاسو د تبصرې تازه کول ناکام شول. بیا هڅه وکړئ."
     }
   },
   "Map": {

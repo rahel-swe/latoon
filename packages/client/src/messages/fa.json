@@ -44,6 +44,8 @@
     "copyLink": "کپی لینک",
     "language": "زبان",
     "theme": "حالت",
+    "more": "بیشتر",
+    "less": "کمتر",
 
     "toast": {
       "comingSoon": "این ویژگی به‌زودی فعال می‌شود.",
@@ -272,7 +274,11 @@
       "sharePost": "اشتراک‌گذاری پست"
     },
     "postComment": {
-      "contentPlaceholder": "افکار خود را به اشتراک بگذارید"
+      "contentPlaceholder": "افکار خود را به اشتراک بگذارید",
+      "editPlaceholder": "نظر خود را به‌روزرسانی کنید",
+      "createSuccess": "نظر شما افزوده شد!",
+      "updateSuccess": "نظر شما به‌روزرسانی شد!",
+      "updateError": "به‌روزرسانی نظر انجام نشد. لطفاً دوباره تلاش کنید."
     }
   },
 

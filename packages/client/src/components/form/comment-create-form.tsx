@@ -1,24 +1,26 @@
-import { Button } from "@latoon/ui/components/button";
-import { useAuthRequiredAction } from "@/src/hooks/use-auth-required-action";
-import UserAvatar from "../user-avatar";
-import ContentInput from "../post/content-input";
 import { FormProvider, useForm } from "react-hook-form";
-import { cn } from "@latoon/ui/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { commentSchema } from "@contracts/shared/schemas/comment-schema";
-import { useTranslations } from "next-intl";
-import { useCreateCommentMutation } from "@/src/queries/comments-query";
-import { Spinner } from "@latoon/ui/components/spinner";
 import { CommentFormType } from "@contracts/shared/types/post-type";
+import { Button } from "@latoon/ui/components/button";
+import { Spinner } from "@latoon/ui/components/spinner";
 import { toast } from "@latoon/ui/components/sonner";
+import { cn } from "@latoon/ui/lib/utils";
+import { useTranslations } from "next-intl";
+import { useCommentFormActions } from "@/src/hooks/use-comment-form-actions";
 import AuthRequiredDrawer from "../auth-required-drawer";
+import ContentInput from "../post/content-input";
+import UserAvatar from "../user-avatar";
 
-const CommentForm = ({ postId }: { postId: string }) => {
+type CommentFormProps = {
+  postId: string;
+};
+
+const CommentCreateForm = ({ postId }: CommentFormProps) => {
   const tCommon = useTranslations("Common");
   const tPostComment = useTranslations("Feed.postComment");
-  const { mutate, isPending: isCreating } = useCreateCommentMutation();
-  const { requireAuth, openAuthDrawer, setOpenAuthDrawer } =
-    useAuthRequiredAction();
+  const { isCreating, openAuthDrawer, setOpenAuthDrawer, submitComment } =
+    useCommentFormActions();
 
   const form = useForm({
     resolver: zodResolver(commentSchema),
@@ -35,17 +37,10 @@ const CommentForm = ({ postId }: { postId: string }) => {
   } = form;
 
   const onSend = async ({ content, postId }: CommentFormType) => {
-    if (!requireAuth()) return;
-
-    mutate(
-      { content, postId },
-      {
-        onSuccess() {
-          toast.success("Your comment was added!");
-          reset();
-        },
-      },
-    );
+    submitComment({ content, postId }, () => {
+      toast.success(tPostComment("createSuccess"));
+      reset();
+    });
   };
 
   return (
@@ -85,4 +80,4 @@ const CommentForm = ({ postId }: { postId: string }) => {
   );
 };
 
-export default CommentForm;
+export default CommentCreateForm;

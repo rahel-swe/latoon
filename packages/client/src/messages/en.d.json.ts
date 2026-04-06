@@ -47,6 +47,8 @@ declare const messages: {
     "copyLink": "Copy Link",
     "language": "Language",
     "theme": "Theme",
+    "more": "More",
+    "less": "Less",
 
     "toast": {
       "comingSoon": "This feature is coming soon.",
@@ -279,7 +281,11 @@ declare const messages: {
       "sharePost": "Share post"
     },
     "postComment": {
-      "contentPlaceholder": "Share your thoughts"
+      "contentPlaceholder": "Share your thoughts",
+      "editPlaceholder": "Update your comment",
+      "createSuccess": "Your comment was added!",
+      "updateSuccess": "Your comment was updated!",
+      "updateError": "Failed to update your comment. Please try again."
     }
   },
   "Map": {

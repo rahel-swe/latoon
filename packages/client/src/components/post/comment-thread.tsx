@@ -1,7 +1,8 @@
-'use client';
+"use client";
 
 import { useInfiniteCommentsQuery } from "@/src/queries/comments-query";
-import CommentForm from "../form/comment-form";
+import CommentSkeleton from "../skeletons/comment-skeleton";
+import CommentCreateForm from "../form/comment-create-form";
 import CommentItem from "./comment-item";
 
 export interface CommentsListProps {
@@ -11,28 +12,31 @@ export interface CommentsListProps {
 
 const CommentsList = ({ postId, maxDepth = 5 }: CommentsListProps) => {
   const { data, isPending } = useInfiniteCommentsQuery(postId);
-
-  if (isPending) {
-    return <p className="text-sm text-muted-foreground">Loading comments...</p>;
-  }
-
-  const comments = data?.pages.flatMap((p) => p.data) ?? [];
+  const comments = data?.pages.flatMap((page) => page.data) ?? [];
 
   return (
     <section className="w-full max-w-2xl mx-auto space-y-6 mb-12 sm:mb-0">
-      {/* Comment form */}
-      <CommentForm postId={postId} />
+      <CommentCreateForm postId={postId} />
 
-      {/* Comments */}
       <div className="divide-y divide-border">
-        {comments.map((comment) => (
-          <CommentItem
-            key={comment._id}
-            comment={comment}
-            postId={postId}
-            maxDepth={maxDepth}
-          />
-        ))}
+        {isPending ? (
+          Array.from({ length: 3 }).map((_, index) => (
+            <CommentSkeleton key={index} />
+          ))
+        ) : comments.length ? (
+          comments.map((comment) => (
+            <CommentItem
+              key={comment._id}
+              comment={comment}
+              postId={postId}
+              maxDepth={maxDepth}
+            />
+          ))
+        ) : (
+          <p className="px-4 py-6 text-sm text-muted-foreground">
+            No comments yet.
+          </p>
+        )}
       </div>
     </section>
   );
