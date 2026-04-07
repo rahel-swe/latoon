@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Client Package
 
-## Getting Started
+The `client` package is the Latoon web application built with Next.js 16 and React 19.
 
-First, run the development server:
+## Responsibilities
+
+- render the product UI
+- handle routing and layouts
+- own client-side data fetching and cache behavior
+- manage auth-aware interactions with Better Auth
+- provide translated user-facing copy
+- coordinate file uploads and media handling through Supabase-backed services
+
+## Main Stack
+
+- Next.js App Router
+- React 19
+- TanStack Query
+- `next-intl`
+- `better-auth`
+- `react-hook-form` + Zod
+- shared UI from `@latoon/ui`
+- shared types/schemas from `@contracts/shared`
+
+## Important Directories
+
+- `src/app`: routes, layouts, and route-level data orchestration
+- `src/components`: UI components and feature components
+- `src/hooks`: reusable behavior and stateful feature logic
+- `src/queries`: TanStack Query hooks and query key factories
+- `src/services`: HTTP and external-service calls
+- `src/lib`: shared client runtime helpers
+- `src/messages`: localization files
+- `src/providers`: app providers
+- `src/store`: local Zustand stores
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun run dev
+bun run build
+bun run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This package currently reads:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `NEXT_PUBLIC_BASE_URL`
+- `NEXT_PUBLIC_CLIENT_URL`
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
-## Learn More
+## Architecture Notes
 
-To learn more about Next.js, take a look at the following resources:
+### Auth
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Better Auth client setup lives in [src/lib/auth-client.ts](/D:/latoon/packages/client/src/lib/auth-client.ts).
+- Session-aware gating should reuse the existing auth-required flow instead of duplicating ad hoc checks.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Data Fetching
 
-## Deploy on Vercel
+- TanStack Query hooks live in `src/queries`.
+- Query keys should come from the corresponding query key factory.
+- Avoid duplicating query data into local `useState` unless the feature needs temporary optimistic state.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### UI Composition
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Default to one component per file.
+- Keep hooks focused on behavior and components focused on rendering.
+- If a component is intended for `asChild` composition, it must forward props and ref to the underlying element.
+
+### Translations
+
+- User-facing messages belong in `src/messages`.
+- Add translations when introducing or changing visible copy.
+
+## Current Feature Areas
+
+- authentication
+- post feed
+- comments
+- likes
+- saves
+- shares
+- create/edit post flows
+- settings and profile-oriented screens
+
+## Working Rules
+
+- match existing code style
+- avoid unrelated UI changes during behavior work
+- keep client behavior aligned with server and contracts
+- treat the implemented system as truth when requirements docs are stale

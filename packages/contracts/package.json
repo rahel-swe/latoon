@@ -5,9 +5,6 @@
   "devDependencies": {
     "@types/bun": "latest"
   },
-  "scripts": {
-    "build": "bun build ./index.tsx --outdir ./build"
-  },
   "peerDependencies": {
     "typescript": "^5"
   },

@@ -1,15 +1,26 @@
-# shared
+# Contracts Package
 
-To install dependencies:
+The `contracts` package contains shared schemas and shared types used by both the client and server.
 
-```bash
-bun install
-```
+## Responsibilities
 
-To run:
+- define shared validation schemas
+- define shared domain and payload types
+- reduce drift between client and server
 
-```bash
-bun run index.ts
-```
+## Structure
 
-This project was created using `bun init` in bun v1.3.1. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+- `src/schemas`: Zod schemas
+- `src/types`: shared TypeScript types
+
+## Exports
+
+- `@contracts/shared/schemas/*`
+- `@contracts/shared/types/*`
+
+## Working Rules
+
+- Prefer shared contracts for request and response shapes that cross package boundaries.
+- Do not overuse shared types for package-internal view models.
+- Treat this package as a boundary contract, not a dumping ground for unrelated helpers.
+- When a shared contract changes, consider both client and server impact immediately.
