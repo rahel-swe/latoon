@@ -7,10 +7,16 @@ import LocaleSwitcher from "./locale-switcher";
 import UserAvatar from "./user-avatar";
 import NotificationsDrawer from "./notifications-drawer";
 import SearchDrawer from "./search-drawer";
+import { ModeToggle } from "./mode-toggle";
 
 const AppHeaderEnd = () => {
   return (
     <div className="flex items-center gap-x-2 sm:gap-x-0 border sm:border-0 sm:bg-transparent backdrop-blur-xl px-3 sm:px-0 py-1.5 rounded-full bg-secondary/50 divide-x sm:divide-x-0">
+      <ModeToggle
+        className="hidden sm:flex me-4"
+        labelClassName="px-1 py-0.5 text-xs border-none hover:bg-transparent"
+        iconSize={22}
+      />
       <LocaleSwitcher className="hidden sm:flex me-2 py-5 rounded-xl" />
       <Link href={"/settings"} className="hidden sm:block">
         <Button

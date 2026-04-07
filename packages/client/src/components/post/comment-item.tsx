@@ -47,19 +47,20 @@ export const CommentItem = ({ comment, postId }: CommentItemProps) => {
             onSuccess={setIsEditing}
           />
         ) : (
-          <LocaleAwareTextContent
-            text={comment.content}
-            className="mt-2 text-sm"
-          />
+          <>
+            <LocaleAwareTextContent
+              text={comment.content}
+              className="mt-2 text-sm"
+            />
+            <CommentItemActions
+              comment={comment}
+              isOwner={currentUserId === comment.author._id}
+              likesSummary={likesSummaryResponse!.data}
+              onDelete={() => deleteComment(comment._id)}
+              onEdit={() => setIsEditing(true)}
+            />
+          </>
         )}
-
-        <CommentItemActions
-          comment={comment}
-          isOwner={currentUserId === comment.author._id}
-          likesSummary={likesSummaryResponse!.data}
-          onDelete={() => deleteComment(comment._id)}
-          onEdit={() => setIsEditing(true)}
-        />
       </div>
     </article>
   );

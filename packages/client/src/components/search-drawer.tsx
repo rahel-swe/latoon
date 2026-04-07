@@ -23,7 +23,7 @@ const SearchDrawer = () => {
         <Button
           variant={"ghost"}
           size="icon-lg"
-          className="dark:hover:bg-secondary/0 hover:bg-secondary/0 text-muted-foreground rounded-none md:hidden"
+          className="dark:hover:bg-secondary/0 hover:bg-secondary/0 text-muted-foreground rounded-none lg:hidden"
         >
           <Search className="size-6" />
         </Button>

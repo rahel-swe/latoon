@@ -57,6 +57,7 @@ const PostForm = ({
         )}
       >
         <ContentInput
+          className="shadow-none"
           isSending={isSubmitting}
           placeholder={tCreate("PostForm.placeholder")}
         />

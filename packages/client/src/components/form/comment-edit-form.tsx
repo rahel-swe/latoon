@@ -65,7 +65,7 @@ const CommentEditForm = ({
         <ContentInput
           isSending={isSubmitting || isPending}
           placeholder={tPostComment("editPlaceholder")}
-          className="text-sm py-2 wrap-break-word scrollbar-none max-h-50 overflow-y-auto min-h-4"
+          className="text-sm py-2 wrap-break-word whitespace-pre-wrap scrollbar-none max-h-50 overflow-y-auto min-h-4 shadow-none"
         />
 
         <div className="mt-2 flex items-center justify-end gap-2">

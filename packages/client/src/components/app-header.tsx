@@ -4,12 +4,13 @@ import { cn } from "@latoon/ui/lib/utils";
 import { useSearchParams } from "next/navigation";
 import { useActiveTab } from "../hooks/use-active-tab";
 import { useMediaQuery } from "../hooks/use-media-query";
-import AppHeaderContent from "./app-header-content";
 import SearchInput from "./form/search-input";
 import AppHeaderSkeleton from "./skeletons/app-header-skeleton";
 import AppDropdownMenu from "./app-dropdown-menu";
 import AppLogo from "./app-logo";
 import { useAuthRequiredAction } from "../hooks/use-auth-required-action";
+import AppHeaderEnd from "./app-header-end";
+import AppHeaderAuthButtons from "./app-header-auth-buttons";
 
 export const AppHeader = () => {
   const { activeTab, currentRoute } = useActiveTab();
@@ -29,7 +30,7 @@ export const AppHeader = () => {
     <header
       className={cn(
         "flex gap-3 items-center justify-between sm:gap-2",
-        "h-18 ps-3.5 pe-2.5 sm:px-5 w-full transition-all ",
+        "h-18 sm:h-16 ps-3.5 pe-2.5 sm:px-5 w-full transition-all ",
         "fixed sm:sticky sm:top-0 z-40",
         isDetailsPage && "sticky",
       )}
@@ -39,8 +40,8 @@ export const AppHeader = () => {
       )}
 
       {isMobile && isAuthenticated && <AppDropdownMenu />}
-      <SearchInput className="hidden md:flex me-auto rtl:mr-2 md:max-w-90" />
-      <AppHeaderContent isAuthenticated={isAuthenticated} />
+      <SearchInput className="hidden lg:flex me-auto rtl:mr-2 md:max-w-90" />
+      {isAuthenticated ? <AppHeaderEnd /> : <AppHeaderAuthButtons />}
     </header>
   );
 };
