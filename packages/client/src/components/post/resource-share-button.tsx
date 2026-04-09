@@ -4,7 +4,7 @@ import { useShareResourceMutation } from "@/src/queries/shares-query";
 import { ShareSummary } from "@/src/services/shares-service";
 import { Button } from "@latoon/ui/components/button";
 import { cn } from "@latoon/ui/lib/utils";
-import { ShareChannel } from "@contracts/shared/types/post-type";
+import type { ShareChannel } from "@contracts/shared/types/interaction-type";
 import { ResourceType } from "@contracts/shared/types/resource-type";
 import { Share2 } from "lucide-react";
 import { useState } from "react";
@@ -91,3 +91,4 @@ const ResourceShareButton = ({
 };
 
 export default ResourceShareButton;
+

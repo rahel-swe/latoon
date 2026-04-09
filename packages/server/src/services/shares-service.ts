@@ -1,5 +1,5 @@
 import type { ResourceType } from "@contracts/shared/types/resource-type";
-import type { ShareChannel } from "@contracts/shared/types/post-type";
+import type { ShareChannel } from "@contracts/shared/types/interaction-type";
 import { getRequestContext } from "../context/request-context";
 import { BadRequestError } from "../errors/bad-request-error";
 import { sharesRepository } from "../repositories/shares-repository";

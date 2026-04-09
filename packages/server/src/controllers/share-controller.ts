@@ -1,5 +1,5 @@
 import type { ResourceType } from "@contracts/shared/types/resource-type";
-import type { ShareChannel } from "@contracts/shared/types/post-type";
+import type { ShareChannel } from "@contracts/shared/types/interaction-type";
 import { BadRequestError } from "../errors/bad-request-error";
 import { sharesService } from "../services/shares-service";
 import { asyncHandler } from "../utils/async-handler";

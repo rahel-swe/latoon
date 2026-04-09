@@ -1,7 +1,7 @@
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { commentSchema } from "@contracts/shared/schemas/comment-schema";
-import { CommentFormType } from "@contracts/shared/types/post-type";
+import type { CommentFormType } from "@contracts/shared/types/comment-type";
 import { Button } from "@latoon/ui/components/button";
 import { Spinner } from "@latoon/ui/components/spinner";
 import { toast } from "@latoon/ui/components/sonner";
@@ -81,3 +81,4 @@ const CommentCreateForm = ({ postId }: CommentFormProps) => {
 };
 
 export default CommentCreateForm;
+

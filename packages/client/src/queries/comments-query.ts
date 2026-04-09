@@ -1,4 +1,4 @@
-import { CommentFormType } from "@contracts/shared/types/post-type";
+import type { CommentFormType } from "@contracts/shared/types/comment-type";
 import {
   useInfiniteQuery,
   useMutation,
@@ -120,3 +120,4 @@ export const useDeleteCommentMutation = (postId: string) => {
     },
   });
 };
+

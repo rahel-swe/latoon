@@ -1,4 +1,5 @@
-import { Comment, Post } from "@contracts/shared/types/post-type";
+import type { Post } from "@contracts/shared/types/post-type";
+import type { Comment } from "@contracts/shared/types/comment-type";
 
 export type PostsFilterQueryType = {
   cursor?: unknown;
@@ -24,3 +25,4 @@ export type InfiniteCommentsQueryResponse = {
     limit: number;
   };
 };
+

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Comment } from "@contracts/shared/types/post-type";
+import type { Comment } from "@contracts/shared/types/comment-type";
 import { useState } from "react";
 import { useLocaleDateFormatter } from "@/src/hooks/locale/use-locale-date-formatter";
 import { useCommentItemState } from "@/src/hooks/use-comment-item-state";

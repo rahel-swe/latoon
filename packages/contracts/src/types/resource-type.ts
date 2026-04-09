@@ -1,13 +1,4 @@
-export type ResourceType =
-  | "post"
-  | "comment"
-  | "reply"
-  | "document"
-  | "directory"
-  | "help"
-  | "event"
-  | "item"
-  | "media"
-  | "user"
-  | "message"
-  | "notification";
+import type z from "zod";
+import type { resourceTypeSchema } from "../schemas/resource-schema";
+
+export type ResourceType = z.infer<typeof resourceTypeSchema>;

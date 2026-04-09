@@ -1,5 +1,5 @@
 import apiClient from "@/src/lib/api-client";
-import { CommentFormType } from "@contracts/shared/types/post-type";
+import type { CommentFormType } from "@contracts/shared/types/comment-type";
 import {
   CommentSummaryResponse as CommentSummaryResponse,
   CommentResponse,
@@ -56,3 +56,4 @@ export const deleteComment = async (id: string) => {
   const res = await apiClient.delete(`/api/comments/${id}`);
   return res.data;
 };
+

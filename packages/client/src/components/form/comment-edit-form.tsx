@@ -2,7 +2,10 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { commentSchema } from "@contracts/shared/schemas/comment-schema";
-import { Comment, CommentFormType } from "@contracts/shared/types/post-type";
+import type {
+  Comment,
+  CommentFormType,
+} from "@contracts/shared/types/comment-type";
 import { Button } from "@latoon/ui/components/button";
 import { Spinner } from "@latoon/ui/components/spinner";
 import { toast } from "@latoon/ui/components/sonner";

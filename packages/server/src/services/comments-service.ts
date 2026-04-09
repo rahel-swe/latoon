@@ -1,4 +1,4 @@
-import type { CommentFormType } from "@contracts/shared/types/post-type";
+import type { CommentFormType } from "@contracts/shared/types/comment-type";
 import { getRequestContext } from "../context/request-context";
 import { AppError } from "../errors/app-error";
 import { BadRequestError } from "../errors/bad-request-error";

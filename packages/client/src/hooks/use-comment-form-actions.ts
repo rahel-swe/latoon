@@ -1,4 +1,4 @@
-import { CommentFormType } from "@contracts/shared/types/post-type";
+import type { CommentFormType } from "@contracts/shared/types/comment-type";
 import { useAuthRequiredAction } from "@/src/hooks/use-auth-required-action";
 import { useCreateCommentMutation } from "@/src/queries/comments-query";
 
@@ -22,3 +22,4 @@ export const useCommentFormActions = () => {
     submitComment,
   };
 };
+

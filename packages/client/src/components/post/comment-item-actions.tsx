@@ -1,4 +1,4 @@
-import type { Comment } from "@contracts/shared/types/post-type";
+import type { Comment } from "@contracts/shared/types/comment-type";
 import { Button } from "@latoon/ui/components/button";
 import { toast } from "@latoon/ui/components/sonner";
 import { Pencil, Reply, Trash } from "lucide-react";
@@ -69,3 +69,4 @@ const CommentItemActions = ({
 };
 
 export default CommentItemActions;
+

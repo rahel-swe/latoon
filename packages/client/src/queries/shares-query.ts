@@ -1,4 +1,4 @@
-import { ShareChannel } from "@contracts/shared/types/post-type";
+import type { ShareChannel } from "@contracts/shared/types/interaction-type";
 import { ResourceType } from "@contracts/shared/types/resource-type";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -50,3 +50,4 @@ export const useShareResourceMutation = (resourceType: ResourceType) => {
     },
   });
 };
+

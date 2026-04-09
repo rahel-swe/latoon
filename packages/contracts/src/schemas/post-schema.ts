@@ -1,32 +1,6 @@
-import z from "zod";
-import { locationSchema, mediaSchema } from "./entities-schema";
+import { postBaseSchema } from "./post-fields-schema";
 
-// Base schema
-const baseSchema = z.object({
-  event: z.boolean(),
-  type: z
-    .enum([
-      "traffic",
-      "announcement",
-      "news",
-      "event",
-      "service_update",
-      "safety_notice",
-      "question",
-      "offer_help",
-      "market",
-      "community_report",
-      "info",
-    ])
-    .optional(),
-  content: z.string().optional(),
-  location: locationSchema.optional(),
-  media: z.array(mediaSchema).optional(),
-  status: z.enum(["active", "resolved", "archived"]).optional(),
-});
-
-// Conditional refinement
-export const postSchema = baseSchema
+export const postSchema = postBaseSchema
   .refine(
     (data) => !!(data.content?.trim() || (data.media && data.media.length > 0)),
     {

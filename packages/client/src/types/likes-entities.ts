@@ -1,4 +1,4 @@
-import { Like } from "@contracts/shared/types/post-type";
+import type { Like } from "@contracts/shared/types/interaction-type";
 import { ResourceType } from "@contracts/shared/types/resource-type";
 
 export type LikeQueryParams = {
@@ -23,3 +23,4 @@ export type LikesSummaryResponse = {
   success: boolean;
   data: LikesSummary;
 };
+

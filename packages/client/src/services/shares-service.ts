@@ -1,5 +1,5 @@
 import apiClient from "@/src/lib/api-client";
-import { ShareChannel } from "@contracts/shared/types/post-type";
+import type { ShareChannel } from "@contracts/shared/types/interaction-type";
 import { ResourceType } from "@contracts/shared/types/resource-type";
 
 export type ShareSummary = { count: number };
@@ -40,3 +40,4 @@ export const shareResource = async (
   );
   return res.data;
 };
+

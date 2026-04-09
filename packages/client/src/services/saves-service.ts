@@ -1,5 +1,5 @@
 import apiClient from "@/src/lib/api-client";
-import { Save } from "@contracts/shared/types/post-type";
+import type { Save } from "@contracts/shared/types/interaction-type";
 import { ResourceType } from "@contracts/shared/types/resource-type";
 
 export type SaveSummary = { count: number; hasUserSaved: boolean };
@@ -50,3 +50,4 @@ export const unsaveResource = async (
   );
   return res.data;
 };
+

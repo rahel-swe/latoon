@@ -1,6 +1,6 @@
 "use client";
 
-import { Like } from "@contracts/shared/types/post-type";
+import type { Like } from "@contracts/shared/types/interaction-type";
 import {
   AvatarGroup,
   Avatar,
@@ -69,3 +69,4 @@ const LikesAvatars = ({ resourceParams, hasMedia }: LikesAvatarsProps) => {
 };
 
 export default LikesAvatars;
+

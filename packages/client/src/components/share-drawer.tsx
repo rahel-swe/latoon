@@ -1,6 +1,6 @@
 "use client";
 
-import type { ShareChannel } from "@contracts/shared/types/post-type";
+import type { ShareChannel } from "@contracts/shared/types/interaction-type";
 import { Button } from "@latoon/ui/components/button";
 import {
   Drawer,
@@ -136,3 +136,4 @@ export const ShareDrawer: React.FC<ShareDrawerProps> = ({
   );
 };
 export default ShareDrawer;
+

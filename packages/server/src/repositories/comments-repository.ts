@@ -1,5 +1,5 @@
 import type { SortOrder } from "@contracts/shared/types/entities-type";
-import type { CommentFormType } from "@contracts/shared/types/post-type";
+import type { CommentFormType } from "@contracts/shared/types/comment-type";
 import { CommentModel } from "../models/comment-model";
 
 export const commentsRepository = {
