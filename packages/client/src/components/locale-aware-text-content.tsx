@@ -46,6 +46,7 @@ const LocaleAwareTextContent = ({
         <span
           onClick={toggle}
           aria-expanded={expanded}
+          data-prevent-post-navigation="true"
           className="cursor-pointer text-sky-300"
         >
           {expanded ? tCommon("less") : tCommon("more")}

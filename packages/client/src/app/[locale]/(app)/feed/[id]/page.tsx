@@ -22,7 +22,7 @@ const PostDetailsPage = async ({ params }: { params: { id: string } }) => {
       )}
     >
       <PageNavigationHeader title="Post Details" />
-      <PostCard post={data} />
+      <PostCard post={data} enableDetailNavigation={false} />
       <CommentsList postId={id} />
     </div>
   );

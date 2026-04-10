@@ -22,7 +22,11 @@ const MediaPreviewDialog = ({
   onOpenChange,
 }: MediaPreviewDialogProps) => {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      data-prevent-post-navigation="true"
+    >
       <DialogContent
         showCloseButton={false}
         className="max-w-screen bg-transparent border-0 shadow-none px-2 max-h-dvh h-full sm:max-w-screen md:max-w-screen flex flex-col items-center justify-center"

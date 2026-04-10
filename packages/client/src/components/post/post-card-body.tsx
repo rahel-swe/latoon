@@ -9,18 +9,43 @@ import LocaleAwareTextContent from "../locale-aware-text-content";
 
 interface PostBodyProps {
   post: Post;
+  enableDetailNavigation?: boolean;
 }
 
-const PostCardBody = ({ post }: PostBodyProps) => {
+const INTERACTIVE_SELECTOR = [
+  "a",
+  "button",
+  "input",
+  "select",
+  "textarea",
+  "label",
+  "summary",
+  "video",
+  "image",
+  "[role='button']",
+  "[role='link']",
+  "[data-prevent-post-navigation='true']",
+].join(", ");
+
+const PostCardBody = ({
+  post,
+  enableDetailNavigation = true,
+}: PostBodyProps) => {
   const { content, media, status } = post;
   const hasMedia = Boolean(media?.length);
   const router = useBProgressRouter();
 
+  const handleNavigateToDetails = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!enableDetailNavigation) return;
+
+    const target = event.target as HTMLElement | null;
+    if (target?.closest(INTERACTIVE_SELECTOR)) return;
+
+    router.push(`/feed/${post._id}`);
+  };
+
   return (
-    <CardContent
-      className="relative grid"
-      onClick={() => router.push(`/feed/${post._id}`)}
-    >
+    <CardContent className="relative grid" onClick={handleNavigateToDetails}>
       <LocaleAwareTextContent
         text={content}
         className={hasMedia ? "mb-4 mt-1" : "mt-1"}

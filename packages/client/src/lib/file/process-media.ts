@@ -13,9 +13,7 @@ export const processMedia = async (
   role: ImageRole,
   maxFileSizeBytes?: number,
 ): Promise<ProcessMediaResult> => {
-  if (!filesInput?.length) {
-    return { previews: [], rejected: [] };
-  }
+  if (!filesInput?.length) return { previews: [], rejected: [] };
 
   const files = Array.from(filesInput);
 

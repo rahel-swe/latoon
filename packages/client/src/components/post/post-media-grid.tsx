@@ -44,6 +44,7 @@ const PostMediaGrid = ({ media }: { media?: AppFile[] }) => {
             <div
               key={file.key}
               className={`relative ${threeLayout}`}
+              data-prevent-post-navigation="true"
               onClick={(e) => {
                 e.stopPropagation();
                 setOpen(true);

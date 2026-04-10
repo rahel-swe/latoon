@@ -6,24 +6,36 @@ import { AppFile } from "@contracts/shared/types/entities-type";
 import { InputGroupButton } from "@latoon/ui/components/input-group";
 import { toast } from "@latoon/ui/components/sonner";
 import { ImageIcon } from "lucide-react";
-import React, { useRef } from "react";
+import React, { ReactNode, useCallback, useRef } from "react";
 
 export type Context = "post" | "comment";
 
 const maxFileSizeBytes = 6 * 1024 * 1024;
 
 export type MediaPickerProps = {
-  isSubmitting: boolean;
-  imageRole?: ImageRole;
+  disabled: boolean;
   onMediaChange: (media: AppFile[]) => void;
+  imageRole?: ImageRole;
+  pickerTrigger?: (props: { open: () => void; disabled: boolean }) => ReactNode;
+  accept?: "image/*,video/*" | "video/*" | "image/*";
+  multiple?: boolean;
+  ariaLabel?: string;
 };
 
 const MediaPicker = ({
   onMediaChange,
-  isSubmitting,
+  disabled,
+  pickerTrigger,
   imageRole = "post",
+  accept = "image/*,video/*",
+  multiple = true,
+  ariaLabel = "Add media",
 }: MediaPickerProps) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  const openPicker = useCallback(() => {
+    inputRef.current?.click();
+  }, []);
 
   const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
@@ -34,9 +46,8 @@ const MediaPicker = ({
       maxFileSizeBytes,
     );
 
-    if (rejected.length) {
+    if (rejected.length)
       toast.error(`${rejected.length} file(s) exceed size limit`);
-    }
 
     if (!rejected.length && !previews.length) {
       toast.error("No valid files selected");
@@ -44,7 +55,6 @@ const MediaPicker = ({
     }
 
     onMediaChange(previews);
-
     e.target.value = "";
   };
 
@@ -53,21 +63,29 @@ const MediaPicker = ({
       <input
         ref={inputRef}
         type="file"
-        accept="image/*,video/*"
-        multiple
+        accept={accept}
+        multiple={multiple}
         hidden
         onChange={handleChange}
       />
 
-      <InputGroupButton
-        variant="outline"
-        size="icon-sm"
-        onClick={() => inputRef.current?.click()}
-        disabled={isSubmitting}
-        aria-label="Add media"
-      >
-        <ImageIcon />
-      </InputGroupButton>
+      {pickerTrigger ? (
+        // eslint-disable-next-line react-hooks/refs
+        pickerTrigger({
+          open: openPicker,
+          disabled,
+        })
+      ) : (
+        <InputGroupButton
+          variant="outline"
+          size="icon-sm"
+          onClick={openPicker}
+          disabled={disabled}
+          aria-label={ariaLabel}
+        >
+          <ImageIcon />
+        </InputGroupButton>
+      )}
     </>
   );
 };

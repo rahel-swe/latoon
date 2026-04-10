@@ -86,6 +86,7 @@ const PostForm = ({
         isSubmitting={isSubmitting}
         onMediaChange={prepend}
         contentLength={watch("content")?.length ?? 0}
+        isEvent={watch("event")}
       />
     </FormProvider>
   );

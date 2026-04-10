@@ -8,9 +8,14 @@ import { cn } from "@latoon/ui/lib/utils";
 export type PostCardProps = {
   post: Post;
   className?: string;
+  enableDetailNavigation?: boolean;
 };
 
-const PostCard = ({ post, className }: PostCardProps) => {
+const PostCard = ({
+  post,
+  className,
+  enableDetailNavigation = true,
+}: PostCardProps) => {
   const hasMedia = post.media && post.media?.length > 0 ? true : false;
 
   return (
@@ -21,7 +26,10 @@ const PostCard = ({ post, className }: PostCardProps) => {
       )}
     >
       <PostCardHeader post={post} />
-      <PostCardBody post={post} />
+      <PostCardBody
+        post={post}
+        enableDetailNavigation={enableDetailNavigation}
+      />
       <PostCardFooter postId={post._id} hasMedia={hasMedia} />
     </Card>
   );
