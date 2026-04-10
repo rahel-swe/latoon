@@ -87,5 +87,6 @@ const ServiceSchema = new Schema(
 );
 
 ServiceSchema.index({ name: "text", category: "text", address: "text" });
+ServiceSchema.index({ category: 1 });
 
 export const ServiceModel = mongoose.model("Service", ServiceSchema);

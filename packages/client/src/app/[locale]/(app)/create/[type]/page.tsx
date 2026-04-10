@@ -18,20 +18,14 @@ type Props = {
 };
 
 const CreatePage = async ({ params }: Props) => {
-  const locale = await getLocale();
+  // const locale = await getLocale();
   const { type } = await params;
-  const user = await serverApiGet<User>({
-    path: "/api/users/me",
-    options: {
-      auth: true,
-    },
-  });
-
-  if (!user)
-    redirect({
-      href: "/sign-in?reason=auth",
-      locale,
-    });
+  // const user = await serverApiGet<User>({
+  //   path: "/api/users/me",
+  //   options: {
+  //     auth: true,
+  //   },
+  // });
 
   return <>{RENDER_FORM[type]}</>;
 };
