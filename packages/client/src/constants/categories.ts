@@ -1,4 +1,4 @@
-import { DirectoryCategoryType } from "@contracts/shared/types/directory-type";
+import { ServiceCategoryType } from "@contracts/shared/types/service-type";
 import { EventType } from "@contracts/shared/types/post-type";
 import {
   AlertCircle,
@@ -10,7 +10,7 @@ import {
   Users,
 } from "lucide-react";
 
-type FilterOptionValue = "all" | EventType | DirectoryCategoryType;
+type FilterOptionValue = "all" | EventType | ServiceCategoryType;
 
 export type SingleSelectFilterOption = {
   value: FilterOptionValue;
@@ -70,7 +70,7 @@ export const postTypeOptions: SingleSelectFilterOption[] = [
   },
 ];
 
-export const directoryCategoriesSelectItems: SingleSelectFilterOption[] = [
+export const SERVICE_CATEGORIES_FILTER: SingleSelectFilterOption[] = [
   {
     label: "All",
     value: "all",

@@ -69,8 +69,10 @@ declare const messages: {
     "reply": "Reply",
     "document": "Document",
     "directory": "Directory",
+    "service": "Service",
     "help": "Help",
     "event": "Event",
+    "add": "Add",
     "item": "Item",
     "media": "Media",
     "user": "User",
@@ -184,9 +186,9 @@ declare const messages: {
         "new": "Verify Item",
         "edit": "Edit Item"
       },
-      "directory": {
-        "new": "New Directory",
-        "edit": "Edit Directory"
+      "service": {
+        "new": "New Service",
+        "edit": "Edit Service"
       },
       "help": {
         "new": "Offer/Request Help",
@@ -204,8 +206,8 @@ declare const messages: {
         "title": "Verify Item",
         "description": "Submit docs or report lost / found."
       },
-      "directory": {
-        "title": "Add Directory",
+      "service": {
+        "title": "Add Service",
         "description": "Add or update a public listing."
       },
       "help": {
@@ -223,8 +225,8 @@ declare const messages: {
     "submitButton": {
       "post": "Post",
       "verify": "Verify",
-      "directory": "Directory",
-      "help": "Help"
+      "service": "Add",
+      "help": "Send"
     },
     "locationDialog": {
       "title": "Location Settings",

@@ -7,10 +7,7 @@ export const useActiveTab = () => {
   const pathname = usePathname();
   const isMobile = useMediaQuery("(max-width: 640px)");
 
-  const currentRoute = useMemo(
-    () => pathname.split("/").pop() ?? "",
-    [pathname],
-  );
+  const currentRoute = useMemo(() => pathname.split("/")[1] ?? "", [pathname]);
 
   const tabs = isMobile ? TABS_ITEMS : SIDEBAR_ITEMS;
   const tabsMap = useMemo(

@@ -6,7 +6,7 @@ import {
   Pencil,
 } from 'lucide-react';
 
-export type CreateType = 'post' | 'verify' | 'directory' | 'help';
+export type CreateType = 'post' | 'verify' | 'service' | 'help';
 
 type MenuItem = {
   href: `/create/${CreateType}`;
@@ -26,9 +26,9 @@ export const CREATE_ITEMS: MenuItem[] = [
     type: 'verify',
   },
   {
-    href: '/create/directory',
+    href: '/create/service',
     icon: Landmark,
-    type: 'directory',
+    type: 'service',
   },
   {
     href: '/create/help',

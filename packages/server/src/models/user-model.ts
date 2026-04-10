@@ -16,7 +16,7 @@ const UserSchema = new Schema(
     },
     verificationStatus: {
       type: String,
-      enum: ['pending', 'verified', 'rejected'],
+      enum: ['pending', 'verified', 'unverified'],
       default: 'pending',
     },
   },

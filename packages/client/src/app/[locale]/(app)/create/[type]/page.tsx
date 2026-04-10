@@ -5,12 +5,13 @@ import { serverApiGet } from "@/src/lib/server-api";
 import { redirect } from "@/src/i18n/navigation";
 import { getLocale } from "next-intl/server";
 import { User } from "better-auth";
+import ServiceForm from "@/src/components/form/service-form";
 
 const RENDER_FORM = {
   post: <PostCreateForm />,
   verify: <div>Verify Item Form</div>,
+  service: <ServiceForm />,
   help: <div>Quick Help UI</div>,
-  directory: <div>Directory Form</div>,
 };
 
 type Props = {

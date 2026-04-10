@@ -5,7 +5,7 @@ export const resourceTypeSchema = z.enum([
   "comment",
   "reply",
   "document",
-  "directory",
+  "service",
   "help",
   "event",
   "item",

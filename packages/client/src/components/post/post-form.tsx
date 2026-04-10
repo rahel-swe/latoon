@@ -43,6 +43,7 @@ const PostForm = ({
     control,
   });
 
+  // After success or fail the provided toast message
   useEffect(() => {
     if (toastMessage) toast.info(toastMessage, { duration: 3000 });
   }, [toastMessage]);

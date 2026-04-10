@@ -1,24 +1,7 @@
 import mongoose, { Schema, Document } from 'mongoose';
+import { ServiceCategoryType } from '@contracts/shared/types/service-type';
 
-export type DirectoryType =
-  | 'hospital'
-  | 'police'
-  | 'office'
-  | 'school'
-  | 'university'
-  | 'ngo'
-  | 'other';
-
-export interface IDirectory extends Document {
-  name: string;
-  type: DirectoryType;
-  phone?: string;
-  email?: string;
-  address?: string;
-  isActive: boolean;
-}
-
-const DirectorySchema = new Schema<IDirectory>(
+const ServiceSchema = new Schema(
   {
     name: {
       type: String,
@@ -26,18 +9,9 @@ const DirectorySchema = new Schema<IDirectory>(
       trim: true,
       index: true,
     },
-
-    type: {
+    category: {
       type: String,
-      enum: [
-        'hospital',
-        'police',
-        'office',
-        'school',
-        'university',
-        'ngo',
-        'other',
-      ],
+      enum: Object.values(ServiceCategoryType),
       required: true,
       index: true,
     },

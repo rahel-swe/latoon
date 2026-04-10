@@ -15,7 +15,12 @@ const PostCardSkeleton = ({ className }: { className?: string }) => {
         className,
       )}
     >
-      <Card className={cn("w-full h-full border-0 sm:border", className)}>
+      <Card
+        className={cn(
+          "w-full h-full bg-background sm:bg-card border-0 sm:border",
+          className,
+        )}
+      >
         {/* Header */}
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           {/* Left side: profile image + name/date */}

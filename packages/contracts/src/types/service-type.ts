@@ -1,6 +1,8 @@
-import type { Location } from "./entities-type";
+import z from "zod";
+import type { Location, VerificationStatus } from "./entities-type";
+import { serviceSchema } from "../schemas/service-schema";
 
-export type DirectoryCategoryType =
+export type ServiceCategoryType =
   | "school"
   | "university"
   | "police-office"
@@ -9,14 +11,16 @@ export type DirectoryCategoryType =
   | "government-office"
   | "library"
   | "transportation"
-  | "utility-service" // electricity, water, telecom
+  | "utility-service"
   | "emergency-hotline"
+  | "health-center"
+  | "education-center"
   | "other";
 
-export type Directory = {
+export type Service = {
   _id: string;
   name: string;
-  category: DirectoryCategoryType;
+  category: ServiceCategoryType;
   address: string;
   location?: Location;
   contact: {
@@ -31,9 +35,11 @@ export type Directory = {
     };
   };
   description?: string;
-  availability?: string; // e.g. "24/7", "Mon-Fri 8am-5pm"
+  availability?: string; // e.g. "24/7", "Sun-Thu 8am-5pm"
   coverageArea?: string; // e.g. "Kabul City", "Nationwide"
-  verificationStatus?: "verified" | "pending" | "unverified";
+  verificationStatus?: VerificationStatus;
   createdAt: Date;
   updatedAt: Date;
 };
+
+export type ServiceFormType = z.infer<typeof serviceSchema>

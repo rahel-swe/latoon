@@ -11,14 +11,14 @@ const pickPath = (id: string) => ({
   post: `/api/posts/${id}`,
   verify: `/api/verify/${id}`,
   help: `/api/help`,
-  directory: `/api/directory/${id}`,
+  service: `/api/service/${id}`,
 });
 
 const RENDER_FORM = ({ data }: { data: Post }) => ({
   post: <PostEditForm post={data} />,
   verify: <div>Verify Item Form</div>,
   help: <div>Quick Help UI</div>,
-  directory: <div>Directory Form</div>,
+  service: <div>Service Form</div>,
 });
 
 type CreateParams = {
