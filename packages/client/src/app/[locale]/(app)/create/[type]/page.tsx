@@ -1,11 +1,10 @@
+import ServiceForm from "@/src/components/form/service-form";
 import PostCreateForm from "@/src/components/post/post-create-form";
 import { CreateType } from "@/src/constants/create-items";
-import CreateHeader from "@/src/components/create-header";
-import { serverApiGet } from "@/src/lib/server-api";
 import { redirect } from "@/src/i18n/navigation";
-import { getLocale } from "next-intl/server";
+import { serverApiGet } from "@/src/lib/server-api";
 import { User } from "better-auth";
-import ServiceForm from "@/src/components/form/service-form";
+import { getLocale } from "next-intl/server";
 
 const RENDER_FORM = {
   post: <PostCreateForm />,
@@ -34,12 +33,7 @@ const CreatePage = async ({ params }: Props) => {
       locale,
     });
 
-  return (
-    <>
-      <CreateHeader type={type} mode={"new"} />
-      {RENDER_FORM[type]}
-    </>
-  );
+  return <>{RENDER_FORM[type]}</>;
 };
 
 export default CreatePage;

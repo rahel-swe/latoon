@@ -4,23 +4,33 @@ import PostForm from "./post-form";
 import { usePostEditForm } from "@/src/hooks/use-post-edit";
 import { Post } from "@contracts/shared/types/post-type";
 import { useState } from "react";
+import CreateHeader from "../create-header";
 
 const PostEditForm = ({ post }: { post: Post }) => {
   const [fileKeysToRemove, setFileKeysToRemove] = useState<string[]>([]);
   const { form, commitPostChanges, editMessage, isUploading, isUpdating } =
     usePostEditForm(post, fileKeysToRemove);
+  const { isSubmitting, isDirty, isValid } = form.formState;
 
   return (
-    <PostForm
-      form={form}
-      commitPostChanges={commitPostChanges}
-      toastMessage={editMessage}
-      isUploading={isUploading}
-      isUpdating={isUpdating}
-      onSetFileKeysToRemove={(key) =>
-        setFileKeysToRemove((prev) => [...prev, key])
-      }
-    />
+    <>
+      <CreateHeader
+        type={"post"}
+        mode={"edit"}
+        disabled={!isDirty || !isValid}
+        commitPostChanges={commitPostChanges}
+        isSubmitting={isUpdating || isUpdating || isSubmitting}
+      />
+      <PostForm
+        form={form}
+        toastMessage={editMessage}
+        isUploading={isUploading}
+        isUpdating={isUpdating}
+        onSetFileKeysToRemove={(key) =>
+          setFileKeysToRemove((prev) => [...prev, key])
+        }
+      />
+    </>
   );
 };
 

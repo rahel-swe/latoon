@@ -1,20 +1,17 @@
 "use client";
 
 import { PostFormType } from "@contracts/shared/types/post-type";
-import { Button } from "@latoon/ui/components/button";
-import { Spinner } from "@latoon/ui/components/spinner";
+import { toast } from "@latoon/ui/components/sonner";
 import { cn } from "@latoon/ui/lib/utils";
 import { useTranslations } from "next-intl";
-import { FormProvider, useFieldArray, UseFormReturn } from "react-hook-form";
-import MediaPreviewList from "./media-preview-list";
-import ContentInput from "./content-input";
-import PostFormFooter from "./post-form-footer";
-import { toast } from "@latoon/ui/components/sonner";
 import { useEffect } from "react";
+import { FormProvider, useFieldArray, UseFormReturn } from "react-hook-form";
+import ContentInput from "./content-input";
+import MediaPreviewList from "./media-preview-list";
+import PostFormFooter from "./post-form-footer";
 
 type PostFormProps = {
   form: UseFormReturn<PostFormType>;
-  commitPostChanges: () => Promise<void>;
   onSetFileKeysToRemove?: (key: string) => void;
   toastMessage?: string;
   isUploading: boolean;
@@ -24,7 +21,6 @@ type PostFormProps = {
 
 const PostForm = ({
   form,
-  commitPostChanges,
   onSetFileKeysToRemove,
   toastMessage,
   isCreating,
@@ -33,11 +29,7 @@ const PostForm = ({
 }: PostFormProps) => {
   const tCreate = useTranslations("Create");
 
-  const {
-    watch,
-    control,
-    formState: { isDirty, isValid },
-  } = form;
+  const { watch, control } = form;
   const { prepend, fields, remove } = useFieldArray<PostFormType>({
     name: "media",
     control,
@@ -72,15 +64,6 @@ const PostForm = ({
           }}
         />
       </div>
-
-      <Button
-        className="absolute top-4 inset-e-4"
-        disabled={!isValid || isSubmitting || !isDirty}
-        onClick={commitPostChanges}
-      >
-        {tCreate("submitButton.post")}
-        {isSubmitting && <Spinner strokeWidth={3} />}
-      </Button>
 
       <PostFormFooter
         isSubmitting={isSubmitting}

@@ -5,8 +5,19 @@ export const locationSchema = z.object({
   longitude: z.number(),
 });
 
-export const fileTypeEnum = ["image", "video", "audio", "document", "unknown"];
-export const fileStatusEnum = ["preview", "uploading", "uploaded", "failed"];
+export const fileTypeEnum = [
+  "image",
+  "video",
+  "audio",
+  "document",
+  "unknown",
+] as const;
+export const fileStatusEnum = [
+  "preview",
+  "uploading",
+  "uploaded",
+  "failed",
+] as const;
 
 export const channelEnum = [
   "copy_link",
@@ -15,7 +26,7 @@ export const channelEnum = [
   "linkedin",
   "email",
   "whatsapp",
-];
+] as const;
 
 export const fileSchema = z.object({
   url: z.string(),
@@ -30,4 +41,4 @@ export const verificationStatusEnum = [
   "verified",
   "unverified",
   "rejected",
-];
+] as const;

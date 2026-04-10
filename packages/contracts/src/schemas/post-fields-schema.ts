@@ -13,7 +13,7 @@ export const eventTypeEnum = [
   "market",
   "community_report",
   "info",
-];
+] as const;
 
 export const eventStatusEnum = ["active", "resolved", "archived"];
 

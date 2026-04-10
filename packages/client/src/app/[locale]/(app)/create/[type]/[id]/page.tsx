@@ -1,4 +1,3 @@
-import CreateHeader from "@/src/components/create-header";
 import PostEditForm from "@/src/components/post/post-edit-form";
 import { CreateType } from "@/src/constants/create-items";
 import { redirect } from "@/src/i18n/navigation";
@@ -50,12 +49,7 @@ const CreatePage = async ({ params }: { params: Promise<CreateParams> }) => {
   //     locale,
   //   });
 
-  return (
-    <>
-      <CreateHeader type={type} mode="edit" />
-      {RENDER_FORM({ data: post })[type]}
-    </>
-  );
+  return <>{RENDER_FORM({ data: post })[type]}</>;
 };
 
 export default CreatePage;

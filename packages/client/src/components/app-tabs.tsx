@@ -26,7 +26,9 @@ const AppTabs = ({ className }: { className?: string }) => {
   if (!activeTab && currentRoute !== "feed") return null;
 
   const isActive = (value: Tabs) =>
-    currentRoute === "feed" ? view === value : activeTab.value === value;
+    currentRoute === "feed"
+      ? view === value
+      : activeTab && activeTab.value === value;
   const shouldHide = isMobile && scrollDirection === "down";
 
   return (
