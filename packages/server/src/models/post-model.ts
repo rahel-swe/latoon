@@ -1,21 +1,9 @@
-import type { AppFile } from "@contracts/shared/types/entities-type";
+import {
+  eventStatusEnum,
+  eventTypeEnum,
+} from "@contracts/shared/schemas/post-fields-schema";
 import mongoose, { Schema } from "mongoose";
-
-const mediaSchema = new Schema<AppFile>(
-  {
-    key: { type: String },
-    url: { type: String },
-    type: {
-      type: String,
-      enum: ["image", "video", "audio", "document", "unknown"],
-    },
-    status: {
-      type: String,
-      enum: ["preview", "uploading", "uploaded", "failed"],
-    },
-  },
-  { _id: false },
-);
+import { fileSchema } from "./model-entities";
 
 const PostSchema = new Schema(
   {
@@ -26,43 +14,26 @@ const PostSchema = new Schema(
     type: {
       type: String,
       required: false,
-      enum: [
-        "traffic",
-        "announcement",
-        "news",
-        "event",
-        "service_update",
-        "safety_notice",
-        "question",
-        "offer_help",
-        "market",
-        "community_report",
-        "info",
-      ],
+      enum: eventTypeEnum,
     },
-
     content: {
       type: String,
       trim: true,
     },
-
-    media: [mediaSchema],
-
+    media: [fileSchema],
     author: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
       index: true,
     },
-
     location: {
       latitude: Number,
       longitude: Number,
     },
-
     status: {
       type: String,
-      enum: ["active", "resolved"],
+      enum: eventStatusEnum,
       index: true,
       required: false,
     },

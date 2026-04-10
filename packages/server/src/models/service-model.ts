@@ -1,5 +1,7 @@
-import mongoose, { Schema, Document } from 'mongoose';
-import { ServiceCategoryType } from '@contracts/shared/types/service-type';
+import mongoose, { Schema } from "mongoose";
+import { fileSchema } from "./model-entities";
+import { verificationStatusEnum } from "@contracts/shared/schemas/entities-schema";
+import { serviceCategoryEnum } from "@contracts/shared/schemas/service-schema";
 
 const ServiceSchema = new Schema(
   {
@@ -7,31 +9,83 @@ const ServiceSchema = new Schema(
       type: String,
       required: true,
       trim: true,
-      index: true,
     },
     category: {
       type: String,
-      enum: Object.values(ServiceCategoryType),
+      enum: serviceCategoryEnum,
       required: true,
-      index: true,
     },
-
-    phone: String,
-    email: String,
-    address: String,
-
-    isActive: {
-      type: Boolean,
-      default: true,
-      index: true,
+    address: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    location: {
+      latitude: Number,
+      longitude: Number,
+    },
+    thumbnail: {
+      type: fileSchema,
+      required: false,
+    },
+    media: {
+      type: [fileSchema],
+      required: false,
+    },
+    contact: {
+      phone: {
+        type: String,
+        required: false,
+      },
+      email: {
+        type: String,
+        required: false,
+      },
+      website: {
+        type: String,
+        required: false,
+      },
+      social: {
+        linkedin: {
+          type: String,
+          required: false,
+        },
+        facebook: {
+          type: String,
+          required: false,
+        },
+        twitter: {
+          type: String,
+          required: false,
+        },
+        whatsapp: {
+          type: String,
+          required: false,
+        },
+      },
+      description: {
+        type: String,
+        required: false,
+        trim: true,
+      },
+      availability: {
+        type: String,
+        required: false,
+      },
+      coverageArea: {
+        type: String,
+        required: false,
+      },
+      verificationStatus: {
+        type: String,
+        enum: verificationStatusEnum,
+        required: true,
+      },
     },
   },
   { timestamps: true },
 );
 
-DirectorySchema.index({ name: 'text', address: 'text' });
+ServiceSchema.index({ name: "text", category: "text", address: "text" });
 
-export const DirectoryModel = mongoose.model<IDirectory>(
-  'Directory',
-  DirectorySchema,
-);
+export const ServiceModel = mongoose.model("Service", ServiceSchema);

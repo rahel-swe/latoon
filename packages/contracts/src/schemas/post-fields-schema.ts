@@ -1,7 +1,7 @@
 import z from "zod";
-import { locationSchema, mediaSchema } from "./entities-schema";
+import { locationSchema, fileSchema } from "./entities-schema";
 
-export const eventTypeSchema = z.enum([
+export const eventTypeEnum = [
   "traffic",
   "announcement",
   "news",
@@ -13,15 +13,19 @@ export const eventTypeSchema = z.enum([
   "market",
   "community_report",
   "info",
-]);
+];
 
-export const eventStatusSchema = z.enum(["active", "resolved", "archived"]);
+export const eventStatusEnum = ["active", "resolved", "archived"];
+
+export const eventTypeSchema = z.enum(eventTypeEnum);
+
+export const eventStatusSchema = z.enum(eventStatusEnum);
 
 export const postBaseSchema = z.object({
   event: z.boolean(),
   type: eventTypeSchema.optional(),
   content: z.string().optional(),
   location: locationSchema.optional(),
-  media: z.array(mediaSchema).optional(),
+  media: z.array(fileSchema).optional(),
   status: eventStatusSchema.optional(),
 });
