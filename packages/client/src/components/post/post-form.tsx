@@ -6,7 +6,7 @@ import { cn } from "@latoon/ui/lib/utils";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { FormProvider, useFieldArray, UseFormReturn } from "react-hook-form";
-import ContentInput from "./content-input";
+import LocaleAwareContentInput from "../form/lacale-aware-content-input";
 import MediaPreviewList from "./media-preview-list";
 import PostFormFooter from "./post-form-footer";
 
@@ -49,8 +49,8 @@ const PostForm = ({
           "overflow-y-auto flex-1 app-scrollbar-style scrollbar-w-1 scrollbar-track-rounded-full",
         )}
       >
-        <ContentInput
-          className="shadow-none"
+        <LocaleAwareContentInput
+          className="shadow-none rounded-4xl border-0 py-3 dark:bg-transparent focus-visible:border-0 focus-visible:ring-0"
           isSending={isSubmitting}
           placeholder={tCreate("PostForm.placeholder")}
         />

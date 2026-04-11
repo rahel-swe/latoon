@@ -12,7 +12,7 @@ import { toast } from "@latoon/ui/components/sonner";
 import { FormProvider, useForm } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { useUpdateCommentMutation } from "@/src/queries/comments-query";
-import ContentInput from "../post/content-input";
+import LocaleAwareContentInput from "./lacale-aware-content-input";
 
 interface CommentEditFormProps {
   comment: Comment;
@@ -65,10 +65,10 @@ const CommentEditForm = ({
   return (
     <FormProvider {...form}>
       <div className="mt-2 rounded-xl bg-input/70 px-2 py-2">
-        <ContentInput
+        <LocaleAwareContentInput
           isSending={isSubmitting || isPending}
           placeholder={tPostComment("editPlaceholder")}
-          className="text-sm py-2 wrap-break-word whitespace-pre-wrap scrollbar-none max-h-50 overflow-y-auto min-h-4 shadow-none"
+          className="text-sm py-2 scrollbar-none max-h-50 overflow-y-auto min-h-4 shadow-none .. rounded-4xl border-0 dark:bg-transparent focus-visible:border-0 focus-visible:ring-0"
         />
 
         <div className="mt-2 flex items-center justify-end gap-2">

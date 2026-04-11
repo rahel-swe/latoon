@@ -8,15 +8,15 @@ const PostCreateForm = () => {
   const { form, commitPostChanges, createMessage, isUploading, isCreating } =
     usePostCreate();
 
-  const { isSubmitting, isDirty, isValid } = form.formState;
+  const { isSubmitting, isDirty } = form.formState;
 
   return (
     <>
       <CreateHeader
         type={"post"}
         mode={"new"}
-        disabled={!isDirty || !isValid}
-        commitPostChanges={commitPostChanges}
+        disabled={!isDirty}
+        commitCreateChanges={commitPostChanges}
         isSubmitting={isUploading || isCreating || isSubmitting}
       />
       <PostForm

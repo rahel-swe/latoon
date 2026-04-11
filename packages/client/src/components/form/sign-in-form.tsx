@@ -20,7 +20,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import AuthFooter from "../auth-footer";
 import NavigateToProviders from "../navigate-to-providers";
-import InputField from "./input-field";
+import AppInputField from "./app-input-field";
 
 export function SignInForm() {
   const {
@@ -81,7 +81,7 @@ export function SignInForm() {
 
           <FieldGroup className="mx-auto">
             <FieldSet disabled={isSubmitting}>
-              <InputField
+              <AppInputField
                 fieldName="email"
                 fieldLabel={tAuth("fields.email")}
                 register={register("email")}
@@ -91,7 +91,7 @@ export function SignInForm() {
               />
 
               <div className="relative">
-                <InputField
+                <AppInputField
                   fieldName="password"
                   fieldLabel={tAuth("fields.password")}
                   register={register("password")}

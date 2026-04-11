@@ -20,7 +20,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import AuthFooter from "../auth-footer";
 import NavigateToProviders from "../navigate-to-providers";
-import InputField from "./input-field";
+import AppInputField from "./app-input-field";
 
 export function SignUpForm() {
   const {
@@ -88,7 +88,7 @@ export function SignUpForm() {
           <FieldSeparator>{tAuth("or")}</FieldSeparator>
 
           <FieldSet disabled={isSubmitting} className="gap-5">
-            <InputField
+            <AppInputField
               fieldName={"name"}
               fieldLabel={tAuth("fields.name")}
               type={"text"}
@@ -97,7 +97,7 @@ export function SignUpForm() {
               register={register("name")}
             />
 
-            <InputField
+            <AppInputField
               fieldName={"email"}
               fieldLabel={tAuth("fields.email")}
               register={register("email")}
@@ -107,7 +107,7 @@ export function SignUpForm() {
             />
 
             <div className="flex gap-6 flex-col">
-              <InputField
+              <AppInputField
                 fieldName={"password"}
                 fieldLabel={tAuth("fields.password")}
                 register={register("password")}
@@ -123,7 +123,7 @@ export function SignUpForm() {
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
                   >
-                    <InputField
+                    <AppInputField
                       fieldName={"confirmPassword"}
                       fieldLabel={tAuth("fields.confirmPassword")}
                       register={register("confirmPassword")}

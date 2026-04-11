@@ -28,10 +28,6 @@ const ServiceSchema = new Schema(
       type: fileSchema,
       required: false,
     },
-    media: {
-      type: [fileSchema],
-      required: false,
-    },
     contact: {
       phone: {
         type: String,
@@ -55,6 +51,10 @@ const ServiceSchema = new Schema(
           required: false,
         },
         twitter: {
+          type: String,
+          required: false,
+        },
+        telegram: {
           type: String,
           required: false,
         },

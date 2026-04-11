@@ -15,23 +15,25 @@ import { Input } from "@latoon/ui/components/input";
 import InputWithIcon from "./input-with-icon";
 import { useTranslations } from "next-intl";
 import type { AuthErrorKeys } from "@contracts/shared/types/auth-type";
+import { LucideIcon } from "lucide-react";
+import { HTMLInputTypeAttribute } from "react";
 
 type FieldProps = {
   fieldName: string;
   fieldLabel: string;
   fieldError?: Error;
   placeholder: string;
-  type: React.HTMLInputTypeAttribute;
+  type: HTMLInputTypeAttribute;
   register: UseFormRegisterReturn;
   showPasswordIcon?: boolean;
   inputClassName?: string;
   className?: string;
   disabled?: boolean;
   iconClassName?: string;
-  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+  icon?: LucideIcon;
 };
 
-const InputField = ({
+const AppInputField = ({
   fieldName,
   fieldLabel,
   fieldError,
@@ -86,4 +88,4 @@ const InputField = ({
   );
 };
 
-export default InputField;
+export default AppInputField;

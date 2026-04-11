@@ -3,21 +3,24 @@
 import { useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { MapPin } from "lucide-react";
-
-import type { PostFormType } from "@contracts/shared/types/post-type";
 import { InputGroupButton } from "@latoon/ui/components/input-group";
 import MapDrawer from "../map-drawer";
 import { cn } from "@latoon/ui/lib/utils";
 import LocationDialog from "../location-dialog";
 import { Coordinates } from "../location-map";
 import { useTranslations } from "next-intl";
+import { Location } from "@contracts/shared/types/entities-type";
 
 type Props = {
   isSubmitting: boolean;
 };
 
+type LocationFormValues = {
+  location?: Location;
+};
+
 const LocationPicker = ({ isSubmitting }: Props) => {
-  const { control, watch } = useFormContext<PostFormType>();
+  const { control, watch } = useFormContext<LocationFormValues>();
   const [openDrawer, setOpenDrawer] = useState(false);
   const [openDialog, setOpenDialog] = useState(false);
   const location = watch("location");

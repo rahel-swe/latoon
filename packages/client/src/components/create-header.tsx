@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { cn } from "@latoon/ui/lib/utils";
 import { CreateType } from "../constants/create-items";
 import { Button } from "@latoon/ui/components/button";
@@ -13,7 +12,7 @@ export type CreateMode = "new" | "edit";
 const CreateHeader = ({
   type,
   mode,
-  commitPostChanges,
+  commitCreateChanges,
   isSubmitting,
   disabled,
   className,
@@ -21,7 +20,7 @@ const CreateHeader = ({
   type: CreateType;
   mode: CreateMode;
   disabled: boolean;
-  commitPostChanges: () => Promise<void>;
+  commitCreateChanges: () => Promise<void>;
   isSubmitting: boolean;
   className?: string;
 }) => {
@@ -45,9 +44,9 @@ const CreateHeader = ({
       <Button
         className="absolute top-4 inset-e-4"
         disabled={disabled || isSubmitting}
-        onClick={commitPostChanges}
+        onClick={commitCreateChanges}
       >
-        {tCreate("submitButton.post")}
+        {tCreate(`submitButton.${type}`)}
         {isSubmitting && <Spinner strokeWidth={3} />}
       </Button>
     </div>

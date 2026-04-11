@@ -6,7 +6,7 @@ const AppHeaderSkeleton = () => {
     <div
       className={cn(
         "flex gap-3 items-center justify-between sm:gap-2",
-        "h-18 ps-3.5 pe-2.5 sm:px-5 w-full transition-all",
+        "h-18 sm:h-16 ps-3.5 pe-2.5 sm:px-5 w-full transition-all",
         "fixed sm:sticky sm:top-0 z-40",
       )}
     >

@@ -9,7 +9,7 @@ import { cn } from "@latoon/ui/lib/utils";
 import { useTranslations } from "next-intl";
 import { useCommentFormActions } from "@/src/hooks/use-comment-form-actions";
 import AuthRequiredDrawer from "../auth-required-drawer";
-import ContentInput from "../post/content-input";
+import LocaleAwareContentInput from "./lacale-aware-content-input";
 import UserAvatar from "../user-avatar";
 
 type CommentFormProps = {
@@ -54,10 +54,10 @@ const CommentCreateForm = ({ postId }: CommentFormProps) => {
           )}
         >
           <UserAvatar className="size-8 rounded-full self-start mt-[0.4rem]" />
-          <ContentInput
+          <LocaleAwareContentInput
             isSending={isSubmitting || isCreating}
             placeholder={tPostComment("contentPlaceholder")}
-            className="text-sm rounded-none py-3 wrap-break-word scrollbar-none whitespace-pre-wrap ps-1.5 pe-0 min-h-7 max-h-50 overflow-y-auto"
+            className="text-sm rounded-none py-3 wrap-break-word scrollbar-none whitespace-pre-wrap ps-1.5 pe-0 min-h-7 max-h-50 overflow-y-auto ... border-0 dark:bg-transparent focus-visible:border-0 focus-visible:ring-0"
           />
           <Button
             size={"sm"}
@@ -81,4 +81,3 @@ const CommentCreateForm = ({ postId }: CommentFormProps) => {
 };
 
 export default CommentCreateForm;
-

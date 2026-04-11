@@ -16,32 +16,37 @@ export const serviceCategoryEnum = [
   "transportation",
   "utility-service",
   "emergency-hotline",
+  "health-center",
   "sports-center",
   "education-center",
   "other",
-];
+] as const;
+
+export const serviceCategorySchema = z.enum(serviceCategoryEnum);
+const optionalContactTextSchema = z.string().trim().optional();
 
 export const serviceSchema = z.object({
-  name: z.string(),
-  category: z.enum(serviceCategoryEnum),
-  address: z.string(),
+  name: z.string().trim().min(1),
+  category: serviceCategorySchema,
+  address: z.string().trim().min(1),
   location: locationSchema.optional(),
   thumbnail: fileSchema.optional(),
-  media: z.array(fileSchema).optional(),
+  description: z.string().trim().optional(),
+  availability: z.string().trim().optional(),
+  coverageArea: z.string().trim().optional(),
+  verificationStatus: z.enum(verificationStatusEnum).optional(),
   contact: z.object({
-    phone: z.string().optional(),
-    email: z.email().optional(),
-    website: z.string().optional(),
-    social: z.object({
-      linkedin: z.string().optional(),
-      facebook: z.string().optional(),
-      twitter: z.string().optional(),
-      whatsapp: z.string().optional(),
-    }),
-    description: z.string().optional(),
-    availability: z.string().optional(),
-    // "24/7", "Sun-Thu 8am-5pm",
-    coverageArea: z.string().optional(),
-    verificationStatus: z.enum(verificationStatusEnum),
+    phone: optionalContactTextSchema,
+    email: z.union([z.email().trim(), z.literal("")]).optional(),
+    website: optionalContactTextSchema,
+    social: z
+      .object({
+        linkedin: optionalContactTextSchema,
+        facebook: optionalContactTextSchema,
+        twitter: optionalContactTextSchema,
+        telegram: optionalContactTextSchema,
+        whatsapp: optionalContactTextSchema,
+      })
+      .optional(),
   }),
 });

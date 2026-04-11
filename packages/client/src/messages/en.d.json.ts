@@ -222,6 +222,109 @@ declare const messages: {
       "eventTypePlaceHolder": "Select event type",
       "eventSwitchLabel": "Post as event"
     },
+    "ServiceForm": {
+      "sections": {
+        "identity": {
+          "title": "Service details",
+          "description": "Describe the service people should be able to find and trust."
+        },
+        "contact": {
+          "title": "Contact information",
+          "description": "Add the main ways people can reach this service."
+        },
+        "operations": {
+          "title": "Availability and location",
+          "description": "Show when the service is available and where people can find it."
+        },
+        "media": {
+          "title": "Images and supporting media",
+          "description": "Add a clear cover image and any supporting photos or videos."
+        }
+      },
+      "fields": {
+        "name": {
+          "label": "Service name",
+          "placeholder": "Enter the service name"
+        },
+        "category": {
+          "label": "Category",
+          "placeholder": "Select a category"
+        },
+        "address": {
+          "label": "Address",
+          "placeholder": "Enter the full address"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Describe what this service offers and who it serves"
+        },
+        "coverageArea": {
+          "label": "Coverage area",
+          "placeholder": "Kabul city, district, province, or nationwide"
+        },
+        "phone": {
+          "label": "Phone number",
+          "placeholder": "Primary phone number"
+        },
+        "email": {
+          "label": "Email",
+          "placeholder": "name@example.com"
+        },
+        "website": {
+          "label": "Website",
+          "placeholder": "https://example.com"
+        },
+        "whatsapp": {
+          "label": "WhatsApp",
+          "placeholder": "WhatsApp contact or link"
+        },
+        "telegram": {
+          "label": "Telegram",
+          "placeholder": "Telegram contact or link"
+        },
+        "linkedin": {
+          "label": "LinkedIn",
+          "placeholder": "LinkedIn page or profile"
+        },
+        "facebook": {
+          "label": "Facebook",
+          "placeholder": "Facebook page link"
+        },
+        "twitter": {
+          "label": "X / Twitter",
+          "placeholder": "X or Twitter profile link"
+        },
+        "availability": {
+          "label": "Availability",
+          "placeholder": "24/7, Sun-Thu 8am-5pm, or similar"
+        },
+        "location": {
+          "label": "Map location",
+          "placeholder": "Add a point on the map",
+          "selected": "Location added"
+        },
+        "thumbnail": {
+          "label": "Cover image",
+          "action": "Choose a cover image"
+        }
+      },
+      "categories": {
+        "school": "School",
+        "university": "University",
+        "police-office": "Police office",
+        "fire-department": "Fire department",
+        "hospital": "Hospital",
+        "government-office": "Government office",
+        "library": "Library",
+        "transportation": "Transportation",
+        "utility-service": "Utility service",
+        "emergency-hotline": "Emergency hotline",
+        "health-center": "Health center",
+        "sports-center": "Sports center",
+        "education-center": "Education center",
+        "other": "Other"
+      }
+    },
     "submitButton": {
       "post": "Post",
       "verify": "Verify",

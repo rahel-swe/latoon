@@ -3,34 +3,34 @@ import { Textarea } from "@latoon/ui/components/textarea";
 import { cn } from "@latoon/ui/lib/utils";
 import { useFormContext } from "react-hook-form";
 
-const ContentInput = ({
+const LocaleAwareContentInput = ({
   isSending,
   placeholder,
+  formName = "content",
   className,
 }: {
   isSending: boolean;
   placeholder: string;
+  formName?: "content" | "description";
   className?: string;
 }) => {
   const { localeStyle } = useLocaleTextStyle();
-  const { register, watch } = useFormContext<{ content: string }>();
-  const content = watch("content");
+  const { register, watch } = useFormContext<
+    { content: string } | { description: string }
+  >();
+  const content = watch(formName);
   const style = localeStyle(content);
 
   return (
     <Textarea
       dir={style.dir}
-      className={cn(
-        "rounded-4xl border-0 py-3 dark:bg-transparent focus-visible:border-0 focus-visible:ring-0 resize-none flex-1",
-        style.localeClassName,
-        className,
-      )}
+      className={cn("resize-none flex-1", style.localeClassName, className)}
       placeholder={placeholder}
-      {...register("content")}
+      {...register(formName)}
       disabled={isSending}
       maxLength={1500}
     />
   );
 };
 
-export default ContentInput;
+export default LocaleAwareContentInput;

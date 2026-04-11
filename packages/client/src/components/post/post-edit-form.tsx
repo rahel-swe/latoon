@@ -18,7 +18,7 @@ const PostEditForm = ({ post }: { post: Post }) => {
         type={"post"}
         mode={"edit"}
         disabled={!isDirty || !isValid}
-        commitPostChanges={commitPostChanges}
+        commitCreateChanges={commitPostChanges}
         isSubmitting={isUpdating || isUpdating || isSubmitting}
       />
       <PostForm
