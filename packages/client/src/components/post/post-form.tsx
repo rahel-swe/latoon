@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import { PostFormType } from "@contracts/shared/types/post-type";
-import { toast } from "@latoon/ui/components/sonner";
-import { cn } from "@latoon/ui/lib/utils";
-import { useTranslations } from "next-intl";
-import { useEffect } from "react";
-import { FormProvider, useFieldArray, UseFormReturn } from "react-hook-form";
-import LocaleAwareContentInput from "../form/lacale-aware-content-input";
-import MediaPreviewList from "./media-preview-list";
-import PostFormFooter from "./post-form-footer";
+import { PostFormType } from '@contracts/shared/types/post-type';
+import { toast } from '@latoon/ui/components/sonner';
+import { cn } from '@latoon/ui/lib/utils';
+import { useTranslations } from 'next-intl';
+import { useEffect } from 'react';
+import { FormProvider, useFieldArray, UseFormReturn } from 'react-hook-form';
+import LocaleAwareTextarea from '../form/lacale-aware-textarea';
+import MediaPreviewList from './media-preview-list';
+import PostFormFooter from './post-form-footer';
 
 type PostFormProps = {
   form: UseFormReturn<PostFormType>;
@@ -27,11 +27,11 @@ const PostForm = ({
   isUploading = false,
   isUpdating = false,
 }: PostFormProps) => {
-  const tCreate = useTranslations("Create");
+  const tCreate = useTranslations('Create');
 
   const { watch, control } = form;
   const { prepend, fields, remove } = useFieldArray<PostFormType>({
-    name: "media",
+    name: 'media',
     control,
   });
 
@@ -46,13 +46,13 @@ const PostForm = ({
     <FormProvider {...form}>
       <div
         className={cn(
-          "overflow-y-auto flex-1 app-scrollbar-style scrollbar-w-1 scrollbar-track-rounded-full",
+          'overflow-y-auto flex-1 app-scrollbar-style scrollbar-w-1 scrollbar-track-rounded-full',
         )}
       >
-        <LocaleAwareContentInput
-          className="shadow-none rounded-4xl border-0 py-3 dark:bg-transparent focus-visible:border-0 focus-visible:ring-0"
+        <LocaleAwareTextarea
+          className='shadow-none rounded-4xl border-0 py-3 dark:bg-transparent focus-visible:border-0 focus-visible:ring-0'
           isSending={isSubmitting}
-          placeholder={tCreate("PostForm.placeholder")}
+          placeholder={tCreate('PostForm.placeholder')}
         />
 
         <MediaPreviewList
@@ -68,8 +68,8 @@ const PostForm = ({
       <PostFormFooter
         isSubmitting={isSubmitting}
         onMediaChange={prepend}
-        contentLength={watch("content")?.length ?? 0}
-        isEvent={watch("event")}
+        contentLength={watch('content')?.length ?? 0}
+        isEvent={watch('event')}
       />
     </FormProvider>
   );

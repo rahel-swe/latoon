@@ -1,83 +1,94 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { Controller, useFormContext } from "react-hook-form";
-import { MapPin } from "lucide-react";
-import { InputGroupButton } from "@latoon/ui/components/input-group";
-import MapDrawer from "../map-drawer";
-import { cn } from "@latoon/ui/lib/utils";
-import LocationDialog from "../location-dialog";
-import { Coordinates } from "../location-map";
-import { useTranslations } from "next-intl";
-import { Location } from "@contracts/shared/types/entities-type";
+import { Location } from '@contracts/shared/types/entities-type';
+import { InputGroupButton } from '@latoon/ui/components/input-group';
+import { cn } from '@latoon/ui/lib/utils';
+import { MapPin } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { ReactNode, useState } from 'react';
+import { useController, useFormContext } from 'react-hook-form';
+import LocationDialog from '../location-dialog';
+import { Coordinates } from '../location-map';
+import MapDrawer from '../map-drawer';
 
 type Props = {
-  isSubmitting: boolean;
+  disabled: boolean;
+  triggerClassName?: string;
+  locationTrigger?: (props: {
+    open: () => void;
+    disabled: boolean;
+  }) => ReactNode;
 };
 
 type LocationFormValues = {
   location?: Location;
 };
 
-const LocationPicker = ({ isSubmitting }: Props) => {
-  const { control, watch } = useFormContext<LocationFormValues>();
-  const [openDrawer, setOpenDrawer] = useState(false);
-  const [openDialog, setOpenDialog] = useState(false);
-  const location = watch("location");
-  const tMap = useTranslations("Map.description");
+type PickerMode = 'drawer' | 'dialog' | null;
+
+const LocationPicker = ({
+  disabled,
+  locationTrigger,
+  triggerClassName,
+}: Props) => {
+  const { control } = useFormContext<LocationFormValues>();
+  const { field } = useController({
+    control,
+    name: 'location',
+  });
+
+  const [mode, setMode] = useState<PickerMode>(null);
+  const tMap = useTranslations('Map.description');
+
+  const location = field.value;
+
+  const userCoords: Coordinates | undefined =
+    location?.longitude != null && location?.latitude != null
+      ? [location.longitude, location.latitude]
+      : undefined;
+
+  const openPicker = () => setMode(userCoords ? 'dialog' : 'drawer');
 
   return (
-    <Controller
-      control={control}
-      name="location"
-      render={({ field: { onChange, value } }) => {
-        const userCoords: Coordinates | undefined =
-          location?.longitude && location.latitude
-            ? [location.longitude, location.latitude]
-            : undefined;
-
-        return (
-          <>
-            <InputGroupButton
-              variant={userCoords ? "secondary" : "outline"}
-              size="icon-sm"
-              disabled={isSubmitting}
-              className={cn(
-                userCoords &&
-                  "text-purple-400 bg-purple-400/10 hover:bg-purple-400/15",
-              )}
-              onClick={() =>
-                userCoords ? setOpenDialog(true) : setOpenDrawer(true)
-              }
-            >
-              <MapPin />
-            </InputGroupButton>
-            <LocationDialog
-              open={openDialog}
-              onOpenChange={setOpenDialog}
-              onClear={() => {
-                onChange(undefined);
-              }}
-              onUpdate={() => setOpenDrawer(true)}
-            />
-            <MapDrawer
-              drawerDescription={tMap("formInstruction")}
-              draggable={true}
-              onOpenChange={setOpenDrawer}
-              open={openDrawer}
-              onCoordsChange={({ lng, lat }) =>
-                onChange({ longitude: lng, latitude: lat })
-              }
-              userCoordinates={
-                value?.longitude && value?.latitude
-                  ? [value.longitude, value.latitude]
-                  : undefined
-              }
-            />
-          </>
-        );
-      }}
-    />
+    <>
+      {locationTrigger ? (
+        locationTrigger({ disabled, open: openPicker })
+      ) : (
+        <InputGroupButton
+          variant={userCoords ? 'secondary' : 'outline'}
+          size='icon-sm'
+          disabled={disabled}
+          className={cn(
+            userCoords &&
+              'text-purple-400 bg-purple-400/10 hover:bg-purple-400/15',
+            triggerClassName,
+          )}
+          onClick={openPicker}
+        >
+          <MapPin />
+        </InputGroupButton>
+      )}
+      <LocationDialog
+        open={mode === 'dialog'}
+        onOpenChange={(open) => setMode(open ? 'dialog' : null)}
+        onClear={() => {
+          field.onChange(null);
+          setMode(null);
+        }}
+        onUpdate={() => setMode('drawer')}
+      />
+      <MapDrawer
+        drawerDescription={tMap('formInstruction')}
+        draggable={true}
+        open={mode === 'drawer'}
+        onOpenChange={(open) => setMode(open ? 'drawer' : null)}
+        onCoordsChange={({ lng, lat }) => {
+          field.onChange({ longitude: lng, latitude: lat });
+          setMode(null);
+        }}
+        userCoordinates={userCoords}
+      />
+    </>
   );
 };
 

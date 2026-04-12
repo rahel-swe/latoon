@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { EventType } from "@contracts/shared/types/post-type";
+import { EventType } from '@contracts/shared/types/post-type';
 import {
   Map,
   MapControls,
@@ -9,11 +9,11 @@ import {
   MarkerContent,
   MarkerPopup,
   MarkerTooltip,
-} from "@latoon/ui/components/map";
-import { EVENT_TYPE_BY_KEY } from "../constants/event-types-items";
-import { useMapRoute } from "../hooks/use-map-route";
-import EventLocationMarker from "./event-location-marker";
-import { useTranslations } from "next-intl";
+} from '@latoon/ui/components/map';
+import { EVENT_TYPE_BY_KEY } from '../constants/event-types-options';
+import { useMapRoute } from '../hooks/use-map-route';
+import EventLocationMarker from './event-location-marker';
+import { useTranslations } from 'next-intl';
 
 export type Coordinates = [longitude: number, latitude: number];
 
@@ -33,8 +33,8 @@ const LocationMap = ({
   onCoordsChange,
 }: LocationMapProps) => {
   const { routeCoords } = useMapRoute(userCoordinates, eventCoodinates);
-  const tMap = useTranslations("Map");
-  const tPostType = useTranslations("Feed.eventTypes");
+  const tMap = useTranslations('Map');
+  const tPostType = useTranslations('Feed.eventTypes');
 
   const typeKey = type ? EVENT_TYPE_BY_KEY[type as EventType].key : undefined;
 
@@ -45,7 +45,7 @@ const LocationMap = ({
         eventCoodinates ?? [67.01679856239866, 34.452628733368456]
       }
       zoom={4.3}
-      className="rounded-lg grow overflow-hidden rtl:font-arb ltr:font-eng min-h-80 h-full w-full"
+      className='rounded-lg grow overflow-hidden rtl:font-arb ltr:font-eng min-h-80 h-full w-full'
     >
       {routeCoords.length > 0 && <MapRoute coordinates={routeCoords} />}
 
@@ -65,8 +65,8 @@ const LocationMap = ({
           latitude={34.5281}
         >
           <MarkerContent />
-          <MarkerTooltip>{tMap("marker.start.tooltip")}</MarkerTooltip>
-          <MarkerPopup>{tMap("marker.start.popup")}</MarkerPopup>
+          <MarkerTooltip>{tMap('marker.start.tooltip')}</MarkerTooltip>
+          <MarkerPopup>{tMap('marker.start.popup')}</MarkerPopup>
         </MapMarker>
       )}
 
@@ -78,8 +78,8 @@ const LocationMap = ({
           onDrag={onCoordsChange}
         >
           <MarkerContent />
-          <MarkerTooltip>{tMap("marker.user.tooltip")}</MarkerTooltip>
-          <MarkerPopup>{tMap("marker.user.popup")}</MarkerPopup>
+          <MarkerTooltip>{tMap('marker.user.tooltip')}</MarkerTooltip>
+          <MarkerPopup>{tMap('marker.user.popup')}</MarkerPopup>
         </MapMarker>
       )}
 
@@ -94,11 +94,11 @@ const LocationMap = ({
           </MarkerContent>
           <MarkerTooltip>
             {type
-              ? `${tPostType(`${typeKey as EventType}.label`)} ${tMap("marker.event.tooltip")}`
-              : tMap("marker.event.tooltip")}
+              ? `${tPostType(`${typeKey as EventType}.label`)} ${tMap('marker.event.tooltip')}`
+              : tMap('marker.event.tooltip')}
           </MarkerTooltip>
           <MarkerPopup>
-            {tMap("marker.event.popup", {
+            {tMap('marker.event.popup', {
               type: tPostType(`${typeKey as EventType}.label`),
             })}
           </MarkerPopup>
