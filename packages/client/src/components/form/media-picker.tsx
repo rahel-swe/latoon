@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import { ImageRole } from "@/src/lib/file/optimize-image";
-import { processMedia } from "@/src/lib/file/process-media";
-import { AppFile } from "@contracts/shared/types/entities-type";
-import { InputGroupButton } from "@latoon/ui/components/input-group";
-import { toast } from "@latoon/ui/components/sonner";
-import { ImageIcon } from "lucide-react";
-import React, { ReactNode, useCallback, useRef } from "react";
+import { ImageRole } from '@/src/lib/file/optimize-image';
+import { processMedia } from '@/src/lib/file/process-media';
+import { AppFile } from '@contracts/shared/types/entities-type';
+import { Button } from '@latoon/ui/components/button';
+import { toast } from '@latoon/ui/components/sonner';
+import { ImageIcon } from 'lucide-react';
+import React, { ReactNode, useCallback, useRef } from 'react';
 
-export type Context = "post" | "comment";
+export type Context = 'post' | 'comment';
 
 const maxFileSizeBytes = 6 * 1024 * 1024;
 
@@ -17,7 +17,7 @@ export type MediaPickerProps = {
   onMediaChange: (media: AppFile[]) => void;
   imageRole?: ImageRole;
   pickerTrigger?: (props: { open: () => void; disabled: boolean }) => ReactNode;
-  accept?: "image/*,video/*" | "video/*" | "image/*";
+  accept?: 'image/*,video/*' | 'video/*' | 'image/*';
   multiple?: boolean;
   ariaLabel?: string;
 };
@@ -26,10 +26,10 @@ const MediaPicker = ({
   onMediaChange,
   disabled,
   pickerTrigger,
-  imageRole = "post",
-  accept = "image/*,video/*",
+  imageRole = 'post',
+  accept = 'image/*,video/*',
   multiple = true,
-  ariaLabel = "Add media",
+  ariaLabel = 'Add media',
 }: MediaPickerProps) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -50,19 +50,19 @@ const MediaPicker = ({
       toast.error(`${rejected.length} file(s) exceed size limit`);
 
     if (!rejected.length && !previews.length) {
-      toast.error("No valid files selected");
+      toast.error('No valid files selected');
       return;
     }
 
     onMediaChange(previews);
-    e.target.value = "";
+    e.target.value = '';
   };
 
   return (
     <>
       <input
         ref={inputRef}
-        type="file"
+        type='file'
         accept={accept}
         multiple={multiple}
         hidden
@@ -76,15 +76,15 @@ const MediaPicker = ({
           disabled,
         })
       ) : (
-        <InputGroupButton
-          variant="outline"
-          size="icon-sm"
+        <Button
+          variant='outline'
+          size='icon-sm'
           onClick={openPicker}
           disabled={disabled}
           aria-label={ariaLabel}
         >
           <ImageIcon />
-        </InputGroupButton>
+        </Button>
       )}
     </>
   );

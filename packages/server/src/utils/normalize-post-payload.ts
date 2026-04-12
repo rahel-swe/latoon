@@ -1,4 +1,4 @@
-import type { PostFormType } from "@contracts/shared/types/post-type";
+import type { PostFormType } from '@contracts/shared/types/post-type';
 
 export function normalizePostInput(data: Partial<PostFormType>) {
   const normalized = { ...data };

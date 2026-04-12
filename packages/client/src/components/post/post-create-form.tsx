@@ -1,21 +1,20 @@
-"use client";
+'use client';
 
-import { usePostCreate } from "@/src/hooks/use-post-create";
-import PostForm from "./post-form";
-import CreateHeader from "../create-header";
+import { usePostCreate } from '@/src/hooks/use-post-create';
+import PostForm from './post-form';
+import CreateHeader from '../create-header';
 
 const PostCreateForm = () => {
   const { form, commitPostChanges, createMessage, isUploading, isCreating } =
     usePostCreate();
 
-  const { isSubmitting, isDirty } = form.formState;
+  const { isSubmitting } = form.formState;
 
   return (
     <>
       <CreateHeader
-        type={"post"}
-        mode={"new"}
-        disabled={!isDirty}
+        type={'post'}
+        mode={'new'}
         commitCreateChanges={commitPostChanges}
         isSubmitting={isUploading || isCreating || isSubmitting}
       />

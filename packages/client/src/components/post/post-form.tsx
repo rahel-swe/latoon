@@ -29,7 +29,11 @@ const PostForm = ({
 }: PostFormProps) => {
   const tCreate = useTranslations('Create');
 
-  const { watch, control } = form;
+  const {
+    watch,
+    control,
+    formState: { errors },
+  } = form;
   const { prepend, fields, remove } = useFieldArray<PostFormType>({
     name: 'media',
     control,
@@ -40,7 +44,14 @@ const PostForm = ({
     if (toastMessage) toast.info(toastMessage, { duration: 3000 });
   }, [toastMessage]);
 
-  const isSubmitting = isUploading || isCreating || isUpdating;
+  const isSending = isUploading || isCreating || isUpdating;
+  const validateErrorMessage =
+    errors.root?.message ||
+    errors.content?.message ||
+    errors.media?.message ||
+    errors.event?.message ||
+    errors.location?.message ||
+    errors.type?.message;
 
   return (
     <FormProvider {...form}>
@@ -51,12 +62,12 @@ const PostForm = ({
       >
         <LocaleAwareTextarea
           className='shadow-none rounded-4xl border-0 py-3 dark:bg-transparent focus-visible:border-0 focus-visible:ring-0'
-          isSending={isSubmitting}
+          isSending={isSending}
           placeholder={tCreate('PostForm.placeholder')}
         />
 
         <MediaPreviewList
-          isSubmitting={isSubmitting}
+          isSubmitting={isSending}
           mediaFiles={fields}
           onRemove={(index, key) => {
             remove(index);
@@ -65,8 +76,14 @@ const PostForm = ({
         />
       </div>
 
+      {/* For now we have only two path of error in the future we will add more */}
+      {validateErrorMessage && (
+        <p className={'text-red-400 ps-2 pb-2 text-sm'}>
+          {validateErrorMessage}
+        </p>
+      )}
       <PostFormFooter
-        isSubmitting={isSubmitting}
+        isSubmitting={isSending}
         onMediaChange={prepend}
         contentLength={watch('content')?.length ?? 0}
         isEvent={watch('event')}

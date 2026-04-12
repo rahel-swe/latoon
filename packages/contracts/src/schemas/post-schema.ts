@@ -1,21 +1,32 @@
-import { postBaseSchema } from "./post-fields-schema";
+import z from 'zod';
+import { postBaseSchema } from './post-fields-schema';
 
-export const postSchema = postBaseSchema
-  .refine(
-    (data) => !!(data.content?.trim() || (data.media && data.media.length > 0)),
-    {
-      message: "Post must have either content or media",
-      path: ["media"],
-    },
-  )
-  .refine(
-    ({ event, type, location }) => {
-      if (event) return !!type && !!location;
+export const postSchema = postBaseSchema.superRefine((data, ctx) => {
+  const hasContent = !!data.content?.trim();
+  const hasMedia = !!data.media?.length;
 
-      return true;
-    },
-    {
-      message: "Event posts require both type and location",
-      path: ["location"], // points error to location for clarity
-    },
-  );
+  if (!hasContent && !hasMedia)
+    ctx.addIssue({
+      code: 'custom',
+      message: 'Post must have either content or mediafds',
+      path: ['content'],
+    });
+
+  if (data.event) {
+    if (!data.type) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Type is required for event posts',
+        path: ['type'],
+      });
+    }
+
+    if (!data.location) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Location is required for event posts',
+        path: ['location'],
+      });
+    }
+  }
+});

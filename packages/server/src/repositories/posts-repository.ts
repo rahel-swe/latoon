@@ -1,7 +1,7 @@
-import type { PostFormType } from "@contracts/shared/types/post-type";
-import { PostModel } from "../models/post-model";
-import { UserModel } from "../models/user-model";
-import { normalizePostInput } from "../utils/normalize-post-payload";
+import type { PostFormType } from '@contracts/shared/types/post-type';
+import { PostModel } from '../models/post-model';
+import { UserModel } from '../models/user-model';
+import { normalizePostInput } from '../utils/normalize-post-payload';
 
 export const postsRepository = {
   async createPost(data: PostFormType, authorId: string) {
@@ -24,12 +24,12 @@ export const postsRepository = {
     return PostModel.find(filter, projection)
       .sort(sort)
       .limit(limit + 1)
-      .populate("author", "name image")
+      .populate('author', 'name image')
       .lean();
   },
 
   async findPostById(id: string) {
-    return PostModel.findById(id).populate("author", "name image _id").lean();
+    return PostModel.findById(id).populate('author', 'name image _id').lean();
   },
 
   async updatePost(id: string, data: Partial<PostFormType>) {
@@ -38,19 +38,22 @@ export const postsRepository = {
     const $set: Record<string, any> = {};
     const $unset: Record<string, any> = {};
 
-    for (const [key, value] of Object.entries(normalized))
-      if (value !== undefined) $set[key] = value;
+    for (const [key, value] of Object.entries(normalized)) {
+      if (value === null) {
+        $unset[key] = '';
+      } else if (value !== undefined) {
+        $set[key] = value;
+      }
+    }
 
     $set.verified = false;
 
-    // If post becomes non-event → remove event-only fields
     if (data.event === false) {
       delete $set.type;
       delete $set.status;
 
-      $set.verified = false;
-      $unset.type = "";
-      $unset.status = "";
+      $unset.type = '';
+      $unset.status = '';
     }
 
     const update: any = {};
@@ -58,7 +61,7 @@ export const postsRepository = {
     if (Object.keys($unset).length) update.$unset = $unset;
 
     return PostModel.findByIdAndUpdate(id, update, {
-      returnDocument: "after",
+      returnDocument: 'after',
       runValidators: true,
     }).lean();
   },

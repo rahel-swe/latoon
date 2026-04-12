@@ -1,22 +1,22 @@
-"use client";
+'use client';
 
-import { useUploadPostMedia } from "@/src/hooks/upload/use-upload-post-media";
-import { useNormalizePostPayload } from "@/src/hooks/use-normalize-post-payload";
-import { useUpdatePostMutation } from "@/src/queries/posts-query";
-import { postSchema } from "@contracts/shared/schemas/post-schema";
-import type { Post, PostFormType } from "@contracts/shared/types/post-type";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
-import { type Resolver, useForm } from "react-hook-form";
-import { useBProgressRouter } from "./use-bprogress-router";
-import { useState } from "react";
+import { useUploadPostMedia } from '@/src/hooks/upload/use-upload-post-media';
+import { useNormalizePostPayload } from '@/src/hooks/use-normalize-post-payload';
+import { useUpdatePostMutation } from '@/src/queries/posts-query';
+import { postSchema } from '@contracts/shared/schemas/post-schema';
+import type { Post, PostFormType } from '@contracts/shared/types/post-type';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
+import { type Resolver, useForm } from 'react-hook-form';
+import { useBProgressRouter } from './use-bprogress-router';
+import { useState } from 'react';
 
 export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
   const router = useBProgressRouter();
   const { uploadPostMedia, isUploading } = useUploadPostMedia();
   const { mutate: updatePost, isPending: isUpdating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
-  const [editMessage, setEditMessage] = useState("");
+  const [editMessage, setEditMessage] = useState('');
   const normalizePostPayload = useNormalizePostPayload();
 
   const defaultValues: PostFormType = {
@@ -25,19 +25,20 @@ export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
     media: post.media,
     content: post.content,
     location: post.location,
-    status: post.status ?? "active",
+    status: post.status ?? 'active',
   };
 
   const form = useForm<PostFormType>({
     resolver: zodResolver(postSchema) as Resolver<PostFormType>,
     defaultValues,
-    mode: "onChange",
+    mode: 'onChange',
+    reValidateMode: 'onChange',
   });
 
   const handleSuccess = () => {
-    router.replace("/feed");
-    queryClient.invalidateQueries({ queryKey: ["posts", "detail", post._id] });
-    setEditMessage("Post updated successfully!");
+    router.replace('/feed');
+    queryClient.invalidateQueries({ queryKey: ['posts', 'detail', post._id] });
+    setEditMessage('Post updated successfully!');
   };
 
   const commitPostChanges = form.handleSubmit(async (values) => {
@@ -48,7 +49,7 @@ export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
     });
 
     if (!success) {
-      setEditMessage(message || "Failed to update post. Please try again.");
+      setEditMessage(message || 'Failed to update post. Please try again.');
       return;
     }
 
