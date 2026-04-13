@@ -1,5 +1,5 @@
-import z from 'zod';
-import { postBaseSchema } from './post-fields-schema';
+import z from "zod";
+import { postBaseSchema } from "./post-fields-schema";
 
 export const postSchema = postBaseSchema.superRefine((data, ctx) => {
   const hasContent = !!data.content?.trim();
@@ -7,25 +7,25 @@ export const postSchema = postBaseSchema.superRefine((data, ctx) => {
 
   if (!hasContent && !hasMedia)
     ctx.addIssue({
-      code: 'custom',
-      message: 'Post must have either content or mediafds',
-      path: ['content'],
+      code: "custom",
+      message: "Post must have either content or media",
+      path: ["content"],
     });
 
   if (data.event) {
     if (!data.type) {
       ctx.addIssue({
-        code: 'custom',
-        message: 'Type is required for event posts',
-        path: ['type'],
+        code: "custom",
+        message: "Type is required for event posts",
+        path: ["type"],
       });
     }
 
     if (!data.location) {
       ctx.addIssue({
-        code: 'custom',
-        message: 'Location is required for event posts',
-        path: ['location'],
+        code: "custom",
+        message: "Location is required for event posts",
+        path: ["location"],
       });
     }
   }
