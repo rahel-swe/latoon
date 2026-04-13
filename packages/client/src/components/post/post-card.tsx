@@ -1,9 +1,9 @@
-import type { Post } from "@contracts/shared/types/post-type";
-import { Card } from "@latoon/ui/components//card";
-import PostCardBody from "./post-card-body";
-import PostCardFooter from "./post-card-footer";
-import PostCardHeader from "./post-card-header";
-import { cn } from "@latoon/ui/lib/utils";
+import type { Post } from '@contracts/shared/types/post-type';
+import { Card } from '@latoon/ui/components//card';
+import PostCardBody from './post-card-body';
+import PostCardFooter from './post-card-footer';
+import PostCardHeader from './post-card-header';
+import { cn } from '@latoon/ui/lib/utils';
 
 export type PostCardProps = {
   post: Post;
@@ -21,7 +21,7 @@ const PostCard = ({
   return (
     <Card
       className={cn(
-        "border-0 rounded-none border-b bg-background sm:bg-card sm:border sm:rounded-lg gap-3 py-4.5",
+        'border-0 rounded-none border-b bg-background gap-3 py-4.5',
         className,
       )}
     >

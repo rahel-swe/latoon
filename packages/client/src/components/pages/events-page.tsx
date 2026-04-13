@@ -1,6 +1,6 @@
-import EventsMap, { Event } from "../events-map";
-import { useInfiniteEventQuery } from "../../queries/events-query";
-import { Button } from "@latoon/ui/components/button";
+import EventsMap, { Event } from '../events-map';
+import { useInfiniteEventQuery } from '../../queries/events-query';
+import { Button } from '@latoon/ui/components/button';
 
 const EventsPage = () => {
   const {
@@ -12,22 +12,22 @@ const EventsPage = () => {
     isFetchingNextPage,
   } = useInfiniteEventQuery();
 
-  if (isPending) return <p className="col-span-2">Loading events...</p>;
+  if (isPending) return <p className='col-span-2'>Loading events...</p>;
   if (error) return <p>{error.message}</p>;
 
   const events = data?.pages.flatMap((page) => page.data) ?? [];
 
   return (
-    <div className="h-full min-h-0 md:col-span-2 relative overflow-hidden">
-      <EventsMap events={events as Event[]} className="md:border-e-4" />
+    <div className='h-full min-h-0 md:col-span-2 relative overflow-hidden sm:rounded-t-lg sm:border-s sm:border-t sm:border-e sm:mt-2'>
+      <EventsMap events={events as Event[]} className='' />
 
       <Button
-        variant={"outline"}
-        className="absolute inset-s-6 top-6 bg-secondary/15 backdrop-blur-sm"
+        variant={'outline'}
+        className='absolute inset-s-6 top-6 bg-secondary/15 backdrop-blur-sm'
         onClick={() => fetchNextPage()}
         disabled={!hasNextPage || isFetchingNextPage}
       >
-        {isFetchingNextPage ? "Loading..." : "More"}
+        {isFetchingNextPage ? 'Loading...' : 'More'}
       </Button>
     </div>
   );
