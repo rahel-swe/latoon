@@ -1,11 +1,22 @@
-import mongoose, { Schema } from "mongoose";
-import { fileSchema } from "./model-entities";
-import { verificationStatusEnum } from "@contracts/shared/schemas/entities-schema";
-import { serviceCategoryEnum } from "@contracts/shared/schemas/service-schema";
+import mongoose, { Schema } from 'mongoose';
+import { fileSchema } from './model-entities';
+import { verificationStatusEnum } from '@contracts/shared/schemas/entities-schema';
+import { serviceCategoryEnum } from '@contracts/shared/schemas/service-schema';
 
 const ServiceSchema = new Schema(
   {
+    author: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+      index: true,
+    },
     name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    description: {
       type: String,
       required: true,
       trim: true,
@@ -20,9 +31,22 @@ const ServiceSchema = new Schema(
       required: true,
       trim: true,
     },
+    coverageArea: {
+      type: String,
+      required: false,
+    },
     location: {
       latitude: Number,
       longitude: Number,
+    },
+    availability: {
+      type: String,
+      required: false,
+    },
+    verificationStatus: {
+      type: String,
+      enum: verificationStatusEnum,
+      required: true,
     },
     thumbnail: {
       type: fileSchema,
@@ -42,51 +66,18 @@ const ServiceSchema = new Schema(
         required: false,
       },
       social: {
-        linkedin: {
-          type: String,
-          required: false,
-        },
-        facebook: {
-          type: String,
-          required: false,
-        },
-        twitter: {
-          type: String,
-          required: false,
-        },
-        telegram: {
-          type: String,
-          required: false,
-        },
-        whatsapp: {
-          type: String,
-          required: false,
-        },
-      },
-      description: {
-        type: String,
-        required: false,
-        trim: true,
-      },
-      availability: {
-        type: String,
-        required: false,
-      },
-      coverageArea: {
-        type: String,
-        required: false,
-      },
-      verificationStatus: {
-        type: String,
-        enum: verificationStatusEnum,
-        required: true,
+        linkedin: String,
+        facebook: String,
+        twitter: String,
+        telegram: String,
+        whatsapp: String,
       },
     },
   },
   { timestamps: true },
 );
 
-ServiceSchema.index({ name: "text", category: "text", address: "text" });
+ServiceSchema.index({ name: 'text', category: 'text', address: 'text' });
 ServiceSchema.index({ category: 1 });
 
-export const ServiceModel = mongoose.model("Service", ServiceSchema);
+export const ServiceModel = mongoose.model('Service', ServiceSchema);

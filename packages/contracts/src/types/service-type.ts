@@ -1,19 +1,20 @@
-import z from "zod";
-import type { Location, VerificationStatus } from "./entities-type";
-import { serviceCategoryEnum, serviceSchema } from "../schemas/service-schema";
+import z from 'zod';
+import type { Author, Location, VerificationStatus } from './entities-type';
+import { serviceCategoryEnum, serviceSchema } from '../schemas/service-schema';
 
 export type ServiceCategoryType = (typeof serviceCategoryEnum)[number];
 
 export type Service = {
   _id: string;
   name: string;
-  description?: string;
+  description: string;
   category: ServiceCategoryType;
   address: string;
   coverageArea?: string;
+  author: Author;
   location?: Location;
   availability?: string;
-  verificationStatus?: VerificationStatus;
+  verificationStatus: VerificationStatus;
   contact: {
     phone?: string;
     email?: string;
