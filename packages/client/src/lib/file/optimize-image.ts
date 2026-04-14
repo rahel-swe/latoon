@@ -1,20 +1,20 @@
-import imageCompression, { type Options } from "browser-image-compression";
-import { getFileExtension } from "@/src/lib/file/file-utils";
+import imageCompression, { type Options } from 'browser-image-compression';
+import { getFileExtension } from '@/src/lib/file/file-utils';
 
-export type ImageRole = "avatar" | "post";
+export type ImageRole = 'low' | 'medium';
 
 const roleOptions: Record<ImageRole, Options> = {
-  avatar: {
+  low: {
     maxSizeMB: 1,
     maxWidthOrHeight: 512,
     useWebWorker: true,
-    fileType: "image/webp",
+    fileType: 'image/webp',
   },
-  post: {
+  medium: {
     maxSizeMB: 2,
     maxWidthOrHeight: 1920,
     useWebWorker: true,
-    fileType: "image/jpeg",
+    fileType: 'image/jpeg',
   },
 };
 

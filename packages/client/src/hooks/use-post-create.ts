@@ -1,7 +1,6 @@
 'use client';
 
 import { useUploadPostMedia } from '@/src/hooks/upload/use-upload-post-media';
-import { useNormalizePostPayload } from '@/src/hooks/use-normalize-post-payload';
 import { useCreatePostMutation } from '@/src/queries/posts-query';
 import { postSchema } from '@contracts/shared/schemas/post-schema';
 import type { PostFormType } from '@contracts/shared/types/post-type';
@@ -9,13 +8,13 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { type Resolver, useForm } from 'react-hook-form';
 import { useBProgressRouter } from './use-bprogress-router';
 import { useState } from 'react';
+import { fileSyncService } from '../services/file/file-sync-service';
 
 export const usePostCreate = () => {
   const router = useBProgressRouter();
   const { uploadPostMedia, isUploading } = useUploadPostMedia();
   const { mutate: createPost, isPending: isCreating } = useCreatePostMutation();
   const [createMessage, setCreateMessage] = useState('');
-  const normalizePostPayload = useNormalizePostPayload();
 
   const defaultValues: PostFormType = {
     event: false,
@@ -37,10 +36,11 @@ export const usePostCreate = () => {
   };
 
   const commitPostChanges = form.handleSubmit(async (values) => {
-    const { payload, success, message } = await normalizePostPayload({
-      payload: values,
-      uploadPostMedia,
+    const { files, success, message } = await fileSyncService({
+      files: values?.media,
+      uploadFiles: uploadPostMedia,
     });
+    const payload: PostFormType = { ...values, media: files };
 
     if (!success) {
       setCreateMessage(message || 'Failed to create post. Please try again.');

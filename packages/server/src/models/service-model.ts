@@ -47,6 +47,7 @@ const ServiceSchema = new Schema(
       type: String,
       enum: verificationStatusEnum,
       required: true,
+      default: 'pending',
     },
     thumbnail: {
       type: fileSchema,

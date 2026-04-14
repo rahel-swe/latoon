@@ -1,49 +1,28 @@
 'use client';
 
-import { serviceSchema } from '@contracts/shared/schemas/service-schema';
-import type { ServiceFormType } from '@contracts/shared/types/service-type';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { useServiceCreate } from '@/src/hooks/use-service-create';
 import { Separator } from '@latoon/ui/components/separator';
 import { toast } from '@latoon/ui/components/sonner';
-import { useTranslations } from 'next-intl';
-import { FormProvider, useForm } from 'react-hook-form';
+import { useEffect } from 'react';
+import { FormProvider } from 'react-hook-form';
 import CreateHeader from '../create-header';
 import ServiceFormContactSection from './service-form-contact-section';
 import ServiceFormDetailsSection from './service-form-details-section';
 
 const ServiceForm = () => {
-  const tCommon = useTranslations('Common');
-  const form = useForm<ServiceFormType>({
-    resolver: zodResolver(serviceSchema),
-    mode: 'onChange',
-    defaultValues: {
-      name: '',
-      address: '',
-      description: '',
-      availability: '',
-      coverageArea: '',
-      contact: {
-        phone: '',
-        email: '',
-        website: '',
-        social: {
-          linkedin: '',
-          facebook: '',
-          twitter: '',
-          whatsapp: '',
-          telegram: '',
-        },
-      },
-    },
-  });
   const {
-    handleSubmit,
-    formState: { isSubmitting },
-  } = form;
+    commitServiceChanges,
+    createMessage: toastMessage,
+    form,
+    isCreating,
+    isUploading,
+  } = useServiceCreate();
+  const isSubmitting = isCreating || isUploading;
 
-  const commitServiceChanges = handleSubmit(async () => {
-    toast.info(tCommon('toast.comingSoon'));
-  });
+  // After success or fail the provided toast message
+  useEffect(() => {
+    if (toastMessage) toast.info(toastMessage, { duration: 3000 });
+  }, [toastMessage]);
 
   return (
     <>

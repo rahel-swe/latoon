@@ -1,7 +1,6 @@
 'use client';
 
 import { useUploadPostMedia } from '@/src/hooks/upload/use-upload-post-media';
-import { useNormalizePostPayload } from '@/src/hooks/use-normalize-post-payload';
 import { useUpdatePostMutation } from '@/src/queries/posts-query';
 import { postSchema } from '@contracts/shared/schemas/post-schema';
 import type { Post, PostFormType } from '@contracts/shared/types/post-type';
@@ -10,6 +9,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { type Resolver, useForm } from 'react-hook-form';
 import { useBProgressRouter } from './use-bprogress-router';
 import { useState } from 'react';
+import { fileSyncService } from '../services/file/file-sync-service';
 
 export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
   const router = useBProgressRouter();
@@ -17,7 +17,6 @@ export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
   const { mutate: updatePost, isPending: isUpdating } = useUpdatePostMutation();
   const queryClient = useQueryClient();
   const [editMessage, setEditMessage] = useState('');
-  const normalizePostPayload = useNormalizePostPayload();
 
   const defaultValues: PostFormType = {
     event: post.event,
@@ -42,11 +41,13 @@ export const usePostEditForm = (post: Post, fileKeysToRemove: string[]) => {
   };
 
   const commitPostChanges = form.handleSubmit(async (values) => {
-    const { payload, success, message } = await normalizePostPayload({
-      payload: values,
+    const { files, success, message } = await fileSyncService({
+      files: values.media,
       fileKeysToRemove,
-      uploadPostMedia,
+      uploadFiles: uploadPostMedia,
     });
+
+    const payload: PostFormType = { ...values, media: files };
 
     if (!success) {
       setEditMessage(message || 'Failed to update post. Please try again.');

@@ -1,12 +1,12 @@
-import { uploadFile } from "@/src/services/file/upload-file-service";
-import { authClient } from "@/src/lib/auth-client";
-import { processMedia } from "@/src/lib/file/process-media";
-import { useCallback, useState } from "react";
-import { overwriteFile } from "@/src/services/file/overwrite-file-service";
-import { APP_BUCKET, STORAGE_FOLDERS } from "@/src/lib/file/file-utils";
-import { removeFilesFromSupabase } from "@/src/services/file/remove-file-service";
+import { uploadFile } from '@/src/services/file/upload-file-service';
+import { authClient } from '@/src/lib/auth-client';
+import { processMedia } from '@/src/lib/file/process-media';
+import { useCallback, useState } from 'react';
+import { overwriteFile } from '@/src/services/file/overwrite-file-service';
+import { APP_BUCKET, STORAGE_FOLDERS } from '@/src/lib/file/file-utils';
+import { removeFilesFromSupabase } from '@/src/services/file/remove-file-service';
 
-export type TargetImage = "avatar" | "cover";
+export type TargetImage = 'avatar' | 'cover';
 
 export const useUploadProfileImage = () => {
   const [isUploading, setIsUploading] = useState(false);
@@ -20,25 +20,25 @@ export const useUploadProfileImage = () => {
       setHasError(false);
 
       try {
-        const { previews } = await processMedia(files, "avatar");
+        const { previews } = await processMedia(files, 'low');
         const file = previews[0];
 
         const { data, error } = await authClient.getSession();
 
         if (error || !data?.user) {
           setHasError(true);
-          console.error("No user session for upload", error);
+          console.error('No user session for upload', error);
           return;
         }
 
         const currentKey =
-          target === "avatar" ? data.user.imageKey : data.user.coverIamgeKey;
+          target === 'avatar' ? data.user.imageKey : data.user.coverIamgeKey;
 
         const result = currentKey
           ? await overwriteFile({
               fileKey: currentKey,
               incomingFile: file,
-              type: "image",
+              type: 'image',
             })
           : await uploadFile({
               incomingFile: file,
@@ -51,13 +51,13 @@ export const useUploadProfileImage = () => {
           return;
         }
 
-        if (target === "avatar")
+        if (target === 'avatar')
           await authClient.updateUser({
             image: result.file.url,
             imageKey: result.file.key,
           });
 
-        if (target === "cover")
+        if (target === 'cover')
           await authClient.updateUser({
             coverIamge: result.file.url,
             coverIamgeKey: result.file.key,
@@ -69,13 +69,13 @@ export const useUploadProfileImage = () => {
     [],
   );
 
-  const removeImage = useCallback(async (target: "avatar" | "cover") => {
+  const removeImage = useCallback(async (target: 'avatar' | 'cover') => {
     const { data } = await authClient.getSession();
     const user = data?.user;
 
     if (!user) return;
 
-    const isAvatar = target === "avatar";
+    const isAvatar = target === 'avatar';
 
     const Key = isAvatar ? user.imageKey : user.coverIamgeKey;
 
@@ -85,8 +85,8 @@ export const useUploadProfileImage = () => {
       if (success)
         await authClient.updateUser(
           isAvatar
-            ? { image: "", imageKey: "" }
-            : { coverIamge: "", coverIamgeKey: "" },
+            ? { image: '', imageKey: '' }
+            : { coverIamge: '', coverIamgeKey: '' },
         );
     }
   }, []);
