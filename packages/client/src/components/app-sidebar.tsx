@@ -1,6 +1,6 @@
 'use client';
 
-import { SIDEBAR_ITEMS } from '@/src/constants/tabs-sidebar';
+import { SIDEBAR_ITEMS } from '@/src/constants/tabs-and-sidebars';
 import { useMediaQuery } from '@/src/hooks/use-media-query';
 import { cn } from '@latoon/ui/lib/utils';
 import { useTranslations } from 'next-intl';

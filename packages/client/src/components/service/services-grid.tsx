@@ -32,22 +32,21 @@ const ServicesGrid = () => {
     );
 
   return (
-    <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0 p-4'>
-      <InfiniteScroll
-        key={isMobile ? 'mobile-scroll' : 'desktop-scroll'}
-        dataLength={services.length}
-        next={fetchNextPage}
-        hasMore={hasNextPage}
-        scrollableTarget={
-          isMobile ? 'app-scroll-container' : 'posts-scroll-container'
-        }
-        loader={isFetchingNextPage ? <PostCardSkeleton /> : null}
-      >
-        {services.map((service) => (
-          <ServiceCard key={service._id} service={service} />
-        ))}
-      </InfiniteScroll>
-    </div>
+    <InfiniteScroll
+      key={isMobile ? 'mobile-scroll' : 'desktop-scroll'}
+      dataLength={services.length}
+      next={fetchNextPage}
+      hasMore={hasNextPage}
+      scrollableTarget={
+        isMobile ? 'app-scroll-container' : 'services-scroll-container'
+      }
+      loader={isFetchingNextPage ? <PostCardSkeleton /> : null}
+      className='grid md:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0 p-4'
+    >
+      {services.map((service) => (
+        <ServiceCard key={service._id} service={service} />
+      ))}
+    </InfiniteScroll>
   );
 };
 export default ServicesGrid;

@@ -26,7 +26,7 @@ const MediaPicker = ({
   onMediaChange,
   disabled,
   pickerTrigger,
-  imageRole = 'post',
+  imageRole = 'medium',
   accept = 'image/*,video/*',
   multiple = true,
   ariaLabel = 'Add media',

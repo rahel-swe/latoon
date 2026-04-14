@@ -1,6 +1,6 @@
 'use client';
 
-import { Tabs, TABS_ITEMS } from '@/src/constants/tabs-sidebar';
+import { Tabs, TABS_ITEMS } from '@/src/constants/tabs-and-sidebars';
 import { cn } from '@latoon/ui/lib/utils';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -52,10 +52,7 @@ const AppTabs = ({ className }: { className?: string }) => {
       aria-label='Main navigation'
     >
       <ul
-        className='mx-auto flex items-stretch justify-between rounded-full h-full px-2 flex-1
-  border
-  bg-secondary/50 backdrop-blur-2xl
- '
+        className='mx-auto flex items-stretch justify-between rounded-full h-full px-2 flex-1 border bg-input/50 backdrop-blur-xl'
         id='tab-indicator'
       >
         {TABS_ITEMS.map(({ value, to, icon: Icon }) => {

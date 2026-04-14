@@ -28,7 +28,12 @@ const CreateHeader = ({
   const tCreate = useTranslations('Create');
 
   return (
-    <div className={cn('px-4 flex items-center border-b py-4', className)}>
+    <div
+      className={cn(
+        'px-4 flex items-center justify-between border-b py-4',
+        className,
+      )}
+    >
       <Link href={'/feed'}>
         <Button
           variant={'secondary'}
@@ -38,11 +43,11 @@ const CreateHeader = ({
           {tCommon('cancel')}
         </Button>
       </Link>
-      <h2 className='text-2xl text-center font-bold whitespace-nowrap w-min absolute top-10 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+      <h2 className='text-2xl text-center font-bold whitespace-nowrap w-min'>
         {tCreate(`titles.${type}.${mode}`)}
       </h2>
       <Button
-        className='absolute top-4 inset-e-4'
+        className=''
         disabled={disabled || isSubmitting}
         onClick={commitCreateChanges}
       >

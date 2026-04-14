@@ -70,7 +70,7 @@ const ServiceFormDetailsSection = () => {
             disabled={isSubmitting}
             multiple={false}
             accept='image/*'
-            imageRole='post'
+            imageRole='medium'
             onMediaChange={setThumbnail}
             pickerTrigger={({ open, disabled }) => (
               <Button
@@ -113,7 +113,7 @@ const ServiceFormDetailsSection = () => {
             )}
           >
             {SERVICE_CATEGORY_OPTIONS.map(
-              ({ key, icon: Icon, iconColor: textColor }) => (
+              ({ key, icon: Icon, color: textColor }) => (
                 <SelectItem key={key} value={key}>
                   <Icon className={`size-4.5 ${textColor}`} />
                   <span>{tCreate(`ServiceForm.categories.${key}`)}</span>

@@ -1,6 +1,6 @@
 const LearnPage = () => {
   return (
-    <div className="flex flex-col">
+    <div className='flex flex-col sm-pt-page'>
       <h1>User Profile</h1>
     </div>
   );

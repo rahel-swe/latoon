@@ -1,14 +1,14 @@
-import PageNavigationHeader from "@/src/components/page-navigation-header";
+import PageNavigationHeader from '@/src/components/page-navigation-header';
 
 const AdminPage = () => {
   return (
-    <div className="pb-4 mx-auto md:px-6">
+    <div className='mx-auto md:px-6 sm-pt-page'>
       <PageNavigationHeader
-        title="Admin Panel"
-        backButtonClassName="sm:hidden"
+        title='Admin Panel'
+        backButtonClassName='sm:hidden'
       />
 
-      <h2 className="mt-32 text-xl text-center">Admin Page</h2>
+      <h2 className=''>Admin Page</h2>
     </div>
   );
 };

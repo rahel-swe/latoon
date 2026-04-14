@@ -21,7 +21,7 @@ const CreateOverlay = () => {
   const { data, isPending } = authClient.useSession();
 
   const handleItemClick = (type: CreateType) => {
-    if (!type.includes('post') || !type.includes('service'))
+    if (type === 'post' || type === 'service')
       toast.info(t('toast.comingSoon'));
 
     setOpen(false);

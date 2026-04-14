@@ -21,7 +21,7 @@ const TriggerCreateButton = forwardRef<
       ref={ref}
       type='button'
       variant='outline'
-      className={cn('py-6 shrink-0 rounded-full bg-secondary/50', className)}
+      className={cn('py-6 shrink-0 rounded-full', className)}
       {...props}
     >
       {children ?? tCommon('create')}

@@ -18,8 +18,10 @@ const EventsPage = () => {
   const events = data?.pages.flatMap((page) => page.data) ?? [];
 
   return (
-    <div className='h-full min-h-0 md:col-span-2 relative overflow-hidden sm:rounded-t-lg sm:border-s sm:border-t sm:border-e sm:mt-2'>
-      <EventsMap events={events as Event[]} className='' />
+    <div className='h-full min-h-0 md:col-span-2 relative sm:pt-19'>
+      <div className='sm:rounded-t-lg sm:border-s sm:border-t sm:border-e h-full overflow-hidden'>
+        <EventsMap events={events as Event[]} className='' />
+      </div>
 
       <Button
         variant={'outline'}

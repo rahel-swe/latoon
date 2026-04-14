@@ -1,95 +1,92 @@
-import type { Service } from "@contracts/shared/types/service-type";
-import { Badge } from "@latoon/ui/components/badge";
-import { Button } from "@latoon/ui/components/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-} from "@latoon/ui/components/card";
-import {
-  ArrowRight,
-  Clock,
-  Globe,
-  Globe2,
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
-import ServiceCardHeader from "./service-card-header";
-import SocialLinks from "./social-links";
+import { SERVICE_CATEGORY_BY_KEY } from '@/src/constants/service-categories-options';
+import type { Service } from '@contracts/shared/types/service-type';
+import { Badge } from '@latoon/ui/components/badge';
+import { Button } from '@latoon/ui/components/button';
+import { Card, CardContent, CardDescription } from '@latoon/ui/components/card';
+import { cn } from '@latoon/ui/lib/utils';
+import { ChevronRight, Heart, MapPin } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 
 const ServiceCard = ({ service }: { service: Service }) => {
-  const { address, category, location, availability, contact, coverageArea, description } = service;
+  const { name, category, address, thumbnail, description } = service;
+
+  const categoryMeta = SERVICE_CATEGORY_BY_KEY[category];
+
+  const tCategories = useTranslations('Create.ServiceForm.categories');
+
+  const Icon = categoryMeta?.icon;
+
   return (
-    <Card className="shrink-0">
-      <ServiceCardHeader service={service} />
-
-      <CardContent className="space-y-3 text-sm">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <MapPin className="w-4 h-4" />
-            {address && <span>{address}</span>}
-          </div>
-          {contact.phone && (
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Phone className="w-4 h-4" />
-              <span>{contact.phone}</span>
-            </div>
-          )}
-          {contact.email && (
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Mail className="w-4 h-4" />
-              <span>{contact.email}</span>
-            </div>
-          )}
-          {contact.website && (
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Globe className="w-4 h-4" />
-              <a
-                href={contact.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
-                {contact.website}
-              </a>
-            </div>
-          )}
+    <Card className='relative overflow-hidden group h-[470px] border-0 shadow-none p-0'>
+      {thumbnail?.url ? (
+        <>
+          <Image
+            src={thumbnail.url}
+            width={1200}
+            height={800}
+            alt={name}
+            className='absolute inset-0 w-full h-full object-cover'
+          />
+          <Image
+            src={thumbnail.url}
+            width={1200}
+            height={400}
+            alt={name}
+            className='absolute blur-md inset-0 top-auto w-full h-1/2 object-cover'
+          />
+        </>
+      ) : (
+        <div className='absolute inset-0 flex items-center justify-center bg-card'>
+          {Icon && <Icon className={`size-12 mb-32 ${categoryMeta?.color}`} />}
         </div>
+      )}
 
-        {contact.social && <SocialLinks social={contact.social} />}
+      {/* Gradient overlay */}
+      <div className='absolute inset-0 top-0 bg-linear-to-t from-background/90 via-background/30 to-transparent' />
 
-        {description && (
-          <CardDescription className="line-clamp-2 text-muted-foreground">
-            {description}
-          </CardDescription>
-        )}
-      </CardContent>
-
-      <CardFooter className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2 text-xs text-muted-foreground w-full">
-          {availability && (
-            <Badge variant="outline" className="flex items-center gap-1 w-fit">
-              <Clock className="w-4 h-4 text-muted-foreground" />
-              {availability}
-            </Badge>
-          )}
-          {coverageArea && (
-            <Badge variant="outline" className="flex items-center gap-1 w-fit">
-              <Globe2 className="w-4 h-4 text-muted-foreground" />
-              {coverageArea}
-            </Badge>
-          )}
-        </div>
+      {/* Content */}
+      <CardContent className='relative z-10 flex flex-col justify-between h-full p-4'>
+        {/* Top */}
         <Button
-          variant="secondary"
-          className="w-full"
+          className='absolute inset-e-2 p-2'
+          variant='outline'
+          size='icon-lg'
         >
-          View Details
-          <ArrowRight />
+          <Heart className={` ${categoryMeta?.color}`} />
         </Button>
-      </CardFooter>
+
+        {/* Bottom */}
+        <div className='space-y-2 mt-auto'>
+          <div className='flex flex-col justify-between gap-y-3'>
+            <h1 className='text-2xl'>{name}</h1>
+
+            <CardDescription className='line-clamp-2'>
+              {description}
+            </CardDescription>
+            {address && (
+              <div className='flex items-center gap-1 text-xs text-muted-foreground'>
+                <MapPin className='size-4' />
+                <span className='line-clamp-1'>{address}</span>
+              </div>
+            )}
+            <Badge
+              className={cn(
+                'h-min bg-input/70 text-muted-foreground py-1 mt-0.5',
+              )}
+              variant={'ghost'}
+            >
+              {tCategories(category)}
+              <Icon className={`${categoryMeta?.color}`} />
+            </Badge>
+          </div>
+
+          <Button className='w-full mt-2 py-6 rounded-full'>
+            See more
+            <ChevronRight className='ml-1 ' />
+          </Button>
+        </div>
+      </CardContent>
     </Card>
   );
 };

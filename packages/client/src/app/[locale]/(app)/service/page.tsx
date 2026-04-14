@@ -3,7 +3,10 @@ import ServicesGrid from '@/src/components/service/services-grid';
 
 const ServicePage = () => {
   return (
-    <div className='flex flex-col max-w-dvw w-full pt-18 sm:pt-4 sm:h-full sm:min-h-0 sm:overflow-y-auto app-scrollbar-style sm:scrollbar-w-2'>
+    <div
+      className='flex flex-col max-w-dvw w-full pt-page sm:h-full sm:min-h-0 sm:overflow-y-auto app-scrollbar-style sm:scrollbar-w-2'
+      id='services-scroll-container'
+    >
       <div className='w-full'>
         <SingleSelectFilter />
       </div>

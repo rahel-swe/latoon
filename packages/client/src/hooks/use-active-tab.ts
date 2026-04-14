@@ -1,16 +1,16 @@
-import { useMemo } from "react";
-import { usePathname } from "../i18n/navigation";
-import { SIDEBAR_ITEMS, TABS_ITEMS } from "../constants/tabs-sidebar";
-import { useMediaQuery } from "./use-media-query";
+import { useMemo } from 'react';
+import { usePathname } from '../i18n/navigation';
+import { SIDEBAR_ITEMS, TABS_ITEMS } from '../constants/tabs-and-sidebars';
+import { useMediaQuery } from './use-media-query';
 
 export const useActiveTab = () => {
   const pathname = usePathname();
-  const isMobile = useMediaQuery("(max-width: 640px)");
+  const isMobile = useMediaQuery('(max-width: 640px)');
 
   const { currentRoute, startRoute } = useMemo(
     () => ({
-      currentRoute: pathname.split("/").pop() ?? "",
-      startRoute: pathname.split("/")[1],
+      currentRoute: pathname.split('/').pop() ?? '',
+      startRoute: pathname.split('/')[1],
     }),
     [pathname],
   );
@@ -22,7 +22,7 @@ export const useActiveTab = () => {
     [tabs],
   );
   const activeTab =
-    startRoute === "create" && isMobile ? undefined : tabsMap[currentRoute];
+    startRoute === 'create' && isMobile ? undefined : tabsMap[currentRoute];
 
   return { activeTab, currentRoute };
 };

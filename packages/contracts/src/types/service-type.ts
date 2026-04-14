@@ -1,5 +1,10 @@
 import z from 'zod';
-import type { Author, Location, VerificationStatus } from './entities-type';
+import type {
+  AppFile,
+  Author,
+  Location,
+  VerificationStatus,
+} from './entities-type';
 import { serviceCategoryEnum, serviceSchema } from '../schemas/service-schema';
 
 export type ServiceCategoryType = (typeof serviceCategoryEnum)[number];
@@ -10,6 +15,7 @@ export type Service = {
   description: string;
   category: ServiceCategoryType;
   address: string;
+  thumbnail?: AppFile;
   coverageArea?: string;
   author: Author;
   location?: Location;

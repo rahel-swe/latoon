@@ -30,14 +30,13 @@ export const AppHeader = () => {
     <header
       className={cn(
         'flex gap-3 items-center justify-between sm:gap-2',
-        'h-18 sm:h-16 sm:pt-2.5 ps-3.5 pe-2.5  w-full transition-all',
-        'fixed z-40 sm:sticky',
+        'h-18 sm:pt-2 ps-3.5 pe-2.5 flex-1 transition-all fixed z-40 w-full',
       )}
     >
       {isMobile && !isAuthenticated && <AppLogo className='mt-1' />}
 
       {isMobile && isAuthenticated && <AppDropdownMenu />}
-      <SearchInput className='hidden md:flex max-w-80 py-6 mt-1' />
+      <SearchInput className='hidden md:flex max-w-80 py-6' />
       {isAuthenticated ? <AppHeaderEnd /> : <AppHeaderAuthButtons />}
     </header>
   );

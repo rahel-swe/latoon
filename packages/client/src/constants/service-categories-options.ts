@@ -1,3 +1,4 @@
+import { ServiceCategoryType } from '@contracts/shared/types/service-type';
 import {
   GraduationCap,
   Building2,
@@ -16,83 +17,25 @@ import {
   LucideIcon,
 } from 'lucide-react';
 
-import { ServiceCategoryType } from '@contracts/shared/types/service-type';
-
 export const SERVICE_CATEGORY_OPTIONS: {
   key: ServiceCategoryType;
   icon: LucideIcon;
-  iconColor: string;
+  color: string;
 }[] = [
-  {
-    key: 'school',
-    icon: GraduationCap,
-    iconColor: 'text-blue-400',
-  },
-  {
-    key: 'university',
-    icon: Building2,
-    iconColor: 'text-indigo-400',
-  },
-  {
-    key: 'police-office',
-    icon: Shield,
-    iconColor: 'text-sky-400',
-  },
-  {
-    key: 'fire-department',
-    icon: Flame,
-    iconColor: 'text-red-400',
-  },
-  {
-    key: 'hospital',
-    icon: Hospital,
-    iconColor: 'text-rose-400',
-  },
-  {
-    key: 'government-office',
-    icon: Landmark,
-    iconColor: 'text-stone-400',
-  },
-  {
-    key: 'library',
-    icon: Library,
-    iconColor: 'text-amber-400',
-  },
-  {
-    key: 'transportation',
-    icon: Bus,
-    iconColor: 'text-emerald-400',
-  },
-  {
-    key: 'utility-service',
-    icon: Wrench,
-    iconColor: 'text-slate-400',
-  },
-  {
-    key: 'emergency-hotline',
-    icon: PhoneCall,
-    iconColor: 'text-orange-400',
-  },
-  {
-    key: 'health-center',
-    icon: HeartPulse,
-    iconColor: 'text-pink-400',
-  },
-  {
-    key: 'sports-center',
-    icon: Dumbbell,
-    iconColor: 'text-lime-400',
-  },
-  {
-    key: 'education-center',
-    icon: BookOpen,
-    iconColor: 'text-cyan-400',
-  },
-  {
-    key: 'other',
-    icon: MoreHorizontal,
-    iconColor: 'text-gray-400',
-  },
+  { key: 'school', icon: GraduationCap, color: 'text-blue-400' },
+  { key: 'university', icon: Building2, color: 'text-indigo-400' },
+  { key: 'police-office', icon: Shield, color: 'text-sky-400' },
+  { key: 'fire-department', icon: Flame, color: 'text-red-400' },
+  { key: 'hospital', icon: Hospital, color: 'text-rose-400' },
+  { key: 'government-office', icon: Landmark, color: 'text-stone-400' },
+  { key: 'library', icon: Library, color: 'text-amber-400' },
+  { key: 'transportation', icon: Bus, color: 'text-emerald-400' },
+  { key: 'utility-service', icon: Wrench, color: 'text-slate-400' },
+  { key: 'emergency-hotline', icon: PhoneCall, color: 'text-orange-400' },
+  { key: 'health-center', icon: HeartPulse, color: 'text-pink-400' },
+  { key: 'sports-center', icon: Dumbbell, color: 'text-lime-400' },
+  { key: 'education-center', icon: BookOpen, color: 'text-cyan-400' },
+  { key: 'other', icon: MoreHorizontal, color: 'text-gray-400' },
 ] as const;
 
 export const SERVICE_CATEGORY_BY_KEY = Object.fromEntries(
