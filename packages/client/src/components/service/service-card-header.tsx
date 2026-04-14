@@ -18,7 +18,6 @@ import {
   PhoneCall,
   School,
   Shield,
-  Users,
   Zap,
 } from 'lucide-react';
 import React from 'react';

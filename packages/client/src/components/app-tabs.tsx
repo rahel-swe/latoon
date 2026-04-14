@@ -1,35 +1,35 @@
-"use client";
+'use client';
 
-import { Tabs, TABS_ITEMS } from "@/src/constants/tabs-sidebar";
-import { cn } from "@latoon/ui/lib/utils";
-import { useTranslations } from "next-intl";
-import Link from "next/link";
-import { useActiveTab } from "../hooks/use-active-tab";
-import { useMediaQuery } from "../hooks/use-media-query";
-import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
-import { useAppScroll } from "../hooks/use-app-scroll";
-import { motion } from "framer-motion";
-import CreateOverlay from "./create-overlay";
+import { Tabs, TABS_ITEMS } from '@/src/constants/tabs-sidebar';
+import { cn } from '@latoon/ui/lib/utils';
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useActiveTab } from '../hooks/use-active-tab';
+import { useMediaQuery } from '../hooks/use-media-query';
+import { useSearchParams } from 'next/navigation';
+import { useEffect } from 'react';
+import { useAppScroll } from '../hooks/use-app-scroll';
+import { motion } from 'framer-motion';
+import CreateOverlay from './create-overlay';
 
 const AppTabs = ({ className }: { className?: string }) => {
-  const t = useTranslations("Navigation");
+  const t = useTranslations('Navigation');
   const { activeTab, currentRoute } = useActiveTab();
-  const isMobile = useMediaQuery("(max-width:40rem)");
+  const isMobile = useMediaQuery('(max-width:40rem)');
   const { scrollDirection } = useAppScroll();
 
   const searchParams = useSearchParams();
-  const view = searchParams.get("view") ?? "posts";
+  const view = searchParams.get('view') ?? 'posts';
 
   useEffect(() => {}, []);
 
-  if (!activeTab && currentRoute !== "feed") return null;
+  if (!activeTab && currentRoute !== 'feed') return null;
 
   const isActive = (value: Tabs) =>
-    currentRoute === "feed"
+    currentRoute === 'feed'
       ? view === value
       : activeTab && activeTab.value === value;
-  const shouldHide = isMobile && scrollDirection === "down";
+  const shouldHide = isMobile && scrollDirection === 'down';
 
   return (
     <motion.nav
@@ -40,58 +40,58 @@ const AppTabs = ({ className }: { className?: string }) => {
         scale: shouldHide ? 0.96 : 1,
       }}
       transition={{
-        y: { type: "spring", stiffness: 360, damping: 25 },
+        y: { type: 'spring', stiffness: 360, damping: 25 },
         opacity: { duration: 0.2 },
         scale: { duration: 0.25 },
       }}
       className={cn(
-        "fixed inset-x-0 bottom-2 z-30 sm:hidden",
-        "h-16 flex items-center mx-2 gap-x-1",
+        'fixed inset-x-0 bottom-2 z-30 sm:hidden',
+        'h-16 flex items-center mx-2 gap-x-1',
         className,
       )}
-      aria-label="Main navigation"
+      aria-label='Main navigation'
     >
       <ul
-        className="mx-auto flex items-stretch justify-between rounded-full h-full px-2 flex-1
+        className='mx-auto flex items-stretch justify-between rounded-full h-full px-2 flex-1
   border
   bg-secondary/50 backdrop-blur-2xl
- "
-        id="tab-indicator"
+ '
+        id='tab-indicator'
       >
         {TABS_ITEMS.map(({ value, to, icon: Icon }) => {
           return (
-            <li key={value} className="flex-1">
+            <li key={value} className='flex-1'>
               <Link
                 href={to}
                 prefetch={false}
                 className={cn(
-                  "group flex flex-col items-center justify-center mt-3",
+                  'group flex flex-col items-center justify-center mt-3',
 
-                  isActive(value) ? "text-primary" : "text-muted-foreground",
+                  isActive(value) ? 'text-primary' : 'text-muted-foreground',
                 )}
               >
-                <div className="flex flex-col items-center justify-center">
+                <div className='flex flex-col items-center justify-center'>
                   <Icon
                     className={cn(
-                      "h-6.5 w-6.5",
+                      'h-6.5 w-6.5',
                       isActive(value)
-                        ? "text-primary"
-                        : "text-muted-foreground",
+                        ? 'text-primary'
+                        : 'text-muted-foreground',
                     )}
                     strokeWidth={2}
                   />
-                  <span className="text-[0.6rem] font-bold">
-                    {t(value === "posts" ? "feed" : value)}
+                  <span className='text-[0.6rem] font-bold'>
+                    {t(value === 'posts' ? 'feed' : value)}
                   </span>
                   {isActive(value) && (
                     <motion.span
-                      layoutId="tab-indicator"
+                      layoutId='tab-indicator'
                       transition={{
-                        type: "spring",
-                        stiffness: 700,
-                        damping: 35,
+                        type: 'spring',
+                        stiffness: 300,
+                        damping: 25,
                       }}
-                      className="mb-0.5 h-1 w-4 rounded-full bg-primary"
+                      className='mb-0.5 h-1 w-4 rounded-full bg-primary'
                     />
                   )}
                 </div>

@@ -68,6 +68,7 @@ const CommentEditForm = ({
         <CommentContentInput
           isSending={isSubmitting || isPending}
           placeholder={tPostComment('editPlaceholder')}
+          className={'bg-transparent'}
         />
 
         <div className='mt-2 flex items-center justify-end gap-2'>
