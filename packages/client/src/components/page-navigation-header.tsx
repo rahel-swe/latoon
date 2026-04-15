@@ -26,7 +26,10 @@ const PageNavigationHeader = ({
 
   return (
     <header
-      className={cn("flex items-center justify-between px-4 py-4", className)}
+      className={cn(
+        "flex items-center justify-between px-4 py-4 sm:py-0",
+        className,
+      )}
     >
       {showBackButton && (
         <Button

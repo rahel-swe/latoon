@@ -1,4 +1,4 @@
-import z from 'zod';
+import z, { minLength } from 'zod';
 import {
   fileSchema,
   locationSchema,
@@ -26,7 +26,12 @@ export const serviceCategorySchema = z.enum(serviceCategoryEnum);
 const optionalContactTextSchema = z.string().trim().optional();
 
 export const serviceSchema = z.object({
-  name: z.string().trim(),
+  name: z
+    .string()
+    .min(1, {
+      error: 'Name must at least 2 character',
+    })
+    .trim(),
   category: serviceCategorySchema,
   address: z.string().trim(),
   location: locationSchema.optional(),

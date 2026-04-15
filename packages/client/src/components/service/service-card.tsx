@@ -18,7 +18,7 @@ const ServiceCard = ({ service }: { service: Service }) => {
   const Icon = categoryMeta?.icon;
 
   return (
-    <Card className='relative overflow-hidden group h-[470px] border-0 shadow-none p-0'>
+    <Card className='relative overflow-hidden group h-100 border-0 shadow-none p-0'>
       {thumbnail?.url ? (
         <>
           <Image
@@ -28,13 +28,6 @@ const ServiceCard = ({ service }: { service: Service }) => {
             alt={name}
             className='absolute inset-0 w-full h-full object-cover'
           />
-          <Image
-            src={thumbnail.url}
-            width={1200}
-            height={400}
-            alt={name}
-            className='absolute blur-md inset-0 top-auto w-full h-1/2 object-cover'
-          />
         </>
       ) : (
         <div className='absolute inset-0 flex items-center justify-center bg-card'>
@@ -43,7 +36,7 @@ const ServiceCard = ({ service }: { service: Service }) => {
       )}
 
       {/* Gradient overlay */}
-      <div className='absolute inset-0 top-0 bg-linear-to-t from-background/90 via-background/30 to-transparent' />
+      <div className='absolute inset-0 top-0 bg-linear-to-t from-secondary/95 via-secondary/85 to-transparent' />
 
       {/* Content */}
       <CardContent className='relative z-10 flex flex-col justify-between h-full p-4'>
@@ -81,9 +74,9 @@ const ServiceCard = ({ service }: { service: Service }) => {
             </Badge>
           </div>
 
-          <Button className='w-full mt-2 py-6 rounded-full'>
+          <Button variant='outline' className='mt-2 py-6 min-w-34 rounded-full'>
             See more
-            <ChevronRight className='ml-1 ' />
+            <ChevronRight className='' />
           </Button>
         </div>
       </CardContent>

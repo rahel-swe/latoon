@@ -12,7 +12,7 @@ import { ItemGroup } from "@latoon/ui/components/item";
 import { CREATE_ITEMS, CreateType } from "@/src/constants/create-items";
 import CreateItem from "./create-item";
 import { useTranslations } from "next-intl";
-import TriggerCreateButton from "./trigger-create-button";
+import CreateTriggerButton from "./create-trigger-button";
 
 type CreateDialogProps = {
   open: boolean;
@@ -31,7 +31,7 @@ const CreateDialog = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
-        <TriggerCreateButton />
+        <CreateTriggerButton />
       </DialogTrigger>
       <DialogContent className="">
         <DialogHeader>

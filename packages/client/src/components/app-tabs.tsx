@@ -46,13 +46,13 @@ const AppTabs = ({ className }: { className?: string }) => {
       }}
       className={cn(
         'fixed inset-x-0 bottom-2 z-30 sm:hidden',
-        'h-16 flex items-center mx-2 gap-x-1',
+        'h-16 flex items-center justify-between mx-2',
         className,
       )}
       aria-label='Main navigation'
     >
       <ul
-        className='mx-auto flex items-stretch justify-between rounded-full h-full px-2 flex-1 border bg-input/50 backdrop-blur-xl'
+        className='flex items-stretch rounded-full h-full px-6 gap-x-8 border bg-input/50 backdrop-blur-xl mx-auto'
         id='tab-indicator'
       >
         {TABS_ITEMS.map(({ value, to, icon: Icon }) => {
@@ -62,24 +62,22 @@ const AppTabs = ({ className }: { className?: string }) => {
                 href={to}
                 prefetch={false}
                 className={cn(
-                  'group flex flex-col items-center justify-center mt-3',
+                  'group flex flex-col items-center justify-center mt-4',
 
                   isActive(value) ? 'text-primary' : 'text-muted-foreground',
                 )}
               >
-                <div className='flex flex-col items-center justify-center'>
+                <div className='flex flex-col items-center justify-center relative'>
                   <Icon
                     className={cn(
-                      'h-6.5 w-6.5',
-                      isActive(value)
-                        ? 'text-primary'
-                        : 'text-muted-foreground',
+                      'size-6 relative z-10 mt-0.5',
+                      isActive(value) ? 'text-background' : 'text-foreground',
                     )}
                     strokeWidth={2}
                   />
-                  <span className='text-[0.6rem] font-bold'>
+                  {/* <span className='text-[0.6rem] font-bold'>
                     {t(value === 'posts' ? 'feed' : value)}
-                  </span>
+                  </span> */}
                   {isActive(value) && (
                     <motion.span
                       layoutId='tab-indicator'
@@ -88,7 +86,7 @@ const AppTabs = ({ className }: { className?: string }) => {
                         stiffness: 300,
                         damping: 25,
                       }}
-                      className='mb-0.5 h-1 w-4 rounded-full bg-primary'
+                      className='absolute size-11.5 -bottom-3 rounded-full bg-primary z-5'
                     />
                   )}
                 </div>
