@@ -1,26 +1,28 @@
 {
-   "$schema": "https://ui.shadcn.com/schema.json",
-   "style": "new-york",
-   "rsc": true,
-   "tsx": true,
-   "tailwind": {
-      "config": "",
-      "css": "../../packages/ui/src/styles/globals.css",
-      "baseColor": "neutral",
-      "cssVariables": true,
-      "prefix": ""
-   },
-   "iconLibrary": "lucide",
-   "rtl": true,
-   "aliases": {
-      "components": "@/components",
-      "utils": "@latoon/ui/lib/utils",
-      "ui": "@latoon/ui/components",
-      "lib": "@/lib",
-      "hooks": "@/hooks"
-   },
-   "registries": {
-      "@mapcn": "https://mapcn.dev/r/{name}.json",
-      "@smoothui": "https://smoothui.dev/r/{name}.json"
-   }
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "radix-luma",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "../../packages/ui/src/styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "rtl": true,
+  "aliases": {
+    "components": "@/components",
+    "utils": "@latoon/ui/lib/utils",
+    "ui": "@latoon/ui/components",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "menuColor": "default-translucent",
+  "menuAccent": "subtle",
+  "registries": {
+    "@mapcn": "https://mapcn.dev/r/{name}.json",
+    "@smoothui": "https://smoothui.dev/r/{name}.json"
+  }
 }

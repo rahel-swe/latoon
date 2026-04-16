@@ -29,7 +29,7 @@ const MapDrawer = ({
 }: MapDrawerProps) => {
    return (
       <Drawer open={open} onOpenChange={onOpenChange}>
-         <DrawerContent className="flex flex-col items-center h-full border px-4">
+         <DrawerContent className="flex flex-col items-center h-full px-4">
             <DrawerHeader className="shrink">
                <DrawerTitle className="hidden">Drawer Title</DrawerTitle>
                <DrawerDescription>{drawerDescription}</DrawerDescription>

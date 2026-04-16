@@ -27,7 +27,7 @@ const PostsGrid = () => {
    );
 
    if (isPending)
-      return <PostCardSkeleton className="mt-16 sm:mt-0  sm:py-2" />;
+      return <PostCardSkeleton className="mt-16 sm:mt-0 sm:pt-18  sm:pb-2" />;
 
    if (isError)
       return (

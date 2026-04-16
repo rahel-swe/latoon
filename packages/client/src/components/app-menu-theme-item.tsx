@@ -10,8 +10,8 @@ const AppMenuThemeItem = () => {
             {tCommon('theme')}
          </span>
          <ModeToggle
-            className="gap-1 w-min rounded-sm"
-            labelClassName="px-1 py-0.5 text-sm border-none hover:bg-transparent"
+            className="gap-1 w-min rounded-sm justify-end"
+            labelClassName="px-0 py-0.5 text-sm border-none hover:bg-transparent"
             showLabel={false}
             iconSize={15}
          />

@@ -54,7 +54,7 @@ const AppDropdownMenu = ({ className }: { className?: string }) => {
             <Button
                variant={'outline'}
                size={'icon-lg'}
-               className={cn('cursor-pointer rounded-full size-12', className)}
+               className={cn('cursor-pointer size-12', className)}
             >
                <ChartNoAxesGantt
                   strokeWidth={3}

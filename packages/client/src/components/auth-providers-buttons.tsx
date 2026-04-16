@@ -20,7 +20,7 @@ const AuthProvidersButtons = ({ className }: { className?: string }) => {
             provider={tAuth('providers.google')}
             Icon={Chrome}
          />
-         <FieldSeparator>{tAuth('or')}</FieldSeparator>
+         <FieldSeparator className="">{tAuth('or')}</FieldSeparator>
 
          <Link href="/sign-up" className="w-full">
             <OAuthButton Icon={Mail} provider={tAuth('providers.email')} />

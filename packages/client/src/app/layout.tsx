@@ -18,12 +18,7 @@ export const arb = Vazirmatn({
 });
 
 // optional: a default fallback
-export const sans = Inter({
-   subsets: ['latin'],
-   weight: ['400'],
-   variable: '--font-sans',
-   preload: false,
-});
+export const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
    title: 'Latoon Social App',

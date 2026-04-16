@@ -11,7 +11,10 @@ const PostCardSkeleton = ({ className }: { className?: string }) => {
    return (
       <div className={cn('col-span-3 min-h-0 flex-1 pb-2 sm:pt-2', className)}>
          <Card
-            className={cn('w-full h-full bg-background border-0', className)}
+            className={cn(
+               'w-full h-full bg-background shadow-none border-0 rounded-none',
+               className
+            )}
          >
             {/* Header */}
             <CardHeader className="flex flex-row items-center justify-between space-y-0">

@@ -59,7 +59,11 @@ const SettingsPage = () => {
             backButtonClassName="sm:hidden"
          />
 
-         <Accordion type="single" collapsible className="grid gap-4 px-4">
+         <Accordion
+            type="single"
+            collapsible
+            className="grid gap-4 px-4 border-0"
+         >
             {settingsConfig.map((item) => (
                <SettingAccordionItem key={item.value} {...item} />
             ))}

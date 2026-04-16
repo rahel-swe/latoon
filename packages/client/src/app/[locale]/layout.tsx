@@ -9,7 +9,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { LocaleParams } from '@/src/types/locale-type';
-import { arb, eng, sans } from '../layout';
+import { arb, eng, inter } from '../layout';
 import QueryProvider from '@/src/providers/tanstack-query';
 import ThemeProvider from '@/src/providers/next-theme';
 import ProgressProvider from '@/src/providers/bprogress';
@@ -39,7 +39,7 @@ export default async function LocaleLayout({ children, params }: Props) {
          dir={direction}
          suppressHydrationWarning
          data-scroll-behavior="smooth"
-         className={`${eng.variable} ${arb.variable} ${sans.variable}`}
+         className={`${eng.variable} ${arb.variable} ${inter.variable}`}
       >
          <body
             suppressHydrationWarning

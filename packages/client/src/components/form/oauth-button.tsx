@@ -25,12 +25,9 @@ const OAuthButton = ({
    return (
       <Button
          type="button"
-         className={cn(
-            'cursor-pointer py-6 border rounded-full w-full backdrop-blur-sm',
-            className
-         )}
+         className={cn('cursor-pointer py-6 rounded-full w-full', className)}
          {...props}
-         variant={variant ?? 'ghost'}
+         variant={variant ?? 'outline'}
          onClick={onClick}
       >
          <Icon className={'size-5'} />
