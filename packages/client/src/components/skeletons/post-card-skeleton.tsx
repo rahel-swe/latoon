@@ -12,7 +12,7 @@ const PostCardSkeleton = ({ className }: { className?: string }) => {
       <div className={cn('col-span-3 min-h-0 flex-1 pb-2 sm:pt-2', className)}>
          <Card
             className={cn(
-               'w-full h-full bg-background shadow-none border-0 rounded-none',
+               'w-full h-full bg-background shadow-none ring-0 rounded-none',
                className
             )}
          >

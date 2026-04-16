@@ -39,10 +39,7 @@ const SettingAccordionItem = ({
          </Link>
       ) : (
          <>
-            <AccordionTrigger
-               className="gap-4 flex-col hover:no-underline py-2"
-               showDownIcon={false}
-            >
+            <AccordionTrigger className="gap-4 flex-col hover:no-underline py-2">
                <CardTitle className="flex items-center gap-2">
                   {icon}
                   {title}

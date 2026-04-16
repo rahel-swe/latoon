@@ -21,7 +21,7 @@ const PostCard = ({
    return (
       <Card
          className={cn(
-            'border-0 rounded-none border-b bg-background gap-3 py-4.5',
+            'ring-0 border-b shadow-none rounded-none bg-background gap-3 py-4.5',
             className
          )}
       >
