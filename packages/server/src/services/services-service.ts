@@ -7,101 +7,101 @@ import { BadRequestError } from '../errors/bad-request-error';
 import type { ServiceFilterQuery } from '../controllers/services-controller';
 
 export const servicesService = {
-  async createService(data: ServiceFormType) {
-    const ctx = getRequestContext();
+   async createService(data: ServiceFormType) {
+      const ctx = getRequestContext();
 
-    if (!ctx.user?.id) {
-      throw new BadRequestError('User id is required');
-    }
-
-    return serviceRepository.createService(data, ctx.user.id);
-  },
-
-  async getServices(data: ServiceFilterQuery) {
-    const { search, cursor, limit = 9 } = data;
-
-    const filter: Record<string, any> = {};
-
-    let projection: Record<string, any> = {};
-    let sort: Record<string, any> = { createdAt: -1 };
-
-    if (search) {
-      const searchStr = String(search).trim();
-
-      if (searchStr.length < 7) {
-        filter.$or = [
-          { name: { $regex: searchStr, $options: 'i' } },
-          { address: { $regex: searchStr, $options: 'i' } },
-          { category: { $regex: searchStr, $options: 'i' } },
-        ];
-      } else {
-        filter.$text = { $search: searchStr };
-        projection = { score: { $meta: 'textScore' } };
-        sort = { score: { $meta: 'textScore' }, createdAt: -1 };
+      if (!ctx.user?.id) {
+         throw new BadRequestError('User id is required');
       }
-    }
 
-    if (cursor) {
-      filter.createdAt = { $lt: new Date(cursor) };
-    }
+      return serviceRepository.createService(data, ctx.user.id);
+   },
 
-    const services = await serviceRepository.getServices(
-      filter,
-      projection,
-      sort,
-      limit,
-    );
+   async getServices(data: ServiceFilterQuery) {
+      const { search, cursor, limit = 9 } = data;
 
-    const nextCursor =
-      services.length > 0
-        ? services[services.length - 1]?.createdAt.toISOString()
-        : null;
+      const filter: Record<string, any> = {};
 
-    return {
-      services,
-      nextCursor,
-    };
-  },
+      let projection: Record<string, any> = {};
+      let sort: Record<string, any> = { createdAt: -1 };
 
-  async findServiceById(id: string) {
-    const service = await serviceRepository.findServiceById(id);
+      if (search) {
+         const searchStr = String(search).trim();
 
-    if (!service) {
-      throw new NotFoundError('Service not found');
-    }
+         if (searchStr.length < 7) {
+            filter.$or = [
+               { name: { $regex: searchStr, $options: 'i' } },
+               { address: { $regex: searchStr, $options: 'i' } },
+               { category: { $regex: searchStr, $options: 'i' } },
+            ];
+         } else {
+            filter.$text = { $search: searchStr };
+            projection = { score: { $meta: 'textScore' } };
+            sort = { score: { $meta: 'textScore' }, createdAt: -1 };
+         }
+      }
 
-    return service;
-  },
+      if (cursor) {
+         filter.createdAt = { $lt: new Date(cursor) };
+      }
 
-  async updateService(id: string, data: ServiceFormType) {
-    const ctx = getRequestContext();
+      const services = await serviceRepository.getServices(
+         filter,
+         projection,
+         sort,
+         limit
+      );
 
-    const service = await serviceRepository.findServiceById(id);
+      const nextCursor =
+         services.length > 0
+            ? services[services.length - 1]?.createdAt.toISOString()
+            : null;
 
-    if (!service) {
-      throw new NotFoundError('Service not found');
-    }
+      return {
+         services,
+         nextCursor,
+      };
+   },
 
-    if (service.author?._id.toString() !== ctx.user?.id) {
-      throw new ForbiddenError('You cannot update this service');
-    }
+   async findServiceById(id: string) {
+      const service = await serviceRepository.findServiceById(id);
 
-    return serviceRepository.updateService(id, data);
-  },
+      if (!service) {
+         throw new NotFoundError('Service not found');
+      }
 
-  async deleteService(id: string) {
-    const ctx = getRequestContext();
+      return service;
+   },
 
-    const service = await serviceRepository.findServiceById(id);
+   async updateService(id: string, data: ServiceFormType) {
+      const ctx = getRequestContext();
 
-    if (!service) {
-      throw new NotFoundError('Service not found');
-    }
+      const service = await serviceRepository.findServiceById(id);
 
-    if (service.author?._id.toString() !== ctx.user?.id) {
-      throw new ForbiddenError('You cannot delete this service');
-    }
+      if (!service) {
+         throw new NotFoundError('Service not found');
+      }
 
-    return serviceRepository.deleteService(id);
-  },
+      if (service.author?._id.toString() !== ctx.user?.id) {
+         throw new ForbiddenError('You cannot update this service');
+      }
+
+      return serviceRepository.updateService(id, data);
+   },
+
+   async deleteService(id: string) {
+      const ctx = getRequestContext();
+
+      const service = await serviceRepository.findServiceById(id);
+
+      if (!service) {
+         throw new NotFoundError('Service not found');
+      }
+
+      if (service.author?._id.toString() !== ctx.user?.id) {
+         throw new ForbiddenError('You cannot delete this service');
+      }
+
+      return serviceRepository.deleteService(id);
+   },
 };

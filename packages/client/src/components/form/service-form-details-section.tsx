@@ -17,156 +17,165 @@ import LocationPicker from './location-picker';
 import MediaPicker from './media-picker';
 
 const ServiceFormDetailsSection = () => {
-  const tCreate = useTranslations('Create');
-  const {
-    register,
-    watch,
-    setValue,
-    formState: { errors, isSubmitting },
-  } = useFormContext<ServiceFormType>();
+   const tCreate = useTranslations('Create');
+   const {
+      register,
+      watch,
+      setValue,
+      formState: { errors, isSubmitting },
+   } = useFormContext<ServiceFormType>();
 
-  const thumbnail = watch('thumbnail');
+   const thumbnail = watch('thumbnail');
 
-  const setThumbnail = (media: AppFile[]) => {
-    const [file] = media;
-    setValue('thumbnail', file, {
-      shouldDirty: true,
-      shouldValidate: true,
-    });
-  };
+   const setThumbnail = (media: AppFile[]) => {
+      const [file] = media;
+      setValue('thumbnail', file, {
+         shouldDirty: true,
+         shouldValidate: true,
+      });
+   };
 
-  return (
-    <ServiceFormCard>
-      {/* Name */}
-      <AppInputField
-        fieldName='service-name'
-        fieldLabel={tCreate('ServiceForm.fields.name.label')}
-        fieldError={errors.name}
-        placeholder={tCreate('ServiceForm.fields.name.placeholder')}
-        type='text'
-        register={register('name')}
-        className='gap-2 md:col-span-2'
-      />
+   return (
+      <ServiceFormCard>
+         {/* Name */}
+         <AppInputField
+            fieldName="service-name"
+            fieldLabel={tCreate('ServiceForm.fields.name.label')}
+            fieldError={errors.name}
+            placeholder={tCreate('ServiceForm.fields.name.placeholder')}
+            type="text"
+            register={register('name')}
+            className="gap-2 md:col-span-2"
+         />
 
-      {/* Description  */}
-      <Field className='gap-2 md:col-span-2'>
-        <FieldLabel htmlFor='service-description'>
-          {tCreate('ServiceForm.fields.description.label')}
-        </FieldLabel>
+         {/* Description  */}
+         <Field className="gap-2 md:col-span-2">
+            <FieldLabel htmlFor="service-description">
+               {tCreate('ServiceForm.fields.description.label')}
+            </FieldLabel>
 
-        <LocaleAwareTextarea
-          formName='description'
-          isSending={isSubmitting}
-          placeholder={tCreate('ServiceForm.fields.description.placeholder')}
-          className='border bg-input dark:bg-input/30 rounded-lg focus-visible:border min-h-24 focus-visible:ring-0'
-        />
-        <FieldError errors={[errors.description]} />
-      </Field>
+            <LocaleAwareTextarea
+               formName="description"
+               isSending={isSubmitting}
+               placeholder={tCreate(
+                  'ServiceForm.fields.description.placeholder'
+               )}
+               className="border bg-input dark:bg-input/30 rounded-lg focus-visible:border min-h-24 focus-visible:ring-0"
+            />
+            <FieldError errors={[errors.description]} />
+         </Field>
 
-      {/* Thumbnail */}
-      <Field className='gap-2 md:col-span-2'>
-        {!thumbnail ? (
-          <MediaPicker
-            disabled={isSubmitting}
-            multiple={false}
-            accept='image/*'
-            imageRole='medium'
-            onMediaChange={setThumbnail}
-            pickerTrigger={({ open, disabled }) => (
-              <Button
-                onClick={open}
-                disabled={disabled}
-                variant='outline'
-                className='border-dashed flex-col gap-2 min-h-28'
-              >
-                <Camera className='size-7' />
-                {tCreate('ServiceForm.fields.thumbnail.action')}
-              </Button>
+         {/* Thumbnail */}
+         <Field className="gap-2 md:col-span-2">
+            {!thumbnail ? (
+               <MediaPicker
+                  disabled={isSubmitting}
+                  multiple={false}
+                  accept="image/*"
+                  imageRole="medium"
+                  onMediaChange={setThumbnail}
+                  pickerTrigger={({ open, disabled }) => (
+                     <Button
+                        onClick={open}
+                        disabled={disabled}
+                        variant="outline"
+                        className="border-dashed flex-col gap-2 min-h-28"
+                     >
+                        <Camera className="size-7" />
+                        {tCreate('ServiceForm.fields.thumbnail.action')}
+                     </Button>
+                  )}
+               />
+            ) : (
+               <MediaPreviewList
+                  isSubmitting={isSubmitting}
+                  mediaFiles={[thumbnail]}
+                  onRemove={() =>
+                     setValue('thumbnail', undefined, {
+                        shouldDirty: true,
+                        shouldValidate: true,
+                     })
+                  }
+               />
             )}
-          />
-        ) : (
-          <MediaPreviewList
-            isSubmitting={isSubmitting}
-            mediaFiles={[thumbnail]}
-            onRemove={() =>
-              setValue('thumbnail', undefined, {
-                shouldDirty: true,
-                shouldValidate: true,
-              })
-            }
-          />
-        )}
-      </Field>
+         </Field>
 
-      <div className='flex gap-4 md:col-span-2'>
-        {/* Category */}
-        <Field className='gap-2 w-min'>
-          <FieldLabel>
-            {tCreate('ServiceForm.fields.category.label')}
-          </FieldLabel>
-          <AppSelect
-            selectFormName='category'
-            placeholder={tCreate('ServiceForm.fields.category.placeholder')}
-            className={cn(
-              'border w-min py-4.5',
-              errors.category && 'border-destructive',
-            )}
-          >
-            {SERVICE_CATEGORY_OPTIONS.map(
-              ({ key, icon: Icon, color: textColor }) => (
-                <SelectItem key={key} value={key}>
-                  <Icon className={`size-4.5 ${textColor}`} />
-                  <span>{tCreate(`ServiceForm.categories.${key}`)}</span>
-                </SelectItem>
-              ),
-            )}
-          </AppSelect>
-          <FieldError errors={[errors.category]} />
-        </Field>
+         <div className="flex gap-4 md:col-span-2">
+            {/* Category */}
+            <Field className="gap-2 w-min">
+               <FieldLabel>
+                  {tCreate('ServiceForm.fields.category.label')}
+               </FieldLabel>
+               <AppSelect
+                  selectFormName="category"
+                  placeholder={tCreate(
+                     'ServiceForm.fields.category.placeholder'
+                  )}
+                  className={cn(
+                     'border w-min py-4.5',
+                     errors.category && 'border-destructive'
+                  )}
+               >
+                  {SERVICE_CATEGORY_OPTIONS.map(
+                     ({ key, icon: Icon, color: textColor }) => (
+                        <SelectItem key={key} value={key}>
+                           <Icon className={`size-4.5 ${textColor}`} />
+                           <span>
+                              {tCreate(`ServiceForm.categories.${key}`)}
+                           </span>
+                        </SelectItem>
+                     )
+                  )}
+               </AppSelect>
+               <FieldError errors={[errors.category]} />
+            </Field>
 
-        {/* Location */}
-        <Field className='gap-2 max-w-28'>
-          <FieldLabel>
-            {tCreate('ServiceForm.fields.location.label')}
-          </FieldLabel>
-          <LocationPicker disabled={isSubmitting} triggerClassName='min-h-9' />
-        </Field>
-      </div>
+            {/* Location */}
+            <Field className="gap-2 max-w-28">
+               <FieldLabel>
+                  {tCreate('ServiceForm.fields.location.label')}
+               </FieldLabel>
+               <LocationPicker
+                  disabled={isSubmitting}
+                  triggerClassName="min-h-9"
+               />
+            </Field>
+         </div>
 
-      {/* Availability */}
-      <AppInputField
-        fieldName='service-availability'
-        fieldLabel={tCreate('ServiceForm.fields.availability.label')}
-        fieldError={errors.availability}
-        placeholder={tCreate('ServiceForm.fields.availability.placeholder')}
-        type='text'
-        register={register('availability')}
-        className='gap-2 md:col-span-2'
-      />
+         {/* Availability */}
+         <AppInputField
+            fieldName="service-availability"
+            fieldLabel={tCreate('ServiceForm.fields.availability.label')}
+            fieldError={errors.availability}
+            placeholder={tCreate('ServiceForm.fields.availability.placeholder')}
+            type="text"
+            register={register('availability')}
+            className="gap-2 md:col-span-2"
+         />
 
-      {/* Coverage Area */}
-      <AppInputField
-        fieldName='service-coverage'
-        fieldLabel={tCreate('ServiceForm.fields.coverageArea.label')}
-        fieldError={errors.coverageArea}
-        placeholder={tCreate('ServiceForm.fields.coverageArea.placeholder')}
-        type='text'
-        register={register('coverageArea')}
-        className='gap-2 md:col-span-2'
-      />
+         {/* Coverage Area */}
+         <AppInputField
+            fieldName="service-coverage"
+            fieldLabel={tCreate('ServiceForm.fields.coverageArea.label')}
+            fieldError={errors.coverageArea}
+            placeholder={tCreate('ServiceForm.fields.coverageArea.placeholder')}
+            type="text"
+            register={register('coverageArea')}
+            className="gap-2 md:col-span-2"
+         />
 
-      {/* Address */}
-      <AppInputField
-        fieldName='service-address'
-        fieldLabel={tCreate('ServiceForm.fields.address.label')}
-        fieldError={errors.address}
-        placeholder={tCreate('ServiceForm.fields.address.placeholder')}
-        type='text'
-        register={register('address')}
-        className='gap-2 md:col-span-2'
-      />
-    </ServiceFormCard>
-  );
+         {/* Address */}
+         <AppInputField
+            fieldName="service-address"
+            fieldLabel={tCreate('ServiceForm.fields.address.label')}
+            fieldError={errors.address}
+            placeholder={tCreate('ServiceForm.fields.address.placeholder')}
+            type="text"
+            register={register('address')}
+            className="gap-2 md:col-span-2"
+         />
+      </ServiceFormCard>
+   );
 };
 
 export default ServiceFormDetailsSection;

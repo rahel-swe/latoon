@@ -1,2 +1,1 @@
-
-export type UserRole = "user" | "admin" | "organization";
+export type UserRole = 'user' | 'admin' | 'organization';

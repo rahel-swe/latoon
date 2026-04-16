@@ -44,13 +44,13 @@ This file defines repo-specific instructions for AI assistants and automation wo
 
 - Do not reuse an existing pattern unless the domain behavior matches.
 - Distinguish between:
-  - toggle state
-  - append-only event
-  - relation
-  - derived summary
+   - toggle state
+   - append-only event
+   - relation
+   - derived summary
 - Example:
-  - saves are toggle-like
-  - shares are event-like
+   - saves are toggle-like
+   - shares are event-like
 
 ## Query and Mutation Rules
 
@@ -68,8 +68,8 @@ This file defines repo-specific instructions for AI assistants and automation wo
 ## Verification
 
 - Run targeted builds after meaningful changes when allowed:
-  - `client`: `bun run build`
-  - `server`: `bun run build`
+   - `client`: `bun run build`
+   - `server`: `bun run build`
 - If a build cannot be run, state that clearly.
 
 ## Communication

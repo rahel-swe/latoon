@@ -1,12 +1,12 @@
 import { createLoader, parseAsFloat, useQueryStates } from 'nuqs';
 
 const locationQueryConfig = {
-  longitude: parseAsFloat,
-  latitude: parseAsFloat,
+   longitude: parseAsFloat,
+   latitude: parseAsFloat,
 };
 
 export const useLocationQuery = () => {
-  return useQueryStates(locationQueryConfig);
+   return useQueryStates(locationQueryConfig);
 };
 
 export const loadLocationQuery = createLoader(locationQueryConfig);

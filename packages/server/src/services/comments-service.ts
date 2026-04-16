@@ -1,117 +1,120 @@
-import type { CommentFormType } from "@contracts/shared/types/comment-type";
-import { getRequestContext } from "../context/request-context";
-import { AppError } from "../errors/app-error";
-import { BadRequestError } from "../errors/bad-request-error";
-import { ForbiddenError } from "../errors/forbidden-error";
-import { NotFoundError } from "../errors/not-found-error";
-import { commentsRepository } from "../repositories/comments-repository";
-import { likesService } from "./likes-service";
+import type { CommentFormType } from '@contracts/shared/types/comment-type';
+import { getRequestContext } from '../context/request-context';
+import { AppError } from '../errors/app-error';
+import { BadRequestError } from '../errors/bad-request-error';
+import { ForbiddenError } from '../errors/forbidden-error';
+import { NotFoundError } from '../errors/not-found-error';
+import { commentsRepository } from '../repositories/comments-repository';
+import { likesService } from './likes-service';
 
 export const commentsService = {
-  async createComment(payload: CommentFormType) {
-    const ctx = getRequestContext();
+   async createComment(payload: CommentFormType) {
+      const ctx = getRequestContext();
 
-    if (!ctx.user?.id) throw new BadRequestError("User id required");
+      if (!ctx.user?.id) throw new BadRequestError('User id required');
 
-    const comment = await commentsRepository.create(payload, ctx.user.id);
+      const comment = await commentsRepository.create(payload, ctx.user.id);
 
-    return comment;
-  },
+      return comment;
+   },
 
-  async getPostComments(postId: string, query: any) {
-    const { cursor, limit = 10, sort = "desc" } = query;
+   async getPostComments(postId: string, query: any) {
+      const { cursor, limit = 10, sort = 'desc' } = query;
 
-    const filter: Record<string, any> = {
-      postId,
-      parentId: null,
-    };
-
-    if (cursor) {
-      filter.createdAt = {
-        [sort === "desc" ? "$lt" : "$gt"]: new Date(cursor),
+      const filter: Record<string, any> = {
+         postId,
+         parentId: null,
       };
-    }
 
-    const sortQuery = {
-      createdAt: sort === "asc" ? 1 : -1,
-    };
+      if (cursor) {
+         filter.createdAt = {
+            [sort === 'desc' ? '$lt' : '$gt']: new Date(cursor),
+         };
+      }
 
-    const comments = await commentsRepository.findPostComments(
-      filter,
-      sortQuery,
-      limit + 1,
-    );
+      const sortQuery = {
+         createdAt: sort === 'asc' ? 1 : -1,
+      };
 
-    const hasNextPage = comments.length > limit;
+      const comments = await commentsRepository.findPostComments(
+         filter,
+         sortQuery,
+         limit + 1
+      );
 
-    const commentsData = hasNextPage ? comments.slice(0, limit) : comments;
+      const hasNextPage = comments.length > limit;
 
-    const nextCursor = hasNextPage
-      ? commentsData[commentsData.length - 1]?.createdAt.toISOString()
-      : null;
+      const commentsData = hasNextPage ? comments.slice(0, limit) : comments;
 
-    return {
-      comments: commentsData,
-      nextCursor,
-      hasNextPage,
-    };
-  },
+      const nextCursor = hasNextPage
+         ? commentsData[commentsData.length - 1]?.createdAt.toISOString()
+         : null;
 
-  async getPostCommentsSummary(postId: string, parentId: string | null) {
-    const ctx = getRequestContext();
+      return {
+         comments: commentsData,
+         nextCursor,
+         hasNextPage,
+      };
+   },
 
-    const hasUserCommented = await commentsRepository.findHasUserCommented(
-      postId,
-      parentId,
-      ctx.user?.id,
-    );
-    const count = await commentsRepository.countPostComments(postId, parentId);
+   async getPostCommentsSummary(postId: string, parentId: string | null) {
+      const ctx = getRequestContext();
 
-    return {
-      count,
-      hasUserCommented: Boolean(hasUserCommented),
-    };
-  },
+      const hasUserCommented = await commentsRepository.findHasUserCommented(
+         postId,
+         parentId,
+         ctx.user?.id
+      );
+      const count = await commentsRepository.countPostComments(
+         postId,
+         parentId
+      );
 
-  async getReplies(parentId: string) {
-    return commentsRepository.findReplies(parentId);
-  },
+      return {
+         count,
+         hasUserCommented: Boolean(hasUserCommented),
+      };
+   },
 
-  async updateComment(id: string, content: string) {
-    const ctx = getRequestContext();
-    const userId = ctx.user?.id;
+   async getReplies(parentId: string) {
+      return commentsRepository.findReplies(parentId);
+   },
 
-    if (!userId) throw new BadRequestError("User id required");
+   async updateComment(id: string, content: string) {
+      const ctx = getRequestContext();
+      const userId = ctx.user?.id;
 
-    const comment = await commentsRepository.findById(id);
+      if (!userId) throw new BadRequestError('User id required');
 
-    if (!comment) throw new NotFoundError("Comment not found");
+      const comment = await commentsRepository.findById(id);
 
-    if (comment.author.toString() !== userId)
-      throw new ForbiddenError("Not allowed to edit this comment");
+      if (!comment) throw new NotFoundError('Comment not found');
 
-    commentsRepository.updateComment(id, { content });
-  },
+      if (comment.author.toString() !== userId)
+         throw new ForbiddenError('Not allowed to edit this comment');
 
-  async deleteComment(id: string) {
-    const ctx = getRequestContext();
-    const userId = ctx.user?.id;
+      commentsRepository.updateComment(id, { content });
+   },
 
-    if (!userId) throw new BadRequestError("User id required");
+   async deleteComment(id: string) {
+      const ctx = getRequestContext();
+      const userId = ctx.user?.id;
 
-    const comment = await commentsRepository.findById(id);
+      if (!userId) throw new BadRequestError('User id required');
 
-    if (!comment) throw new NotFoundError("Comment not found");
+      const comment = await commentsRepository.findById(id);
 
-    if (comment.author.toString() !== userId)
-      throw new ForbiddenError("Not allowed to delete this comment");
+      if (!comment) throw new NotFoundError('Comment not found');
 
-    const deleted = await Promise.all([
-      commentsRepository.deleteOneComment(id),
-      likesService.deleteResourceLikes(id, "comment"),
-      commentsRepository.deleteReplies(id),
-    ]);
+      if (comment.author.toString() !== userId)
+         throw new ForbiddenError('Not allowed to delete this comment');
 
-    if (!deleted) throw new AppError("Failed to delete comment", 500);
-  },
+      const deleted = await Promise.all([
+         commentsRepository.deleteOneComment(id),
+         likesService.deleteResourceLikes(id, 'comment'),
+         commentsRepository.deleteReplies(id),
+      ]);
+
+      if (!deleted) throw new AppError('Failed to delete comment', 500);
+   },
 };

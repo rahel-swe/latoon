@@ -7,31 +7,31 @@ import { useState } from 'react';
 import CreateHeader from '../create-header';
 
 const PostEditForm = ({ post }: { post: Post }) => {
-  const [fileKeysToRemove, setFileKeysToRemove] = useState<string[]>([]);
-  const { form, commitPostChanges, editMessage, isUploading, isUpdating } =
-    usePostEditForm(post, fileKeysToRemove);
-  const { isSubmitting, isDirty } = form.formState;
+   const [fileKeysToRemove, setFileKeysToRemove] = useState<string[]>([]);
+   const { form, commitPostChanges, editMessage, isUploading, isUpdating } =
+      usePostEditForm(post, fileKeysToRemove);
+   const { isSubmitting, isDirty } = form.formState;
 
-  return (
-    <>
-      <CreateHeader
-        type={'post'}
-        mode={'edit'}
-        disabled={!isDirty}
-        commitCreateChanges={commitPostChanges}
-        isSubmitting={isUpdating || isUpdating || isSubmitting}
-      />
-      <PostForm
-        form={form}
-        toastMessage={editMessage}
-        isUploading={isUploading}
-        isUpdating={isUpdating}
-        onSetFileKeysToRemove={(key) =>
-          setFileKeysToRemove((prev) => [...prev, key])
-        }
-      />
-    </>
-  );
+   return (
+      <>
+         <CreateHeader
+            type={'post'}
+            mode={'edit'}
+            disabled={!isDirty}
+            commitCreateChanges={commitPostChanges}
+            isSubmitting={isUpdating || isUpdating || isSubmitting}
+         />
+         <PostForm
+            form={form}
+            toastMessage={editMessage}
+            isUploading={isUploading}
+            isUpdating={isUpdating}
+            onSetFileKeysToRemove={(key) =>
+               setFileKeysToRemove((prev) => [...prev, key])
+            }
+         />
+      </>
+   );
 };
 
 export default PostEditForm;

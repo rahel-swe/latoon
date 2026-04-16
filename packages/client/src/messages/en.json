@@ -1,420 +1,420 @@
 {
-  "App": {
-    "name": "Latoon",
-    "logoAlt": "Latoon logo",
+   "App": {
+      "name": "Latoon",
+      "logoAlt": "Latoon logo",
 
-    "Header": {
-      "searchPlaceholder": "Search posts...",
-      "notifications": {
-        "title": "Notifications"
+      "Header": {
+         "searchPlaceholder": "Search posts...",
+         "notifications": {
+            "title": "Notifications"
+         }
+      },
+      "NotFoundPage": {
+         "title": "404",
+         "subtitle": "PAGE NOT FOUND",
+         "message": "But if you don't change your direction, and if you keep looking, you may end up where you are heading."
+      },
+      "ErrorPage": {
+         "title": "500",
+         "subtitle": "Double-check your connection",
+         "message": "It looks like your connection is limited. Check your network and try again."
       }
-    },
-    "NotFoundPage": {
-      "title": "404",
-      "subtitle": "PAGE NOT FOUND",
-      "message": "But if you don't change your direction, and if you keep looking, you may end up where you are heading."
-    },
-    "ErrorPage": {
-      "title": "500",
-      "subtitle": "Double-check your connection",
-      "message": "It looks like your connection is limited. Check your network and try again."
-    }
-  },
+   },
 
-  "Common": {
-    "back": "Back",
-    "next": "Next",
-    "continue": "Continue",
-    "cancel": "Cancel",
-    "create": "Create",
-    "save": "Save",
-    "edit": "Edit",
-    "delete": "Delete",
-    "close": "Close",
-    "loading": "Loading...",
-    "retry": "Retry",
-    "send": "Send",
-    "active": "Active",
-    "resolved": "Resolved",
-    "reply": "Reply",
-    "all": "All",
-    "share": "Share",
-    "reload": "Reload",
-    "copy": "Copy",
-    "copyLink": "Copy Link",
-    "language": "Language",
-    "theme": "Theme",
-    "more": "More",
-    "less": "Less",
+   "Common": {
+      "back": "Back",
+      "next": "Next",
+      "continue": "Continue",
+      "cancel": "Cancel",
+      "create": "Create",
+      "save": "Save",
+      "edit": "Edit",
+      "delete": "Delete",
+      "close": "Close",
+      "loading": "Loading...",
+      "retry": "Retry",
+      "send": "Send",
+      "active": "Active",
+      "resolved": "Resolved",
+      "reply": "Reply",
+      "all": "All",
+      "share": "Share",
+      "reload": "Reload",
+      "copy": "Copy",
+      "copyLink": "Copy Link",
+      "language": "Language",
+      "theme": "Theme",
+      "more": "More",
+      "less": "Less",
 
-    "toast": {
-      "comingSoon": "This feature is coming soon.",
-      "notAvailable": "This action is not available yet.",
-      "saved": "Your changes have been saved.",
-      "error": "Something went wrong. Please try again.",
-      "savingEntity": "Saving {entity}…",
-      "unsavingEntity": "Unsaving {entity}…",
-      "entitySaved": "{entity} saved!",
-      "entityUnsaved": "{entity} unsaved!",
-      "copyingLink": "Copying {entity} link…",
-      "linkCopied": "Link copied!"
-    }
-  },
-  "Entities": {
-    "post": "Post",
-    "comment": "Comment",
-    "reply": "Reply",
-    "document": "Document",
-    "directory": "Directory",
-    "service": "Service",
-    "help": "Help",
-    "event": "Event",
-    "add": "Add",
-    "item": "Item",
-    "media": "Media",
-    "user": "User",
-    "message": "Message",
-    "notification": "Notification"
-  },
-  "Navigation": {
-    "feed": "Feed",
-    "map": "Map",
-    "help": "Help",
-    "status": "Status",
-    "learn": "Learn",
-    "service": "Service",
-    "admin": "Admin",
-    "homeLink": "Take me home",
-    "profile": "Profile",
-    "saved-items": "Saved Items",
-    "dashboard": "Dashboard",
-    "settings": "Settings",
-    "help-support": "Help & Support"
-  },
-
-  "WelcomePage": {
-    "title": "Where communities find what matters.",
-    "description": "We know how hard it is to navigate public life in Afghanistan. Latoon simplifies everything — find lost items, access public services, get emergency help, post notices, and learn — all in one place."
-  },
-
-  "Auth": {
-    "providers": {
-      "title": "Choose How to Sign In!",
-      "continueWith": "Continue with {provider}",
-      "facebook": "Facebook",
-      "google": "Google",
-      "email": "Email",
-      "provider": "Provider"
-    },
-
-    "signIn": {
-      "title": "Welcome Back to Latoon!",
-      "submit": "Sign In",
-      "forgotPassword": "Forgot Password",
-      "noAccount": "Don't have an account?",
-      "signUpLink": "Sign up"
-    },
-
-    "signUp": {
-      "title": "Welcome to Latoon!",
-      "submit": "Sign Up",
-      "haveAccount": "Already have an account?",
-      "signInLink": "Sign In"
-    },
-
-    "fields": {
-      "name": "Full Name",
-      "email": "Email",
-      "password": "Password",
-      "confirmPassword": "Confirm"
-    },
-
-    "placeholders": {
-      "name": "John Doe",
-      "email": "m@example.com",
-      "password": "**********"
-    },
-
-    "errors": {
-      "email": {
-        "required": "Please enter your email",
-        "invalid": "Invalid email address"
-      },
-      "password": {
-        "required": "Please enter your password",
-        "min": "Password must be at least 8 characters",
-        "max": "Password must be at most 20 characters"
-      },
-      "name": {
-        "required": "Please enter your full name",
-        "min": "Full Name must be at least 2 characters",
-        "max": "Full Name must be at most 16 characters"
-      },
-      "passwords": {
-        "mismatch": "Passwords do not match"
+      "toast": {
+         "comingSoon": "This feature is coming soon.",
+         "notAvailable": "This action is not available yet.",
+         "saved": "Your changes have been saved.",
+         "error": "Something went wrong. Please try again.",
+         "savingEntity": "Saving {entity}…",
+         "unsavingEntity": "Unsaving {entity}…",
+         "entitySaved": "{entity} saved!",
+         "entityUnsaved": "{entity} unsaved!",
+         "copyingLink": "Copying {entity} link…",
+         "linkCopied": "Link copied!"
       }
-    },
-
-    "messages": {
-      "verifyEmail": "Please verify your email address",
-      "userAlreadyExists": "User already exists. Please use another email.",
-      "userNotFound": "No user found with this email.",
-      "invalidEmailOrPassword": "Invalid email or password."
-    },
-
-    "legal": {
-      "agreement": "By continuing, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
-    },
-
-    "or": "OR",
-    "signOut": "Sign Out",
-    "required": {
-      "title": "Sign in to continue",
-      "description": "You need to login or create an account to use this feature."
-    }
-  },
-  "Create": {
-    "titles": {
-      "post": {
-        "new": "New Post",
-        "edit": "Edit Post"
-      },
-      "verify": {
-        "new": "Verify Item",
-        "edit": "Edit Item"
-      },
-      "service": {
-        "new": "New Service",
-        "edit": "Edit Service"
-      },
-      "help": {
-        "new": "Offer/Request Help",
-        "edit": "Edit Help Request"
-      }
-    },
-
-    "CreateItem": {
-      "description": "Start something new in just a few taps.",
-      "post": {
-        "title": "Create Post",
-        "description": "Share updates or announcements."
-      },
-      "verify": {
-        "title": "Verify Item",
-        "description": "Submit docs or report lost / found."
-      },
-      "service": {
-        "title": "Add Service",
-        "description": "Add or update a public listing."
-      },
-      "help": {
-        "title": "Quick Help",
-        "description": "One-tap urgent help."
-      }
-    },
-    "PostForm": {
-      "placeholder": "Share your update with the community...",
-      "error": "We couldn’t load your post. Please try reloading the page or check your connection.",
-
-      "eventTypePlaceHolder": "Select event type",
-      "eventSwitchLabel": "Post as event"
-    },
-    "ServiceForm": {
-      "sections": {
-        "identity": {
-          "title": "Service details",
-          "description": "Describe the service people should be able to find and trust."
-        },
-        "contact": {
-          "title": "Contact information",
-          "description": "Add the main ways people can reach this service."
-        },
-        "operations": {
-          "title": "Availability and location",
-          "description": "Show when the service is available and where people can find it."
-        },
-        "media": {
-          "title": "Images and supporting media",
-          "description": "Add a clear cover image and any supporting photos or videos."
-        }
-      },
-      "fields": {
-        "name": {
-          "label": "Service name",
-          "placeholder": "Enter the service name"
-        },
-        "category": {
-          "label": "Category",
-          "placeholder": "Select a category"
-        },
-        "address": {
-          "label": "Address",
-          "placeholder": "Enter the full address"
-        },
-        "description": {
-          "label": "Description",
-          "placeholder": "Describe what this service offers and who it serves"
-        },
-        "coverageArea": {
-          "label": "Coverage area",
-          "placeholder": "Kabul city, district, province, or nationwide"
-        },
-        "phone": {
-          "label": "Phone number",
-          "placeholder": "Primary phone number"
-        },
-        "email": {
-          "label": "Email",
-          "placeholder": "name@example.com"
-        },
-        "website": {
-          "label": "Website",
-          "placeholder": "https://example.com"
-        },
-        "whatsapp": {
-          "label": "WhatsApp",
-          "placeholder": "WhatsApp contact or link"
-        },
-        "telegram": {
-          "label": "Telegram",
-          "placeholder": "Telegram contact or link"
-        },
-        "linkedin": {
-          "label": "LinkedIn",
-          "placeholder": "LinkedIn page or profile"
-        },
-        "facebook": {
-          "label": "Facebook",
-          "placeholder": "Facebook page link"
-        },
-        "twitter": {
-          "label": "X / Twitter",
-          "placeholder": "X or Twitter profile link"
-        },
-        "availability": {
-          "label": "Availability",
-          "placeholder": "24/7, Sun-Thu 8am-5pm, or similar"
-        },
-        "location": {
-          "label": "Map location",
-          "placeholder": "Add a point on the map",
-          "selected": "Location added"
-        },
-        "thumbnail": {
-          "label": "Cover image",
-          "action": "Choose a cover image"
-        }
-      },
-      "categories": {
-        "school": "School",
-        "university": "University",
-        "police-office": "Police office",
-        "fire-department": "Fire department",
-        "hospital": "Hospital",
-        "government-office": "Government office",
-        "library": "Library",
-        "transportation": "Transportation",
-        "utility-service": "Utility service",
-        "emergency-hotline": "Emergency hotline",
-        "health-center": "Health center",
-        "sports-center": "Sports center",
-        "education-center": "Education center",
-        "other": "Other"
-      }
-    },
-    "submitButton": {
+   },
+   "Entities": {
       "post": "Post",
-      "verify": "Verify",
-      "service": "Add",
-      "help": "Send"
-    },
-    "locationDialog": {
-      "title": "Location Settings",
-      "description": "Choose whether to refresh your saved location or remove it completely.",
-      "edit": "Edit Location",
-      "clear": "Clear Location"
-    },
-    "error": "We couldn’t load your item. Please try reloading the page or check your connection."
-  },
-  "Feed": {
-    "eventTypes": {
-      "traffic": {
-        "label": "Traffic",
-        "desc": "Road closures, jams, accidents"
-      },
-      "announcement": {
-        "label": "Announcement",
-        "desc": "Official notices & authority messages"
-      },
-      "news": {
-        "label": "News",
-        "desc": "Local news updates (non-official)"
-      },
-      "event": { "label": "Event", "desc": "Meetups & gatherings" },
-      "service_update": {
-        "label": "Service Update",
-        "desc": "Utilities & public services"
-      },
-      "safety_notice": {
-        "label": "Safety Notice",
-        "desc": "Non-emergency safety advisories"
-      },
-      "question": {
-        "label": "Question",
-        "desc": "Ask for info / request help"
-      },
-      "offer_help": {
-        "label": "Offer Help",
-        "desc": "Volunteers & support offers (non-emergency)"
-      },
-      "market": { "label": "For Sale", "desc": "Buy/sell/swap locally" },
-      "community_report": {
-        "label": "Community Report",
-        "desc": "Photos & local updates"
-      },
-      "info": { "label": "Info / Tip", "desc": "Short tips & one-line info" }
-    },
-    "postMenu": {
-      "locationAction": "Open Location",
-      "statusAction": {
-        "markActive": "Mark Active",
-        "markResolved": "Mark Resolved"
-      },
-      "sharePost": "Share post"
-    },
-    "postComment": {
-      "contentPlaceholder": "Share your thoughts",
-      "editPlaceholder": "Update your comment",
-      "createSuccess": "Your comment was added!",
-      "updateSuccess": "Your comment was updated!",
-      "updateError": "Failed to update your comment. Please try again."
-    }
-  },
-  "Map": {
-    "marker": {
-      "start": {
-        "tooltip": "Set your starting point",
-        "popup": "Drag this marker to set where your journey begins."
-      },
-      "user": {
-        "tooltip": "Your selected position",
-        "popup": "This marker shows your detected position."
-      },
-      "event": {
-        "tooltip": "Event location",
-        "popup": "This is the destination for {type}."
-      }
-    },
+      "comment": "Comment",
+      "reply": "Reply",
+      "document": "Document",
+      "directory": "Directory",
+      "service": "Service",
+      "help": "Help",
+      "event": "Event",
+      "add": "Add",
+      "item": "Item",
+      "media": "Media",
+      "user": "User",
+      "message": "Message",
+      "notification": "Notification"
+   },
+   "Navigation": {
+      "feed": "Feed",
+      "map": "Map",
+      "help": "Help",
+      "status": "Status",
+      "learn": "Learn",
+      "service": "Service",
+      "admin": "Admin",
+      "homeLink": "Take me home",
+      "profile": "Profile",
+      "saved-items": "Saved Items",
+      "dashboard": "Dashboard",
+      "settings": "Settings",
+      "help-support": "Help & Support"
+   },
 
-    "controls": {
-      "locate": "Locate me",
-      "fullscreen": "Fullscreen",
-      "zoom": "Zoom",
-      "compass": "Compass"
-    },
-    "description": {
-      "formInstruction": "Drag the marker on the map to set your location",
-      "viewDescription": "Explore the exact location on the map"
-    }
-  }
+   "WelcomePage": {
+      "title": "Where communities find what matters.",
+      "description": "We know how hard it is to navigate public life in Afghanistan. Latoon simplifies everything — find lost items, access public services, get emergency help, post notices, and learn — all in one place."
+   },
+
+   "Auth": {
+      "providers": {
+         "title": "Choose How to Sign In!",
+         "continueWith": "Continue with {provider}",
+         "facebook": "Facebook",
+         "google": "Google",
+         "email": "Email",
+         "provider": "Provider"
+      },
+
+      "signIn": {
+         "title": "Welcome Back to Latoon!",
+         "submit": "Sign In",
+         "forgotPassword": "Forgot Password",
+         "noAccount": "Don't have an account?",
+         "signUpLink": "Sign up"
+      },
+
+      "signUp": {
+         "title": "Welcome to Latoon!",
+         "submit": "Sign Up",
+         "haveAccount": "Already have an account?",
+         "signInLink": "Sign In"
+      },
+
+      "fields": {
+         "name": "Full Name",
+         "email": "Email",
+         "password": "Password",
+         "confirmPassword": "Confirm"
+      },
+
+      "placeholders": {
+         "name": "John Doe",
+         "email": "m@example.com",
+         "password": "**********"
+      },
+
+      "errors": {
+         "email": {
+            "required": "Please enter your email",
+            "invalid": "Invalid email address"
+         },
+         "password": {
+            "required": "Please enter your password",
+            "min": "Password must be at least 8 characters",
+            "max": "Password must be at most 20 characters"
+         },
+         "name": {
+            "required": "Please enter your full name",
+            "min": "Full Name must be at least 2 characters",
+            "max": "Full Name must be at most 16 characters"
+         },
+         "passwords": {
+            "mismatch": "Passwords do not match"
+         }
+      },
+
+      "messages": {
+         "verifyEmail": "Please verify your email address",
+         "userAlreadyExists": "User already exists. Please use another email.",
+         "userNotFound": "No user found with this email.",
+         "invalidEmailOrPassword": "Invalid email or password."
+      },
+
+      "legal": {
+         "agreement": "By continuing, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
+      },
+
+      "or": "OR",
+      "signOut": "Sign Out",
+      "required": {
+         "title": "Sign in to continue",
+         "description": "You need to login or create an account to use this feature."
+      }
+   },
+   "Create": {
+      "titles": {
+         "post": {
+            "new": "New Post",
+            "edit": "Edit Post"
+         },
+         "verify": {
+            "new": "Verify Item",
+            "edit": "Edit Item"
+         },
+         "service": {
+            "new": "New Service",
+            "edit": "Edit Service"
+         },
+         "help": {
+            "new": "Offer/Request Help",
+            "edit": "Edit Help Request"
+         }
+      },
+
+      "CreateItem": {
+         "description": "Start something new in just a few taps.",
+         "post": {
+            "title": "Create Post",
+            "description": "Share updates or announcements."
+         },
+         "verify": {
+            "title": "Verify Item",
+            "description": "Submit docs or report lost / found."
+         },
+         "service": {
+            "title": "Add Service",
+            "description": "Add or update a public listing."
+         },
+         "help": {
+            "title": "Quick Help",
+            "description": "One-tap urgent help."
+         }
+      },
+      "PostForm": {
+         "placeholder": "Share your update with the community...",
+         "error": "We couldn’t load your post. Please try reloading the page or check your connection.",
+
+         "eventTypePlaceHolder": "Select event type",
+         "eventSwitchLabel": "Post as event"
+      },
+      "ServiceForm": {
+         "sections": {
+            "identity": {
+               "title": "Service details",
+               "description": "Describe the service people should be able to find and trust."
+            },
+            "contact": {
+               "title": "Contact information",
+               "description": "Add the main ways people can reach this service."
+            },
+            "operations": {
+               "title": "Availability and location",
+               "description": "Show when the service is available and where people can find it."
+            },
+            "media": {
+               "title": "Images and supporting media",
+               "description": "Add a clear cover image and any supporting photos or videos."
+            }
+         },
+         "fields": {
+            "name": {
+               "label": "Service name",
+               "placeholder": "Enter the service name"
+            },
+            "category": {
+               "label": "Category",
+               "placeholder": "Select a category"
+            },
+            "address": {
+               "label": "Address",
+               "placeholder": "Enter the full address"
+            },
+            "description": {
+               "label": "Description",
+               "placeholder": "Describe what this service offers and who it serves"
+            },
+            "coverageArea": {
+               "label": "Coverage area",
+               "placeholder": "Kabul city, district, province, or nationwide"
+            },
+            "phone": {
+               "label": "Phone number",
+               "placeholder": "Primary phone number"
+            },
+            "email": {
+               "label": "Email",
+               "placeholder": "name@example.com"
+            },
+            "website": {
+               "label": "Website",
+               "placeholder": "https://example.com"
+            },
+            "whatsapp": {
+               "label": "WhatsApp",
+               "placeholder": "WhatsApp contact or link"
+            },
+            "telegram": {
+               "label": "Telegram",
+               "placeholder": "Telegram contact or link"
+            },
+            "linkedin": {
+               "label": "LinkedIn",
+               "placeholder": "LinkedIn page or profile"
+            },
+            "facebook": {
+               "label": "Facebook",
+               "placeholder": "Facebook page link"
+            },
+            "twitter": {
+               "label": "X / Twitter",
+               "placeholder": "X or Twitter profile link"
+            },
+            "availability": {
+               "label": "Availability",
+               "placeholder": "24/7, Sun-Thu 8am-5pm, or similar"
+            },
+            "location": {
+               "label": "Map location",
+               "placeholder": "Add a point on the map",
+               "selected": "Location added"
+            },
+            "thumbnail": {
+               "label": "Cover image",
+               "action": "Choose a cover image"
+            }
+         },
+         "categories": {
+            "school": "School",
+            "university": "University",
+            "police-office": "Police office",
+            "fire-department": "Fire department",
+            "hospital": "Hospital",
+            "government-office": "Government office",
+            "library": "Library",
+            "transportation": "Transportation",
+            "utility-service": "Utility service",
+            "emergency-hotline": "Emergency hotline",
+            "health-center": "Health center",
+            "sports-center": "Sports center",
+            "education-center": "Education center",
+            "other": "Other"
+         }
+      },
+      "submitButton": {
+         "post": "Post",
+         "verify": "Verify",
+         "service": "Add",
+         "help": "Send"
+      },
+      "locationDialog": {
+         "title": "Location Settings",
+         "description": "Choose whether to refresh your saved location or remove it completely.",
+         "edit": "Edit Location",
+         "clear": "Clear Location"
+      },
+      "error": "We couldn’t load your item. Please try reloading the page or check your connection."
+   },
+   "Feed": {
+      "eventTypes": {
+         "traffic": {
+            "label": "Traffic",
+            "desc": "Road closures, jams, accidents"
+         },
+         "announcement": {
+            "label": "Announcement",
+            "desc": "Official notices & authority messages"
+         },
+         "news": {
+            "label": "News",
+            "desc": "Local news updates (non-official)"
+         },
+         "event": { "label": "Event", "desc": "Meetups & gatherings" },
+         "service_update": {
+            "label": "Service Update",
+            "desc": "Utilities & public services"
+         },
+         "safety_notice": {
+            "label": "Safety Notice",
+            "desc": "Non-emergency safety advisories"
+         },
+         "question": {
+            "label": "Question",
+            "desc": "Ask for info / request help"
+         },
+         "offer_help": {
+            "label": "Offer Help",
+            "desc": "Volunteers & support offers (non-emergency)"
+         },
+         "market": { "label": "For Sale", "desc": "Buy/sell/swap locally" },
+         "community_report": {
+            "label": "Community Report",
+            "desc": "Photos & local updates"
+         },
+         "info": { "label": "Info / Tip", "desc": "Short tips & one-line info" }
+      },
+      "postMenu": {
+         "locationAction": "Open Location",
+         "statusAction": {
+            "markActive": "Mark Active",
+            "markResolved": "Mark Resolved"
+         },
+         "sharePost": "Share post"
+      },
+      "postComment": {
+         "contentPlaceholder": "Share your thoughts",
+         "editPlaceholder": "Update your comment",
+         "createSuccess": "Your comment was added!",
+         "updateSuccess": "Your comment was updated!",
+         "updateError": "Failed to update your comment. Please try again."
+      }
+   },
+   "Map": {
+      "marker": {
+         "start": {
+            "tooltip": "Set your starting point",
+            "popup": "Drag this marker to set where your journey begins."
+         },
+         "user": {
+            "tooltip": "Your selected position",
+            "popup": "This marker shows your detected position."
+         },
+         "event": {
+            "tooltip": "Event location",
+            "popup": "This is the destination for {type}."
+         }
+      },
+
+      "controls": {
+         "locate": "Locate me",
+         "fullscreen": "Fullscreen",
+         "zoom": "Zoom",
+         "compass": "Compass"
+      },
+      "description": {
+         "formInstruction": "Drag the marker on the map to set your location",
+         "viewDescription": "Explore the exact location on the map"
+      }
+   }
 }

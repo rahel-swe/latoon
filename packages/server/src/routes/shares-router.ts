@@ -1,23 +1,23 @@
-import { Router } from "express";
-import { shareController } from "../controllers/share-controller";
-import { authorize } from "../middleware/auth-middleware";
+import { Router } from 'express';
+import { shareController } from '../controllers/share-controller';
+import { authorize } from '../middleware/auth-middleware';
 
 const sharesRouter = Router();
 
-sharesRouter.post("/:type/:id", authorize(), shareController.shareResource);
+sharesRouter.post('/:type/:id', authorize(), shareController.shareResource);
 
 sharesRouter.get(
-  "/:type/:id",
-  authorize({
-    allowAnonymous: true,
-  }),
-  shareController.getResourceShares,
+   '/:type/:id',
+   authorize({
+      allowAnonymous: true,
+   }),
+   shareController.getResourceShares
 );
 
 sharesRouter.get(
-  "/:type/:id/summary",
-  authorize({ allowAnonymous: true }),
-  shareController.getResourceSharesSummary,
+   '/:type/:id/summary',
+   authorize({ allowAnonymous: true }),
+   shareController.getResourceSharesSummary
 );
 
 export default sharesRouter;

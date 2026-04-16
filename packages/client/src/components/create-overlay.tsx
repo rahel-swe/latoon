@@ -1,57 +1,57 @@
-"use client";
+'use client';
 
-import { authClient } from "@/src/lib/auth-client";
-import { useMediaQuery } from "@/src/hooks/use-media-query";
-import { toast } from "@latoon/ui/components/sonner";
+import { authClient } from '@/src/lib/auth-client';
+import { useMediaQuery } from '@/src/hooks/use-media-query';
+import { toast } from '@latoon/ui/components/sonner';
 
-import { useTranslations } from "next-intl";
-import { useState } from "react";
-import AuthRequiredDrawer from "./auth-required-drawer";
-import CreateTriggerButton from "./create-trigger-button";
-import { CreateType } from "../constants/create-items";
-import { useActiveTab } from "../hooks/use-active-tab";
-import CreateDialog from "./create-dialog";
-import { CreateDrawer } from "./create-drawer";
+import { useTranslations } from 'next-intl';
+import { useState } from 'react';
+import AuthRequiredDrawer from './auth-required-drawer';
+import CreateTriggerButton from './create-trigger-button';
+import { CreateType } from '../constants/create-items';
+import { useActiveTab } from '../hooks/use-active-tab';
+import CreateDialog from './create-dialog';
+import { CreateDrawer } from './create-drawer';
 
 const CreateOverlay = () => {
-  const [open, setOpen] = useState(false);
-  const isMobile = useMediaQuery("(max-width: 640px)");
-  const { activeTab, currentRoute } = useActiveTab();
-  const t = useTranslations("Common");
-  const { data, isPending } = authClient.useSession();
+   const [open, setOpen] = useState(false);
+   const isMobile = useMediaQuery('(max-width: 640px)');
+   const { activeTab, currentRoute } = useActiveTab();
+   const t = useTranslations('Common');
+   const { data, isPending } = authClient.useSession();
 
-  const handleItemClick = (type: CreateType) => {
-    if (type === "post" || type === "service")
-      toast.info(t("toast.comingSoon"));
+   const handleItemClick = (type: CreateType) => {
+      if (type === 'post' || type === 'service')
+         toast.info(t('toast.comingSoon'));
 
-    setOpen(false);
-  };
+      setOpen(false);
+   };
 
-  if (isMobile && !activeTab && currentRoute !== "feed") return null;
-  if (isPending) return null;
+   if (isMobile && !activeTab && currentRoute !== 'feed') return null;
+   if (isPending) return null;
 
-  if (!data?.user)
-    return (
-      <AuthRequiredDrawer
-        open={open}
-        onOpenChange={setOpen}
-        trigger={<CreateTriggerButton />}
+   if (!data?.user)
+      return (
+         <AuthRequiredDrawer
+            open={open}
+            onOpenChange={setOpen}
+            trigger={<CreateTriggerButton />}
+         />
+      );
+
+   return !isMobile ? (
+      <CreateDialog
+         open={open}
+         onOpenChange={setOpen}
+         onItemClick={handleItemClick}
       />
-    );
-
-  return !isMobile ? (
-    <CreateDialog
-      open={open}
-      onOpenChange={setOpen}
-      onItemClick={handleItemClick}
-    />
-  ) : (
-    <CreateDrawer
-      open={open}
-      onOpenChange={setOpen}
-      onItemClick={handleItemClick}
-    />
-  );
+   ) : (
+      <CreateDrawer
+         open={open}
+         onOpenChange={setOpen}
+         onItemClick={handleItemClick}
+      />
+   );
 };
 
 export default CreateOverlay;

@@ -108,10 +108,10 @@ Document the real values in deployment or secret-management systems, not in this
 
 - Document current implementation truth from the repository.
 - Preserve package boundaries:
-  - `client` consumes API and shared contracts.
-  - `server` owns business rules and persistence.
-  - `contracts` owns shared schema/type contracts.
-  - `ui` owns reusable visual primitives.
+   - `client` consumes API and shared contracts.
+   - `server` owns business rules and persistence.
+   - `contracts` owns shared schema/type contracts.
+   - `ui` owns reusable visual primitives.
 - Keep one React component per file unless there is a strong, explicit reason not to.
 - Match existing project style when extending a feature.
 - Do not expand unrelated UI while implementing behavior changes.

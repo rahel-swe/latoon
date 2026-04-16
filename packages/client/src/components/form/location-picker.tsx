@@ -12,96 +12,96 @@ import { Coordinates } from '../location-map';
 import MapDrawer from '../map-drawer';
 
 type Props = {
-  disabled: boolean;
-  triggerClassName?: string;
-  locationTrigger?: (props: {
-    open: () => void;
-    disabled: boolean;
-  }) => ReactNode;
+   disabled: boolean;
+   triggerClassName?: string;
+   locationTrigger?: (props: {
+      open: () => void;
+      disabled: boolean;
+   }) => ReactNode;
 };
 
 type LocationFormValues = {
-  location?: Location | null;
+   location?: Location | null;
 };
 
 type PickerMode = 'drawer' | 'dialog' | null;
 
 const LocationPicker = ({
-  disabled,
-  locationTrigger,
-  triggerClassName,
+   disabled,
+   locationTrigger,
+   triggerClassName,
 }: Props) => {
-  const { watch, setValue } = useFormContext<LocationFormValues>();
-  const location = watch('location');
+   const { watch, setValue } = useFormContext<LocationFormValues>();
+   const location = watch('location');
 
-  const [mode, setMode] = useState<PickerMode>(null);
-  const tMap = useTranslations('Map.description');
+   const [mode, setMode] = useState<PickerMode>(null);
+   const tMap = useTranslations('Map.description');
 
-  const userCoords: Coordinates | undefined =
-    location?.longitude != null && location?.latitude != null
-      ? [location.longitude, location.latitude]
-      : undefined;
+   const userCoords: Coordinates | undefined =
+      location?.longitude != null && location?.latitude != null
+         ? [location.longitude, location.latitude]
+         : undefined;
 
-  const openPicker = () => {
-    setMode(userCoords ? 'dialog' : 'drawer');
-  };
+   const openPicker = () => {
+      setMode(userCoords ? 'dialog' : 'drawer');
+   };
 
-  const handleCoordsChange = ({ lng, lat }: { lng: number; lat: number }) => {
-    setValue(
-      'location',
-      { longitude: lng, latitude: lat },
-      {
-        shouldValidate: true,
-        shouldDirty: true,
-      },
-    );
-  };
+   const handleCoordsChange = ({ lng, lat }: { lng: number; lat: number }) => {
+      setValue(
+         'location',
+         { longitude: lng, latitude: lat },
+         {
+            shouldValidate: true,
+            shouldDirty: true,
+         }
+      );
+   };
 
-  const handleClear = () => {
-    setValue('location', null, {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
-    setMode(null);
-  };
+   const handleClear = () => {
+      setValue('location', null, {
+         shouldValidate: true,
+         shouldDirty: true,
+      });
+      setMode(null);
+   };
 
-  return (
-    <>
-      {locationTrigger ? (
-        locationTrigger({ disabled, open: openPicker })
-      ) : (
-        <Button
-          variant={userCoords ? 'secondary' : 'outline'}
-          size='icon-sm'
-          disabled={disabled}
-          className={cn(
-            userCoords &&
-              'text-purple-400 bg-purple-400/10 hover:bg-purple-400/15',
-            triggerClassName,
-          )}
-          onClick={openPicker}
-        >
-          <MapPin />
-        </Button>
-      )}
+   return (
+      <>
+         {locationTrigger ? (
+            locationTrigger({ disabled, open: openPicker })
+         ) : (
+            <Button
+               variant={userCoords ? 'secondary' : 'outline'}
+               size="icon-sm"
+               disabled={disabled}
+               className={cn(
+                  userCoords &&
+                     'text-purple-400 bg-purple-400/10 hover:bg-purple-400/15',
+                  triggerClassName
+               )}
+               onClick={openPicker}
+            >
+               <MapPin />
+            </Button>
+         )}
 
-      <LocationDialog
-        open={mode === 'dialog'}
-        onOpenChange={(open) => setMode(open ? 'dialog' : null)}
-        onClear={handleClear}
-        onUpdate={() => setTimeout(() => setMode('drawer'), 0)}
-      />
+         <LocationDialog
+            open={mode === 'dialog'}
+            onOpenChange={(open) => setMode(open ? 'dialog' : null)}
+            onClear={handleClear}
+            onUpdate={() => setTimeout(() => setMode('drawer'), 0)}
+         />
 
-      <MapDrawer
-        drawerDescription={tMap('formInstruction')}
-        draggable={true}
-        open={mode === 'drawer'}
-        onOpenChange={(open) => setMode(open ? 'drawer' : null)}
-        onCoordsChange={handleCoordsChange}
-        userCoordinates={userCoords}
-      />
-    </>
-  );
+         <MapDrawer
+            drawerDescription={tMap('formInstruction')}
+            draggable={true}
+            open={mode === 'drawer'}
+            onOpenChange={(open) => setMode(open ? 'drawer' : null)}
+            onCoordsChange={handleCoordsChange}
+            userCoordinates={userCoords}
+         />
+      </>
+   );
 };
 
 export default LocationPicker;

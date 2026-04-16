@@ -5,22 +5,22 @@ import { cn } from '@latoon/ui/lib/utils';
 import { useTranslations } from 'next-intl';
 
 const EventTypeBadge = ({ eventType }: { eventType?: EventType }) => {
-  const tEventType = useTranslations('Feed.eventTypes');
+   const tEventType = useTranslations('Feed.eventTypes');
 
-  if (!eventType) return null;
+   if (!eventType) return null;
 
-  const typeItem = EVENT_TYPE_BY_KEY[eventType];
+   const typeItem = EVENT_TYPE_BY_KEY[eventType];
 
-  return (
-    <Badge
-      className={cn(
-        typeItem?.bgColor ?? 'bg-gray-200',
-        'text-black/70 dark:text-black/90',
-      )}
-    >
-      #{tEventType(`${typeItem.key}.label`)}
-    </Badge>
-  );
+   return (
+      <Badge
+         className={cn(
+            typeItem?.bgColor ?? 'bg-gray-200',
+            'text-black/70 dark:text-black/90'
+         )}
+      >
+         #{tEventType(`${typeItem.key}.label`)}
+      </Badge>
+   );
 };
 
 export default EventTypeBadge;

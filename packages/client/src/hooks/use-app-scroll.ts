@@ -1,21 +1,21 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
-import { useScrollContext } from "@/src/providers/scroll-provider";
-import { useMediaQuery } from "@/src/hooks/use-media-query";
+import { useEffect } from 'react';
+import { useScrollContext } from '@/src/providers/scroll-provider';
+import { useMediaQuery } from '@/src/hooks/use-media-query';
 
 export const useAppScroll = () => {
-  const { setScrollElement, scrollDirection } = useScrollContext();
-  const isMobile = useMediaQuery("(max-width:640px)");
+   const { setScrollElement, scrollDirection } = useScrollContext();
+   const isMobile = useMediaQuery('(max-width:640px)');
 
-  useEffect(() => {
-    if (!isMobile) return;
+   useEffect(() => {
+      if (!isMobile) return;
 
-    const el = document.getElementById("app-scroll-container");
-    if (el) setScrollElement(el);
+      const el = document.getElementById('app-scroll-container');
+      if (el) setScrollElement(el);
 
-    return () => setScrollElement(null);
-  }, [isMobile, setScrollElement]);
+      return () => setScrollElement(null);
+   }, [isMobile, setScrollElement]);
 
-  return { scrollDirection };
+   return { scrollDirection };
 };

@@ -1,7 +1,7 @@
 export function RecentPosts() {
-  return (
-    <ul className="divide-y">
-      {/* {posts.map((post) => {
+   return (
+      <ul className="divide-y">
+         {/* {posts.map((post) => {
         const isFound = post.type === 'found';
 
         return (
@@ -16,7 +16,7 @@ export function RecentPosts() {
               <AvatarFallback>{post.userName.charAt(0)}</AvatarFallback>
             </Avatar> */}
 
-      {/* <div className="flex-1">
+         {/* <div className="flex-1">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium line-clamp-1">
                   {post.userName}
@@ -44,6 +44,6 @@ export function RecentPosts() {
           </li>
         );
       })} */}
-    </ul>
-  );
+      </ul>
+   );
 }

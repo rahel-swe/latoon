@@ -13,31 +13,32 @@ import AppHeaderEnd from './app-header-end';
 import AppHeaderAuthButtons from './app-header-auth-buttons';
 
 export const AppHeader = () => {
-  const { activeTab, currentRoute } = useActiveTab();
-  const isMobile = useMediaQuery('(max-width:40rem)');
-  const { isAuthenticated, isPending } = useAuthRequiredAction();
-  const searchParams = useSearchParams();
-  const view = searchParams.get('view');
+   const { activeTab, currentRoute } = useActiveTab();
+   const isMobile = useMediaQuery('(max-width:40rem)');
+   const { isAuthenticated, isPending } = useAuthRequiredAction();
+   const searchParams = useSearchParams();
+   const view = searchParams.get('view');
 
-  const isMobileDetailsPage = isMobile && !activeTab && currentRoute !== 'feed';
-  const isMapViewOnMobile = isMobile && view === 'map';
+   const isMobileDetailsPage =
+      isMobile && !activeTab && currentRoute !== 'feed';
+   const isMapViewOnMobile = isMobile && view === 'map';
 
-  if (isMapViewOnMobile || isMobileDetailsPage) return null;
+   if (isMapViewOnMobile || isMobileDetailsPage) return null;
 
-  if (isPending) return <AppHeaderSkeleton />;
+   if (isPending) return <AppHeaderSkeleton />;
 
-  return (
-    <header
-      className={cn(
-        'flex gap-3 items-center justify-between sm:gap-2',
-        'h-18 sm:pt-2 ps-3.5 pe-2.5 flex-1 transition-all fixed z-40 w-full',
-      )}
-    >
-      {isMobile && !isAuthenticated && <AppLogo className='mt-1' />}
+   return (
+      <header
+         className={cn(
+            'flex gap-3 items-center justify-between sm:gap-2',
+            'h-18 sm:pt-2 ps-3.5 pe-2.5 flex-1 transition-all fixed z-40 w-full'
+         )}
+      >
+         {isMobile && !isAuthenticated && <AppLogo className="mt-1" />}
 
-      {isMobile && isAuthenticated && <AppDropdownMenu />}
-      <SearchInput className='hidden md:flex max-w-80 py-6' />
-      {isAuthenticated ? <AppHeaderEnd /> : <AppHeaderAuthButtons />}
-    </header>
-  );
+         {isMobile && isAuthenticated && <AppDropdownMenu />}
+         <SearchInput className="hidden md:flex max-w-80 py-6" />
+         {isAuthenticated ? <AppHeaderEnd /> : <AppHeaderAuthButtons />}
+      </header>
+   );
 };

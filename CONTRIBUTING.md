@@ -39,8 +39,8 @@ For coding and architecture rules, use [AGENTS.md](/D:/latoon/AGENTS.md) as the 
 ## Environment
 
 - use the root example files as templates:
-  - [`.env.client.example`](/D:/latoon/.env.client.example)
-  - [`.env.server.example`](/D:/latoon/.env.server.example)
+   - [`.env.client.example`](/D:/latoon/.env.client.example)
+   - [`.env.server.example`](/D:/latoon/.env.server.example)
 - do not commit secrets
 - add new env vars to the correct example file when they become required by code
 

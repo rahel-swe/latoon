@@ -1,12 +1,12 @@
-import { create } from "zustand";
+import { create } from 'zustand';
 
 interface AuthStoreState {
-  isShowPassword: boolean;
-  setShowPassword?: () => void;
+   isShowPassword: boolean;
+   setShowPassword?: () => void;
 }
 
 export const useAuthStore = create<AuthStoreState>((set) => ({
-  isShowPassword: false,
-  setShowPassword: () =>
-    set((state) => ({ isShowPassword: !state.isShowPassword })),
+   isShowPassword: false,
+   setShowPassword: () =>
+      set((state) => ({ isShowPassword: !state.isShowPassword })),
 }));

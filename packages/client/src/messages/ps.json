@@ -1,414 +1,417 @@
 {
-  "App": {
-    "name": "لټون",
-    "logoAlt": "د لټون لوګو",
+   "App": {
+      "name": "لټون",
+      "logoAlt": "د لټون لوګو",
 
-    "Header": {
-      "searchPlaceholder": "پوسټونه ولټوئ...",
-      "notifications": {
-        "title": "خبرتیاوې"
+      "Header": {
+         "searchPlaceholder": "پوسټونه ولټوئ...",
+         "notifications": {
+            "title": "خبرتیاوې"
+         }
+      },
+      "NotFoundPage": {
+         "title": "۴۰۴",
+         "subtitle": "پاڼه ونه موندل شوه",
+         "message": "خو که خپل لوری بدل نه کړئ او لټون ته دوام ورکړئ، ښايي په هغه ځای کې ورسېږئ چې روان یاست."
+      },
+      "ErrorPage": {
+         "title": "۵۰۰",
+         "subtitle": "خپله اړیکه بیا وګورئ",
+         "message": "ښکاري چې ستاسو اړیکه محدوده ده. مهرباني وکړئ خپله شبکه وګورئ او بیا هڅه وکړئ."
       }
-    },
-    "NotFoundPage": {
-      "title": "۴۰۴",
-      "subtitle": "پاڼه ونه موندل شوه",
-      "message": "خو که خپل لوری بدل نه کړئ او لټون ته دوام ورکړئ، ښايي په هغه ځای کې ورسېږئ چې روان یاست."
-    },
-    "ErrorPage": {
-      "title": "۵۰۰",
-      "subtitle": "خپله اړیکه بیا وګورئ",
-      "message": "ښکاري چې ستاسو اړیکه محدوده ده. مهرباني وکړئ خپله شبکه وګورئ او بیا هڅه وکړئ."
-    }
-  },
+   },
 
-  "Common": {
-    "back": "شاته",
-    "next": "بل",
-    "create": "جوړول",
-    "continue": "دوام ورکړه",
-    "cancel": "لغوه کول",
-    "save": "ساتل",
-    "edit": "سمون",
-    "delete": "ړنګول",
-    "close": "بندول",
-    "reply": "ځواب",
-    "loading": "بار کول...",
-    "retry": "بیا هڅه وکړه",
-    "active": "فعال",
-    "resolved": "حل شوی",
-    "all": "ټول",
-    "share": "شریکول",
-    "reload": "بیا پورته کړه",
-    "copy": "کاپي",
-    "send": "لېږل",
-    "add": "اضافه کول",
-    "copyLink": "د لینک کاپي",
-    "language": "ژبه",
-    "theme": "حالت",
-    "more": "نور",
-    "less": "لږ",
+   "Common": {
+      "back": "شاته",
+      "next": "بل",
+      "create": "جوړول",
+      "continue": "دوام ورکړه",
+      "cancel": "لغوه کول",
+      "save": "ساتل",
+      "edit": "سمون",
+      "delete": "ړنګول",
+      "close": "بندول",
+      "reply": "ځواب",
+      "loading": "بار کول...",
+      "retry": "بیا هڅه وکړه",
+      "active": "فعال",
+      "resolved": "حل شوی",
+      "all": "ټول",
+      "share": "شریکول",
+      "reload": "بیا پورته کړه",
+      "copy": "کاپي",
+      "send": "لېږل",
+      "add": "اضافه کول",
+      "copyLink": "د لینک کاپي",
+      "language": "ژبه",
+      "theme": "حالت",
+      "more": "نور",
+      "less": "لږ",
 
-    "toast": {
-      "comingSoon": "دا ځانګړتیا ژر راځي.",
-      "notAvailable": "دا ځانګړتیا اوس مهال شتون نلري.",
-      "saved": "ستاسو بدلونونه خوندي شول.",
-      "error": "یو څه غلط شول. مهرباني وکړئ بیا هڅه وکړئ.",
-      "savingEntity": "د {entity} د خوندي کولو په حال کې…",
-      "unsavingEntity": "د {entity} د لغوه کولو په حال کې…",
-      "entitySaved": "{entity} خوندي شو!",
-      "entityUnsaved": "{entity} لغوه شو!",
-      "copyingLink": "د {entity} لینک په حال کې کاپي کېږي…",
-      "linkCopied": " لینک کاپي شو!"
-    }
-  },
-  "Entities": {
-    "post": "پوسټ",
-    "comment": "نظر",
-    "reply": "ځواب",
-    "document": "سند",
-    "directory": "ډایرکټري",
-    "service": "خدمت",
-    "help": "مرسته",
-    "event": "پیښه",
-    "item": "توکی",
-    "media": "رسنۍ",
-    "user": "کاروونکی",
-    "message": "پیغام",
-    "notification": "خبرتیا"
-  },
-  "Navigation": {
-    "feed": "فیډ",
-    "map": "نقشه",
-    "help": "مرسته",
-    "status": "حالت",
-    "learn": "زده کړه",
-    "service": "خدمت",
-    "admin": "اداره",
-    "homeLink": "ما کور ته بوځه",
-    "profile": "پروفایل",
-    "saved-items": "ساتل شوي شیان",
-    "dashboard": "ډشبورډ",
-    "settings": "تنظیمات",
-    "help-support": "کمک و پشتیبانی"
-  },
-
-  "WelcomePage": {
-    "title": "چېرته چې ټولنې هغه څه مومي چې ارزښت لري.",
-    "description": "موږ پوهېږو چې په افغانستان کې د عامه ژوند سمبالول څومره ستونزمن دي. لټون دا هر څه اسانه کوي — ورک شوي توکي ومومئ، عامه خدمتونو ته لاسرسی ومومئ، بیړنۍ مرسته ترلاسه کړئ، اعلانونه خپاره کړئ او زده کړه وکړئ — ټول په یوه ځای کې."
-  },
-
-  "Auth": {
-    "providers": {
-      "title": "د ننوتلو طریقه وټاکئ!",
-      "continueWith": "د {provider} سره مخ ته لاړ شئ",
-      "facebook": "فېسبوک",
-      "google": "ګوګل",
-      "email": "برېښنالیک",
-      "provider": " برابروونکي "
-    },
-
-    "signIn": {
-      "title": "لټون ته بېرته ښه راغلاست!",
-      "submit": "ننوتل",
-      "forgotPassword": "پاسورډ مو هېر کړی",
-      "noAccount": "حساب نه لرئ؟",
-      "signUpLink": "ثبت‌نام"
-    },
-
-    "signUp": {
-      "title": "لټون ته ښه راغلاست!",
-      "submit": "ثبت‌نام",
-      "haveAccount": "حساب لرئ؟",
-      "signInLink": "ننوتل"
-    },
-
-    "fields": {
-      "name": "بشپړ نوم",
-      "email": "برېښنالیک",
-      "password": "پاسورډ",
-      "confirmPassword": "تأیید"
-    },
-
-    "placeholders": {
-      "name": "ستاسو نوم",
-      "email": "example@email.com",
-      "password": "**********"
-    },
-
-    "errors": {
-      "email": {
-        "required": "مهرباني وکړئ خپل برېښنالیک ولیکئ",
-        "invalid": "ناسم برېښنالیک"
-      },
-      "password": {
-        "required": "مهرباني وکړئ خپل پاسورډ ولیکئ",
-        "min": "پاسورډ باید لږ تر لږه ۸ کرکټرونه ولري",
-        "max": "پاسورډ باید تر ۲۰ حروفو زیات نه وي"
-      },
-      "name": {
-        "required": "مهرباني وکړئ خپل بشپړ نوم ولیکئ",
-        "min": "بشپړ نوم باید لږ تر لږه ۲ کرکټرونه ولري",
-        "max": "بشپړ نوم باید تر ۱۶ حروفو زیات نه وي"
-      },
-      "passwords": {
-        "mismatch": "پاسورډونه سره برابر نه دي"
+      "toast": {
+         "comingSoon": "دا ځانګړتیا ژر راځي.",
+         "notAvailable": "دا ځانګړتیا اوس مهال شتون نلري.",
+         "saved": "ستاسو بدلونونه خوندي شول.",
+         "error": "یو څه غلط شول. مهرباني وکړئ بیا هڅه وکړئ.",
+         "savingEntity": "د {entity} د خوندي کولو په حال کې…",
+         "unsavingEntity": "د {entity} د لغوه کولو په حال کې…",
+         "entitySaved": "{entity} خوندي شو!",
+         "entityUnsaved": "{entity} لغوه شو!",
+         "copyingLink": "د {entity} لینک په حال کې کاپي کېږي…",
+         "linkCopied": " لینک کاپي شو!"
       }
-    },
-
-    "messages": {
-      "verifyEmail": "مهرباني وکړئ خپل برېښنالیک تایید کړئ",
-      "userAlreadyExists": "کاروونکی مخکې موجود دی. بل ایمیل وکاروئ.",
-      "userNotFound": "د دې ایمیل سره کاروونکی ونه موندل شو.",
-      "invalidEmailOrPassword": "ایمیل یا پاسورډ ناسم دی."
-    },
-
-    "legal": {
-      "agreement": "په دوام سره، تاسو زموږ د <terms>کارولو شرایطو</terms> او <privacy>د محرمیت تګلارې</privacy> سره موافق یاست."
-    },
-
-    "or": "یا",
-    "signOut": "وتل",
-    "required": {
-      "title": "د دوام لپاره ننوځئ",
-      "description": "د دې فیچر د کارولو لپاره باید ننوځئ یا حساب جوړ کړئ."
-    }
-  },
-  "Create": {
-    "titles": {
-      "post": {
-        "new": "نوی پوسټ",
-        "edit": "د پوسټ سمون"
-      },
-      "verify": {
-        "new": "توکي تایید کړه",
-        "edit": "د توکي سمون"
-      },
-      "service": {
-        "new": "نوی خدمت",
-        "edit": "د خدمت سمون"
-      },
-      "help": {
-        "new": "مرسته وړاندې/غوښتنه وکړه",
-        "edit": "د مرستې غوښتنې سمون"
-      }
-    },
-    "CreateItem": {
-      "description": "په څو ټچونو کې نوې پيل وکړئ.",
-      "post": {
-        "title": "پوسټ جوړول",
-        "description": "خبر یا اعلان شریک کړئ."
-      },
-      "verify": {
-        "title": "توکي تایید",
-        "description": "اسناد وسپارئ یا ورکې/موندل شوې خبر ورکړئ."
-      },
-      "service": {
-        "title": "خدمت زیاتول",
-        "description": "عامه خدمت اضافه یا تازه کړئ."
-      },
-      "help": {
-        "title": "ژر مرسته",
-        "description": "په یوه ټچ بیړنۍ مرسته."
-      }
-    },
-    "PostForm": {
-      "placeholder": "خپل تازه معلومات له ټولنې سره شریک کړئ...",
-      "error": "ستاسو پوسټ ونه لوډ شو. مهرباني وکړئ پاڼه بیا تازه کړئ یا خپل اتصال وګورئ.",
-      "eventTypePlaceHolder": "د پېښې ډول وټاکئ",
-      "eventSwitchLabel": "د پېښې په توګه پوسټ"
-    },
-    "ServiceForm": {
-      "sections": {
-        "identity": {
-          "title": "د خدمت معلومات",
-          "description": "هغه خدمت تشریح کړئ چې خلک یې باید ومومي او پرې باور وکړای شي."
-        },
-        "contact": {
-          "title": "د اړیکې معلومات",
-          "description": "هغه مهمې لارې زیاتې کړئ چې خلک پرې دې خدمت ته رسېدای شي."
-        },
-        "operations": {
-          "title": "وخت او ځای",
-          "description": "وښایئ چې خدمت څه وخت فعال وي او خلک یې چېرې موندلی شي."
-        },
-        "media": {
-          "title": "انځورونه او ملاتړي رسنۍ",
-          "description": "یو روښانه اصلي انځور او اړوند عکسونه یا ویډیوګانې زیاتې کړئ."
-        }
-      },
-      "fields": {
-        "name": {
-          "label": "د خدمت نوم",
-          "placeholder": "د خدمت نوم ولیکئ"
-        },
-        "category": {
-          "label": "کټګوري",
-          "placeholder": "کټګوري وټاکئ"
-        },
-        "address": {
-          "label": "پته",
-          "placeholder": "بشپړه پته ولیکئ"
-        },
-        "description": {
-          "label": "تشریح",
-          "placeholder": "تشریح کړئ چې دا خدمت څه وړاندې کوي او د چا لپاره دی"
-        },
-        "coverageArea": {
-          "label": "د پوښښ ساحه",
-          "placeholder": "کابل ښار، ولسوالۍ، ولایت یا ټول هېواد"
-        },
-        "phone": {
-          "label": "د تلیفون شمېره",
-          "placeholder": "اصلي د اړیکې شمېره"
-        },
-        "email": {
-          "label": "برېښنالیک",
-          "placeholder": "name@example.com"
-        },
-        "website": {
-          "label": "وېب‌پاڼه",
-          "placeholder": "https://example.com"
-        },
-        "whatsapp": {
-          "label": "واټس‌اپ",
-          "placeholder": "د واټس‌اپ شمېره یا لینک"
-        },
-        "telegram": {
-          "label": "تیلګرام",
-          "placeholder": "د تیلګرام شمېره یا لینک"
-        },
-        "linkedin": {
-          "label": "لېنکډېن",
-          "placeholder": "د لېنکډېن پاڼه یا پروفایل"
-        },
-        "facebook": {
-          "label": "فېسبوک",
-          "placeholder": "د فېسبوک پاڼې لینک"
-        },
-        "twitter": {
-          "label": "اکس / ټویټر",
-          "placeholder": "د اکس یا ټویټر پروفایل لینک"
-        },
-        "availability": {
-          "label": "د لاسرسي وخت",
-          "placeholder": "۲۴/۷، یکشنبه تر پنجشنبه ۸ سهار تر ۵ ماښام، یا ورته"
-        },
-        "location": {
-          "label": "د نقشې موقعیت",
-          "placeholder": "په نقشه کې یو ټکی ورزیات کړئ",
-          "selected": "موقعیت اضافه شو"
-        },
-        "thumbnail": {
-          "label": "اصلي انځور",
-          "action": "یو اصلي انځور وټاکئ"
-        }
-      },
-      "categories": {
-        "school": "ښوونځی",
-        "university": "پوهنتون",
-        "police-office": "د پولیسو دفتر",
-        "fire-department": "د اوروژنې اداره",
-        "hospital": "روغتون",
-        "government-office": "دولتي اداره",
-        "library": "کتابتون",
-        "transportation": "ترانسپورت",
-        "utility-service": "عامه خدمت",
-        "emergency-hotline": "بیړنۍ شمېره",
-        "health-center": "روغتیايي مرکز",
-        "sports-center": "ورزشي مرکز",
-        "education-center": "ښوونیز مرکز",
-        "other": "نور"
-      }
-    },
-    "submitButton": {
+   },
+   "Entities": {
       "post": "پوسټ",
-      "verify": "تایید",
-      "service": "اضافه کول",
-      "help": "لېږل"
-    },
-    "locationDialog": {
-      "title": "د ځای تنظیمات",
-      "description": "وټاکئ چې خپل خوندي شوی ځای تازه کړئ یا یې په بشپړ ډول لرې کړئ.",
-      "edit": "ځای سمول",
-      "clear": "ځای پاکول"
-    },
-    "error": "ستاسو توکی پورته نشو. مهرباني وکړئ پاڼه بیا تازه کړئ یا خپله انټرنټ اړیکه وګورئ."
-  },
-  "Feed": {
-    "eventTypes": {
-      "traffic": {
-        "label": "ترافیک",
-        "desc": "د سړک بندیدل، ګڼه ګوڼه، پیښې"
+      "comment": "نظر",
+      "reply": "ځواب",
+      "document": "سند",
+      "directory": "ډایرکټري",
+      "service": "خدمت",
+      "help": "مرسته",
+      "event": "پیښه",
+      "item": "توکی",
+      "media": "رسنۍ",
+      "user": "کاروونکی",
+      "message": "پیغام",
+      "notification": "خبرتیا"
+   },
+   "Navigation": {
+      "feed": "فیډ",
+      "map": "نقشه",
+      "help": "مرسته",
+      "status": "حالت",
+      "learn": "زده کړه",
+      "service": "خدمت",
+      "admin": "اداره",
+      "homeLink": "ما کور ته بوځه",
+      "profile": "پروفایل",
+      "saved-items": "ساتل شوي شیان",
+      "dashboard": "ډشبورډ",
+      "settings": "تنظیمات",
+      "help-support": "کمک و پشتیبانی"
+   },
+
+   "WelcomePage": {
+      "title": "چېرته چې ټولنې هغه څه مومي چې ارزښت لري.",
+      "description": "موږ پوهېږو چې په افغانستان کې د عامه ژوند سمبالول څومره ستونزمن دي. لټون دا هر څه اسانه کوي — ورک شوي توکي ومومئ، عامه خدمتونو ته لاسرسی ومومئ، بیړنۍ مرسته ترلاسه کړئ، اعلانونه خپاره کړئ او زده کړه وکړئ — ټول په یوه ځای کې."
+   },
+
+   "Auth": {
+      "providers": {
+         "title": "د ننوتلو طریقه وټاکئ!",
+         "continueWith": "د {provider} سره مخ ته لاړ شئ",
+         "facebook": "فېسبوک",
+         "google": "ګوګل",
+         "email": "برېښنالیک",
+         "provider": " برابروونکي "
       },
-      "announcement": {
-        "label": "اعلان",
-        "desc": "رسمي خبرتیاوې او د چارواکو پیغامونه"
+
+      "signIn": {
+         "title": "لټون ته بېرته ښه راغلاست!",
+         "submit": "ننوتل",
+         "forgotPassword": "پاسورډ مو هېر کړی",
+         "noAccount": "حساب نه لرئ؟",
+         "signUpLink": "ثبت‌نام"
       },
-      "news": { "label": "خبر", "desc": "ځايي تازه معلومات (غیر رسمي)" },
-      "event": { "label": "پیښه", "desc": "ملاقاتونه او غونډې" },
-      "service_update": {
-        "label": "خدمت تازه کول",
-        "desc": "عامه او ښاري خدمات"
+
+      "signUp": {
+         "title": "لټون ته ښه راغلاست!",
+         "submit": "ثبت‌نام",
+         "haveAccount": "حساب لرئ؟",
+         "signInLink": "ننوتل"
       },
-      "safety_notice": {
-        "label": "د خوندیتوب خبرتیا",
-        "desc": "غیر بیړني خوندیتوب مشورې"
+
+      "fields": {
+         "name": "بشپړ نوم",
+         "email": "برېښنالیک",
+         "password": "پاسورډ",
+         "confirmPassword": "تأیید"
       },
-      "question": { "label": "پوښتنه", "desc": "د معلوماتو غوښتنه یا مرسته" },
-      "offer_help": {
-        "label": "مرسته وړاندې کول",
-        "desc": "رضاکارانه او حمایوي وړاندیزونه"
+
+      "placeholders": {
+         "name": "ستاسو نوم",
+         "email": "example@email.com",
+         "password": "**********"
       },
-      "market": { "label": "پلور", "desc": "ځايي پیرود، پلور یا تبادله" },
-      "community_report": {
-        "label": "د ټولنې راپور",
-        "desc": "انځورونه او ځايي تازه معلومات"
+
+      "errors": {
+         "email": {
+            "required": "مهرباني وکړئ خپل برېښنالیک ولیکئ",
+            "invalid": "ناسم برېښنالیک"
+         },
+         "password": {
+            "required": "مهرباني وکړئ خپل پاسورډ ولیکئ",
+            "min": "پاسورډ باید لږ تر لږه ۸ کرکټرونه ولري",
+            "max": "پاسورډ باید تر ۲۰ حروفو زیات نه وي"
+         },
+         "name": {
+            "required": "مهرباني وکړئ خپل بشپړ نوم ولیکئ",
+            "min": "بشپړ نوم باید لږ تر لږه ۲ کرکټرونه ولري",
+            "max": "بشپړ نوم باید تر ۱۶ حروفو زیات نه وي"
+         },
+         "passwords": {
+            "mismatch": "پاسورډونه سره برابر نه دي"
+         }
       },
-      "info": {
-        "label": "معلومات / مشوره",
-        "desc": "لنډې مشورې او یو کرښه معلومات"
+
+      "messages": {
+         "verifyEmail": "مهرباني وکړئ خپل برېښنالیک تایید کړئ",
+         "userAlreadyExists": "کاروونکی مخکې موجود دی. بل ایمیل وکاروئ.",
+         "userNotFound": "د دې ایمیل سره کاروونکی ونه موندل شو.",
+         "invalidEmailOrPassword": "ایمیل یا پاسورډ ناسم دی."
+      },
+
+      "legal": {
+         "agreement": "په دوام سره، تاسو زموږ د <terms>کارولو شرایطو</terms> او <privacy>د محرمیت تګلارې</privacy> سره موافق یاست."
+      },
+
+      "or": "یا",
+      "signOut": "وتل",
+      "required": {
+         "title": "د دوام لپاره ننوځئ",
+         "description": "د دې فیچر د کارولو لپاره باید ننوځئ یا حساب جوړ کړئ."
       }
-    },
-    "postMenu": {
-      "locationAction": "ځای پرانستل",
-      "statusAction": {
-        "markActive": "فعال وښایئ",
-        "markResolved": "حل شوی وښایئ"
+   },
+   "Create": {
+      "titles": {
+         "post": {
+            "new": "نوی پوسټ",
+            "edit": "د پوسټ سمون"
+         },
+         "verify": {
+            "new": "توکي تایید کړه",
+            "edit": "د توکي سمون"
+         },
+         "service": {
+            "new": "نوی خدمت",
+            "edit": "د خدمت سمون"
+         },
+         "help": {
+            "new": "مرسته وړاندې/غوښتنه وکړه",
+            "edit": "د مرستې غوښتنې سمون"
+         }
       },
-      "sharePost": "د پوسټ شریکول"
-    },
-    "postComment": {
-      "contentPlaceholder": "خپل فکرونه شريک کړئ",
-      "editPlaceholder": "خپله تبصره تازه کړئ",
-      "createSuccess": "ستاسو تبصره اضافه شوه!",
-      "updateSuccess": "ستاسو تبصره تازه شوه!",
-      "updateError": "ستاسو د تبصرې تازه کول ناکام شول. بیا هڅه وکړئ."
-    }
-  },
-  "Map": {
-    "marker": {
-      "start": {
-        "tooltip": "د پیل ټکی وټاکئ",
-        "popup": "دا نښه کش کړئ ترڅو د سفر پیل ځای وټاکئ."
+      "CreateItem": {
+         "description": "په څو ټچونو کې نوې پيل وکړئ.",
+         "post": {
+            "title": "پوسټ جوړول",
+            "description": "خبر یا اعلان شریک کړئ."
+         },
+         "verify": {
+            "title": "توکي تایید",
+            "description": "اسناد وسپارئ یا ورکې/موندل شوې خبر ورکړئ."
+         },
+         "service": {
+            "title": "خدمت زیاتول",
+            "description": "عامه خدمت اضافه یا تازه کړئ."
+         },
+         "help": {
+            "title": "ژر مرسته",
+            "description": "په یوه ټچ بیړنۍ مرسته."
+         }
       },
-      "user": {
-        "tooltip": "ستاسو ټاکل شوی ځای",
-        "popup": "دا نښه ستاسو موندل شوی ځای ښيي."
+      "PostForm": {
+         "placeholder": "خپل تازه معلومات له ټولنې سره شریک کړئ...",
+         "error": "ستاسو پوسټ ونه لوډ شو. مهرباني وکړئ پاڼه بیا تازه کړئ یا خپل اتصال وګورئ.",
+         "eventTypePlaceHolder": "د پېښې ډول وټاکئ",
+         "eventSwitchLabel": "د پېښې په توګه پوسټ"
       },
-      "event": {
-        "tooltip": "د پیښې ځای",
-        "popup": "دا د {type} لپاره منزل دی."
+      "ServiceForm": {
+         "sections": {
+            "identity": {
+               "title": "د خدمت معلومات",
+               "description": "هغه خدمت تشریح کړئ چې خلک یې باید ومومي او پرې باور وکړای شي."
+            },
+            "contact": {
+               "title": "د اړیکې معلومات",
+               "description": "هغه مهمې لارې زیاتې کړئ چې خلک پرې دې خدمت ته رسېدای شي."
+            },
+            "operations": {
+               "title": "وخت او ځای",
+               "description": "وښایئ چې خدمت څه وخت فعال وي او خلک یې چېرې موندلی شي."
+            },
+            "media": {
+               "title": "انځورونه او ملاتړي رسنۍ",
+               "description": "یو روښانه اصلي انځور او اړوند عکسونه یا ویډیوګانې زیاتې کړئ."
+            }
+         },
+         "fields": {
+            "name": {
+               "label": "د خدمت نوم",
+               "placeholder": "د خدمت نوم ولیکئ"
+            },
+            "category": {
+               "label": "کټګوري",
+               "placeholder": "کټګوري وټاکئ"
+            },
+            "address": {
+               "label": "پته",
+               "placeholder": "بشپړه پته ولیکئ"
+            },
+            "description": {
+               "label": "تشریح",
+               "placeholder": "تشریح کړئ چې دا خدمت څه وړاندې کوي او د چا لپاره دی"
+            },
+            "coverageArea": {
+               "label": "د پوښښ ساحه",
+               "placeholder": "کابل ښار، ولسوالۍ، ولایت یا ټول هېواد"
+            },
+            "phone": {
+               "label": "د تلیفون شمېره",
+               "placeholder": "اصلي د اړیکې شمېره"
+            },
+            "email": {
+               "label": "برېښنالیک",
+               "placeholder": "name@example.com"
+            },
+            "website": {
+               "label": "وېب‌پاڼه",
+               "placeholder": "https://example.com"
+            },
+            "whatsapp": {
+               "label": "واټس‌اپ",
+               "placeholder": "د واټس‌اپ شمېره یا لینک"
+            },
+            "telegram": {
+               "label": "تیلګرام",
+               "placeholder": "د تیلګرام شمېره یا لینک"
+            },
+            "linkedin": {
+               "label": "لېنکډېن",
+               "placeholder": "د لېنکډېن پاڼه یا پروفایل"
+            },
+            "facebook": {
+               "label": "فېسبوک",
+               "placeholder": "د فېسبوک پاڼې لینک"
+            },
+            "twitter": {
+               "label": "اکس / ټویټر",
+               "placeholder": "د اکس یا ټویټر پروفایل لینک"
+            },
+            "availability": {
+               "label": "د لاسرسي وخت",
+               "placeholder": "۲۴/۷، یکشنبه تر پنجشنبه ۸ سهار تر ۵ ماښام، یا ورته"
+            },
+            "location": {
+               "label": "د نقشې موقعیت",
+               "placeholder": "په نقشه کې یو ټکی ورزیات کړئ",
+               "selected": "موقعیت اضافه شو"
+            },
+            "thumbnail": {
+               "label": "اصلي انځور",
+               "action": "یو اصلي انځور وټاکئ"
+            }
+         },
+         "categories": {
+            "school": "ښوونځی",
+            "university": "پوهنتون",
+            "police-office": "د پولیسو دفتر",
+            "fire-department": "د اوروژنې اداره",
+            "hospital": "روغتون",
+            "government-office": "دولتي اداره",
+            "library": "کتابتون",
+            "transportation": "ترانسپورت",
+            "utility-service": "عامه خدمت",
+            "emergency-hotline": "بیړنۍ شمېره",
+            "health-center": "روغتیايي مرکز",
+            "sports-center": "ورزشي مرکز",
+            "education-center": "ښوونیز مرکز",
+            "other": "نور"
+         }
+      },
+      "submitButton": {
+         "post": "پوسټ",
+         "verify": "تایید",
+         "service": "اضافه کول",
+         "help": "لېږل"
+      },
+      "locationDialog": {
+         "title": "د ځای تنظیمات",
+         "description": "وټاکئ چې خپل خوندي شوی ځای تازه کړئ یا یې په بشپړ ډول لرې کړئ.",
+         "edit": "ځای سمول",
+         "clear": "ځای پاکول"
+      },
+      "error": "ستاسو توکی پورته نشو. مهرباني وکړئ پاڼه بیا تازه کړئ یا خپله انټرنټ اړیکه وګورئ."
+   },
+   "Feed": {
+      "eventTypes": {
+         "traffic": {
+            "label": "ترافیک",
+            "desc": "د سړک بندیدل، ګڼه ګوڼه، پیښې"
+         },
+         "announcement": {
+            "label": "اعلان",
+            "desc": "رسمي خبرتیاوې او د چارواکو پیغامونه"
+         },
+         "news": { "label": "خبر", "desc": "ځايي تازه معلومات (غیر رسمي)" },
+         "event": { "label": "پیښه", "desc": "ملاقاتونه او غونډې" },
+         "service_update": {
+            "label": "خدمت تازه کول",
+            "desc": "عامه او ښاري خدمات"
+         },
+         "safety_notice": {
+            "label": "د خوندیتوب خبرتیا",
+            "desc": "غیر بیړني خوندیتوب مشورې"
+         },
+         "question": {
+            "label": "پوښتنه",
+            "desc": "د معلوماتو غوښتنه یا مرسته"
+         },
+         "offer_help": {
+            "label": "مرسته وړاندې کول",
+            "desc": "رضاکارانه او حمایوي وړاندیزونه"
+         },
+         "market": { "label": "پلور", "desc": "ځايي پیرود، پلور یا تبادله" },
+         "community_report": {
+            "label": "د ټولنې راپور",
+            "desc": "انځورونه او ځايي تازه معلومات"
+         },
+         "info": {
+            "label": "معلومات / مشوره",
+            "desc": "لنډې مشورې او یو کرښه معلومات"
+         }
+      },
+      "postMenu": {
+         "locationAction": "ځای پرانستل",
+         "statusAction": {
+            "markActive": "فعال وښایئ",
+            "markResolved": "حل شوی وښایئ"
+         },
+         "sharePost": "د پوسټ شریکول"
+      },
+      "postComment": {
+         "contentPlaceholder": "خپل فکرونه شريک کړئ",
+         "editPlaceholder": "خپله تبصره تازه کړئ",
+         "createSuccess": "ستاسو تبصره اضافه شوه!",
+         "updateSuccess": "ستاسو تبصره تازه شوه!",
+         "updateError": "ستاسو د تبصرې تازه کول ناکام شول. بیا هڅه وکړئ."
       }
-    },
-    "controls": {
-      "locate": "زما ځای پیدا کړه",
-      "fullscreen": "پوره پرده",
-      "zoom": "زوم",
-      "compass": "کمپاس"
-    },
-    "description": {
-      "formInstruction": "نښه په نقشه کې کش کړئ ترڅو خپل ځای وټاکئ",
-      "viewDescription": "دقيق ځای په نقشه کې وګورئ"
-    }
-  }
+   },
+   "Map": {
+      "marker": {
+         "start": {
+            "tooltip": "د پیل ټکی وټاکئ",
+            "popup": "دا نښه کش کړئ ترڅو د سفر پیل ځای وټاکئ."
+         },
+         "user": {
+            "tooltip": "ستاسو ټاکل شوی ځای",
+            "popup": "دا نښه ستاسو موندل شوی ځای ښيي."
+         },
+         "event": {
+            "tooltip": "د پیښې ځای",
+            "popup": "دا د {type} لپاره منزل دی."
+         }
+      },
+      "controls": {
+         "locate": "زما ځای پیدا کړه",
+         "fullscreen": "پوره پرده",
+         "zoom": "زوم",
+         "compass": "کمپاس"
+      },
+      "description": {
+         "formInstruction": "نښه په نقشه کې کش کړئ ترڅو خپل ځای وټاکئ",
+         "viewDescription": "دقيق ځای په نقشه کې وګورئ"
+      }
+   }
 }

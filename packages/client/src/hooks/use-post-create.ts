@@ -11,50 +11,53 @@ import { useState } from 'react';
 import { fileSyncService } from '../services/file/file-sync-service';
 
 export const usePostCreate = () => {
-  const router = useBProgressRouter();
-  const { uploadPostMedia, isUploading } = useUploadPostMedia();
-  const { mutate: createPost, isPending: isCreating } = useCreatePostMutation();
-  const [createMessage, setCreateMessage] = useState('');
+   const router = useBProgressRouter();
+   const { uploadPostMedia, isUploading } = useUploadPostMedia();
+   const { mutate: createPost, isPending: isCreating } =
+      useCreatePostMutation();
+   const [createMessage, setCreateMessage] = useState('');
 
-  const defaultValues: PostFormType = {
-    event: false,
-    content: '',
-    media: [],
-    status: 'active',
-  };
+   const defaultValues: PostFormType = {
+      event: false,
+      content: '',
+      media: [],
+      status: 'active',
+   };
 
-  const form = useForm<PostFormType>({
-    resolver: zodResolver(postSchema) as Resolver<PostFormType>,
-    defaultValues,
-    mode: 'onChange',
-    reValidateMode: 'onChange',
-  });
+   const form = useForm<PostFormType>({
+      resolver: zodResolver(postSchema) as Resolver<PostFormType>,
+      defaultValues,
+      mode: 'onChange',
+      reValidateMode: 'onChange',
+   });
 
-  const handleSuccess = () => {
-    router.replace('/feed');
-    setCreateMessage('Post created successfully!');
-  };
+   const handleSuccess = () => {
+      router.replace('/feed');
+      setCreateMessage('Post created successfully!');
+   };
 
-  const commitPostChanges = form.handleSubmit(async (values) => {
-    const { files, success, message } = await fileSyncService({
-      files: values?.media,
-      uploadFiles: uploadPostMedia,
-    });
-    const payload: PostFormType = { ...values, media: files };
+   const commitPostChanges = form.handleSubmit(async (values) => {
+      const { files, success, message } = await fileSyncService({
+         files: values?.media,
+         uploadFiles: uploadPostMedia,
+      });
+      const payload: PostFormType = { ...values, media: files };
 
-    if (!success) {
-      setCreateMessage(message || 'Failed to create post. Please try again.');
-      return;
-    }
+      if (!success) {
+         setCreateMessage(
+            message || 'Failed to create post. Please try again.'
+         );
+         return;
+      }
 
-    createPost(payload, { onSuccess: handleSuccess });
-  });
+      createPost(payload, { onSuccess: handleSuccess });
+   });
 
-  return {
-    form,
-    createMessage,
-    commitPostChanges,
-    isUploading,
-    isCreating,
-  };
+   return {
+      form,
+      createMessage,
+      commitPostChanges,
+      isUploading,
+      isCreating,
+   };
 };

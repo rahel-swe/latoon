@@ -1,23 +1,24 @@
 {
-  "name": "latoon",
-  "type": "module",
-  "private": true,
-  "scripts": {
-    "build": "bun --filter '*' build",
-    "test": "bun --filter '*' test",
-    "dev": "bun run index.ts",
-    "start": "bun --filter '*' start"
-  },
-  "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "workspaces": [
-    "packages/*"
-  ],
-  "peerDependencies": {
-    "typescript": "^5"
-  },
-  "dependencies": {
-    "concurrently": "^9.2.1"
-  }
+   "name": "latoon",
+   "type": "module",
+   "private": true,
+   "scripts": {
+      "test": "bun --filter '*' test",
+      "dev": "bun --filter '*' dev",
+      "start": "bun --filter '*' start",
+      "format": "prettier --write ."
+   },
+   "devDependencies": {
+      "@types/bun": "latest",
+      "prettier": "^3.8.3"
+   },
+   "workspaces": [
+      "packages/*"
+   ],
+   "peerDependencies": {
+      "typescript": "^5"
+   },
+   "dependencies": {
+      "concurrently": "^9.2.1"
+   }
 }

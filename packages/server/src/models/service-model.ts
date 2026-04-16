@@ -4,78 +4,78 @@ import { verificationStatusEnum } from '@contracts/shared/schemas/entities-schem
 import { serviceCategoryEnum } from '@contracts/shared/schemas/service-schema';
 
 const ServiceSchema = new Schema(
-  {
-    author: {
-      type: Schema.Types.ObjectId,
-      ref: 'User',
-      required: true,
-      index: true,
-    },
-    name: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    description: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    category: {
-      type: String,
-      enum: serviceCategoryEnum,
-      required: true,
-    },
-    address: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    coverageArea: {
-      type: String,
-      required: false,
-    },
-    location: {
-      latitude: Number,
-      longitude: Number,
-    },
-    availability: {
-      type: String,
-      required: false,
-    },
-    verificationStatus: {
-      type: String,
-      enum: verificationStatusEnum,
-      required: true,
-      default: 'pending',
-    },
-    thumbnail: {
-      type: fileSchema,
-      required: false,
-    },
-    contact: {
-      phone: {
-        type: String,
-        required: false,
+   {
+      author: {
+         type: Schema.Types.ObjectId,
+         ref: 'User',
+         required: true,
+         index: true,
       },
-      email: {
-        type: String,
-        required: false,
+      name: {
+         type: String,
+         required: true,
+         trim: true,
       },
-      website: {
-        type: String,
-        required: false,
+      description: {
+         type: String,
+         required: true,
+         trim: true,
       },
-      social: {
-        linkedin: String,
-        facebook: String,
-        twitter: String,
-        telegram: String,
-        whatsapp: String,
+      category: {
+         type: String,
+         enum: serviceCategoryEnum,
+         required: true,
       },
-    },
-  },
-  { timestamps: true },
+      address: {
+         type: String,
+         required: true,
+         trim: true,
+      },
+      coverageArea: {
+         type: String,
+         required: false,
+      },
+      location: {
+         latitude: Number,
+         longitude: Number,
+      },
+      availability: {
+         type: String,
+         required: false,
+      },
+      verificationStatus: {
+         type: String,
+         enum: verificationStatusEnum,
+         required: true,
+         default: 'pending',
+      },
+      thumbnail: {
+         type: fileSchema,
+         required: false,
+      },
+      contact: {
+         phone: {
+            type: String,
+            required: false,
+         },
+         email: {
+            type: String,
+            required: false,
+         },
+         website: {
+            type: String,
+            required: false,
+         },
+         social: {
+            linkedin: String,
+            facebook: String,
+            twitter: String,
+            telegram: String,
+            whatsapp: String,
+         },
+      },
+   },
+   { timestamps: true }
 );
 
 ServiceSchema.index({ name: 'text', category: 'text', address: 'text' });

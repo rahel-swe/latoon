@@ -5,27 +5,27 @@ import PostForm from './post-form';
 import CreateHeader from '../create-header';
 
 const PostCreateForm = () => {
-  const { form, commitPostChanges, createMessage, isUploading, isCreating } =
-    usePostCreate();
+   const { form, commitPostChanges, createMessage, isUploading, isCreating } =
+      usePostCreate();
 
-  const { isSubmitting } = form.formState;
+   const { isSubmitting } = form.formState;
 
-  return (
-    <>
-      <CreateHeader
-        type={'post'}
-        mode={'new'}
-        commitCreateChanges={commitPostChanges}
-        isSubmitting={isUploading || isCreating || isSubmitting}
-      />
-      <PostForm
-        form={form}
-        toastMessage={createMessage}
-        isUploading={isUploading}
-        isCreating={isCreating}
-      />
-    </>
-  );
+   return (
+      <>
+         <CreateHeader
+            type={'post'}
+            mode={'new'}
+            commitCreateChanges={commitPostChanges}
+            isSubmitting={isUploading || isCreating || isSubmitting}
+         />
+         <PostForm
+            form={form}
+            toastMessage={createMessage}
+            isUploading={isUploading}
+            isCreating={isCreating}
+         />
+      </>
+   );
 };
 
 export default PostCreateForm;

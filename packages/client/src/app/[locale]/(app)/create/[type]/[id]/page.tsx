@@ -1,55 +1,55 @@
-import PostEditForm from "@/src/components/post/post-edit-form";
-import { CreateType } from "@/src/constants/create-items";
-import { redirect } from "@/src/i18n/navigation";
-import { serverApiGet } from "@/src/lib/server-api";
-import { Post } from "@contracts/shared/types/post-type";
-import { User } from "better-auth";
-import { getLocale } from "next-intl/server";
+import PostEditForm from '@/src/components/post/post-edit-form';
+import { CreateType } from '@/src/constants/create-items';
+import { redirect } from '@/src/i18n/navigation';
+import { serverApiGet } from '@/src/lib/server-api';
+import { Post } from '@contracts/shared/types/post-type';
+import { User } from 'better-auth';
+import { getLocale } from 'next-intl/server';
 
 const pickPath = (id: string) => ({
-  post: `/api/posts/${id}`,
-  verify: `/api/verify/${id}`,
-  help: `/api/help`,
-  service: `/api/service/${id}`,
+   post: `/api/posts/${id}`,
+   verify: `/api/verify/${id}`,
+   help: `/api/help`,
+   service: `/api/service/${id}`,
 });
 
 const RENDER_FORM = ({ data }: { data: Post }) => ({
-  post: <PostEditForm post={data} />,
-  verify: <div>Verify Item Form</div>,
-  help: <div>Quick Help UI</div>,
-  service: <div>Service Form</div>,
+   post: <PostEditForm post={data} />,
+   verify: <div>Verify Item Form</div>,
+   help: <div>Quick Help UI</div>,
+   service: <div>Service Form</div>,
 });
 
 type CreateParams = {
-  type: CreateType;
-  id: string;
+   type: CreateType;
+   id: string;
 };
 
 const CreatePage = async ({ params }: { params: Promise<CreateParams> }) => {
-  const { type, id } = await params;
-  // const locale = await getLocale();
+   const { type, id } = await params;
+   // const locale = await getLocale();
 
-  const path = pickPath(id)[type];
-  const post = await serverApiGet<Post>({
-    path,
-  });
+   const path = pickPath(id)[type];
+   const post = await serverApiGet<Post>({
+      path,
+   });
 
-  // *** In Production not seding cookies but in Development do
+   // *** In Production not seding cookies but in Development do
 
-  // const user = await serverApiGet<User>({
-  //   path: "/api/users/me",
-  //   options: {
-  //     auth: true,
-  //   },
-  // });
+   // const user = await serverApiGet<User>({
+   //   path: "/api/users/me",
+   //   options: {
+   //     auth: true,
+   //   },
+   // });
 
-  // if (user.id !== post.author._id)
-  //   redirect({
-  //     href: "/feed?reason=auth",
-  //     locale,
-  //   });
+   // if (user.id !== post.author._id)
+   //   redirect({
+   //     href: "/feed?reason=auth",
+   //     locale,
+   //   });
 
-  return <>{RENDER_FORM({ data: post })[type]}</>;
+   return <>{RENDER_FORM({ data: post })[type]}</>;
 };
 
 export default CreatePage;

@@ -6,16 +6,16 @@ const servicesRouter = Router();
 
 // public feed
 servicesRouter.get(
-  '/',
-  authorize({ allowAnonymous: true }),
-  servicesController.getServices,
+   '/',
+   authorize({ allowAnonymous: true }),
+   servicesController.getServices
 );
 
 // single service
 servicesRouter.get(
-  '/:id',
-  authorize({ allowAnonymous: true }),
-  servicesController.getServiceById,
+   '/:id',
+   authorize({ allowAnonymous: true }),
+   servicesController.getServiceById
 );
 
 // CRUD (auth + ownership)

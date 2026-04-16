@@ -1,18 +1,18 @@
 {
-  "name": "@contracts/shared",
-  "type": "module",
-  "private": false,
-  "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  },
-  "dependencies": {
-    "zod": "^4.1.13"
-  },
-  "exports": {
-    "./schemas/*": "./src/schemas/*.ts",
-    "./types/*": "./src/types/*.ts"
-  }
+   "name": "@contracts/shared",
+   "type": "module",
+   "private": false,
+   "devDependencies": {
+      "@types/bun": "latest"
+   },
+   "peerDependencies": {
+      "typescript": "^5"
+   },
+   "dependencies": {
+      "zod": "^4.1.13"
+   },
+   "exports": {
+      "./schemas/*": "./src/schemas/*.ts",
+      "./types/*": "./src/types/*.ts"
+   }
 }
