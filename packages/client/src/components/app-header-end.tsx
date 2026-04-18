@@ -11,11 +11,11 @@ import { ModeToggle } from './mode-toggle';
 
 const AppHeaderEnd = () => {
    return (
-      <div className="flex items-center gap-x-2 sm:gap-x-0 border backdrop-blur-xl px-3 py-1.5 rounded-full bg-input/50 sm:me-18">
-         <LocaleSwitcher className="hidden sm:flex me-2 py-5 rounded-xl border-none backdrop-blur-none dark:bg-transparent px-0 hover:dark:bg-transparent" />
+      <div className="flex items-center gap-x-2 sm:gap-x-0 border backdrop-blur-xl px-3 py-1.5 rounded-4xl bg-input/50 sm:me-18">
+         <LocaleSwitcher className="hidden sm:flex me-2 py-5 border-none backdrop-blur-none bg-transparent dark:bg-transparent px-0 hover:dark:bg-transparent" />
          <ModeToggle
-            className="hidden sm:flex me-4"
-            labelClassName="px-1 py-0.5 text-xs border-none hover:bg-transparent"
+            className="hidden sm:flex me-3"
+            labelClassName="px-0 py-0.5 text-xs border-none hover:bg-transparent"
             iconSize={22}
          />
          <Link href={'/settings'} className="hidden sm:block">

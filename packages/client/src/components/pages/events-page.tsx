@@ -18,8 +18,8 @@ const EventsPage = () => {
    const events = data?.pages.flatMap((page) => page.data) ?? [];
 
    return (
-      <div className="h-full min-h-0 md:col-span-2 relative sm:pt-19 sm:ps-2.5">
-         <div className="sm:rounded-t-lg sm:border-s sm:border-t sm:border-e h-full overflow-hidden">
+      <div className="h-full min-h-0 md:col-span-2 relative sm:pt-19 sm:ps-2.5 sm:pb-2.5">
+         <div className="sm:rounded-2xl sm:border h-full overflow-hidden">
             <EventsMap events={events as Event[]} className="" />
          </div>
 

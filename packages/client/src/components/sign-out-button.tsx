@@ -22,7 +22,7 @@ const SignOutButton = ({
          }}
          variant={'destructive'}
          className={cn(
-            'w-full text-sm bg-destructive/70  cursor-pointer hover:opacity-85',
+            'w-full text-sm bg-destructive/70 dark:bg-destructive/70 cursor-pointer hover:opacity-85',
             className
          )}
       >

@@ -9,7 +9,7 @@ const AppMenuLanguageSwitcherItem = () => {
          <span className="text-sm text-muted-foreground">
             {tCommon('language')}
          </span>
-         <LocaleSwitcher className="py-2 px-1 text-xs rounded-xl border-none dark:bg-transparent hover:dark:bg-transparent" />
+         <LocaleSwitcher className="py-2 px-1 text-xs rounded-xl border-none dark:bg-transparent bg-transparent hover:dark:bg-transparent" />
       </div>
    );
 };

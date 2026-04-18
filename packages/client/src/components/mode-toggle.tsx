@@ -29,7 +29,7 @@ export function ModeToggle({
       <RadioGroup
          value={theme}
          onValueChange={(v) => setTheme(v as 'light' | 'dark' | 'system')}
-         className={cn('flex items-center justify-center', className)}
+         className={cn('flex items-center justify-center gap-0', className)}
       >
          {options.map((option) => {
             const Icon = option.icon;
