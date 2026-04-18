@@ -12,18 +12,21 @@ import { ItemGroup } from '@latoon/ui/components/item';
 import { CREATE_ITEMS, CreateType } from '@/src/constants/create-items';
 import CreateItem from './create-item';
 import { useTranslations } from 'next-intl';
-import CreateTriggerButton from './create-trigger-button';
+import CreateTriggerButton, {
+   CreateTriggerProps,
+} from './create-trigger-button';
 
 type CreateDialogProps = {
    open: boolean;
    onOpenChange: (open: boolean) => void;
    onItemClick: (type: CreateType) => void;
-};
+} & CreateTriggerProps;
 
 const CreateDialog = ({
    open,
    onOpenChange,
    onItemClick,
+   showTitle,
 }: CreateDialogProps) => {
    const tCommon = useTranslations('Common');
    const tCreate = useTranslations('Create.CreateItem');
@@ -31,7 +34,7 @@ const CreateDialog = ({
    return (
       <Dialog open={open} onOpenChange={onOpenChange}>
          <DialogTrigger asChild>
-            <CreateTriggerButton />
+            <CreateTriggerButton showTitle={showTitle} />
          </DialogTrigger>
          <DialogContent className="">
             <DialogHeader>

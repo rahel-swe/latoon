@@ -14,18 +14,21 @@ import { ItemGroup } from '@latoon/ui/components/item';
 import { useTranslations } from 'next-intl';
 import CreateItem from './create-item';
 import DrawerCloseButton from './drawer-close-button';
-import CreateTriggerButton from './create-trigger-button';
+import CreateTriggerButton, {
+   CreateTriggerProps,
+} from './create-trigger-button';
 
 type CreateDrawerProps = {
    open: boolean;
    onOpenChange: (open: boolean) => void;
    onItemClick: (type: CreateType) => void;
-};
+} & CreateTriggerProps;
 
 export function CreateDrawer({
    open,
    onItemClick,
    onOpenChange,
+   showTitle,
 }: CreateDrawerProps) {
    const tCommon = useTranslations('Common');
    const tCreate = useTranslations('Create.CreateItem');
@@ -33,7 +36,7 @@ export function CreateDrawer({
    return (
       <Drawer open={open} onOpenChange={onOpenChange}>
          <DrawerTrigger asChild>
-            <CreateTriggerButton />
+            <CreateTriggerButton showTitle={showTitle} />
          </DrawerTrigger>
          <DrawerContent>
             <DrawerHeader>

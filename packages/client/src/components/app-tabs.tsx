@@ -47,17 +47,17 @@ const AppTabs = ({ className }: { className?: string }) => {
          }}
          className={cn(
             'fixed inset-x-0 bottom-2 z-30 sm:hidden',
-            'h-16 flex items-center justify-between mx-2',
+            'h-16 flex items-center gap-2 justify-center',
             className
          )}
          aria-label="Main navigation"
       >
          <ul
-            className="flex items-stretch rounded-4xl h-full px-6 gap-x-8 border bg-input/50 backdrop-blur-xl mx-auto"
+            className="flex items-stretch rounded-4xl h-full px-6 gap-x-8 border bg-input/50 backdrop-blur-xl"
             id="tab-indicator"
          >
             {TABS_ITEMS.map(({ value, to, icon: Icon }) => {
-               const MotionIcon = motion(Icon);
+               const MotionIcon = motion.create(Icon);
 
                return (
                   <li key={value}>
@@ -95,7 +95,7 @@ const AppTabs = ({ className }: { className?: string }) => {
                );
             })}
          </ul>
-         <CreateOverlay />
+         <CreateOverlay showTitle={false} />
       </motion.nav>
    );
 };

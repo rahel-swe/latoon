@@ -7,13 +7,17 @@ import { toast } from '@latoon/ui/components/sonner';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import AuthRequiredDrawer from './auth-required-drawer';
-import CreateTriggerButton from './create-trigger-button';
+import CreateTriggerButton, {
+   CreateTriggerProps,
+} from './create-trigger-button';
 import { CreateType } from '../constants/create-items';
 import { useActiveTab } from '../hooks/use-active-tab';
 import CreateDialog from './create-dialog';
 import { CreateDrawer } from './create-drawer';
 
-const CreateOverlay = () => {
+type CreateOverlayProps = CreateTriggerProps;
+
+const CreateOverlay = ({ showTitle }: CreateOverlayProps) => {
    const [open, setOpen] = useState(false);
    const isMobile = useMediaQuery('(max-width: 640px)');
    const { activeTab, currentRoute } = useActiveTab();
@@ -35,7 +39,7 @@ const CreateOverlay = () => {
          <AuthRequiredDrawer
             open={open}
             onOpenChange={setOpen}
-            trigger={<CreateTriggerButton />}
+            trigger={<CreateTriggerButton showTitle={showTitle} />}
          />
       );
 
@@ -44,12 +48,14 @@ const CreateOverlay = () => {
          open={open}
          onOpenChange={setOpen}
          onItemClick={handleItemClick}
+         showTitle={showTitle}
       />
    ) : (
       <CreateDrawer
          open={open}
          onOpenChange={setOpen}
          onItemClick={handleItemClick}
+         showTitle={showTitle}
       />
    );
 };
