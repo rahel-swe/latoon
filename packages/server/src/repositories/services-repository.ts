@@ -2,7 +2,7 @@ import type { ServiceFormType } from '@contracts/shared/types/service-type';
 import { ServiceModel } from '../models/service-model';
 import { normalizeServiceInput } from '../utils/normalize-service-payload';
 
-export const serviceRepository = {
+export const servicesRepository = {
    async createService(data: ServiceFormType, author: string) {
       return ServiceModel.create({
          ...data,
@@ -19,6 +19,7 @@ export const serviceRepository = {
       return ServiceModel.find(filter, projection)
          .sort(sort)
          .limit(limit + 1)
+         .populate('author', 'name image')
          .lean();
    },
 

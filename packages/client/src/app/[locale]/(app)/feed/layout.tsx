@@ -1,6 +1,6 @@
 'use client';
 
-import EventsPage from '@/src/components/pages/events-page';
+import EventsPage from '@/src/app/[locale]/(app)/feed/events-page';
 import { useMediaQuery } from '@/src/hooks/use-media-query';
 import { useSearchParams } from 'next/navigation';
 import { ReactNode } from 'react';

@@ -33,7 +33,7 @@ const ServiceForm = () => {
             isSubmitting={isSubmitting}
          />
          <FormProvider {...form}>
-            <div className="flex-1 min-h-0 overflow-y-auto app-scrollbar-style scrollbar-w-1 pb-6 flex flex-col gap-y-7 w-full">
+            <div className="flex-1 overflow-y-auto app-scrollbar-style scrollbar-w-1 pb-6 space-y-6">
                <ServiceFormDetailsSection />
                <Separator className="max-w-[65%] mx-auto" />
                <ServiceFormContactSection />

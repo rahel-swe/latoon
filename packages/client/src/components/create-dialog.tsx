@@ -36,7 +36,7 @@ const CreateDialog = ({
          <DialogTrigger asChild>
             <CreateTriggerButton showTitle={showTitle} />
          </DialogTrigger>
-         <DialogContent className="">
+         <DialogContent className="sm:max-w-xl">
             <DialogHeader>
                <DialogTitle>{tCommon('create')}</DialogTitle>
                <DialogDescription>{tCreate('description')}</DialogDescription>

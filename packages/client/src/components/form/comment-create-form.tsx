@@ -48,22 +48,21 @@ const CommentCreateForm = ({ postId }: CommentFormProps) => {
          <FormProvider {...form}>
             <div
                className={cn(
-                  'bg-input dark:bg-input backdrop-blur-3xl rounded-xl',
+                  'bg-input/50 backdrop-blur-3xl rounded-3xl',
                   'w-[calc(100%-0.5rem)] flex items-center fixed px-1.5 bottom-0 z-40 mb-1  -translate-x-1/2 inset-e-1/2 ltr:inset-s-1/2',
-                  'sm:static sm:inset-x-auto sm:translate-x-0 sm:mx-auto sm:w-[80%] sm:rounded-xl sm:mt-2'
+                  'sm:static sm:inset-x-auto sm:translate-x-0 sm:mx-auto sm:w-[80%] sm:mt-2'
                )}
             >
                <UserAvatar className="size-8 rounded-full self-start mt-[0.4rem]" />
                <CommentContentInput
                   isSending={isSubmitting || isCreating}
                   placeholder={tPostComment('contentPlaceholder')}
-                  className="py-3 ps-1.5 pe-0 min-h-7 max-h-50"
+                  className="bg-transparent py-3 ps-1.5 pe-0 min-h-7 max-h-50"
                />
                <Button
                   size={'sm'}
                   type="submit"
                   onClick={handleSubmit(onSend)}
-                  variant={'secondary'}
                   className={cn('cursor-pointer self-end mb-1.5')}
                   disabled={!isValid || isSubmitting || isCreating}
                >

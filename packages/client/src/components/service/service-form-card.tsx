@@ -22,7 +22,12 @@ const ServiceFormCard = ({
    children: ReactNode;
 }) => {
    return (
-      <Card className={cn('p-0 border-0 gap-4 bg-background', className)}>
+      <Card
+         className={cn(
+            'px-0 ring-0 gap-4 bg-background shadow-none',
+            className
+         )}
+      >
          <CardHeader>
             <CardTitle>{title}</CardTitle>
             <CardDescription>{description}</CardDescription>

@@ -25,10 +25,10 @@ const CreateOverlay = ({ showTitle }: CreateOverlayProps) => {
    const { data, isPending } = authClient.useSession();
 
    const handleItemClick = (type: CreateType) => {
-      if (type === 'post' || type === 'service')
-         toast.info(t('toast.comingSoon'));
+      const shouldGoCreate = type === 'post' || type === 'service';
 
-      setOpen(false);
+      if (!shouldGoCreate) toast.info(t('toast.comingSoon'));
+      else setOpen(false);
    };
 
    if (isMobile && !activeTab && currentRoute !== 'feed') return null;

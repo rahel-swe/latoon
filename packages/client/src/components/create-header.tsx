@@ -27,6 +27,8 @@ const CreateHeader = ({
    const tCommon = useTranslations('Common');
    const tCreate = useTranslations('Create');
 
+   const backPath = type === 'post' ? 'feed' : type;
+
    return (
       <div
          className={cn(
@@ -34,7 +36,7 @@ const CreateHeader = ({
             className
          )}
       >
-         <Link href={'/feed'}>
+         <Link href={`/${backPath}`}>
             <Button
                variant={'secondary'}
                className="cursor-pointer"

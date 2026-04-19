@@ -60,7 +60,7 @@ const ServiceFormDetailsSection = () => {
                placeholder={tCreate(
                   'ServiceForm.fields.description.placeholder'
                )}
-               className="border bg-input dark:bg-input/30 rounded-lg focus-visible:border min-h-24 focus-visible:ring-0"
+               className="min-h-24 "
             />
             <FieldError errors={[errors.description]} />
          </Field>
@@ -81,7 +81,7 @@ const ServiceFormDetailsSection = () => {
                         variant="outline"
                         className="border-dashed flex-col gap-2 min-h-28"
                      >
-                        <Camera className="size-7" />
+                        <Camera className="size-6" />
                         {tCreate('ServiceForm.fields.thumbnail.action')}
                      </Button>
                   )}

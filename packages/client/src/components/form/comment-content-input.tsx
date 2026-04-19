@@ -19,7 +19,7 @@ const CommentContentInput = ({
          placeholder={placeholder}
          maxLength={maxLength}
          className={cn(
-            'text-sm py-2 scrollbar-none max-h-50 overflow-y-auto min-h-4 shadow-none .. rounded-4xl border-0 dark:bg-transparent focus-visible:border-0 focus-visible:ring-0',
+            'text-sm py-2 scrollbar-none max-h-50 overflow-y-auto min-h-4 shadow-none .. rounded-4xl border-0 bg-transparent focus-visible:border-0 focus-visible:ring-0',
             className
          )}
       />

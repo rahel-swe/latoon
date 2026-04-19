@@ -1,5 +1,5 @@
-import EventsMap, { Event } from '../events-map';
-import { useInfiniteEventQuery } from '../../queries/events-query';
+import EventsMap, { Event } from '../../../../components/events-map';
+import { useInfiniteEventQuery } from '../../../../queries/events-query';
 import { Button } from '@latoon/ui/components/button';
 
 const EventsPage = () => {

@@ -1,5 +1,5 @@
 import type { ServiceFormType } from '@contracts/shared/types/service-type';
-import { serviceRepository } from '../repositories/service-repository';
+import { servicesRepository } from '../repositories/services-repository';
 import { getRequestContext } from '../context/request-context';
 import { NotFoundError } from '../errors/not-found-error';
 import { ForbiddenError } from '../errors/forbidden-error';
@@ -14,7 +14,7 @@ export const servicesService = {
          throw new BadRequestError('User id is required');
       }
 
-      return serviceRepository.createService(data, ctx.user.id);
+      return servicesRepository.createService(data, ctx.user.id);
    },
 
    async getServices(data: ServiceFilterQuery) {
@@ -45,7 +45,7 @@ export const servicesService = {
          filter.createdAt = { $lt: new Date(cursor) };
       }
 
-      const services = await serviceRepository.getServices(
+      const services = await servicesRepository.getServices(
          filter,
          projection,
          sort,
@@ -64,7 +64,7 @@ export const servicesService = {
    },
 
    async findServiceById(id: string) {
-      const service = await serviceRepository.findServiceById(id);
+      const service = await servicesRepository.findServiceById(id);
 
       if (!service) {
          throw new NotFoundError('Service not found');
@@ -76,7 +76,7 @@ export const servicesService = {
    async updateService(id: string, data: ServiceFormType) {
       const ctx = getRequestContext();
 
-      const service = await serviceRepository.findServiceById(id);
+      const service = await servicesRepository.findServiceById(id);
 
       if (!service) {
          throw new NotFoundError('Service not found');
@@ -86,13 +86,13 @@ export const servicesService = {
          throw new ForbiddenError('You cannot update this service');
       }
 
-      return serviceRepository.updateService(id, data);
+      return servicesRepository.updateService(id, data);
    },
 
    async deleteService(id: string) {
       const ctx = getRequestContext();
 
-      const service = await serviceRepository.findServiceById(id);
+      const service = await servicesRepository.findServiceById(id);
 
       if (!service) {
          throw new NotFoundError('Service not found');
@@ -102,6 +102,6 @@ export const servicesService = {
          throw new ForbiddenError('You cannot delete this service');
       }
 
-      return serviceRepository.deleteService(id);
+      return servicesRepository.deleteService(id);
    },
 };

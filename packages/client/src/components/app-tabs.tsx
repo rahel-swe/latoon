@@ -81,8 +81,8 @@ const AppTabs = ({ className }: { className?: string }) => {
                                  y: isActive(value) ? [0, -6, 0] : 0,
                               }}
                               transition={{
-                                 fill: { duration: 0.18 },
-                                 duration: 0.35,
+                                 fill: { duration: 0.7, ease: 'easeInOut' },
+                                 duration: 0.45,
                                  ease: 'easeOut',
                               }}
                            />

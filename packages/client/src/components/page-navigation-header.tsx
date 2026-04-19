@@ -2,7 +2,7 @@
 
 import { Button } from '@latoon/ui/components/button';
 import { cn } from '@latoon/ui/lib/utils';
-import { ArrowLeft } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useBProgressRouter } from '../hooks/use-bprogress-router';
 
@@ -41,7 +41,7 @@ const PageNavigationHeader = ({
                )}
                onClick={() => router.back()}
             >
-               <ArrowLeft className="size-5 rtl:rotate-180" />
+               <ChevronLeft className="size-5 rtl:rotate-180" />
                {tCommon('back')}
             </Button>
          )}

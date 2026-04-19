@@ -19,15 +19,9 @@ const CreateItem = ({ icon: Icon, type }: CreateItemProps) => {
    const tCreate = useTranslations('Create.CreateItem');
 
    return (
-      <Item
-         size={'sm'}
-         className="flex-col items-center justify-center sm:bg-secondary sm:rounded-4xl"
-      >
-         <ItemMedia
-            className="mx-auto bg-secondary md:bg-transparent size-11 sm:size-11.5"
-            variant={'image'}
-         >
-            <Icon className={'text-muted-foreground sm:size-8'} />
+      <Item className="flex-col items-center justify-center sm:bg-secondary sm:rounded-4xl">
+         <ItemMedia className="mx-auto size-12 sm:size-12" variant={'image'}>
+            <Icon className={'text-muted-foreground size-7.5 sm:size-8'} />
          </ItemMedia>
          <ItemContent className="items-center justify-center text-center">
             <ItemTitle className="text-[0.7rem] sm:text-sm">

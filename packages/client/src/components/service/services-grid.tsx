@@ -6,6 +6,7 @@ import { useMediaQuery } from '@/src/hooks/use-media-query';
 import { useMemo } from 'react';
 import PostCardSkeleton from '../skeletons/post-card-skeleton';
 import InfiniteScroll from 'react-infinite-scroll-component';
+import ServiceCardSkeleton from '../skeletons/service-card-skeleton';
 
 const ServicesGrid = () => {
    const {
@@ -24,7 +25,7 @@ const ServicesGrid = () => {
       [data]
    );
 
-   if (isPending) return <PostCardSkeleton className="sm:py-2" />;
+   if (isPending) return <ServiceCardSkeleton className="sm:py-2 p-4" />;
 
    if (isError)
       return (

@@ -2,13 +2,13 @@
 
 import PostCardFooterButtonsSkeleton from '../skeletons/post-card-footer-buttons-skeleton';
 import PostCommentButton from './post-comment-button';
-import PostShareButton from './resource-share-button';
 import ResourceLikeButton from './resource-like-button';
 import ResourceSaveButton from './resource-save-button';
 import {
    ResourceParams,
    usePostFooterSummaryQuery,
 } from '@/src/hooks/use-post-footer-summary-query';
+import ResourceShareButton from './resource-share-button';
 
 type PostCardFooterButtonsProps = {
    resourceParams: ResourceParams;
@@ -46,7 +46,7 @@ const PostCardFooterButtons = ({
             likesSummary={likesSummary!.data}
          />
          <PostCommentButton postId={postId} commentSummary={commentsSummary} />
-         <PostShareButton
+         <ResourceShareButton
             resourceId={resourceId}
             resourceType={resourceParams.resourceType}
             contentToShare={`/feed/${postId}`}

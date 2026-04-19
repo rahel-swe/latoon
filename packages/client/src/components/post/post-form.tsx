@@ -75,7 +75,7 @@ const PostForm = ({
             )}
          >
             <LocaleAwareTextarea
-               className="shadow-none rounded-4xl border-0 py-3 dark:bg-transparent focus-visible:border-0 focus-visible:ring-0"
+               className="rounded-4xl border-0 py-3 bg-transparent focus-visible:border-0 focus-visible:ring-0"
                isSending={isSending}
                placeholder={tCreate('PostForm.placeholder')}
             />

@@ -64,11 +64,10 @@ const CommentEditForm = ({
 
    return (
       <FormProvider {...form}>
-         <div className="mt-2 rounded-xl bg-input/70 px-2 py-2">
+         <div className="bg-input/50 mt-2 rounded-2xl  px-2 py-2">
             <CommentContentInput
                isSending={isSubmitting || isPending}
                placeholder={tPostComment('editPlaceholder')}
-               className={'bg-transparent'}
             />
 
             <div className="mt-2 flex items-center justify-end gap-2">
