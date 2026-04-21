@@ -1,8 +1,11 @@
 import AppLogo from '@/src/components/app-logo';
 import AuthFooter from '@/src/components/auth-footer';
-import LocaleSwitcher from '@/src/components/locale-switcher';
 import AuthProvidersButtons from '@/src/components/auth-providers-buttons';
+import LocaleSwitcher from '@/src/components/locale-switcher';
+import { Link } from '@/src/i18n/navigation';
 import { Locale, LocaleParams } from '@/src/types/locale-type';
+import { Button } from '@latoon/ui/components/button';
+import { ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { use } from 'react';
@@ -23,8 +26,15 @@ const WelcomePage = ({ params }: { params: LocaleParams }) => {
                   titleClassnName="text-3xl"
                />
 
-               <LocaleSwitcher className="dark fixed top-10 md:top-12 inset-e-10 md:inset-e-12 dark:text-white border-border/30" />
-
+               <div className="fixed top-5 md:top-12  inset-e-8  md:inset-e-12 flex flex-col gap-3">
+                  <Link href={'/feed'}>
+                     <Button size={'lg'} className="dark">
+                        {tWelcome('skipForNow')}
+                        <ChevronRight className="rtl:rotate-180" />
+                     </Button>
+                  </Link>
+                  <LocaleSwitcher className="dark dark:text-white border-border/30 ms-auto" />
+               </div>
                <div className="mb-8 md:mb-0 flex flex-col gap-5 dark:text-white">
                   <h1 className="font-bold text-3xl rtl:leading-relaxed">
                      {tWelcome('title')}

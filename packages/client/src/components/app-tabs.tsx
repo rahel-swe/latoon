@@ -53,7 +53,7 @@ const AppTabs = ({ className }: { className?: string }) => {
          aria-label="Main navigation"
       >
          <ul
-            className="flex items-stretch rounded-4xl h-full px-6 gap-x-8 border bg-input/50 backdrop-blur-xl"
+            className="flex items-stretch rounded-full h-full px-6 gap-x-8 border bg-input/50 backdrop-blur-xl"
             id="tab-indicator"
          >
             {TABS_ITEMS.map(({ value, to, icon: Icon }) => {

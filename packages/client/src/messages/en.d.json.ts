@@ -49,6 +49,7 @@ declare const messages: {
       theme: 'Theme';
       more: 'More';
       less: 'Less';
+      skip: 'Skip';
 
       toast: {
          comingSoon: 'This feature is coming soon.';
@@ -98,6 +99,7 @@ declare const messages: {
    WelcomePage: {
       title: 'Where communities find what matters.';
       description: 'We know how hard it is to navigate public life in Afghanistan. Latoon simplifies everything — find lost items, access public services, get emergency help, post notices, and learn — all in one place.';
+      skipForNow: 'Skip for now';
    };
 
    Auth: {

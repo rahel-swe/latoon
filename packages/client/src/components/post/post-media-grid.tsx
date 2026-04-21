@@ -15,7 +15,7 @@ const PostMediaGrid = ({ media }: { media?: AppFile[] }) => {
    const visibleMedia = count > 4 ? media.slice(0, 4) : media;
 
    return (
-      <div className="w-full rounded-md overflow-hidden">
+      <div className="w-full rounded-2xl overflow-hidden">
          <MediaPreviewDialog open={open} onOpenChange={setOpen} media={media} />
 
          {/* Grid system */}

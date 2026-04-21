@@ -22,10 +22,7 @@ const CreateTriggerButton = forwardRef<
          ref={ref}
          variant={'outline'}
          size={'icon-lg'}
-         className={cn(
-            'shrink-0 size-14 rounded-3xl sm:size-11 sm:rounded-full',
-            className
-         )}
+         className={cn('shrink-0 size-14 sm:size-11 rounded-full', className)}
          {...props}
       >
          <span className="">{showTitle && tCommon('create')}</span>

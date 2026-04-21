@@ -31,7 +31,7 @@ export const AppHeader = () => {
       <header
          className={cn(
             'flex gap-3 items-center justify-between sm:gap-2',
-            'h-18 sm:pt-2 ps-3.5 pe-2.5 flex-1 transition-all fixed z-40 w-full'
+            'h-18 sm:pt-2 px-3.5 flex-1 transition-all fixed z-40 w-full'
          )}
       >
          {isMobile && !isAuthenticated && <AppLogo className="mt-1" />}
