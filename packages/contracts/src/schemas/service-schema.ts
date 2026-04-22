@@ -23,7 +23,7 @@ export const serviceCategoryEnum = [
 ] as const;
 
 export const serviceCategorySchema = z.enum(serviceCategoryEnum);
-const optionalContactTextSchema = z.string().trim().optional();
+const optionalContactTextSchema = z.string().trim().optional().nullable();
 
 export const serviceSchema = z.object({
    name: z

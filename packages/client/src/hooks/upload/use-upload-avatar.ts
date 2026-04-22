@@ -27,6 +27,7 @@ export const useUploadProfileImage = () => {
 
             if (error || !data?.user) {
                setHasError(true);
+               setIsUploading(false);
                console.error('No user session for upload', error);
                return;
             }
@@ -49,6 +50,7 @@ export const useUploadProfileImage = () => {
 
             if (!result.success) {
                setHasError(true);
+               setIsUploading(false);
                console.log(result);
                return;
             }

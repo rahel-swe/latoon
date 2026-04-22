@@ -19,13 +19,6 @@ export const fileSyncService = async ({
    fileKeysToRemove,
    uploadFiles,
 }: SyncParams): Promise<SyncResult> => {
-   if (!files || !files.length)
-      return {
-         files: [],
-         success: true,
-         message: 'No files to process',
-      };
-
    // 1. remove deleted files from storage
    if (fileKeysToRemove && fileKeysToRemove.length > 0) {
       const { success, error } = await removeFilesFromSupabase(
@@ -33,14 +26,23 @@ export const fileSyncService = async ({
          fileKeysToRemove
       );
 
+      console.log(fileKeysToRemove);
+
       if (!success) {
          return {
-            files,
+            files: files ?? [],
             success,
             message: error,
          };
       }
    }
+
+   if (!files || !files.length)
+      return {
+         files: [],
+         success: true,
+         message: 'No files to process',
+      };
 
    // 2. split existing vs new
    const isNewFile = (f: AppFile) => f.url.startsWith('blob');

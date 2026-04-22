@@ -16,13 +16,21 @@ import LocaleAwareTextarea from './lacale-aware-textarea';
 import LocationPicker from './location-picker';
 import MediaPicker from './media-picker';
 
-const ServiceFormDetailsSection = () => {
+interface ServiceFormDetailsSectionProps {
+   isSubmitting: boolean;
+   onSetFileKeysToRemove?: (key: string) => void;
+}
+
+const ServiceFormDetailsSection = ({
+   isSubmitting,
+   onSetFileKeysToRemove,
+}: ServiceFormDetailsSectionProps) => {
    const tCreate = useTranslations('Create');
    const {
       register,
       watch,
       setValue,
-      formState: { errors, isSubmitting },
+      formState: { errors },
    } = useFormContext<ServiceFormType>();
 
    const thumbnail = watch('thumbnail');
@@ -30,6 +38,16 @@ const ServiceFormDetailsSection = () => {
    const setThumbnail = (media: AppFile[]) => {
       const [file] = media;
       setValue('thumbnail', file, {
+         shouldDirty: true,
+         shouldValidate: true,
+      });
+   };
+
+   const handleRemoveThumbnail = () => {
+      if (thumbnail?.key) {
+         onSetFileKeysToRemove?.(thumbnail.key);
+      }
+      setValue('thumbnail', undefined, {
          shouldDirty: true,
          shouldValidate: true,
       });
@@ -90,12 +108,7 @@ const ServiceFormDetailsSection = () => {
                <MediaPreviewList
                   isSubmitting={isSubmitting}
                   mediaFiles={[thumbnail]}
-                  onRemove={() =>
-                     setValue('thumbnail', undefined, {
-                        shouldDirty: true,
-                        shouldValidate: true,
-                     })
-                  }
+                  onRemove={handleRemoveThumbnail}
                />
             )}
          </Field>

@@ -46,9 +46,11 @@ const ServiceCardFooter = ({ serviceId, authorId }: ServiceCardFooterProps) => {
 
          <div className="flex items-center gap-x-2">
             {isAuthor && (
-               <Button variant="outline" size="icon-lg" className="size-11">
-                  <Pencil className="size-5" />
-               </Button>
+               <Link href={`/create/service/${serviceId}`}>
+                  <Button variant="outline" size="icon-lg" className="size-11">
+                     <Pencil className="size-5" />
+                  </Button>
+               </Link>
             )}
             <Link href={`/service/${serviceId}`}>
                <Button variant="default" size="icon-lg" className="size-11">

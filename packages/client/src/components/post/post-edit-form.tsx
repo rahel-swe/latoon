@@ -5,6 +5,7 @@ import { usePostEditForm } from '@/src/hooks/use-post-edit';
 import { Post } from '@contracts/shared/types/post-type';
 import { useState } from 'react';
 import CreateHeader from '../create-header';
+import { STORAGE_FOLDERS } from '@/src/lib/file/file-utils';
 
 const PostEditForm = ({ post }: { post: Post }) => {
    const [fileKeysToRemove, setFileKeysToRemove] = useState<string[]>([]);
@@ -27,7 +28,10 @@ const PostEditForm = ({ post }: { post: Post }) => {
             isUploading={isUploading}
             isUpdating={isUpdating}
             onSetFileKeysToRemove={(key) =>
-               setFileKeysToRemove((prev) => [...prev, key])
+               setFileKeysToRemove((prev) => [
+                  ...prev,
+                  STORAGE_FOLDERS.servicesThumbnail + '/' + key,
+               ])
             }
          />
       </>
