@@ -5,6 +5,8 @@ import { Button } from '@latoon/ui/components/button';
 import { toast } from '@latoon/ui/components/sonner';
 import { Spinner } from '@latoon/ui/components/spinner';
 import { Trash } from 'lucide-react';
+import DeleteResourceDialog from '../delete-resource-dialog';
+import { useState } from 'react';
 
 const ServiceDeleteButton = ({
    serviceId,
@@ -13,6 +15,7 @@ const ServiceDeleteButton = ({
    serviceId: string;
    thumbnailKey?: string;
 }) => {
+   const [open, setOpen] = useState(false);
    const { isPending, mutateAsync } = useDeleteServiceMutation();
 
    const filesKeysToRemove = thumbnailKey ? [thumbnailKey] : null;
@@ -33,20 +36,28 @@ const ServiceDeleteButton = ({
    };
 
    return (
-      <Button
-         onClick={deleteService}
-         variant="outline"
-         size="icon-lg"
-         className="size-10"
-      >
-         <Trash className="size-5" />
-         {isPending && (
-            <Spinner
-               className="absolute size-12 text-muted-foreground"
-               strokeWidth={1.5}
-            />
-         )}
-      </Button>
+      <>
+         <Button
+            onClick={() => setOpen(true)}
+            variant="outline"
+            size="icon-lg"
+            className="size-10"
+         >
+            <Trash className="size-5" />
+            {isPending && (
+               <Spinner
+                  className="absolute size-12 text-muted-foreground"
+                  strokeWidth={1.5}
+               />
+            )}
+         </Button>
+         <DeleteResourceDialog
+            entity={'service'}
+            onConfirm={deleteService}
+            onOpenChange={setOpen}
+            open={open}
+         />
+      </>
    );
 };
 

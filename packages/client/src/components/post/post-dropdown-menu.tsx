@@ -18,6 +18,8 @@ import PostMenuEditItem from './post-menu-edit-item';
 import PostMenuLocationItem from './post-menu-location-item';
 import PostMenuMarkItem from './post-menu-mark-item';
 import PostMenuCopyLinkItem from './post-menu-copy-link-item';
+import DeleteResourceDialog from '../delete-resource-dialog';
+import { usePostDelete } from '@/src/hooks/use-post-delete';
 
 type PostDropdownMenuProps = {
    media?: AppFile[];
@@ -44,49 +46,61 @@ const PostDropdownMenu = ({
       isAuthenticated,
       user,
    } = useAuthRequiredAction();
+   const { deletePost, openDialog, setOpenDialog } = usePostDelete(
+      postId,
+      media
+   );
 
    if (isPending) return;
 
    return (
-      <DropdownMenu>
-         <DropdownMenuTrigger className="mx-2 focus-visible:border-none cursor-pointer">
-            <MoreVertical className="size-5" />
-         </DropdownMenuTrigger>
-         <DropdownMenuContent className="me-6 sm:me-12 lg:me-16">
-            {user?.id !== authorId && (
-               <DropdownMenuItem
-                  onClick={() => {
-                     if (!isAuthenticated) {
-                        setOpenAuthDrawer(true);
-                        return;
-                     }
-
-                     toast.info(tCommon('comingSoon'));
-                  }}
-               >
-                  <Flag /> Report
-               </DropdownMenuItem>
-            )}
-
-            {user?.id === authorId && (
-               <div>
-                  <PostMenuMarkItem
-                     postId={postId}
-                     currentStatus={currentStatus}
-                  />
-                  <PostMenuEditItem postId={postId} />
-                  <PostMenuDeleteItem postId={postId} media={media} />
-               </div>
-            )}
-
-            <PostMenuLocationItem location={location} postType={postType} />
-            <PostMenuCopyLinkItem postId={postId} />
-         </DropdownMenuContent>
-         <AuthRequiredDrawer
-            open={openAuthDrawer}
-            onOpenChange={setOpenAuthDrawer}
+      <>
+         <DeleteResourceDialog
+            entity={'post'}
+            onConfirm={deletePost}
+            onOpenChange={setOpenDialog}
+            open={openDialog}
          />
-      </DropdownMenu>
+         <DropdownMenu>
+            <DropdownMenuTrigger className="mx-2 focus-visible:border-none cursor-pointer">
+               <MoreVertical className="size-5" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="me-6 sm:me-12 lg:me-16">
+               {user?.id !== authorId && (
+                  <DropdownMenuItem
+                     onClick={() => {
+                        if (!isAuthenticated) {
+                           setOpenAuthDrawer(true);
+                           return;
+                        }
+
+                        toast.info(tCommon('comingSoon'));
+                     }}
+                  >
+                     <Flag /> Report
+                  </DropdownMenuItem>
+               )}
+
+               {user?.id === authorId && (
+                  <div>
+                     <PostMenuMarkItem
+                        postId={postId}
+                        currentStatus={currentStatus}
+                     />
+                     <PostMenuEditItem postId={postId} />
+                     <PostMenuDeleteItem onClick={() => setOpenDialog(true)} />
+                  </div>
+               )}
+
+               <PostMenuLocationItem location={location} postType={postType} />
+               <PostMenuCopyLinkItem postId={postId} />
+            </DropdownMenuContent>
+            <AuthRequiredDrawer
+               open={openAuthDrawer}
+               onOpenChange={setOpenAuthDrawer}
+            />
+         </DropdownMenu>
+      </>
    );
 };
 

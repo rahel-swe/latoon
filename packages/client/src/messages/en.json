@@ -21,6 +21,21 @@
       }
    },
 
+   "Dialogs": {
+      "service": {
+         "title": "Delete Service",
+         "description": "Are you sure you want to delete this service? This action cannot be undone.",
+         "confirm": "Delete",
+         "cancel": "Cancel"
+      },
+      "post": {
+         "title": "Delete Post",
+         "description": "Are you sure you want to delete this post? This action cannot be undone.",
+         "confirm": "Delete",
+         "cancel": "Cancel"
+      }
+   },
+
    "Common": {
       "back": "Back",
       "next": "Next",
