@@ -39,7 +39,11 @@ const ServiceCard = ({ service }: { service: Service }) => {
                category={category}
             />
 
-            <ServiceCardFooter serviceId={_id} authorId={author._id} />
+            <ServiceCardFooter
+               serviceId={_id}
+               authorId={author._id}
+               thumbnailKey={thumbnail?.key}
+            />
          </CardContent>
       </Card>
    );

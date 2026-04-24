@@ -1,5 +1,6 @@
 import type { ServiceFormType } from '@contracts/shared/types/service-type';
 import { ServiceModel } from '../models/service-model';
+import { buildMongoUpdate } from '../utils/build-mongo-update';
 
 export const servicesRepository = {
    async createService(data: ServiceFormType, author: string) {
@@ -27,22 +28,12 @@ export const servicesRepository = {
    },
 
    async updateService(id: string, data: Partial<ServiceFormType>) {
-      const normalized = data;
+      const { $set, $unset } = buildMongoUpdate(data);
 
-      const $set: Record<string, any> = {};
-      const $unset: Record<string, any> = {};
-
-      for (const [key, value] of Object.entries(normalized)) {
-         if (value === null || value === undefined) {
-            $unset[key] = '';
-         } else if (value !== undefined) {
-            $set[key] = value;
-         }
-      }
-
-      const update: any = {};
-      if (Object.keys($set).length) update.$set = $set;
-      if (Object.keys($unset).length) update.$unset = $unset;
+      const update = {
+         ...(Object.keys($set).length && { $set }),
+         ...(Object.keys($unset).length && { $unset }),
+      };
 
       return ServiceModel.findByIdAndUpdate(id, update, {
          returnDocument: 'after',

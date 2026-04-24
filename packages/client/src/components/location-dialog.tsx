@@ -28,7 +28,7 @@ const LocationDialog: React.FC<LocationDialogProps> = ({
    const tLocation = useTranslations('Create.locationDialog');
    return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-         <DialogContent>
+         <DialogContent className="sm:max-w-lg">
             <DialogHeader>
                <DialogTitle>{tLocation('title')}</DialogTitle>
                <DialogDescription>{tLocation('description')}</DialogDescription>

@@ -1,6 +1,7 @@
 import type { PostFormType } from '@contracts/shared/types/post-type';
 import { PostModel } from '../models/post-model';
 import { UserModel } from '../models/user-model';
+import { buildMongoUpdate } from '../utils/build-mongo-update';
 import { normalizePostInput } from '../utils/normalize-post-payload';
 
 export const postsRepository = {
@@ -33,18 +34,7 @@ export const postsRepository = {
    },
 
    async updatePost(id: string, data: Partial<PostFormType>) {
-      const normalized = normalizePostInput(data);
-
-      const $set: Record<string, any> = {};
-      const $unset: Record<string, any> = {};
-
-      for (const [key, value] of Object.entries(normalized)) {
-         if (value === null) {
-            $unset[key] = '';
-         } else if (value !== undefined) {
-            $set[key] = value;
-         }
-      }
+      const { $set, $unset } = buildMongoUpdate(data);
 
       $set.verified = false;
 
@@ -52,13 +42,14 @@ export const postsRepository = {
          delete $set.type;
          delete $set.status;
 
-         $unset.type = '';
-         $unset.status = '';
+         $unset.type = 1;
+         $unset.status = 1;
       }
 
-      const update: any = {};
-      if (Object.keys($set).length) update.$set = $set;
-      if (Object.keys($unset).length) update.$unset = $unset;
+      const update = {
+         ...(Object.keys($set).length && { $set }),
+         ...(Object.keys($unset).length && { $unset }),
+      };
 
       return PostModel.findByIdAndUpdate(id, update, {
          returnDocument: 'after',

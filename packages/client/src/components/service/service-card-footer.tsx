@@ -1,20 +1,26 @@
 'use client';
 
+import { useServiceFooterSummaryQuery } from '@/src/hooks/use-service-footer-summary';
+import { Link } from '@/src/i18n/navigation';
+import { authClient } from '@/src/lib/auth-client';
 import { Button } from '@latoon/ui/components/button';
 import { CardFooter } from '@latoon/ui/components/card';
-import { Link } from '@/src/i18n/navigation';
-import { ArrowUpRight, Pencil, Trash } from 'lucide-react';
+import { ArrowUpRight, Pencil } from 'lucide-react';
 import ResourceSaveButton from '../post/resource-save-button';
 import ResourceShareButton from '../post/resource-share-button';
-import { useServiceFooterSummaryQuery } from '@/src/hooks/use-service-footer-summary';
-import { authClient } from '@/src/lib/auth-client';
+import ServiceDeleteButton from './service-delete-button';
 
 interface ServiceCardFooterProps {
    serviceId: string;
    authorId: string;
+   thumbnailKey?: string;
 }
 
-const ServiceCardFooter = ({ serviceId, authorId }: ServiceCardFooterProps) => {
+const ServiceCardFooter = ({
+   serviceId,
+   authorId,
+   thumbnailKey,
+}: ServiceCardFooterProps) => {
    const { isPending, savesSummary, sharesSummary } =
       useServiceFooterSummaryQuery({
          resourceId: serviceId,
@@ -47,14 +53,15 @@ const ServiceCardFooter = ({ serviceId, authorId }: ServiceCardFooterProps) => {
          <div className="flex items-center gap-x-2">
             {isAuthor && (
                <>
-                  <Button variant="outline" size="icon-lg" className="size-11">
-                     <Trash className="size-5" />
-                  </Button>
+                  <ServiceDeleteButton
+                     serviceId={serviceId}
+                     thumbnailKey={thumbnailKey}
+                  />
                   <Link href={`/create/service/${serviceId}`}>
                      <Button
                         variant="outline"
                         size="icon-lg"
-                        className="size-11"
+                        className="size-10"
                      >
                         <Pencil className="size-5" />
                      </Button>
@@ -62,7 +69,7 @@ const ServiceCardFooter = ({ serviceId, authorId }: ServiceCardFooterProps) => {
                </>
             )}
             <Link href={`/service/${serviceId}`}>
-               <Button variant="default" size="icon-lg" className="size-11">
+               <Button variant="default" size="icon-lg" className="size-12">
                   <ArrowUpRight className="size-5" />
                </Button>
             </Link>

@@ -4,21 +4,19 @@ import { DropdownMenuItem } from '@latoon/ui/components/dropdown-menu';
 import { toast } from '@latoon/ui/components/sonner';
 import { Link } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect } from 'react';
 
 const PostMenuCopyLinkItem = ({ postId }: { postId: string }) => {
    const tCommon = useTranslations('Common');
-   const tEntity = useTranslations('Entities');
-
-   const { handleCopyLink, isLinkCopied } = useCopyLink();
-
-   useEffect(() => {
-      if (isLinkCopied) toast.success(tCommon('toast.linkCopied'));
-   }, [isLinkCopied, tCommon, tEntity]);
+   const { handleCopyLink } = useCopyLink();
 
    return (
       <DropdownMenuItem
-         onSelect={() => handleCopyLink(CURRENT_CLIENT_URL + `/feed/${postId}`)}
+         onSelect={async () => {
+            const copied = await handleCopyLink(
+               CURRENT_CLIENT_URL + `/feed/${postId}`
+            );
+            if (copied) toast.success(tCommon('toast.linkCopied'));
+         }}
       >
          <Link />
          {tCommon('copyLink')}

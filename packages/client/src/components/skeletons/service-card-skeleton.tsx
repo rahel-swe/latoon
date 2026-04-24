@@ -51,7 +51,8 @@ const ServiceCardSkeleton = ({ className }: { className?: string }) => {
                   </div>
 
                   <div className="flex items-center gap-x-2">
-                     <Skeleton className="size-12 rounded-full" />
+                     <Skeleton className="size-10 rounded-full" />
+                     <Skeleton className="size-10 rounded-full" />
                      <Skeleton className="size-12 rounded-full" />
                   </div>
                </CardFooter>
