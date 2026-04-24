@@ -3,7 +3,7 @@
 import { Button } from '@latoon/ui/components/button';
 import { CardFooter } from '@latoon/ui/components/card';
 import { Link } from '@/src/i18n/navigation';
-import { ArrowUpRight, Pencil } from 'lucide-react';
+import { ArrowUpRight, Pencil, Trash } from 'lucide-react';
 import ResourceSaveButton from '../post/resource-save-button';
 import ResourceShareButton from '../post/resource-share-button';
 import { useServiceFooterSummaryQuery } from '@/src/hooks/use-service-footer-summary';
@@ -46,11 +46,20 @@ const ServiceCardFooter = ({ serviceId, authorId }: ServiceCardFooterProps) => {
 
          <div className="flex items-center gap-x-2">
             {isAuthor && (
-               <Link href={`/create/service/${serviceId}`}>
+               <>
                   <Button variant="outline" size="icon-lg" className="size-11">
-                     <Pencil className="size-5" />
+                     <Trash className="size-5" />
                   </Button>
-               </Link>
+                  <Link href={`/create/service/${serviceId}`}>
+                     <Button
+                        variant="outline"
+                        size="icon-lg"
+                        className="size-11"
+                     >
+                        <Pencil className="size-5" />
+                     </Button>
+                  </Link>
+               </>
             )}
             <Link href={`/service/${serviceId}`}>
                <Button variant="default" size="icon-lg" className="size-11">

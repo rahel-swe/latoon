@@ -13,7 +13,7 @@ import { Facebook, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { XIcon } from '../constants/x-icon';
-import { APP_LINK } from '../lib/api-client';
+import { CURRENT_CLIENT_URL } from '../lib/api-client';
 import DrawerCloseButton from './drawer-close-button';
 import CopyLinkButton from './post/copy-link-button';
 
@@ -31,7 +31,7 @@ type SocialPlatform = {
    action: (url: string) => void;
 };
 
-const buildShareUrl = (path: string) => `${APP_LINK}${path}`;
+const buildShareUrl = (path: string) => `${CURRENT_CLIENT_URL}${path}`;
 
 const socialPlatforms: SocialPlatform[] = [
    {

@@ -3,10 +3,10 @@
 import { SERVICE_CATEGORY_BY_KEY } from '@/src/constants/service-categories-options';
 import { ServiceCategoryType } from '@contracts/shared/types/service-type';
 import { Badge } from '@latoon/ui/components/badge';
-import { CardDescription } from '@latoon/ui/components/card';
 import { cn } from '@latoon/ui/lib/utils';
 import { Globe2, MapPin, Timer } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import LocaleAwareTextContent from '../locale-aware-text-content';
 
 interface ServiceCardDetailsProps {
    name: string;
@@ -38,11 +38,13 @@ const ServiceCardDetails = ({
             {Icon && <Icon className={color} />}
          </Badge>
 
-         <h1 className="text-2xl">{name}</h1>
+         <h1 className="text-2xl line-clamp-1">{name}</h1>
 
-         <CardDescription className="line-clamp-2">
-            {description}
-         </CardDescription>
+         <LocaleAwareTextContent
+            text={description}
+            shouldExpandable={false}
+            className="line-clamp-2"
+         />
 
          {address && (
             <div className="flex items-center gap-1 text-xs">

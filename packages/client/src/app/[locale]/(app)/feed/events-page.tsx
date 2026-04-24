@@ -25,7 +25,7 @@ const EventsPage = () => {
 
          <Button
             variant={'outline'}
-            className="absolute inset-s-6 top-6 bg-secondary/15 backdrop-blur-sm"
+            className="absolute inset-s-6 top-6 sm:top-22 bg-secondary/15 backdrop-blur-sm"
             onClick={() => fetchNextPage()}
             disabled={!hasNextPage || isFetchingNextPage}
          >

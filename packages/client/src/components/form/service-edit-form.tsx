@@ -27,7 +27,9 @@ const ServiceEditForm = ({ service }: { service: Service }) => {
             isUploading={isUploading}
             isUpdating={isUpdating}
             onSetFileKeysToRemove={(key) =>
-               setFileKeysToRemove((prev) => [...prev, key])
+               setFileKeysToRemove((prev) =>
+                  prev.includes(key) ? prev : [...prev, key]
+               )
             }
          />
       </>

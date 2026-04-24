@@ -8,12 +8,14 @@ import { useState } from 'react';
 interface LocaleAwareTextContentProps {
    text: string;
    maxChars?: number;
+   shouldExpandable?: boolean;
    className?: string;
 }
 
 const LocaleAwareTextContent = ({
    text,
    maxChars = 170,
+   shouldExpandable = true,
    className,
 }: LocaleAwareTextContentProps) => {
    const [expanded, setExpanded] = useState(false);
@@ -42,7 +44,7 @@ const LocaleAwareTextContent = ({
       >
          <span>{displayText}</span>
 
-         {isTruncated && (
+         {shouldExpandable && isTruncated && (
             <span
                onClick={toggle}
                aria-expanded={expanded}

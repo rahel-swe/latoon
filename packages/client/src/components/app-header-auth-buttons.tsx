@@ -6,7 +6,7 @@ const AppHeaderAuthButtons = () => {
    const t = useTranslations('Auth');
 
    return (
-      <div className="flex items-center gap-2 sm:ms-auto">
+      <div className="flex items-center gap-2 sm:ms-auto sm:me-22">
          <Link href="/sign-in">
             <Button size={'lg'} variant="outline" className="px-5">
                {t('signIn.submit')}

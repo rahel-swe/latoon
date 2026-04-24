@@ -11,8 +11,8 @@ import { Service } from '@contracts/shared/types/service-type';
 const pickPath = (id: string) => ({
    post: `/api/posts/${id}`,
    service: `/api/services/${id}`,
-   verify: `/api/verify/${id}`,
-   help: `/api/help`,
+   verify: `/api/verifies/${id}`,
+   help: `/api/helps`,
 });
 
 const RENDER_FORM = ({ data }: { data: Post | Service }) => ({

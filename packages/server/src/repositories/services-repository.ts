@@ -1,6 +1,5 @@
 import type { ServiceFormType } from '@contracts/shared/types/service-type';
 import { ServiceModel } from '../models/service-model';
-import { normalizeServiceInput } from '../utils/normalize-service-payload';
 
 export const servicesRepository = {
    async createService(data: ServiceFormType, author: string) {
@@ -28,13 +27,13 @@ export const servicesRepository = {
    },
 
    async updateService(id: string, data: Partial<ServiceFormType>) {
-      const normalized = normalizeServiceInput(data);
+      const normalized = data;
 
       const $set: Record<string, any> = {};
       const $unset: Record<string, any> = {};
 
       for (const [key, value] of Object.entries(normalized)) {
-         if (value === null) {
+         if (value === null || value === undefined) {
             $unset[key] = '';
          } else if (value !== undefined) {
             $set[key] = value;

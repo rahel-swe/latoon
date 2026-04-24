@@ -35,7 +35,7 @@ export const serviceSchema = z.object({
    category: serviceCategorySchema,
    address: z.string().trim(),
    location: locationSchema.optional(),
-   thumbnail: fileSchema.optional(),
+   thumbnail: fileSchema.optional().nullable(),
    description: z.string().trim().optional(),
    availability: z.string().trim().optional(),
    coverageArea: z.string().trim().optional(),

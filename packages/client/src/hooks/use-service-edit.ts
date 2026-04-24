@@ -53,11 +53,25 @@ export const useServiceEditForm = (
    };
 
    const commitServiceChanges = form.handleSubmit(async (values) => {
-      const { files, success, message } = await fileSyncService({
-         files: values.thumbnail ? [values.thumbnail] : undefined,
-         fileKeysToRemove,
-         uploadFiles: uploadThumbnail,
-      });
+      const currentThumbnail = values.thumbnail;
+      const hasThumbnail = !!currentThumbnail;
+      const isNewThumbnail = !!currentThumbnail?.url?.startsWith('blob:');
+      const hasThumbnailRemovals = fileKeysToRemove.length > 0;
+
+      const shouldSyncThumbnail =
+         hasThumbnailRemovals || hasThumbnail || isNewThumbnail;
+
+      const { files, success, message } = shouldSyncThumbnail
+         ? await fileSyncService({
+              files: hasThumbnail ? [currentThumbnail] : undefined,
+              fileKeysToRemove,
+              uploadFiles: uploadThumbnail,
+           })
+         : {
+              files: [],
+              success: true,
+              message: undefined,
+           };
 
       if (!success) {
          setEditMessage(
@@ -66,9 +80,11 @@ export const useServiceEditForm = (
          return;
       }
 
+      const nextThumbnail = hasThumbnail ? files[0] : null;
+
       const payload: ServiceFormType = {
          ...values,
-         thumbnail: values.thumbnail ? files[0] : undefined,
+         thumbnail: nextThumbnail,
       };
 
       updateService(
