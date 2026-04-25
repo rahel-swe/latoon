@@ -21,6 +21,7 @@ import { useForm } from 'react-hook-form';
 import AuthFooter from '../auth-footer';
 import NavigateToProviders from '../navigate-to-providers';
 import AppInputField from './app-input-field';
+import { CURRENT_CLIENT_URL } from '@/src/lib/api-client';
 
 export function SignInForm() {
    const {
@@ -37,8 +38,7 @@ export function SignInForm() {
    const isShowPassword = useAuthStore((s) => s.isShowPassword);
 
    const onSubmit = async (formData: signInFormType) => {
-      const callbackURL =
-         process.env.NEXT_PUBLIC_CLIENT_URL + `/${locale}/feed`;
+      const callbackURL = CURRENT_CLIENT_URL + `/${locale}/feed`;
 
       await authClient.signIn
          .email(
@@ -103,21 +103,17 @@ export function SignInForm() {
                            fieldError={formErrors.password}
                            showPasswordIcon
                         />
-                        <Button
-                           variant="ghost"
-                           disabled={isSubmitting}
-                           className="text-xs text  absolute -top-3 text-foreground inset-e-0 dark:hover:bg-transparent"
+                        <Link
+                           href="#"
+                           aria-disabled={isSubmitting}
+                           onClick={(e) => {
+                              toast.info('This feature is coming soon');
+                              if (isSubmitting) e.preventDefault();
+                           }}
+                           className="border-b hover:opacity-70 transition-all text-xs text  absolute top-0 text-foreground inset-e-4 dark:hover:bg-transparent"
                         >
-                           <Link
-                              href="#"
-                              onClick={() =>
-                                 toast.info('This feature is coming soon')
-                              }
-                              className="border-b hover:opacity-70 transition-[color]"
-                           >
-                              {tAuth('signIn.forgotPassword')}
-                           </Link>
-                        </Button>
+                           {tAuth('signIn.forgotPassword')}
+                        </Link>
                      </div>
 
                      <Button
@@ -131,7 +127,7 @@ export function SignInForm() {
                   </FieldSet>
                </FieldGroup>
 
-               <AuthFooter />
+               <AuthFooter isSubmitting={isSubmitting} isSignIn={true} />
             </FieldGroup>
          </form>
       </div>

@@ -47,7 +47,7 @@ const WelcomePage = ({ params }: { params: LocaleParams }) => {
 
                <AuthProvidersButtons className="mx-auto md:m-0 dark:text-white" />
 
-               <AuthFooter showSignUp={false} className="mx-auto md:m-0" />
+               <AuthFooter isSignIn={false} className="mx-auto md:m-0" />
             </div>
          </div>
       </div>

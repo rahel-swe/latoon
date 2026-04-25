@@ -14,6 +14,10 @@ const SignOutButton = ({
    className?: string;
 }) => {
    const router = useBProgressRouter();
+   const { isPending, data } = authClient.useSession();
+
+   if (isPending || !data?.user) return;
+
    return (
       <Button
          onClick={async () => {

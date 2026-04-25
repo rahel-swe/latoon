@@ -28,8 +28,7 @@ export const CommentItem = ({ comment, postId }: CommentItemProps) => {
       deletePending,
    } = useCommentItemState(comment._id, postId);
 
-   if (sessionPending || likesPending || deletePending)
-      return <CommentSkeleton />;
+   if (sessionPending || likesPending) return <CommentSkeleton />;
 
    return (
       <article id={comment._id} className="flex gap-3 px-4 py-2">

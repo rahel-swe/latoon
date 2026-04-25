@@ -21,6 +21,7 @@ import { useForm } from 'react-hook-form';
 import AuthFooter from '../auth-footer';
 import NavigateToProviders from '../navigate-to-providers';
 import AppInputField from './app-input-field';
+import { CURRENT_CLIENT_URL } from '@/src/lib/api-client';
 
 export function SignUpForm() {
    const {
@@ -41,8 +42,7 @@ export function SignUpForm() {
    const isPasswordValid = !formErrors.password && passwordValue?.length >= 8;
 
    const onSubmit = async (formData: signUpFormType) => {
-      const callbackURL =
-         process.env.NEXT_PUBLIC_CLIENT_URL + `/${locale}/feed`;
+      const callbackURL = CURRENT_CLIENT_URL + `/${locale}/feed`;
 
       await authClient.signUp
          .email(
@@ -149,7 +149,11 @@ export function SignUpForm() {
                   {isSubmitting && <Spinner strokeWidth={5} />}
                   {tAuth('signUp.submit')}
                </Button>
-               <AuthFooter showSignUp={false} className="mt-2" />
+               <AuthFooter
+                  isSignIn={false}
+                  isSubmitting={isSubmitting}
+                  className="mt-2"
+               />
             </FieldGroup>
          </form>
       </div>

@@ -16,7 +16,7 @@ const ProvidersPage = () => {
                </h1>
             </Field>
             <AuthProvidersButtons />
-            <AuthFooter showSignUp={false} className="mt-8" />
+            <AuthFooter isSignIn={false} className="mt-8" />
          </div>
       </div>
    );

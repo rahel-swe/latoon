@@ -20,7 +20,7 @@ const CommentsList = ({ postId, maxDepth = 5 }: CommentsListProps) => {
 
          <div className="divide-y divide-border">
             {isPending ? (
-               Array.from({ length: 3 }).map((_, index) => (
+               Array.from({ length: 2 }).map((_, index) => (
                   <CommentSkeleton key={index} />
                ))
             ) : comments.length ? (
