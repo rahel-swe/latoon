@@ -5,7 +5,7 @@ import { Link } from '../i18n/navigation';
 
 interface AuthFooterProps {
    isSignIn: boolean;
-   isSubmitting: boolean;
+   isSubmitting?: boolean;
    className?: string;
 }
 
