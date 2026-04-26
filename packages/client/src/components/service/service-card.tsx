@@ -29,7 +29,7 @@ const ServiceCard = ({ service }: { service: Service }) => {
             />
          </div>
 
-         <CardContent className="relative z-10 flex flex-col justify-between h-full">
+         <CardContent className="relative z-10 flex flex-col justify-between h-full px-5">
             <ServiceCardDetails
                name={name}
                description={description}
