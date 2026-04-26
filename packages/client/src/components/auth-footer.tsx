@@ -1,3 +1,5 @@
+'use client';
+
 import { FieldDescription, FieldGroup } from '@latoon/ui/components/field';
 import { cn } from '@latoon/ui/lib/utils';
 import { useTranslations } from 'next-intl';
