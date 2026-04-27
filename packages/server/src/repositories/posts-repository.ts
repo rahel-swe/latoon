@@ -1,7 +1,7 @@
 import type { PostFormType } from '@contracts/shared/types/post-type';
 import { PostModel } from '../models/post-model';
 import { UserModel } from '../models/user-model';
-import { buildMongoUpdate } from '../utils/build-mongo-update';
+import { buildMongoUpdate } from '../utils/mongo/build-mongo-update';
 import { normalizePostInput } from '../utils/normalize-post-payload';
 
 export const postsRepository = {

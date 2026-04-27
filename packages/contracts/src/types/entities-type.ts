@@ -1,7 +1,12 @@
 import type z from 'zod';
 import type { locationSchema } from '../schemas/entities-schema';
 
-export type DateRange = 'today' | 'yesterday' | 'last7days' | 'last30days';
+export type DateRange =
+   | 'today'
+   | 'yesterday'
+   | 'last7days'
+   | 'last30days'
+   | 'custom';
 
 export type VerificationStatus =
    | 'pending'

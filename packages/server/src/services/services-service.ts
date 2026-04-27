@@ -5,6 +5,8 @@ import { NotFoundError } from '../errors/not-found-error';
 import { ForbiddenError } from '../errors/forbidden-error';
 import { BadRequestError } from '../errors/bad-request-error';
 import type { ServiceFilterQuery } from '../controllers/services-controller';
+import { buildListQuery } from '../utils/mongo/build-list-query';
+import { getNextCursor } from '../utils/mongo/get-next-cursor';
 
 export const servicesService = {
    async createService(data: ServiceFormType) {
@@ -18,32 +20,10 @@ export const servicesService = {
    },
 
    async getServices(data: ServiceFilterQuery) {
-      const { search, cursor, limit = 9 } = data;
-
-      const filter: Record<string, any> = {};
-
-      let projection: Record<string, any> = {};
-      let sort: Record<string, any> = { createdAt: -1 };
-
-      if (search) {
-         const searchStr = String(search).trim();
-
-         if (searchStr.length < 7) {
-            filter.$or = [
-               { name: { $regex: searchStr, $options: 'i' } },
-               { address: { $regex: searchStr, $options: 'i' } },
-               { category: { $regex: searchStr, $options: 'i' } },
-            ];
-         } else {
-            filter.$text = { $search: searchStr };
-            projection = { score: { $meta: 'textScore' } };
-            sort = { score: { $meta: 'textScore' }, createdAt: -1 };
-         }
-      }
-
-      if (cursor) {
-         filter.createdAt = { $lt: new Date(cursor) };
-      }
+      const { filter, projection, sort, limit } = buildListQuery(data, {
+         regexFields: ['name', 'address', 'category'],
+         useTextSearch: true,
+      });
 
       const services = await servicesRepository.getServices(
          filter,
@@ -52,14 +32,9 @@ export const servicesService = {
          limit
       );
 
-      const nextCursor =
-         services.length > 0
-            ? services[services.length - 1]?.createdAt.toISOString()
-            : null;
-
       return {
          services,
-         nextCursor,
+         nextCursor: getNextCursor(services),
       };
    },
 

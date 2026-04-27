@@ -1,6 +1,6 @@
 import type { ServiceFormType } from '@contracts/shared/types/service-type';
 import { ServiceModel } from '../models/service-model';
-import { buildMongoUpdate } from '../utils/build-mongo-update';
+import { buildMongoUpdate } from '../utils/mongo/build-mongo-update';
 
 export const servicesRepository = {
    async createService(data: ServiceFormType, author: string) {

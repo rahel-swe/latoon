@@ -48,15 +48,14 @@ export const postsController = {
    getEvents: asyncHandler(async (req, res) => {
       const data = req.query as PostFilterQuery;
 
-      const { eventsData, nextCursor, hasNextPage } =
-         await postsService.getEvents(data);
+      const { events, nextCursor } = await postsService.getEvents(data);
 
       res.json({
          success: true,
-         data: eventsData,
+         data: events,
          pagination: {
             nextCursor,
-            hasNextPage,
+            hasNextPage: !!nextCursor,
          },
       });
    }),
