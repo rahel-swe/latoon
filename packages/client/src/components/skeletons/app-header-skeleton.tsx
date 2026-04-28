@@ -16,13 +16,13 @@ const AppHeaderSkeleton = () => {
             <Skeleton className="hidden rounded-full md:block w-70 h-12" />
          </div>
          <div className="flex items-center gap-x-2 sm:gap-x-2 border border-border/50 sm:bg-transparent backdrop-blur-3xl px-3 py-1.5 rounded-full bg-secondary/40 ">
-            <Skeleton className="hidden sm:block h-4 w-20 rounded-md" />
+            <Skeleton className="hidden sm:block h-4 w-20 rounded-full" />
 
-            <Skeleton className="h-10 w-10 hidden sm:block rounded-md" />
-            <Skeleton className="h-10 w-10 hidden sm:block rounded-md" />
+            <Skeleton className="h-10 w-10 hidden sm:block rounded-full" />
+            <Skeleton className="h-10 w-10 hidden sm:block rounded-full" />
 
-            <Skeleton className="h-10 w-10 rounded-md" />
-            <Skeleton className="h-10 w-10 rounded-md" />
+            <Skeleton className="h-10 w-10 rounded-full" />
+            <Skeleton className="h-10 w-10 rounded-full" />
 
             <Skeleton className="size-10 scale-125  ltr:translate-x-1.5 rtl:-translate-x-1.5 sm:translate-x-0 rounded-full" />
          </div>

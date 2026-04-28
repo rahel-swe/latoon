@@ -30,6 +30,7 @@ export const useServiceEditForm = (
       address: service.address,
       category: service.category,
       contact: service.contact,
+      social: service.social,
       description: service.description,
       thumbnail: service.thumbnail,
       location: service.location,

@@ -45,7 +45,7 @@ export function CreateDrawer({
                <DrawerDescription>{tCreate('description')}</DrawerDescription>
             </DrawerHeader>
 
-            <ItemGroup className="flex  flex-row justify-around ">
+            <ItemGroup className="flex  flex-row justify-around gap-0">
                {CREATE_ITEMS.map(({ icon, href, type }) => (
                   <Link
                      href={href}

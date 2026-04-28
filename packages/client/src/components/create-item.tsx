@@ -20,7 +20,10 @@ const CreateItem = ({ icon: Icon, type }: CreateItemProps) => {
 
    return (
       <Item className="flex-col items-center justify-center sm:bg-secondary sm:rounded-4xl">
-         <ItemMedia className="mx-auto size-12 sm:size-12" variant={'image'}>
+         <ItemMedia
+            className="mx-auto size-12 border hover:bg-secondary/50"
+            variant={'image'}
+         >
             <Icon className={'text-muted-foreground size-7.5 sm:size-8'} />
          </ItemMedia>
          <ItemContent className="items-center justify-center text-center">
