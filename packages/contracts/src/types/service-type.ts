@@ -25,13 +25,12 @@ export type Service = {
       phone?: string;
       email?: string;
       website?: string;
-      social?: {
-         linkedin?: string;
-         facebook?: string;
-         twitter?: string;
-         telegram?: string;
-         whatsapp?: string;
-      };
+   };
+   social?: {
+      first?: string;
+      second?: string;
+      third?: string;
+      fourth?: string;
    };
    createdAt: Date;
    updatedAt: Date;

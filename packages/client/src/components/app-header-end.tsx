@@ -29,7 +29,7 @@ const AppHeaderEnd = () => {
          </Link>
          <SearchDrawer />
          <NotificationsDrawer />
-         <UserAvatar className="scale-125 ltr:translate-x-1.5 rtl:-translate-x-1.5 rounded-full" />
+         <UserAvatar className="scale-125 ltr:translate-x-1.5 rtl:-translate-x-1.5" />
       </div>
    );
 };

@@ -66,13 +66,12 @@ const ServiceSchema = new Schema(
             type: String,
             required: false,
          },
-         social: {
-            linkedin: String,
-            facebook: String,
-            twitter: String,
-            telegram: String,
-            whatsapp: String,
-         },
+      },
+      social: {
+         first: String,
+         second: String,
+         third: String,
+         fourth: String,
       },
    },
    { timestamps: true }

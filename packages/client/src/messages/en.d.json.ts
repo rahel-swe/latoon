@@ -241,17 +241,15 @@ declare const messages: {
       };
       ServiceForm: {
          sections: {
-            identity: {
-               title: 'Service details';
-               description: 'Describe the service people should be able to find and trust.';
-            };
             contact: {
-               title: 'Contact information';
-               description: 'Add the main ways people can reach this service.';
+               title: 'Contact info';
+            };
+            social: {
+               title: 'Social links';
             };
             operations: {
                title: 'Availability and location';
-               description: 'Show when the service is available and where people can find it.';
+               description: 'Show when the sxervice is available and where people can find it.';
             };
             media: {
                title: 'Images and supporting media';
@@ -291,26 +289,19 @@ declare const messages: {
                label: 'Website';
                placeholder: 'https://example.com';
             };
-            whatsapp: {
-               label: 'WhatsApp';
-               placeholder: 'WhatsApp contact or link';
+            first: {
+               placeholder: 'Socail link 1';
             };
-            telegram: {
-               label: 'Telegram';
-               placeholder: 'Telegram contact or link';
+            second: {
+               placeholder: 'Socail link 2';
             };
-            linkedin: {
-               label: 'LinkedIn';
-               placeholder: 'LinkedIn page or profile';
+            third: {
+               placeholder: 'Socail link 3';
             };
-            facebook: {
-               label: 'Facebook';
-               placeholder: 'Facebook page link';
+            fourth: {
+               placeholder: 'Socail link 4';
             };
-            twitter: {
-               label: 'X / Twitter';
-               placeholder: 'X or Twitter profile link';
-            };
+
             availability: {
                label: 'Availability';
                placeholder: '24/7, Sun-Thu 8am-5pm, or similar';

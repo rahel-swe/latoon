@@ -20,7 +20,7 @@ import { HTMLInputTypeAttribute } from 'react';
 
 type FieldProps = {
    fieldName: string;
-   fieldLabel: string;
+   fieldLabel?: string;
    fieldError?: Error;
    placeholder: string;
    type: HTMLInputTypeAttribute;
@@ -54,7 +54,9 @@ const AppInputField = ({
 
    return (
       <ShadcnField className={cn('mx-auto gap-1', className)}>
-         <FieldLabel htmlFor={fieldName}>{fieldLabel}</FieldLabel>
+         {fieldLabel && (
+            <FieldLabel htmlFor={fieldName}>{fieldLabel}</FieldLabel>
+         )}
          <div className="relative">
             {icon ? (
                <InputWithIcon

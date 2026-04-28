@@ -5,8 +5,8 @@ import { toast } from '@latoon/ui/components/sonner';
 import { cn } from '@latoon/ui/lib/utils';
 import { useEffect } from 'react';
 import { FormProvider, UseFormReturn } from 'react-hook-form';
-import ServiceFormContactSection from './service-form-contact-section';
-import ServiceFormDetailsSection from './service-form-details-section';
+import ServiceFormContactAndSocial from './service-form-contact-and-social';
+import ServiceFormMainContent from './service-form-main-content';
 import { Separator } from '@latoon/ui/components/separator';
 
 type ServiceFormProps = {
@@ -41,15 +41,15 @@ const ServiceForm = ({
       <FormProvider {...form}>
          <div
             className={cn(
-               'flex-1 overflow-y-auto app-scrollbar-style scrollbar-w-1 pb-6 space-y-6'
+               'flex-1 overflow-y-auto app-scrollbar-style scrollbar-w-1 py-4 space-y-6'
             )}
          >
-            <ServiceFormDetailsSection
+            <ServiceFormMainContent
                isSubmitting={isSubmitting}
                onSetFileKeysToRemove={onSetFileKeysToRemove}
             />
             <Separator className="max-w-[65%] mx-auto" />
-            <ServiceFormContactSection />
+            <ServiceFormContactAndSocial />
          </div>
 
          {validateErrorMessage && (

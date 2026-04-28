@@ -236,13 +236,11 @@
       },
       "ServiceForm": {
          "sections": {
-            "identity": {
-               "title": "جزئیات خدمات",
-               "description": "خدماتی را تعریف کنید که مردم باید بتوانند آن را پیدا کرده و به آن اعتماد کنند."
-            },
             "contact": {
-               "title": "اطلاعات تماس",
-               "description": "راه‌های اصلی ارتباط با این خدمات را اضافه کنید."
+               "title": "اطلاعات تماس"
+            },
+            "social": {
+               "title": "شبکه‌های اجتماعی"
             },
             "operations": {
                "title": "زمان دسترسی و موقعیت",
@@ -286,26 +284,19 @@
                "label": "وب‌سایت",
                "placeholder": "https://example.com"
             },
-            "whatsapp": {
-               "label": "واتساپ",
-               "placeholder": "شماره یا لینک واتساپ"
+            "first": {
+               "placeholder": "لینک شبکه اجتماعی ۱"
             },
-            "telegram": {
-               "label": "تیلگرام",
-               "placeholder": "شماره یا لینک تیلگرام"
+            "second": {
+               "placeholder": "لینک شبکه اجتماعی ۲"
             },
-            "linkedin": {
-               "label": "لینکدین",
-               "placeholder": "صفحه یا پروفایل لینکدین"
+            "third": {
+               "placeholder": "لینک شبکه اجتماعی ۳"
             },
-            "facebook": {
-               "label": "فیسبوک",
-               "placeholder": "لینک صفحه فیسبوک"
+            "fourth": {
+               "placeholder": "لینک شبکه اجتماعی ۴"
             },
-            "twitter": {
-               "label": "اکس / توییتر",
-               "placeholder": "لینک پروفایل اکس یا توییتر"
-            },
+
             "availability": {
                "label": "زمان دسترسی",
                "placeholder": "۲۴/۷، یکشنبه تا پنج‌شنبه ۸ صبح تا ۵ عصر، یا مشابه"

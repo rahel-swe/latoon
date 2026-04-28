@@ -17,8 +17,8 @@ import {
    CircleGauge,
    CircleQuestionMark,
    Settings,
+   Shield,
    User,
-   UserCog,
 } from 'lucide-react';
 import Link from 'next/link';
 import AppMenuThemeItem from './app-menu-theme-item';
@@ -29,7 +29,7 @@ import SignOutButton from './sign-out-button';
 
 const APP_MENU_ITEMS = [
    { value: 'profile', url: '/users', icon: User },
-   { value: 'admin', url: '/admin', icon: UserCog },
+   { value: 'admin', url: '/admin', icon: Shield },
    { value: 'saved-items', url: '/saved-items', icon: BookmarkCheck },
    { value: 'dashboard', url: '/dashboard', icon: CircleGauge },
    { value: 'settings', url: '/settings', icon: Settings },

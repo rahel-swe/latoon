@@ -9,19 +9,19 @@ import { Camera } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useFormContext } from 'react-hook-form';
 import MediaPreviewList from '../post/media-preview-list';
-import ServiceFormCard from '../service/service-form-card';
 import AppInputField from './app-input-field';
 import AppSelect from './app-select';
 import LocaleAwareTextarea from './lacale-aware-textarea';
 import LocationPicker from './location-picker';
 import MediaPicker from './media-picker';
+import { CardContent } from '@latoon/ui/components/card';
 
 interface ServiceFormDetailsSectionProps {
    isSubmitting: boolean;
    onSetFileKeysToRemove?: (key: string) => void;
 }
 
-const ServiceFormDetailsSection = ({
+const ServiceFormMainContent = ({
    isSubmitting,
    onSetFileKeysToRemove,
 }: ServiceFormDetailsSectionProps) => {
@@ -54,11 +54,10 @@ const ServiceFormDetailsSection = ({
    };
 
    return (
-      <ServiceFormCard>
-         {/* Name */}
+      <CardContent className="grid gap-4 md:grid-cols-2">
          <AppInputField
             fieldName="service-name"
-            fieldLabel={tCreate('ServiceForm.fields.name.label')}
+            // fieldLabel={tCreate('ServiceForm.fields.name.label')}
             fieldError={errors.name}
             placeholder={tCreate('ServiceForm.fields.name.placeholder')}
             type="text"
@@ -68,9 +67,9 @@ const ServiceFormDetailsSection = ({
 
          {/* Description  */}
          <Field className="gap-2 md:col-span-2">
-            <FieldLabel htmlFor="service-description">
+            {/* <FieldLabel htmlFor="service-description">
                {tCreate('ServiceForm.fields.description.label')}
-            </FieldLabel>
+            </FieldLabel> */}
 
             <LocaleAwareTextarea
                formName="description"
@@ -187,8 +186,8 @@ const ServiceFormDetailsSection = ({
             register={register('address')}
             className="gap-2 md:col-span-2"
          />
-      </ServiceFormCard>
+      </CardContent>
    );
 };
 
-export default ServiceFormDetailsSection;
+export default ServiceFormMainContent;

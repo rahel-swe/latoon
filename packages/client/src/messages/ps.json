@@ -236,13 +236,11 @@
       },
       "ServiceForm": {
          "sections": {
-            "identity": {
-               "title": "د خدمت معلومات",
-               "description": "هغه خدمت تشریح کړئ چې خلک یې باید ومومي او پرې باور وکړای شي."
-            },
             "contact": {
-               "title": "د اړیکې معلومات",
-               "description": "هغه مهمې لارې زیاتې کړئ چې خلک پرې دې خدمت ته رسېدای شي."
+               "title": "د اړیکې معلومات"
+            },
+            "social": {
+               "title": "ټولنیزې شبکې"
             },
             "operations": {
                "title": "وخت او ځای",
@@ -286,26 +284,19 @@
                "label": "وېب‌پاڼه",
                "placeholder": "https://example.com"
             },
-            "whatsapp": {
-               "label": "واټس‌اپ",
-               "placeholder": "د واټس‌اپ شمېره یا لینک"
+            "first": {
+               "placeholder": "د ټولنیزې اړیکې لینک ۱"
             },
-            "telegram": {
-               "label": "تیلګرام",
-               "placeholder": "د تیلګرام شمېره یا لینک"
+            "second": {
+               "placeholder": "د ټولنیزې اړیکې لینک ۲"
             },
-            "linkedin": {
-               "label": "لېنکډېن",
-               "placeholder": "د لېنکډېن پاڼه یا پروفایل"
+            "third": {
+               "placeholder": "د ټولنیزې اړیکې لینک ۳"
             },
-            "facebook": {
-               "label": "فېسبوک",
-               "placeholder": "د فېسبوک پاڼې لینک"
+            "fourth": {
+               "placeholder": "د ټولنیزې اړیکې لینک ۴"
             },
-            "twitter": {
-               "label": "اکس / ټویټر",
-               "placeholder": "د اکس یا ټویټر پروفایل لینک"
-            },
+
             "availability": {
                "label": "د لاسرسي وخت",
                "placeholder": "۲۴/۷، یکشنبه تر پنجشنبه ۸ سهار تر ۵ ماښام، یا ورته"

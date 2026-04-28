@@ -45,15 +45,14 @@ export const serviceSchema = z.object({
          phone: optionalContactTextSchema,
          email: z.union([z.email().trim(), z.literal('')]).optional(),
          website: optionalContactTextSchema,
-         social: z
-            .object({
-               linkedin: optionalContactTextSchema,
-               facebook: optionalContactTextSchema,
-               twitter: optionalContactTextSchema,
-               telegram: optionalContactTextSchema,
-               whatsapp: optionalContactTextSchema,
-            })
-            .optional(),
+      })
+      .optional(),
+   social: z
+      .object({
+         first: optionalContactTextSchema,
+         second: optionalContactTextSchema,
+         third: optionalContactTextSchema,
+         fourth: optionalContactTextSchema,
       })
       .optional(),
 });

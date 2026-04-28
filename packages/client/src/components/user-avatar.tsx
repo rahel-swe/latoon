@@ -23,7 +23,7 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
       return (
          <Avatar
             className={cn(
-               'size-10 border relative grid place-items-center rounded-sm',
+               'size-10 border relative grid place-items-center',
                className
             )}
          >
@@ -35,7 +35,7 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
       return (
          <Avatar
             className={cn(
-               'size-10 border relative grid place-items-center rounded-sm',
+               'size-10 border relative grid place-items-center',
                className
             )}
          >
@@ -47,12 +47,12 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
 
    return (
       <>
-         <Avatar className={cn('size-10 rounded-sm', className)}>
+         <Avatar className={cn('size-10', className)}>
             {user.image && <AvatarImage src={user.image} alt={'user avatar'} />}
             <AvatarFallback
                dir={localeStyle(user.name).dir}
                className={cn(
-                  'font-semibold rounded-sm',
+                  'font-semibold',
                   localeStyle(user.name).localeClassName
                )}
             >
