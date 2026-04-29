@@ -25,7 +25,8 @@ const DeleteResourceDialog = ({
    onOpenChange,
    onConfirm,
 }: DeleteResourceDialogProps) => {
-   const tEntity = useTranslations(`Dialogs.${entity}`);
+   const tEntity = useTranslations(`Dialogs.delete.${entity}`);
+   const tCommon = useTranslations('Common');
 
    return (
       <Dialog open={open} onOpenChange={onOpenChange}>
@@ -37,11 +38,11 @@ const DeleteResourceDialog = ({
 
             <DialogFooter>
                <DialogClose asChild>
-                  <Button variant="default">{tEntity('cancel')}</Button>
+                  <Button variant="default">{tCommon('cancel')}</Button>
                </DialogClose>
                <DialogClose asChild>
                   <Button variant="destructive" onClick={onConfirm}>
-                     {tEntity('confirm')}
+                     {tCommon('delete')}
                   </Button>
                </DialogClose>
             </DialogFooter>

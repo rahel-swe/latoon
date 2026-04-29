@@ -22,17 +22,15 @@
    },
 
    "Dialogs": {
-      "service": {
-         "title": "خدمت ړنګ کړئ",
-         "description": "ایا تاسو ډاډه یاست چې غواړئ دا خدمت ړنګ کړئ؟ دا عمل بیرته نه راګرځي.",
-         "confirm": "ړنګول",
-         "cancel": "لغوه کول"
-      },
-      "post": {
-         "title": "پوسټ ړنګ کړئ",
-         "description": "ایا تاسو ډاډه یاست چې غواړئ دا پوسټ ړنګ کړئ؟ دا عمل بیرته نه راګرځي.",
-         "confirm": "ړنګول",
-         "cancel": "لغوه کول"
+      "delete": {
+         "service": {
+            "title": "خدمت ړنګول",
+            "description": "ایا تاسو ډاډه یاست چې دا خدمت ړنګ کړئ؟ دا عمل بېرته نه شي راګرځېدلی."
+         },
+         "post": {
+            "title": "پوسټ ړنګول",
+            "description": "ایا تاسو ډاډه یاست چې دا پوسټ ړنګ کړئ؟ دا عمل بېرته نه شي راګرځېدلی."
+         }
       }
    },
 
@@ -65,16 +63,20 @@
       "skip": "پریږده",
 
       "toast": {
-         "comingSoon": "دا ځانګړتیا ژر راځي.",
-         "notAvailable": "دا ځانګړتیا اوس مهال شتون نلري.",
+         "comingSoon": "دا ځانګړنه ژر راځي.",
+         "notAvailable": "دا عمل اوس مهال شتون نه لري.",
          "saved": "ستاسو بدلونونه خوندي شول.",
-         "error": "یو څه غلط شول. مهرباني وکړئ بیا هڅه وکړئ.",
-         "savingEntity": "د {entity} د خوندي کولو په حال کې…",
-         "unsavingEntity": "د {entity} د لغوه کولو په حال کې…",
+         "error": "یو څه تېروتنه وشوه. مهرباني وکړئ بیا هڅه وکړئ.",
+
+         "savingEntity": "د {entity} خوندي کول…",
+         "unsavingEntity": "د {entity} لېرې کول…",
+
          "entitySaved": "{entity} خوندي شو!",
-         "entityUnsaved": "{entity} لغوه شو!",
-         "copyingLink": "د {entity} لینک په حال کې کاپي کېږي…",
-         "linkCopied": " لینک کاپي شو!"
+         "entityDeleted": "{entity} ړنګ شو!",
+         "entityUnsaved": "{entity} لېرې شو!",
+
+         "copyingLink": "د {entity} لینک کاپي کېږي…",
+         "linkCopied": "لینک کاپي شو!"
       }
    },
    "Entities": {

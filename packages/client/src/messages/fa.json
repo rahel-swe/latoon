@@ -22,17 +22,15 @@
    },
 
    "Dialogs": {
-      "service": {
-         "title": "حذف سرویس",
-         "description": "آیا مطمئن هستید که می‌خواهید این سرویس را حذف کنید؟ این عمل قابل بازگشت نیست.",
-         "confirm": "حذف",
-         "cancel": "لغو"
-      },
-      "post": {
-         "title": "حذف پست",
-         "description": "آیا مطمئن هستید که می‌خواهید این پست را حذف کنید؟ این عمل قابل بازگشت نیست.",
-         "confirm": "حذف",
-         "cancel": "لغو"
+      "delete": {
+         "service": {
+            "title": "حذف خدمات",
+            "description": "آیا مطمئن هستید که می‌خواهید این خدمات را حذف کنید؟ این عمل قابل بازگشت نیست."
+         },
+         "post": {
+            "title": "حذف پست",
+            "description": "آیا مطمئن هستید که می‌خواهید این پست را حذف کنید؟ این عمل قابل بازگشت نیست."
+         }
       }
    },
 
@@ -65,17 +63,21 @@
       "skip": "رد کن",
 
       "toast": {
-         "comingSoon": "این ویژگی به‌زودی فعال می‌شود.",
-         "notAvailable": "این ویژگی در حال حاضر در دسترس نیست.",
-         "saved": "تغییرات شما با موفقیت ذخیره شد.",
-         "error": "خطایی رخ داد. لطفاً دوباره تلاش کنید.",
-         "savingEntity": "در حال ذخیره‌سازی {entity}…",
-         "unsavingEntity": "در حال لغو ذخیره‌سازی {entity}…",
-         "entitySaved": "{entity} ذخیره شد!",
-         "entityUnsaved": "ذخیره‌سازی {entity} لغو شد!",
-         "copyingLink": "در حال کپی کردن لینک {entity}…",
-         "linkCopied": "لینک کپی شد!"
-      }
+    "comingSoon": "این قابلیت به‌زودی اضافه می‌شود.",
+    "notAvailable": "این عمل در حال حاضر در دسترس نیست.",
+    "saved": "تغییرات شما ذخیره شد.",
+    "error": "مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",
+
+    "savingEntity": "در حال ذخیره {entity}…",
+    "unsavingEntity": "در حال حذف از ذخیره {entity}…",
+
+    "entitySaved": "{entity} ذخیره شد!",
+    "entityDeleted": "{entity} حذف شد!",
+    "entityUnsaved": "{entity} از ذخیره حذف شد!",
+
+    "copyingLink": "در حال کپی لینک {entity}…",
+    "linkCopied": "لینک کپی شد!"
+  }
    },
    "Entities": {
       "post": "پست",
@@ -232,10 +234,10 @@
          "eventTypePlaceHolder": "نوع حادثه را انتخاب کنید",
          "eventSwitchLabel": "پست به‌ عنوان حادثه",
          "errors": {
-        "contentOrMediaRequired": "پست باید یا متن داشته باشد یا رسانه",
-        "eventTypeRequired": "نوع برای پست رویداد الزامی است",
-        "eventLocationRequired": "موقعیت برای پست رویداد الزامی است"
-      }
+            "contentOrMediaRequired": "پست باید یا متن داشته باشد یا رسانه",
+            "eventTypeRequired": "نوع برای پست رویداد الزامی است",
+            "eventLocationRequired": "موقعیت برای پست رویداد الزامی است"
+         }
       },
       "ServiceForm": {
          "sections": {

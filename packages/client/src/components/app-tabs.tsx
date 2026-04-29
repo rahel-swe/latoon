@@ -65,7 +65,7 @@ const AppTabs = ({ className }: { className?: string }) => {
                         href={to}
                         prefetch={false}
                         className={cn(
-                           'group flex flex-col items-center justify-center mt-3',
+                           'group flex flex-col items-center justify-center mt-3.5',
                            isActive(value)
                               ? 'text-primary'
                               : 'text-muted-foreground'

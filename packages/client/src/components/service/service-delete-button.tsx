@@ -7,6 +7,7 @@ import { Spinner } from '@latoon/ui/components/spinner';
 import { Trash } from 'lucide-react';
 import DeleteResourceDialog from '../delete-resource-dialog';
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 const ServiceDeleteButton = ({
    serviceId,
@@ -17,6 +18,8 @@ const ServiceDeleteButton = ({
 }) => {
    const [open, setOpen] = useState(false);
    const { isPending, mutateAsync } = useDeleteServiceMutation();
+   const tCommon = useTranslations('Common');
+   const tEntities = useTranslations('Entities');
 
    const filesKeysToRemove = thumbnailKey ? [thumbnailKey] : null;
 
@@ -28,9 +31,11 @@ const ServiceDeleteButton = ({
             mutateAsync(serviceId),
          ]);
 
-         toast.success('Your service was deleted successfully');
+         toast.success(
+            tCommon('toast.entityDeleted', { entity: tEntities('service') })
+         );
       } catch (error) {
-         toast.error(`Failed to delete service`);
+         toast.error(tCommon('toast.error'));
          console.log(error);
       }
    };

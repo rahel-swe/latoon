@@ -11,6 +11,7 @@ export const usePostDelete = (postId: string, media?: AppFile[]) => {
    const { mutateAsync } = useDeletePostMutation();
    const totalMediaKeys: string[] = media!.map((file) => file.key);
    const t = useTranslations('Common');
+   const tEntities = useTranslations('Entities');
 
    const deletePost = async () => {
       try {
@@ -19,7 +20,11 @@ export const usePostDelete = (postId: string, media?: AppFile[]) => {
             mutateAsync(postId),
          ]);
 
-         toast.success('Your post was deleted successfully');
+         toast.success(
+            t('toast.entityDeleted', {
+               entity: tEntities('post'),
+            })
+         );
       } catch (error) {
          toast.error(t('toast.error'));
       }

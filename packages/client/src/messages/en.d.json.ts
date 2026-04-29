@@ -25,17 +25,15 @@ declare const messages: {
    };
 
    Dialogs: {
-      service: {
-         title: 'Delete Service';
-         description: 'Are you sure you want to delete this service? This action cannot be undone.';
-         confirm: 'Delete';
-         cancel: 'Cancel';
-      };
-      post: {
-         title: 'Delete Post';
-         description: 'Are you sure you want to delete this post? This action cannot be undone.';
-         confirm: 'Delete';
-         cancel: 'Cancel';
+      delete: {
+         service: {
+            title: 'Delete Service';
+            description: 'Are you sure you want to delete this service? This action cannot be undone.';
+         };
+         post: {
+            title: 'Delete Post';
+            description: 'Are you sure you want to delete this post? This action cannot be undone.';
+         };
       };
    };
 
@@ -68,13 +66,17 @@ declare const messages: {
 
       toast: {
          comingSoon: 'This feature is coming soon.';
-         notAvailable: 'This action is not available yet.';
+         notAvailable: 'This action is not available yet';
          saved: 'Your changes have been saved.';
          error: 'Something went wrong. Please try again.';
+
          savingEntity: 'Saving {entity}…';
          unsavingEntity: 'Unsaving {entity}…';
+
          entitySaved: '{entity} saved!';
+         entityDeleted: '{entity} deleted!';
          entityUnsaved: '{entity} unsaved!';
+
          copyingLink: 'Copying {entity} link…';
          linkCopied: 'Link copied!';
       };
