@@ -230,9 +230,14 @@
       },
       "PostForm": {
          "placeholder": "خپل تازه معلومات له ټولنې سره شریک کړئ...",
-         "error": "ستاسو پوسټ ونه لوډ شو. مهرباني وکړئ پاڼه بیا تازه کړئ یا خپل اتصال وګورئ.",
+
          "eventTypePlaceHolder": "د پېښې ډول وټاکئ",
-         "eventSwitchLabel": "د پېښې په توګه پوسټ"
+         "eventSwitchLabel": "د پېښې په توګه پوسټ",
+         "errors": {
+            "contentOrMediaRequired": "پوسټ باید یا متن ولري او یا رسنۍ",
+            "eventTypeRequired": "د پېښې پوسټ لپاره ډول اړین دی",
+            "eventLocationRequired": "د پېښې پوسټ لپاره موقعیت اړین دی"
+         }
       },
       "ServiceForm": {
          "sections": {

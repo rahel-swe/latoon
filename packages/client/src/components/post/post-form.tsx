@@ -1,6 +1,6 @@
 'use client';
 
-import { PostFormType } from '@contracts/shared/types/post-type';
+import { PostErrorKeys, PostFormType } from '@contracts/shared/types/post-type';
 import { toast } from '@latoon/ui/components/sonner';
 import { cn } from '@latoon/ui/lib/utils';
 import { useTranslations } from 'next-intl';
@@ -93,7 +93,7 @@ const PostForm = ({
          {/* Render only one error at one time */}
          {validateErrorMessage && (
             <p className={'text-destructive ps-2 pb-2 text-sm'}>
-               {validateErrorMessage}
+               {tCreate(validateErrorMessage as PostErrorKeys)}
             </p>
          )}
          <PostFormFooter

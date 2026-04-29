@@ -6,6 +6,14 @@ import type {
 } from '../schemas/post-fields-schema';
 import type { AppFile, Author, Location } from './entities-type';
 
+export const postErrorKeys = {
+   contentOrMediaRequired: 'PostForm.errors.contentOrMediaRequired',
+   eventTypeRequired: 'PostForm.errors.eventTypeRequired',
+   eventLocationRequired: 'PostForm.errors.eventLocationRequired',
+} as const;
+
+export type PostErrorKeys = (typeof postErrorKeys)[keyof typeof postErrorKeys];
+
 export type EventType = z.infer<typeof eventTypeSchema>;
 
 export type EventStatus = z.infer<typeof eventStatusSchema>;

@@ -229,10 +229,13 @@
       },
       "PostForm": {
          "placeholder": "به‌روزرسانی خود را با جامعه به اشتراک بگذارید...",
-         "error": "پست شما بارگذاری نشد. لطفاً صفحه را دوباره بارگذاری کنید یا اتصال خود را بررسی کنید.",
-
          "eventTypePlaceHolder": "نوع حادثه را انتخاب کنید",
-         "eventSwitchLabel": "پست به‌ عنوان حادثه"
+         "eventSwitchLabel": "پست به‌ عنوان حادثه",
+         "errors": {
+        "contentOrMediaRequired": "پست باید یا متن داشته باشد یا رسانه",
+        "eventTypeRequired": "نوع برای پست رویداد الزامی است",
+        "eventLocationRequired": "موقعیت برای پست رویداد الزامی است"
+      }
       },
       "ServiceForm": {
          "sections": {

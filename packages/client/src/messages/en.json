@@ -231,10 +231,13 @@
       },
       "PostForm": {
          "placeholder": "Share your update with the community...",
-         "error": "We couldn’t load your post. Please try reloading the page or check your connection.",
-
          "eventTypePlaceHolder": "Select event type",
-         "eventSwitchLabel": "Post as event"
+         "eventSwitchLabel": "Post as event",
+         "errors": {
+            "contentOrMediaRequired": "Post must have either content or media",
+            "eventTypeRequired": "Type is required for event posts",
+            "eventLocationRequired": "Location is required for event posts"
+         }
       },
       "ServiceForm": {
          "sections": {
