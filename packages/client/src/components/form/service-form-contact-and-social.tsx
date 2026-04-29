@@ -1,7 +1,10 @@
 import AppInputField from './app-input-field';
 import { useTranslations } from 'next-intl';
 import { useFormContext } from 'react-hook-form';
-import { ServiceFormType } from '@contracts/shared/types/service-type';
+import {
+   ServiceErrorKeys,
+   ServiceFormType,
+} from '@contracts/shared/types/service-type';
 import { CardContent, CardTitle } from '@latoon/ui/components/card';
 
 const ServiceFormContactAndSocial = () => {
@@ -33,6 +36,9 @@ const ServiceFormContactAndSocial = () => {
                fieldError={errors.contact?.email}
                placeholder={tCreate('ServiceForm.fields.email.placeholder')}
                type="email"
+               translatedErrorMessage={tCreate(
+                  errors.contact?.email?.message as ServiceErrorKeys
+               )}
                register={register('contact.email')}
                className="gap-2"
             />

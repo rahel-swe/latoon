@@ -328,6 +328,26 @@
             "sports-center": "Sports center",
             "education-center": "Education center",
             "other": "Other"
+         },
+         "errors": {
+            "name": {
+               "required": "Please enter the service name",
+               "min": "Service name must be at least 2 characters"
+            },
+            "category": {
+               "invalid": "Please select a valid category"
+            },
+            "address": {
+               "required": "Please enter the full address"
+            },
+            "description": {
+               "min": "Description must be at least 20 characters"
+            },
+            "contact": {
+               "email": {
+                  "invalid": "Invalid email address"
+               }
+            }
          }
       },
       "submitButton": {

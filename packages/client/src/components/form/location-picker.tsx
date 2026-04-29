@@ -14,6 +14,16 @@ import MapDrawer from '../map-drawer';
 type Props = {
    disabled: boolean;
    triggerClassName?: string;
+   triggerSize?:
+      | 'default'
+      | 'icon'
+      | 'xs'
+      | 'sm'
+      | 'lg'
+      | 'icon-xs'
+      | 'icon-sm'
+      | 'icon-lg';
+   title?: string;
    locationTrigger?: (props: {
       open: () => void;
       disabled: boolean;
@@ -29,6 +39,8 @@ type PickerMode = 'drawer' | 'dialog' | null;
 const LocationPicker = ({
    disabled,
    locationTrigger,
+   triggerSize,
+   title,
    triggerClassName,
 }: Props) => {
    const { watch, setValue } = useFormContext<LocationFormValues>();
@@ -72,7 +84,7 @@ const LocationPicker = ({
          ) : (
             <Button
                variant={userCoords ? 'secondary' : 'outline'}
-               size="icon-sm"
+               size={triggerSize ?? 'icon-sm'}
                disabled={disabled}
                className={cn(
                   userCoords &&
@@ -82,6 +94,7 @@ const LocationPicker = ({
                onClick={openPicker}
             >
                <MapPin />
+               {title}
             </Button>
          )}
 

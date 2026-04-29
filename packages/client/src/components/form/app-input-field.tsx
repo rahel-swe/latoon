@@ -1,22 +1,20 @@
 'use client';
 
-import { cn } from '@latoon/ui/lib/utils';
-import type {
-   FieldError as Error,
-   UseFormRegisterReturn,
-} from 'react-hook-form';
-import ShowPasswordButton from './show-password-button';
 import {
    FieldError,
    FieldLabel,
    Field as ShadcnField,
 } from '@latoon/ui/components/field';
 import { Input } from '@latoon/ui/components/input';
-import InputWithIcon from './input-with-icon';
-import { useTranslations } from 'next-intl';
-import type { AuthErrorKeys } from '@contracts/shared/types/auth-type';
+import { cn } from '@latoon/ui/lib/utils';
 import { LucideIcon } from 'lucide-react';
 import { HTMLInputTypeAttribute } from 'react';
+import type {
+   FieldError as Error,
+   UseFormRegisterReturn,
+} from 'react-hook-form';
+import InputWithIcon from './input-with-icon';
+import ShowPasswordButton from './show-password-button';
 
 type FieldProps = {
    fieldName: string;
@@ -26,6 +24,7 @@ type FieldProps = {
    type: HTMLInputTypeAttribute;
    register: UseFormRegisterReturn;
    showPasswordIcon?: boolean;
+   translatedErrorMessage?: string;
    inputClassName?: string;
    className?: string;
    disabled?: boolean;
@@ -39,6 +38,7 @@ const AppInputField = ({
    fieldError,
    placeholder,
    type,
+   translatedErrorMessage,
    register,
    className,
    inputClassName,
@@ -47,11 +47,6 @@ const AppInputField = ({
    disabled,
    icon,
 }: FieldProps) => {
-   const tAuth = useTranslations('Auth');
-   const translatedError = fieldError?.message
-      ? tAuth(fieldError.message as AuthErrorKeys)
-      : '';
-
    return (
       <ShadcnField className={cn('mx-auto gap-1', className)}>
          {fieldLabel && (
@@ -85,7 +80,12 @@ const AppInputField = ({
          </div>
          {fieldError && (
             <FieldError
-               errors={[{ ...fieldError, message: translatedError }]}
+               errors={[
+                  {
+                     ...fieldError,
+                     message: translatedErrorMessage ?? fieldError.message,
+                  },
+               ]}
             />
          )}
       </ShadcnField>

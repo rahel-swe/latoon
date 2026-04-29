@@ -1,9 +1,6 @@
-import z, { minLength } from 'zod';
-import {
-   fileSchema,
-   locationSchema,
-   verificationStatusEnum,
-} from './entities-schema';
+import { z } from 'zod';
+import { fileSchema, locationSchema } from './entities-schema';
+import { serviceErrorKeys } from '../types/service-type';
 
 export const serviceCategoryEnum = [
    'school',
@@ -22,37 +19,58 @@ export const serviceCategoryEnum = [
    'other',
 ] as const;
 
-export const serviceCategorySchema = z.enum(serviceCategoryEnum);
-const optionalContactTextSchema = z.string().trim().optional().nullable();
+export const serviceCategorySchema = z.enum(serviceCategoryEnum, {
+   message: serviceErrorKeys.categoryInvalid,
+});
+
+const optionalTextSchema = z.string().trim().optional().nullable();
 
 export const serviceSchema = z.object({
    name: z
       .string()
-      .min(1, {
-         error: 'Name must at least 2 character',
-      })
-      .trim(),
+      .trim()
+      .min(1, { message: serviceErrorKeys.nameRequired })
+      .min(2, { message: serviceErrorKeys.nameMin }),
+
    category: serviceCategorySchema,
-   address: z.string().trim(),
+
+   address: z
+      .string()
+      .trim()
+      .min(1, { message: serviceErrorKeys.addressRequired }),
+
    location: locationSchema.optional(),
+
    thumbnail: fileSchema.optional().nullable(),
-   description: z.string().trim().optional(),
-   availability: z.string().trim().optional(),
-   coverageArea: z.string().trim().optional(),
-   verificationStatus: z.enum(verificationStatusEnum).optional(),
+
+   description: z
+      .string()
+      .trim()
+      .min(20, { message: serviceErrorKeys.descriptionMin })
+      .optional(),
+
+   availability: optionalTextSchema,
+   coverageArea: optionalTextSchema,
+
    contact: z
       .object({
-         phone: optionalContactTextSchema,
-         email: z.union([z.email().trim(), z.literal('')]).optional(),
-         website: optionalContactTextSchema,
+         phone: optionalTextSchema,
+         email: z
+            .string()
+            .trim()
+            .email({ message: serviceErrorKeys.emailInvalid })
+            .optional()
+            .or(z.literal('')),
+         website: optionalTextSchema,
       })
       .optional(),
+
    social: z
       .object({
-         first: optionalContactTextSchema,
-         second: optionalContactTextSchema,
-         third: optionalContactTextSchema,
-         fourth: optionalContactTextSchema,
+         first: optionalTextSchema,
+         second: optionalTextSchema,
+         third: optionalTextSchema,
+         fourth: optionalTextSchema,
       })
       .optional(),
 });

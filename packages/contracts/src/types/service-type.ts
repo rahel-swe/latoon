@@ -7,6 +7,18 @@ import type {
 } from './entities-type';
 import { serviceCategoryEnum, serviceSchema } from '../schemas/service-schema';
 
+export const serviceErrorKeys = {
+   nameRequired: 'ServiceForm.errors.name.required',
+   nameMin: 'ServiceForm.errors.name.min',
+   categoryInvalid: 'ServiceForm.errors.category.invalid',
+   addressRequired: 'ServiceForm.errors.address.required',
+   descriptionMin: 'ServiceForm.errors.description.min',
+   emailInvalid: 'ServiceForm.errors.contact.email.invalid',
+} as const;
+
+export type ServiceErrorKeys =
+   (typeof serviceErrorKeys)[keyof typeof serviceErrorKeys];
+
 export type ServiceCategoryType = (typeof serviceCategoryEnum)[number];
 
 export type Service = {

@@ -1,9 +1,13 @@
 'use client';
 
+import { CURRENT_CLIENT_URL } from '@/src/lib/api-client';
 import { authClient } from '@/src/lib/auth-client';
 import { useAuthStore } from '@/src/store/auth-store';
 import { signInFormSchema } from '@contracts/shared/schemas/auth-schema';
-import type { signInFormType } from '@contracts/shared/types/auth-type';
+import {
+   type AuthErrorKeys,
+   type signInFormType,
+} from '@contracts/shared/types/auth-type';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@latoon/ui/components/button';
 import {
@@ -14,14 +18,13 @@ import {
 } from '@latoon/ui/components/field';
 import { toast } from '@latoon/ui/components/sonner';
 import { Spinner } from '@latoon/ui/components/spinner';
-import { useTranslations, useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import AuthFooter from '../auth-footer';
 import NavigateToProviders from '../navigate-to-providers';
 import AppInputField from './app-input-field';
-import { CURRENT_CLIENT_URL } from '@/src/lib/api-client';
 
 export function SignInForm() {
    const {
@@ -31,8 +34,8 @@ export function SignInForm() {
    } = useForm<signInFormType>({
       resolver: zodResolver(signInFormSchema),
    });
-   const tAuth = useTranslations('Auth');
    const locale = useLocale();
+   const tAuth = useTranslations('Auth');
 
    const router = useRouter();
    const isShowPassword = useAuthStore((s) => s.isShowPassword);
@@ -91,6 +94,9 @@ export function SignInForm() {
                         type="email"
                         placeholder={tAuth('placeholders.email')}
                         fieldError={formErrors.email}
+                        translatedErrorMessage={tAuth(
+                           formErrors.email?.message as AuthErrorKeys
+                        )}
                      />
 
                      <div className="relative">
@@ -101,6 +107,9 @@ export function SignInForm() {
                            type={!isShowPassword ? 'password' : 'text'}
                            placeholder={tAuth('placeholders.password')}
                            fieldError={formErrors.password}
+                           translatedErrorMessage={tAuth(
+                              formErrors.password?.message as AuthErrorKeys
+                           )}
                            showPasswordIcon
                         />
                         <Link

@@ -3,7 +3,10 @@
 import { authClient } from '@/src/lib/auth-client';
 import { useAuthStore } from '@/src/store/auth-store';
 import { signUpFormSchema } from '@contracts/shared/schemas/auth-schema';
-import { signUpFormType } from '@contracts/shared/types/auth-type';
+import {
+   AuthErrorKeys,
+   signUpFormType,
+} from '@contracts/shared/types/auth-type';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@latoon/ui/components/button';
 import {
@@ -97,6 +100,9 @@ export function SignUpForm() {
                      type={'text'}
                      placeholder={tAuth('placeholders.name')}
                      fieldError={formErrors.name}
+                     translatedErrorMessage={tAuth(
+                        formErrors.name?.message as AuthErrorKeys
+                     )}
                      register={register('name')}
                   />
 
@@ -107,6 +113,9 @@ export function SignUpForm() {
                      type={'email'}
                      placeholder={tAuth('placeholders.email')}
                      fieldError={formErrors.email}
+                     translatedErrorMessage={tAuth(
+                        formErrors.email?.message as AuthErrorKeys
+                     )}
                   />
 
                   <div className="flex gap-6 flex-col">
@@ -117,7 +126,10 @@ export function SignUpForm() {
                         type={!isShowPassword ? 'password' : 'text'}
                         placeholder={tAuth('placeholders.password')}
                         fieldError={formErrors.password}
-                        showPasswordIcon={true}
+                        translatedErrorMessage={tAuth(
+                           formErrors.password?.message as AuthErrorKeys
+                        )}
+                        showPasswordIcon
                      />
                      <AnimatePresence>
                         {isPasswordValid && (
@@ -132,8 +144,12 @@ export function SignUpForm() {
                                  register={register('confirmPassword')}
                                  type={!isShowPassword ? 'password' : 'text'}
                                  placeholder={tAuth('placeholders.password')}
-                                 showPasswordIcon={true}
                                  fieldError={formErrors.confirmPassword}
+                                 translatedErrorMessage={tAuth(
+                                    formErrors.confirmPassword
+                                       ?.message as AuthErrorKeys
+                                 )}
+                                 showPasswordIcon
                               />
                            </motion.div>
                         )}
