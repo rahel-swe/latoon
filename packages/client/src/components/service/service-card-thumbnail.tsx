@@ -26,7 +26,7 @@ const ServiceCardThumbnail = ({
             width={1200}
             height={600}
             alt={name}
-            className="w-full max-h-50 object-cover rounded-2xl"
+            className={cn('w-full max-h-50 object-cover rounded-2xl')}
          />
       );
    }

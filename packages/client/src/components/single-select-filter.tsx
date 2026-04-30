@@ -23,7 +23,7 @@ const SingleSelectFilter = ({
    };
 
    return (
-      <div className="flex items-center gap-2 px-2 pb-2 overflow-x-auto w-full min-w-0 app-scrollbar-style scrollbar-h-1.5">
+      <div className="flex items-center gap-2 px-2 pb-2 overflow-x-auto w-full min-w-0 app-scrollbar-style scrollbar-h-0 sm:scrollbar-h-1">
          {SERVICE_CATEGORY_OPTIONS.map((item) => (
             <Button
                key={item.key}
