@@ -1,7 +1,6 @@
-import React from 'react';
+import { authClient } from '@/src/lib/auth-client';
 import ServiceDeleteButton from './service-delete-button';
 import ServiceEditButton from './service-edit-button';
-import { authClient } from '@/src/lib/auth-client';
 
 const ServiceCardAuthorActions = ({
    serviceId,
@@ -19,13 +18,13 @@ const ServiceCardAuthorActions = ({
    if (!isAuthor || isPending) return null;
 
    return (
-      <>
+      <div className="flex items-center gap-x-2">
          <ServiceDeleteButton
             serviceId={serviceId}
             thumbnailKey={thumbnailKey}
          />
          <ServiceEditButton serviceId={serviceId} />
-      </>
+      </div>
    );
 };
 

@@ -29,15 +29,11 @@ const ServiceCardDetails = ({
 
          <LocaleAwareTextContent
             text={name}
-            shouldExpandable={false}
-            className="text-2xl line-clamp-1"
+            shouldExpandable={true}
+            className="text-2xl"
          />
 
-         <LocaleAwareTextContent
-            text={description}
-            shouldExpandable={false}
-            className="line-clamp-2"
-         />
+         <LocaleAwareTextContent text={description} shouldExpandable={true} />
 
          {address && <ServiceMetaItem icon={MapPin} text={address} />}
 

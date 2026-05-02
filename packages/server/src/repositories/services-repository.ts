@@ -24,7 +24,7 @@ export const servicesRepository = {
    },
 
    async findServiceById(id: string) {
-      return ServiceModel.findById(id).lean();
+      return ServiceModel.findById(id).populate('author', 'name image').lean();
    },
 
    async updateService(id: string, data: Partial<ServiceFormType>) {
